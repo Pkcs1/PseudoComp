@@ -1,6 +1,6 @@
 """
-tests/test_all.py
------------------
+tests/python/test_compiler.py
+-----------------------------
 Kumpulan pengujian otomatis (unit tests) menggunakan modul bawaan 'unittest' Python.
 Pada Milestone 1, kita menguji:
 1. Contoh program wajib #1 (Jarak) dan #6 (Suhu).
@@ -16,12 +16,12 @@ import unittest
 from pathlib import Path
 
 # Pastikan folder utama proyek bisa di-import
-ROOT_DIR = Path(__file__).resolve().parent.parent
+ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from errors import KATEGORI_RUNTIME, KATEGORI_SEMAN, KATEGORI_SINTAKS, PseudoError
-from pseudo import run_source
+from compiler.errors import KATEGORI_RUNTIME, KATEGORI_SEMAN, KATEGORI_SINTAKS, PseudoError
+from compiler import run_source
 
 
 def execute_program(source: str, input_text: str = "") -> str:
@@ -35,7 +35,7 @@ def execute_program(source: str, input_text: str = "") -> str:
 class TestMilestone1(unittest.TestCase):
     def test_example_1_jarak(self):
         """Uji contoh wajib #1: program Jarak."""
-        ex_dir = ROOT_DIR / "tests" / "examples"
+        ex_dir = ROOT_DIR / "examples"
         source = (ex_dir / "jarak.pseudo").read_text(encoding="utf-8")
         inp = (ex_dir / "jarak.in").read_text(encoding="utf-8")
         expected = (ex_dir / "jarak.out").read_text(encoding="utf-8").strip()
@@ -45,7 +45,7 @@ class TestMilestone1(unittest.TestCase):
 
     def test_example_6_suhu(self):
         """Uji contoh wajib #6: program Suhu dengan toleransi 0.01."""
-        ex_dir = ROOT_DIR / "tests" / "examples"
+        ex_dir = ROOT_DIR / "examples"
         source = (ex_dir / "suhu.pseudo").read_text(encoding="utf-8")
         inp = (ex_dir / "suhu.in").read_text(encoding="utf-8")
         expected_parts = [
@@ -217,7 +217,7 @@ endprogram"""
 
     def test_cli_execution_and_error_exit_code(self):
         """Uji menjalankan python pseudo.py langsung dari command line."""
-        jarak_file = ROOT_DIR / "tests" / "examples" / "jarak.pseudo"
+        jarak_file = ROOT_DIR / "examples" / "jarak.pseudo"
         proc = subprocess.run(
             [sys.executable, str(ROOT_DIR / "pseudo.py"), str(jarak_file)],
             input="3 4 5\n",
@@ -226,6 +226,16 @@ endprogram"""
         )
         self.assertEqual(proc.returncode, 0)
         self.assertEqual(proc.stdout.strip(), "23")
+
+        proc_mod = subprocess.run(
+            [sys.executable, "-m", "compiler", str(jarak_file)],
+            input="3 4 5\n",
+            text=True,
+            capture_output=True,
+            cwd=str(ROOT_DIR),
+        )
+        self.assertEqual(proc_mod.returncode, 0)
+        self.assertEqual(proc_mod.stdout.strip(), "23")
 
     def test_edge_cases_review_m1(self):
         """Uji kasus-kasus khusus hasil review M1 (pangkat besar, duplikat kamus sebaris, input NaN/Inf, pangkat imajiner)."""
@@ -277,7 +287,7 @@ endprogram"""
 class TestMilestone2(unittest.TestCase):
     def test_example_2_bilangan(self):
         """Uji contoh wajib #2: program bilangan (65 -> true, -85 -> false)."""
-        ex_dir = ROOT_DIR / "tests" / "examples"
+        ex_dir = ROOT_DIR / "examples"
         source = (ex_dir / "bilangan.pseudo").read_text(encoding="utf-8")
 
         self.assertEqual(execute_program(source, "65").strip(), "true")
@@ -285,7 +295,7 @@ class TestMilestone2(unittest.TestCase):
 
     def test_example_4_rahasia(self):
         """Uji contoh wajib #4: program rahasia (-981 21623 983 22152 1127 -> B a i k)."""
-        ex_dir = ROOT_DIR / "tests" / "examples"
+        ex_dir = ROOT_DIR / "examples"
         source = (ex_dir / "rahasia.pseudo").read_text(encoding="utf-8")
         inp = (ex_dir / "rahasia.in").read_text(encoding="utf-8")
         expected = (ex_dir / "rahasia.out").read_text(encoding="utf-8").strip()
@@ -389,7 +399,7 @@ endprogram"""
 class TestMilestone3(unittest.TestCase):
     def test_example_5_contoh_struktur(self):
         """Uji contoh wajib #5: program contoh_struktur (Maret 2026 -> 20 lalu Maret 2026)."""
-        ex_dir = ROOT_DIR / "tests" / "examples"
+        ex_dir = ROOT_DIR / "examples"
         source = (ex_dir / "contoh_struktur.pseudo").read_text(encoding="utf-8")
         inp = (ex_dir / "contoh_struktur.in").read_text(encoding="utf-8")
         expected = (ex_dir / "contoh_struktur.out").read_text(encoding="utf-8").strip()
@@ -399,7 +409,7 @@ class TestMilestone3(unittest.TestCase):
 
     def test_slide_tabung_properti(self):
         """Uji contoh Slide Week 4: program TabungProperti dengan constant PI dan struct tabung."""
-        ex_dir = ROOT_DIR / "tests" / "examples"
+        ex_dir = ROOT_DIR / "examples"
         source = (ex_dir / "tabung_properti.pseudo").read_text(encoding="utf-8")
         inp = (ex_dir / "tabung_properti.in").read_text(encoding="utf-8")
         expected = (ex_dir / "tabung_properti.out").read_text(encoding="utf-8").strip()
@@ -521,7 +531,7 @@ endprogram"""
 class TestMilestone4(unittest.TestCase):
     def test_example_3_renang(self):
         """Uji contoh wajib #3: program Renang (3 50 60 55 -> 250, 300, 275)."""
-        ex_dir = ROOT_DIR / "tests" / "examples"
+        ex_dir = ROOT_DIR / "examples"
         source = (ex_dir / "renang.pseudo").read_text(encoding="utf-8")
         inp = (ex_dir / "renang.in").read_text(encoding="utf-8")
         expected = (ex_dir / "renang.out").read_text(encoding="utf-8").strip()
@@ -531,7 +541,7 @@ class TestMilestone4(unittest.TestCase):
 
     def test_slide_cetak_barisan(self):
         """Uji contoh Slide Week 5&6: program Cetak_Barisan."""
-        ex_dir = ROOT_DIR / "tests" / "examples"
+        ex_dir = ROOT_DIR / "examples"
         source = (ex_dir / "cetak_barisan.pseudo").read_text(encoding="utf-8")
         inp = (ex_dir / "cetak_barisan.in").read_text(encoding="utf-8")
         expected = (ex_dir / "cetak_barisan.out").read_text(encoding="utf-8").strip()
@@ -699,7 +709,7 @@ endprogram"""
 
 class TestMilestone5(unittest.TestCase):
     def run_example_file(self, filename: str, input_text: str) -> str:
-        ex_path = ROOT_DIR / "tests" / "examples" / filename
+        ex_path = ROOT_DIR / "examples" / filename
         source = ex_path.read_text(encoding="utf-8")
         return execute_program(source, input_text).strip()
 
@@ -937,7 +947,7 @@ class TestMilestone5(unittest.TestCase):
 class TestMilestone6Weeks9To15(unittest.TestCase):
     def test_week09_if_then_else_and_curly_comments(self):
         """Uji contoh & latihan Minggu 9: if-then, if-else, dan komentar { ... }."""
-        ex_dir = ROOT_DIR / "tests" / "examples"
+        ex_dir = ROOT_DIR / "examples"
         mutlak_code = (ex_dir / "nilai_mutlak.pseudo").read_text(encoding="utf-8")
         self.assertEqual(execute_program(mutlak_code, "-6").strip(), "6")
         self.assertEqual(execute_program(mutlak_code, "10").strip(), "10")
@@ -978,7 +988,7 @@ class TestMilestone6Weeks9To15(unittest.TestCase):
 
     def test_week10_else_if_and_nested_else(self):
         """Uji contoh Minggu 10: rantai else if (1 endif) & nested if di dalam else (2 endif)."""
-        ex_dir = ROOT_DIR / "tests" / "examples"
+        ex_dir = ROOT_DIR / "examples"
         tak_code = (ex_dir / "tak.pseudo").read_text(encoding="utf-8")
         self.assertEqual(execute_program(tak_code, "1.5").strip(), "Poor")
         self.assertEqual(execute_program(tak_code, "2.5").strip(), "Fair")
@@ -1015,7 +1025,7 @@ class TestMilestone6Weeks9To15(unittest.TestCase):
 
     def test_week11_12_while_repeat_and_ppt_arrows(self):
         """Uji contoh & latihan Minggu 11-12: while-do-endwhile, repeat-until, dan panah PPT."""
-        ex_dir = ROOT_DIR / "tests" / "examples"
+        ex_dir = ROOT_DIR / "examples"
         genap_code = (ex_dir / "genap_while.pseudo").read_text(encoding="utf-8")
         self.assertEqual(execute_program(genap_code, "12 8 30 5").strip(), "50")
         self.assertEqual(execute_program(genap_code, "1").strip(), "0")
@@ -1062,7 +1072,7 @@ class TestMilestone6Weeks9To15(unittest.TestCase):
 
     def test_week13_14_control_composition(self):
         """Uji komposisi struktur kontrol Minggu 13-14: for+if, while+if, prima, tol, temperatur."""
-        ex_dir = ROOT_DIR / "tests" / "examples"
+        ex_dir = ROOT_DIR / "examples"
         faktor_code = (ex_dir / "faktor.pseudo").read_text(encoding="utf-8")
         self.assertEqual(execute_program(faktor_code, "24").strip().splitlines(), ["1", "2", "3", "4", "6", "8", "12", "24"])
 

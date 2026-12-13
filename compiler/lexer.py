@@ -16,7 +16,7 @@ Pada Milestone 2, Lexer sudah mendukung:
 """
 
 from dataclasses import dataclass
-from errors import syntax_error
+from .errors import syntax_error
 
 
 # Daftar kata kunci (keywords) pada Milestone 1 & 2.

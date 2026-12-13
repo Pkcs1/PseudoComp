@@ -2,8 +2,6 @@
 
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import {
-  Play,
-  Square,
   Code2,
   FileText,
   Terminal as TerminalIcon,
@@ -20,7 +18,7 @@ import { cn } from "@/lib/utils";
 import { SettingsModal } from "./settings-modal";
 import { SoundVolumeControl } from "./sound-volume-control";
 import { useSoundVolume, setSoundVolume } from "@/lib/sound-volume";
-import { InspectResult } from "@/lib/runner";
+import type { InspectResult } from "@/lib/engine";
 import { useAudioSprite } from "@/lib/use-audio";
 import {
   inspectSource,
@@ -555,11 +553,10 @@ export function Workspace() {
             <Code2 className="w-4 h-4" />
           </div>
           <span className="font-bold text-sm tracking-tight text-[#0f172a] dark:text-white font-mono truncate">
-            <span className="sm:hidden">Pseudocode</span>
-            <span className="hidden sm:inline">Pseudocode Compiler</span>
+            PseudoComp
           </span>
           <span className="hidden sm:inline px-1.5 py-0.5 rounded bg-[#edeef0] border border-[#e2e2dc] text-[#475569] dark:bg-neutral-800 dark:border-neutral-700 dark:text-neutral-300 text-[10px] font-mono">
-            v1.0
+            v1.2
           </span>
           <span className="hidden md:flex text-[11px] text-[#16a34a] dark:text-emerald-400 items-center gap-1 font-medium font-mono">
             <span className="w-1.5 h-1.5 rounded-full bg-[#16a34a] dark:bg-emerald-400 inline-block" />
@@ -568,29 +565,6 @@ export function Workspace() {
         </div>
         {/* Global Controls */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* Run / Stop Button */}
-          {isRunning ? (
-            <button
-              type="button"
-              onClick={stopExecution}
-              title="Hentikan program"
-              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-xl font-medium text-xs bg-rose-600 hover:bg-rose-500 text-white shadow-md transition-all cursor-pointer font-mono"
-            >
-              <Square className="w-3.5 h-3.5 fill-current" />
-              <span className="hidden sm:inline">Hentikan</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={runCode}
-              title="Jalankan pseudocode (Ctrl + Enter)"
-              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-xl font-semibold text-xs bg-[#5b45ff] hover:bg-[#4f46e5] text-white shadow-sm dark:bg-emerald-600 dark:hover:bg-emerald-500 transition-all cursor-pointer font-mono"
-            >
-              <Play className="w-3.5 h-3.5 fill-current" />
-              <span className="hidden sm:inline">Jalankan</span>
-            </button>
-          )}
-
           {/* Documentation page */}
           <Link
             href="/docs"

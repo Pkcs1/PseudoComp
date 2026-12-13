@@ -1,4 +1,4 @@
-// tests/test_web_session.mjs
+// tests/web/e2e_web_session.mjs
 const code = `program TestWebInteractive
 kamus
     nama : string

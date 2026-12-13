@@ -19,7 +19,7 @@ from collections import deque
 import math
 import sys
 from typing import TextIO
-from ast_nodes import (
+from .ast_nodes import (
     AliasDecl,
     AssignStmt,
     BinaryExpr,
@@ -41,7 +41,7 @@ from ast_nodes import (
     VarExpr,
     WhileStmt,
 )
-from errors import runtime_error
+from .errors import runtime_error
 
 
 # Penanda khusus untuk variabel/field yang sudah dideklarasikan di kamus,

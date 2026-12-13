@@ -84,7 +84,11 @@ const CATEGORY_MAP: Record<string, { category: string; title: string; desc: stri
 
 export async function GET() {
   const root = getProjectRoot();
-  const examplesDir = path.join(root, "tests", "examples");
+  const primaryExamplesDir = path.join(root, "examples");
+  const fallbackExamplesDir = path.join(root, "tests", "examples");
+  const examplesDir = fs.existsSync(primaryExamplesDir)
+    ? primaryExamplesDir
+    : fallbackExamplesDir;
 
   if (!fs.existsSync(examplesDir)) {
     return NextResponse.json({ examples: [] });

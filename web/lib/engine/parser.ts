@@ -1,7 +1,6 @@
 import {
   AliasDecl,
   AssignStmt,
-  BinaryExpr,
   ConstDecl,
   Decl,
   Expr,
@@ -10,14 +9,12 @@ import {
   IfBranch,
   IfStmt,
   InputStmt,
-  LenExpr,
   LiteralExpr,
   OutputStmt,
   Program,
   RepeatStmt,
   Stmt,
   StructDecl,
-  UnaryExpr,
   VarDecl,
   VarExpr,
   WhileStmt,
@@ -1053,7 +1050,7 @@ export class Parser {
       this.advance();
       return {
         _type: "LiteralExpr",
-        value: tok.value,
+        value: tok.value as bigint,
         typeName: "integer",
         line: tok.line,
         col: tok.col,
@@ -1064,7 +1061,7 @@ export class Parser {
       this.advance();
       return {
         _type: "LiteralExpr",
-        value: tok.value,
+        value: tok.value as number,
         typeName: "real",
         line: tok.line,
         col: tok.col,
@@ -1075,7 +1072,7 @@ export class Parser {
       this.advance();
       return {
         _type: "LiteralExpr",
-        value: tok.value,
+        value: tok.value as string,
         typeName: "string",
         line: tok.line,
         col: tok.col,
@@ -1086,7 +1083,7 @@ export class Parser {
       this.advance();
       return {
         _type: "LiteralExpr",
-        value: tok.value,
+        value: tok.value as number,
         typeName: "char",
         line: tok.line,
         col: tok.col,
@@ -1097,7 +1094,7 @@ export class Parser {
       this.advance();
       return {
         _type: "LiteralExpr",
-        value: tok.value,
+        value: tok.value as boolean,
         typeName: "boolean",
         line: tok.line,
         col: tok.col,

@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Pseudocode Compiler & Interactive Sandbox | Telkom Alpro 1",
+  title: "PseudoComp & Interactive Sandbox | Telkom Alpro 1",
   description:
     "Web-based compiler, interactive terminal runner, and syntax inspector for Telkom University Algoritma dan Pemrograman 1 (Alpro 1) Pseudocode.",
 };

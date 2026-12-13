@@ -61,7 +61,9 @@ export async function POST(req: Request) {
           },
         });
 
-        registerSession(sessionId, handle);
+        if (!isClosed) {
+          registerSession(sessionId, handle);
+        }
       },
       cancel() {
         removeSession(sessionId);

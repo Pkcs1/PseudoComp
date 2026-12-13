@@ -67,9 +67,11 @@ export const SINGLE_CHAR_TOKENS: Record<string, string> = {
   ".": "DOT",
 };
 
+export type TokenValue = string | number | bigint | boolean | null;
+
 export interface Token {
   type: string;
-  value: any;
+  value: TokenValue;
   line: number;
   col: number;
 }
