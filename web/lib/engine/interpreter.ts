@@ -1,22 +1,15 @@
 import {
-  AliasDecl,
   AssignStmt,
-  BinaryExpr,
-  ConstDecl,
   Expr,
   FieldAccessExpr,
   ForStmt,
   IfStmt,
   InputStmt,
-  LenExpr,
-  LiteralExpr,
   OutputStmt,
   Program,
   RepeatStmt,
   Stmt,
   StructDecl,
-  UnaryExpr,
-  VarDecl,
   VarExpr,
   WhileStmt,
 } from "./ast";
@@ -1019,13 +1012,24 @@ export class Interpreter {
       }
 
       // 8. Comparisons: <, <=, >, >=, ==, !=
-      if (["<", "<=", ">", ">=", "==", "!="].includes(op)) {
-        if (op === "<") return [(leftVal as any) < (rightVal as any), "boolean"];
-        if (op === "<=") return [(leftVal as any) <= (rightVal as any), "boolean"];
-        if (op === ">") return [(leftVal as any) > (rightVal as any), "boolean"];
-        if (op === ">=") return [(leftVal as any) >= (rightVal as any), "boolean"];
-        if (op === "==") return [leftVal === rightVal, "boolean"];
-        if (op === "!=") return [leftVal !== rightVal, "boolean"];
+      if (op === "==") return [leftVal === rightVal, "boolean"];
+      if (op === "!=") return [leftVal !== rightVal, "boolean"];
+      if (op === "<" || op === "<=" || op === ">" || op === ">=") {
+        if (typeof leftVal === "string" && typeof rightVal === "string") {
+          if (op === "<") return [leftVal < rightVal, "boolean"];
+          if (op === "<=") return [leftVal <= rightVal, "boolean"];
+          if (op === ">") return [leftVal > rightVal, "boolean"];
+          return [leftVal >= rightVal, "boolean"];
+        }
+        if (
+          (typeof leftVal === "number" || typeof leftVal === "bigint") &&
+          (typeof rightVal === "number" || typeof rightVal === "bigint")
+        ) {
+          if (op === "<") return [leftVal < rightVal, "boolean"];
+          if (op === "<=") return [leftVal <= rightVal, "boolean"];
+          if (op === ">") return [leftVal > rightVal, "boolean"];
+          return [leftVal >= rightVal, "boolean"];
+        }
       }
     }
 

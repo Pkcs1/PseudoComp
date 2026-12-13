@@ -16,7 +16,7 @@ import {
   FileCode2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { InspectResult } from "@/lib/runner";
+import type { InspectResult } from "@/lib/engine";
 import { VariableSnapshot, Diagnostic, ExecutionTrace } from "@/lib/engine";
 import { GoView } from "./go-view";
 import { TraceView } from "./trace-view";
@@ -253,7 +253,7 @@ export function ResultsPane({
 
         {/* Right side status badge & clear button */}
         <div className="flex items-center gap-2 shrink-0">
-          {isRunning ? (
+          {isRunning && (
             <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30 font-medium">
               <Loader2 className="w-2.5 h-2.5 animate-spin text-amber-600 dark:text-amber-400" />
               <span className="whitespace-nowrap">
@@ -265,11 +265,6 @@ export function ResultsPane({
                   "Berjalan"
                 )}
               </span>
-            </div>
-          ) : (
-            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] text-[#16a34a] dark:text-neutral-400 font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#16a34a] inline-block mr-0.5" />
-              <span className="hidden sm:inline">Siap</span>
             </div>
           )}
 

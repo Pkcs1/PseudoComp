@@ -1,8 +1,8 @@
 # Pseudocode Compiler & Interpreter
 
-A Python-based compiler and interpreter engine designed to analyze, type-check (*static semantic analysis*), and execute structured pseudocode. The project features a Command-Line Interface (CLI), an interactive runner with streaming I/O, and a modern Web IDE built with Next.js and Tailwind CSS.
+A compiler and interpreter toolchain for **Telkom University *Algoritma dan Pemrograman 1* (Alpro 1)** structured pseudocode (`CAK1BAB3`, Weeks 1–15). It combines a **zero-dependency Python 3.10+ reference engine** (`compiler/`) with an **interactive Next.js 16 + TypeScript Web IDE** (`web/`) powered by a runtime-agnostic TypeScript engine (`web/lib/engine/`).
 
-The core engine is built with zero external dependencies — relying solely on the Python standard library.
+For system architecture, module boundaries, data structures, and design decisions, see [`docs/architecture/`](docs/architecture/01-overview.md) (and the formal language rules in [`docs/SPEC.md`](docs/SPEC.md) and [`docs/DECISIONS.md`](docs/DECISIONS.md)).
 
 ---
 
@@ -30,58 +30,68 @@ The core engine is built with zero external dependencies — relying solely on t
 
 ## Key Features
 
-- **Modular Compilation Pipeline**: Fully separated stages for *Lexer*, *Parser*, *Semantic Checker*, and *Runtime Interpreter*.
-- **Static Semantic & Type Analysis**: Pre-execution verification of variable declarations, type compatibility, constant immutability, and struct field integrity.
-- **64-bit Integer Arithmetic**: Implements signed 64-bit integer representation with wrap-around semantics on overflow.
-- **Flexible I/O**: Multi-value whitespace-delimited terminal input reading and formatted output printing.
-- **Comprehensive Control Flow**: `if ... then ... else if ... else ... endif` branching, as well as `for` (`to` / `downto`, with optional `step`), `while`, and `repeat-until` loops.
-- **User-Defined Types**: Full support for type aliases and multi-field record/struct types.
-- **Format Tolerance**: Automatic normalization of typographic smart quotes (`"`, `"`, `'`, `'`) and assignment arrow symbols (`<-` and `←`).
-- **Modern Web IDE**: Interactive web editor featuring VS Code-style syntax highlighting, real-time interactive terminal, symbol table inspector with sparkline visualizations, and mechanical keyboard audio feedback.
+- **Modular 4-Stage Compilation Pipeline**: Fully separated *Lexer*, *Parser*, *Semantic Checker*, and *Runtime Interpreter* stages implemented in both Python (`compiler/`, stdlib only) and TypeScript (`web/lib/engine/`).
+- **Static Semantic & Type Analysis**: Pre-execution verification of variable declarations, type compatibility, constant immutability, non-recursive struct definitions, and strict boolean conditions.
+- **64-bit Integer Arithmetic**: Implements signed 64-bit integer representation with wrap-around semantics on overflow (matching Go `int64`) and Go-compatible `div`/`mod` truncation toward zero.
+- **Flexible I/O**: Multi-value whitespace-delimited terminal input reading (`input`) and formatted output printing (`output`).
+- **Comprehensive Control Flow**: `if ... then ... else if ... else ... endif` branching, plus `for` (`to` / `downto`, with optional `step`), `while`, and `repeat-until` loops.
+- **User-Defined Types**: Full support for type aliases and multi-field record/struct types with deep-copy assignment semantics.
+- **Format Tolerance**: Automatic normalization of typographic smart quotes (`"`, `"`, `'`, `'`) and PowerPoint assignment arrow symbols (`<-` and `←`).
+- **Modern Web IDE (`web/`)**: Multi-tab VS Code-style editor with syntax highlighting, indent-rainbow guides, IntelliSense, inline Error Lens diagnostics, non-blocking lint warnings, live interactive terminal, Kamus & variable snapshot inspector, step-by-step **Tabel Trace**, built-in **Test Cases** runner, **Pseudocode-to-Go** transpiler, and optional mechanical keyboard audio feedback.
 
 ---
 
 ## Architecture & Compilation Pipeline
 
-Source code is processed through 4 sequential stages:
+Source code is processed through 4 sequential stages in both `compiler/` (Python) and `web/lib/engine/` (TypeScript):
 
-```
+```text
 [ Source Code (.pseudo) ]
            │
            ▼
-┌────────────────────────────────┐
-│      1. Lexer (lexer.py)       │  Tokenizes source text, tracks line and column numbers,
-│                                │  normalizes quotes, and strips comments (// and { }).
-└────────────────┬───────────────┘
-                 │
-                 ▼
-┌────────────────────────────────┐
-│     2. Parser (parser.py)      │  Recursive-Descent Parser with 9 levels of operator
-│                                │  precedence to construct the Abstract Syntax Tree (AST).
-└────────────────┬───────────────┘
-                 │
-                 ▼
-┌────────────────────────────────┐
-│   3. Checker (checker.py)      │  Static Semantic Analysis: validates variable scope,
-│                                │  enforces constant immutability, and checks types.
-└────────────────┬───────────────┘
-                 │
-                 ▼
-┌────────────────────────────────┐
-│ 4. Interpreter (interpreter.py)│  Executes AST statements, manages runtime memory,
-│                                │  handles I/O, and wraps integers to 64-bit signed ranges.
-└────────────────┬───────────────┘
-                 │
-                 ▼
-        [ Execution Output ]
+┌──────────────────────────────────────────────┐
+│  1. Lexer (compiler/lexer.py | lexer.ts)     │  Tokenizes source text, tracks line/col,
+│                                              │  normalizes quotes/arrows, strips // and { }.
+└───────────────────────┬──────────────────────┘
+                        │
+                        ▼
+┌──────────────────────────────────────────────┐
+│  2. Parser (compiler/parser.py | parser.ts)  │  Recursive-Descent Parser with 9 levels of
+│                                              │  operator precedence building the AST.
+└───────────────────────┬──────────────────────┘
+                        │
+                        ▼
+┌──────────────────────────────────────────────┐
+│  3. Checker (compiler/checker.py | checker.ts)│ Static Semantic Analysis: validates kamus,
+│                                              │  constant immutability, and strict types.
+└───────────────────────┬──────────────────────┘
+                        │
+                        ▼
+┌──────────────────────────────────────────────┐
+│  4. Interpreter (interpreter.py | .ts)       │  Executes AST statements, manages runtime
+│                                              │  memory, I/O, 64-bit int wrap-around & trace.
+└───────────────────────┬──────────────────────┘
+                        │
+                        ▼
+               [ Execution Output ]
 ```
+
+### Architecture Documentation
+
+- [`docs/architecture/01-overview.md`](docs/architecture/01-overview.md) — Product overview, users, features, and non-goals
+- [`docs/architecture/02-system-map.md`](docs/architecture/02-system-map.md) — System container diagram, flows, and deployment notes
+- [`docs/architecture/03-code-structure.md`](docs/architecture/03-code-structure.md) — Exact folder map and dependency rules for `compiler/` and `web/`
+- [`docs/architecture/04-data-model.md`](docs/architecture/04-data-model.md) — In-memory compiler/runtime models, SSE sessions, and `localStorage` schemas
+- [`docs/architecture/glossary.md`](docs/architecture/glossary.md) — Shared domain and compiler terminology
+- [`docs/architecture/decisions/`](docs/architecture/decisions/0001-dual-engine-python-and-ts.md) — Architecture Decision Records (ADRs)
+- [`docs/SPEC.md`](docs/SPEC.md) & [`docs/DECISIONS.md`](docs/DECISIONS.md) — Formal Alpro 1 language specification and semantic notes
 
 ---
 
 ## Prerequisites
 
-- **Python 3.10** or newer (required for the core compiler engine).
-- **Node.js 18+** & **npm** (optional, only needed to run the Web IDE).
+- **Python 3.10** or newer (required for the Python CLI & reference compiler; zero external packages needed).
+- **Node.js 18+** & **npm** (required only for the Web IDE and `tests/web/`).
 
 Verify your Python version:
 
@@ -89,37 +99,45 @@ Verify your Python version:
 python --version
 ```
 
+> On Windows PowerShell, you can use `py` instead of `python`, and `npm.cmd` / `npx.cmd` if PowerShell script execution policies restrict `npm`/`npx`.
+
 ---
 
 ## How to Run
 
 ### 1. Command-Line Interface (CLI)
 
-Run any `.pseudo` file using the main entry script `pseudo.py`:
+Run any `.pseudo` file using either the backward-compatible root shim (`pseudo.py`) or the `compiler` package module:
 
 ```bash
-python pseudo.py example.pseudo
+python pseudo.py examples/jarak.pseudo
+# or
+python -m compiler examples/jarak.pseudo
 ```
 
-If the program requires terminal inputs (`input`), type the values and press **Enter**. You can also redirect input from a text file:
+If you install the package locally in editable mode (`pip install -e .`), the `pseudo` console command from `pyproject.toml` is also available:
 
 ```bash
-python pseudo.py example.pseudo < input.txt
+pseudo examples/jarak.pseudo
+```
+
+If the program requires terminal inputs (`input`), type the values and press **Enter**, or redirect input from a file:
+
+```bash
+python pseudo.py examples/jarak.pseudo < examples/jarak.in
 ```
 
 ### 2. Interactive Runner & AST Inspector
 
-The compiler provides `interactive_runner.py` for integration with interactive environments and inspection of internal compiler representations.
-
-To inspect tokens, the AST tree, and symbol table without executing the code:
+The `compiler.interactive_runner` module supports both JSON-streaming interactive execution and static inspection (`--inspect`) of tokens, AST, and the `kamus` symbol table without executing the program:
 
 ```bash
-python interactive_runner.py --inspect example.pseudo
+python -m compiler.interactive_runner --inspect examples/jarak.pseudo
 ```
 
 ### 3. Web IDE
 
-To run the interactive web interface locally:
+To run the interactive Next.js Web IDE locally:
 
 ```bash
 cd web
@@ -127,7 +145,7 @@ npm install
 npm run dev
 ```
 
-Open your browser at `http://localhost:3000` to access the web editor, live symbol table inspector, and interactive terminal.
+Open your browser at `http://localhost:3000` for the Web IDE (or `http://localhost:3000/docs` for the built-in Indonesian Alpro 1 language guide).
 
 ---
 
@@ -365,28 +383,68 @@ The compiler enforces strict verification at each stage, producing informative e
 
 ```text
 Pseudocode Compiler/
-├── pseudo.py                # Main CLI entry point
-├── interactive_runner.py    # Interactive runner & AST inspection utility
-├── lexer.py                 # Lexical analysis & tokenization
-├── parser.py                # Recursive-descent parser (AST construction)
-├── ast_nodes.py             # AST node class definitions
-├── checker.py               # Static semantic analysis & type validation
-├── interpreter.py           # Runtime engine & execution environment
-├── errors.py                # Error definitions and diagnostic formatting
-├── docs/                    # Language specifications & design notes
-├── tests/                   # Automated unit test suite
-│   └── examples/            # Example .pseudo, .in, and .out test fixtures
-└── web/                     # Interactive Web IDE (Next.js & Tailwind CSS)
+├── compiler/                         # Python 3.10+ reference compiler/interpreter package
+│   ├── __init__.py                   # Exports run_source and main
+│   ├── __main__.py                   # `python -m compiler` entry point
+│   ├── ast_nodes.py                  # AST node dataclass definitions
+│   ├── lexer.py                      # Lexical analysis & tokenization
+│   ├── parser.py                     # Recursive-descent parser (AST construction)
+│   ├── checker.py                    # Static semantic analysis & type validation
+│   ├── interpreter.py                # Runtime engine & 64-bit integer execution
+│   ├── errors.py                     # Error hierarchy & Indonesian diagnostic formatting
+│   ├── cli.py                        # CLI entry logic (run_source, main)
+│   └── interactive_runner.py         # JSON streaming runner & `--inspect` utility
+├── pseudo.py                         # Backward-compatible root CLI shim -> compiler.cli
+├── pyproject.toml                    # Python package metadata & `pseudo` console script
+├── examples/                         # Shared .pseudo, .in, and .out curriculum fixtures
+├── tests/
+│   ├── python/                       # Python unittest suite (test_compiler.py, test_interactive_runner.py)
+│   └── web/                          # Node.js web unit & SSE E2E tests (test_download_filename.mjs, e2e_web_session.mjs)
+├── tools/
+│   └── strukdat/                     # Archived Telkom Univ Data Structures (CDK2AAB4) quiz helper
+├── docs/
+│   ├── SPEC.md                       # Formal Alpro 1 language specification & EBNF
+│   ├── DECISIONS.md                  # Language semantic decisions & edge cases
+│   └── architecture/                 # Living architecture docs, system map, data model, glossary & ADRs
+├── slides/                           # Alpro 1 lecture slide references
+├── web/                              # Interactive Web IDE (Next.js 16, React 19, Tailwind CSS v4)
+│   ├── app/                          # App Router pages (/, /docs) & server API routes (/api/*)
+│   ├── components/                   # Sandbox IDE components (editor, tabs, terminal, trace, Go, tests)
+│   └── lib/
+│       └── engine/                   # TypeScript compiler, interpreter, trace, linter & Go transpiler
+├── AGENTS.md                         # AI agent engineering rules & verification commands
+└── CLAUDE.md                         # Claude Code entry pointing to AGENTS.md
 ```
 
 ---
 
 ## Automated Testing
 
-The project includes an extensive test suite verifying lexical analysis, parsing, semantic rules, and runtime execution correctness.
-
-Run all tests using Python's built-in `unittest` runner:
+### Python Compiler & Inspector Tests
 
 ```bash
-python -m unittest discover -s tests -p "test_*.py" -v
+python -m unittest discover -s tests/python -p "test_*.py" -v
+```
+
+### Web Utility & E2E Tests
+
+Run the standalone filename helper tests:
+
+```bash
+node --test tests/web/test_download_filename.mjs
+```
+
+With the Web IDE running on `http://localhost:3000`, run the interactive SSE session E2E test:
+
+```bash
+node tests/web/e2e_web_session.mjs
+```
+
+### Web Type-Check, Lint & Production Build
+
+```bash
+cd web
+npx tsc --noEmit
+npm run lint
+npm run build
 ```

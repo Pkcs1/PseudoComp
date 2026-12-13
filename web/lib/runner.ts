@@ -9,15 +9,28 @@ import {
 export type { InspectResult };
 
 export function getProjectRoot(): string {
-  const direct = path.join(process.cwd(), "interactive_runner.py");
-  if (fs.existsSync(direct)) {
-    return process.cwd();
+  const cwd = process.cwd();
+  const parent = path.resolve(cwd, "..");
+
+  if (fs.existsSync(path.join(cwd, "examples"))) {
+    return cwd;
   }
-  const parent = path.resolve(process.cwd(), "..");
-  if (fs.existsSync(path.join(parent, "interactive_runner.py"))) {
+  if (fs.existsSync(path.join(parent, "examples"))) {
     return parent;
   }
-  return process.cwd();
+  if (fs.existsSync(path.join(cwd, "pyproject.toml"))) {
+    return cwd;
+  }
+  if (fs.existsSync(path.join(parent, "pyproject.toml"))) {
+    return parent;
+  }
+  if (fs.existsSync(path.join(cwd, "tests", "examples"))) {
+    return cwd;
+  }
+  if (fs.existsSync(path.join(parent, "tests", "examples"))) {
+    return parent;
+  }
+  return cwd;
 }
 
 export async function inspectCode(source: string): Promise<InspectResult> {
@@ -33,6 +46,7 @@ export interface ActiveSession {
 
 declare global {
   var __pseudocodeSessions: Map<string, ActiveSession> | undefined;
+  var __pseudocodeSessionsCleanupStarted: boolean | undefined;
 }
 
 const sessions: Map<string, ActiveSession> =
@@ -74,7 +88,11 @@ export function removeSession(id: string): void {
 }
 
 // Periodically clean up stale sessions (> 5 minutes old)
-if (typeof setInterval !== "undefined") {
+if (
+  typeof setInterval !== "undefined" &&
+  !globalThis.__pseudocodeSessionsCleanupStarted
+) {
+  globalThis.__pseudocodeSessionsCleanupStarted = true;
   setInterval(() => {
     const now = Date.now();
     for (const [id, session] of sessions.entries()) {

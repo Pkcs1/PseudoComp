@@ -698,7 +698,7 @@ export function PseudocodeEditor({
             <button
               type="button"
               onClick={onStop}
-              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium bg-rose-600 hover:bg-rose-500 text-white shadow-sm transition-all cursor-pointer font-mono"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium bg-rose-600 hover:bg-rose-500 text-white shadow-sm transition-all cursor-pointer font-mono"
             >
               <Square className="w-3 h-3 fill-current" />
               <span>Hentikan</span>
@@ -708,7 +708,7 @@ export function PseudocodeEditor({
               type="button"
               onClick={onRun}
               title="Jalankan kode pseudocode (Ctrl + Enter)"
-              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-[#5b45ff] hover:bg-[#4f46e5] text-white shadow-xs dark:bg-emerald-600 dark:hover:bg-emerald-500 transition-all cursor-pointer font-mono"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-[#5b45ff] hover:bg-[#4f46e5] text-white shadow-xs dark:bg-emerald-600 dark:hover:bg-emerald-500 transition-all cursor-pointer font-mono"
             >
               <Play className="w-3 h-3 fill-current" />
               <span>Jalankan</span>

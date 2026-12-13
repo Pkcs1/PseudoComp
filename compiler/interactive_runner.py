@@ -22,9 +22,10 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
 from typing import Any
 
-from ast_nodes import (
+from .ast_nodes import (
     AliasDecl,
     AssignStmt,
     BinaryExpr,
@@ -47,11 +48,11 @@ from ast_nodes import (
     VarExpr,
     WhileStmt,
 )
-from checker import SemanticChecker
-from errors import PseudoError
-from interpreter import Interpreter
-from lexer import normalize_smart_quotes, tokenize
-from parser import parse
+from .checker import SemanticChecker
+from .errors import PseudoError
+from .interpreter import Interpreter
+from .lexer import normalize_smart_quotes, tokenize
+from .parser import parse
 
 
 def ast_to_dict(node: Any) -> Any:
@@ -261,12 +262,19 @@ def main() -> int:
         sys.stdout.reconfigure(encoding="utf-8")
 
     if len(sys.argv) > 1 and sys.argv[1] == "--inspect":
-        payload = sys.stdin.read()
-        try:
-            req = json.loads(payload) if payload.strip() else {}
-        except json.JSONDecodeError:
-            req = {}
-        source = req.get("source", "")
+        if len(sys.argv) > 2:
+            file_path = Path(sys.argv[2])
+            if not file_path.exists() or not file_path.is_file():
+                sys.stderr.write(f"Error: file '{file_path}' tidak ditemukan.\n")
+                return 1
+            source = file_path.read_text(encoding="utf-8")
+        else:
+            payload = sys.stdin.read()
+            try:
+                req = json.loads(payload) if payload.strip() else {}
+            except json.JSONDecodeError:
+                req = {}
+            source = req.get("source", "")
         data = inspect_source(source)
         sys.stdout.write(json.dumps(data, ensure_ascii=False))
         return 0

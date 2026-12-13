@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { extractProgramName, getDownloadFilename } from "../web/lib/download.ts";
+import { extractProgramName, getDownloadFilename } from "../../web/lib/download.ts";
 
 test("extracts simple program name", () => {
   assert.equal(extractProgramName("program abc"), "abc");

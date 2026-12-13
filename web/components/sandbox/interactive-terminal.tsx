@@ -11,7 +11,7 @@ import {
   CornerDownLeft,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { InspectResult } from "@/lib/runner";
+import type { InspectResult } from "@/lib/engine";
 
 export interface TerminalEntry {
   id: string;

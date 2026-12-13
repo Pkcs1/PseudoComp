@@ -1,6 +1,6 @@
 """
-tests/test_interactive_runner.py
---------------------------------
+tests/python/test_interactive_runner.py
+---------------------------------------
 Pengujian unit untuk interactive_runner.py (mode interaktif & mode inspeksi).
 """
 
@@ -10,11 +10,11 @@ import sys
 import unittest
 from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from interactive_runner import inspect_source, run_interactive_session
+from compiler.interactive_runner import inspect_source, run_interactive_session
 
 
 class TestInteractiveRunner(unittest.TestCase):

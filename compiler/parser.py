@@ -17,7 +17,7 @@ Pada Milestone 3, Parser sudah mendukung:
 - Akses field struct menggunakan titik ('.'), misal: tgl.tanggal
 """
 
-from ast_nodes import (
+from .ast_nodes import (
     AliasDecl,
     AssignStmt,
     BinaryExpr,
@@ -41,8 +41,8 @@ from ast_nodes import (
     VarExpr,
     WhileStmt,
 )
-from errors import syntax_error
-from lexer import Token
+from .errors import syntax_error
+from .lexer import Token
 
 
 BASE_TYPE_TOKENS = {

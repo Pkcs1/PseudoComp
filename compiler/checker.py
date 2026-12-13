@@ -12,7 +12,7 @@ Memeriksa apakah program masuk akal secara aturan bahasa SEBELUM dijalankan:
 4. Apakah tipe data pada operasi, fungsi len(), dan assignment sudah cocok?
 """
 
-from ast_nodes import (
+from .ast_nodes import (
     AliasDecl,
     AssignStmt,
     BinaryExpr,
@@ -35,7 +35,7 @@ from ast_nodes import (
     VarExpr,
     WhileStmt,
 )
-from errors import semantic_error
+from .errors import semantic_error
 
 
 # Semua tipe data dasar
