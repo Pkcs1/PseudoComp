@@ -1,6 +1,6 @@
 # 04 · Data model: What the app stores
 
-> Pseudocode Compiler has **no relational or NoSQL database**. All state lives in four places: in-memory compiler/runtime structures, the in-memory Next.js SSE session map, static curriculum fixtures in `examples/`, and browser `localStorage`.
+> Pseudocode Compiler v2.0 has **no relational or NoSQL database**. All state lives in five places: static curriculum bundles (`web/lib/curriculum/`), in-memory compiler/judge/runtime structures, the in-memory Next.js SSE session map, filesystem fixtures (`examples/`, `docs/curriculum/`), and browser storage (`localStorage` + ephemeral `sessionStorage` handoffs).
 
 ## Entity diagram
 
@@ -16,7 +16,16 @@ erDiagram
     EXECUTION_TRACE ||--o{ TRACE_STEP : "contains"
 
     ACTIVE_SESSION ||--|| INTERPRETER_STATE : "owns handle for"
-    BROWSER_STORAGE ||--o{ EDITOR_TAB : "persists"
+
+    DAG_NODE_SPEC ||--o{ PROBLEM_ITEM : "groups"
+    PROBLEM_ITEM ||--o{ PROBLEM_TEST_CASE : "graded against"
+    PROBLEM_ITEM ||--o{ SUBMISSION_RECORD : "has history"
+    COURSE_TRACK ||--o{ COURSE_LESSON : "contains"
+
+    JUDGE_VERDICT ||--o{ CASE_JUDGE_RESULT : "summarizes"
+    USER_PROGRESS_STATE ||--o{ SUBMISSION_RECORD : "stores up to 10 per problem"
+    BROWSER_STORAGE ||--|| USER_PROGRESS_STATE : "persists pseudo-v2-progress"
+    BROWSER_STORAGE ||--o{ EDITOR_TAB : "persists pseudo-editor-tabs"
 
     PROGRAM {
         string name
@@ -72,7 +81,68 @@ erDiagram
         number createdAt
         number lastActivity
     }
+    DAG_NODE_SPEC {
+        string id
+        int tier
+        string weeks
+        int x
+        int y
+    }
+    PROBLEM_ITEM {
+        string id
+        string code
+        string difficulty
+        string dagNodeId
+    }
+    PROBLEM_TEST_CASE {
+        string id
+        string label
+        string input
+        string expected
+        number tolerance
+    }
+    COURSE_TRACK {
+        string slug
+        string title
+        string level
+        string accent
+    }
+    COURSE_LESSON {
+        string slug
+        string code
+        string title
+        int durationMin
+    }
+    JUDGE_VERDICT {
+        string verdict
+        int passedCases
+        int totalCases
+        bool kamusValid
+        bool zeroUninitialized
+    }
+    CASE_JUDGE_RESULT {
+        string caseId
+        string status
+        bool passed
+        number durationMs
+    }
+    USER_PROGRESS_STATE {
+        int version
+        array solvedIds
+        array starredIds
+        array completedLessons
+        array activeDays
+    }
+    SUBMISSION_RECORD {
+        string id
+        number timestamp
+        string verdict
+        int passedCases
+        int totalCases
+    }
     BROWSER_STORAGE {
+        json pseudo_v2_progress
+        string pseudo_locale
         string pseudo_theme
         string pseudo_sound_volume
         json pseudo_editor_settings
@@ -84,6 +154,90 @@ erDiagram
         string code
     }
 ```
+
+## v2.0 Client domain & curriculum entities
+
+### 1. `ProblemItem` & `ProblemTestCase` (`web/lib/curriculum/types.ts`, `generated-problems.ts`)
+
+Static curriculum bank of **143 runnable Alpro 1 problems** compiled from `docs/curriculum/SOAL-LATIHAN.md` (`ALG-05`, `NUM-01..26`, `BOOL-01..11`, `REC-01..07`, `FOR-01..20`, `IF-01..35`, `LOOP-01..19`, `COMP-01..15`, `SEQ-01..09`) containing **395 unique `io` test cases**.
+
+| Field (`ProblemItem`) | Type | Required? | Notes |
+|---|---|---|---|
+| `id` | string | yes | Canonical ID (`"IF-15"`, `"NUM-01"`) used in `/problems/[id]` and progress records |
+| `code` | `TopicCode` | yes | One of `"ALG" \| "NUM" \| "BOOL" \| "REC" \| "FOR" \| "IF" \| "LOOP" \| "COMP" \| "SEQ"` |
+| `number` | number | yes | Numeric index within the topic |
+| `title` | string | yes | Indonesian problem title |
+| `difficulty` | `"easy" \| "medium" \| "hard"` | yes | Mapped from `Mudah` / `Sedang` / `Sulit` |
+| `source` | string | yes | Lecture/exam attribution (e.g. Week 5 slide, UTS, UAS) |
+| `weekLabel` | string | yes | Syllabus week label (e.g. `"Minggu 9–11"`) |
+| `dagNodeId` | `DagNodeId` | yes | Deterministic assignment to one of the 11 DAG nodes (partition sum = 143) |
+| `tracks` | `ProblemTrackId[]` | yes | Curated tracks (`"inti-15"`, `"essential-50"`, `"alpro-143"`, `"uts-uas"`) |
+| `descriptionMd` | string | yes | Problem prompt text |
+| `inputSpec`, `outputSpec` | string | yes | Input/output format descriptions |
+| `constraints` | `string[]` | yes | Kamus and numeric constraints |
+| `testCases` | `ProblemTestCase[]` | yes | Test cases (`{ id, label, input, expected, tolerance?, explanation? }`) |
+| `starterCode` | string | yes | Valid empty `program <Name> kamus ... algoritma ... endprogram` skeleton |
+| `solutionCode` | string | yes | Reference Alpro 1 solution verified against Python `compiler/` |
+| `editorialNotes` | string | no | Explanation displayed behind the Spoiler Guard |
+| `hints` | `ProblemHint[]` | yes | 3 progressive hints (`{ tier: 1 \| 2 \| 3, title, badge, content }`) |
+| `complexity` | `{ time: string; space: string }` | yes | Target time/space complexity (e.g. `O(1)`, `O(N)`) |
+
+### 2. `DagNodeSpec` (`web/lib/curriculum/dag-roadmap.ts`)
+
+Defines the **11 prerequisite topic nodes** across **6 tiers** (connected by 14 `DagEdge` entries `{ from, to }`) rendered on `/roadmap` and the Landing Mini-DAG.
+
+| Field | Type | Required? | Notes |
+|---|---|---|---|
+| `id` | `DagNodeId` | yes | `"program-kamus"`, `"tipe-konstanta"`, `"aritmetika-div-mod"`, `"io-format"`, `"relasional-boolean"`, `"percabangan-if"`, `"nested-if-validasi"`, `"for-loop"`, `"while-sentinel"`, `"repeat-until"`, `"alias-struct"` |
+| `tier` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | yes | Vertical progression tier in the DAG |
+| `titleId`, `titleEn`, `shortId`, `shortEn` | string | yes | Full and compact Indonesian/English node labels |
+| `weeks` | string | yes | Alpro 1 syllabus week range |
+| `prereqIds` | `DagNodeId[]` | yes | Upstream prerequisite node IDs |
+| `x`, `y` | number | yes | Desktop node coordinates in the `960×760` canvas space |
+| `mobileX`, `mobileY` | number | yes | Mobile node coordinates in the `350×640` canvas space |
+| `syntaxSnippet` | string | yes | Preview pseudocode pattern shown inside `TopicDrawer` |
+| `courseHref` | string | yes | Deep link to the matching `/courses/[trackSlug]/[lessonSlug]` lesson |
+
+*(Companion datasets in `web/lib/curriculum/`: `WEEK_GROUPS` for Weeks 1–16 view toggle, `TOPIC_GROUPS` for the 9 practice accordions, `TRACK_DEFS` for the 4 practice tracks, `FLASH_QUIZ_QUESTIONS` with 15 rapid-fire questions, and `SANDBOX_EXAMPLES` bundling all 36 `examples/*.pseudo` programs.)*
+
+### 3. `CourseTrack` & `CourseLesson` (`web/lib/curriculum/courses-data.ts`)
+
+Four curriculum tracks (`dasar-alpro-1`, `percabangan-perulangan`, `struct-tipe-data`, `transpilasi-go`) totaling **16 statically generated lessons**.
+
+| Entity | Key fields | Notes |
+|---|---|---|
+| `CourseTrack` | `slug`, `title`, `level` (`"Pemula" \| "Menengah" \| "Lanjutan"`), `accent` (`"emerald" \| "cobalt" \| "amber" \| "cyan"`), `weeksLabel`, `hoursLabel`, `description`, `lessons: CourseLesson[]` | Rendered on `/courses` catalog and lesson sidebar |
+| `CourseLesson` | `slug`, `chapterTitle`, `code`, `title`, `durationMin`, `weekLabel`, `specBadge`, `summary`, `sections: Array<{ heading, bodyMd }>`, `visualCards?: VisualComparisonCard[]`, `exampleFile`, `exampleCode`, `exampleInput?`, `exampleOutput`, `goNote`, `kamusNote`, `quiz: ConceptQuizQuestion` | Rendered on `/courses/[trackSlug]/[lessonSlug]`; lesson 1.1 incorporates conceptual exercises `ALG-01..04`; `quiz` stores `{ id, prompt, options, correctIndex, explanation }` |
+
+### 4. `JudgeVerdict` & `CaseJudgeResult` (`web/lib/judge.ts`)
+
+Returned asynchronously by `judgeSubmission(code, testCases, timeoutMs)`.
+
+| Field (`JudgeVerdict`) | Type | Required? | Notes |
+|---|---|---|---|
+| `verdict` | `JudgeVerdictType` | yes | `"ACCEPTED" \| "WRONG_ANSWER" \| "COMPILE_ERROR" \| "RUNTIME_ERROR" \| "TIME_LIMIT_EXCEEDED"` |
+| `passedCases`, `totalCases` | number | yes | Count of passed vs total test cases |
+| `totalDurationMs` | number | yes | Sum of per-case runtime durations |
+| `kamusValid` | boolean | yes | `false` when static `inspectSource()` fails before runtime |
+| `zeroUninitialized` | boolean | yes | `false` if any case raises a `belum diisi` / `UNINITIALIZED` runtime error |
+| `compileError` | `{ message: string; line: number; col: number }` | no | Populated when `verdict === "COMPILE_ERROR"` |
+| `cases` | `CaseJudgeResult[]` | yes | Per-case `{ caseId, label, passed, status: "pass" \| "fail" \| "error" \| "timeout", input, actualOutput, expectedOutput, tolerance?, durationMs, error?, errorLine?, mismatchDetail? }` |
+
+### 5. `UserProgressState` & `SubmissionRecord` (`web/lib/progress-store.ts`)
+
+Persisted as JSON under `localStorage["pseudo-v2-progress"]` with schema validation and import/export helpers.
+
+| Field (`UserProgressState`) | Type | Required? | Notes |
+|---|---|---|---|
+| `version` | `2` | yes | Schema version guard checked by `importProgressJson()` |
+| `solvedIds` | `string[]` | yes | Deduplicated problem IDs (auto-added on `ACCEPTED` or toggled manually) |
+| `starredIds` | `string[]` | yes | Bookmarked problem IDs |
+| `drafts` | `Record<string, string>` | yes | Latest unsaved/auto-saved code per problem ID |
+| `submissions` | `Record<string, SubmissionRecord[]>` | yes | Up to **10** most recent submissions per problem (`{ id, timestamp, verdict, passedCases, totalCases, durationMs, code }`) |
+| `completedLessons` | `string[]` | yes | Completed course lesson keys |
+| `quizAnswers` | `Record<string, { selected: number; correct: boolean }>` | yes | Persisted Concept Quiz answers per lesson quiz ID |
+| `flashQuizScore` | `{ score: number; total: number; completedAt: number }` | no | Latest `/docs` 15-question Flash Quiz score |
+| `activeDays` | `string[]` | yes | Sorted local `YYYY-MM-DD` activity dates used by `getStreakDays()` |
 
 ## In-memory compiler & runtime structures
 
@@ -141,7 +295,7 @@ Runtime state held while executing `Program.statements`.
 | Interpreter Environment | `env` (`Map<name, value \| UNINITIALIZED>`), `varTypes`, `constants`, `structs` | Struct values are nested plain dicts/objects deep-copied on assignment (`copyRuntimeValue`). `integer` values wrap to signed 64-bit (`wrapInt64`). `char` values are stored internally as integer character codes. |
 | `VariableSnapshot` | `Record<string, { type, value, numericValue? }>` | Emitted on `input` pauses and program exit for the Web IDE inspector (`(belum diisi)` when `UNINITIALIZED`) |
 | `ExecutionTrace` | `steps: TraceStep[]`, `truncated: boolean`, `maxSteps: number` | Records up to `DEFAULT_MAX_TRACE_STEPS` (`3000`) steps |
-| `TraceStep` | `index`, `line`, `kind`, `note?`, `changes: TraceVarChange[]`, `state: Record<string, string \| null>`, `loops: TraceLoopFrame[]`, `iterationStart?`, `condition?`, `output?`, `loopId?` | Powers the Web IDE `Tabel Trace` (`kind`: `assign`, `input`, `output`, `if`, `else`, `loop`, `loop-check`, `loop-end`) |
+| `TraceStep` | `index`, `line`, `kind`, `note?`, `changes: TraceVarChange[]`, `state: Record<string, string \| null>`, `loops: TraceLoopFrame[]`, `iterationStart?`, `condition?`, `output?`, `loopId?` | Powers both the Sandbox `Tabel Trace` and the full-screen `/trace` debugger (`kind`: `assign`, `input`, `output`, `if`, `else`, `loop`, `loop-check`, `loop-end`) |
 
 ## Server-side in-memory SSE session state (`web/lib/runner.ts`)
 
@@ -167,14 +321,25 @@ Stored in `globalThis.__pseudocodeSessions` (`Map<string, ActiveSession>`).
 
 | Key | Owner module | Stored shape | Default |
 |---|---|---|---|
-| `pseudo-editor-tabs` | `web/components/sandbox/workspace.tsx` | `{ tabs: Array<{ id: string, untitledName: string, code: string }>, activeId: string }` | Single empty `Untitled-1` tab (not written until user edits or restores) |
+| `pseudo-v2-progress` | `web/lib/progress-store.ts` | `UserProgressState` (`version: 2`, `solvedIds`, `starredIds`, `drafts`, `submissions` capped at 10/problem, `completedLessons`, `quizAnswers`, `flashQuizScore?`, `activeDays`) | `EMPTY_PROGRESS` (frozen empty v2 object) |
+| `pseudo-locale` | `web/lib/locale.ts` | `"id" \| "en"` | `"id"` |
+| `pseudo-theme` | `web/lib/theme.ts` | `"light" \| "dark" \| "system"` | `"dark"` (changed from `"light"` in v2.0 NeetCode Edition) |
+| `pseudo-editor-tabs` | `web/components/sandbox/workspace.tsx` | `{ tabs: Array<{ id: string, untitledName: string, code: string }>, activeId: string }` | Initial `tabung_properti.pseudo` tab from `SANDBOX_EXAMPLES` (not written until user edits or restores) |
 | `pseudo-editor-settings` | `web/lib/editor-settings.ts` | `EditorSettings`: `{ tabSize: 2\|4\|8, insertSpaces, intellisense, autoCloseBlocks, autoCloseBrackets, fontSize: 10..32, rainbow: { enabled, style: "fill"\|"line"\|"both", colors: string[], opacity: 0..1, highlightErrors } }` | `tabSize: 4`, `insertSpaces: true`, `fontSize: 14`, rainbow enabled (`"fill"`, opacity `0.1`) |
-| `pseudo-theme` | `web/lib/theme.ts` | `"light" \| "dark" \| "system"` | `"light"` |
 | `pseudo-sound-volume` | `web/lib/sound-volume.ts` | Numeric string clamped to `0`–`1` | `"0"` (muted by default) |
+
+## Browser `sessionStorage` cross-surface handoffs (`web/`)
+
+One-shot ephemeral handoff keys are written right before `router.push(...)` and immediately removed (`sessionStorage.removeItem`) upon consumption on mount.
+
+| Key | Producer → Consumer | Stored shape | Notes |
+|---|---|---|---|
+| `pseudo-sandbox-handoff` | `course-lesson-view.tsx` → `workspace.tsx` (`/sandbox`) | JSON `{ code: string, title?: string, input?: string, expected?: string, tab?: "go" }` (also accepts plain pseudocode string fallback) | Opens a tab with the lesson snippet and preloads its example input/expected test case |
+| `pseudo-trace-handoff` | `workspace.tsx` → `trace-debugger-view.tsx` (`/trace`) | JSON `{ code?: string, title?: string, input?: string }` (also accepts plain pseudocode string fallback) | Loads the active Sandbox tab and first test-case stdin directly into the full-screen Trace Debugger |
 
 ## Filesystem fixtures (`examples/`)
 
-Each curriculum example is keyed by `<id>` (`examples/<id>.pseudo`, optional `<id>.in`, optional `<id>.out`) and returned by `GET /api/examples` as `ExampleProgram`:
+Each of the 36 curriculum examples is keyed by `<id>` (`examples/<id>.pseudo`, optional `<id>.in`, optional `<id>.out` — 52 files total), bundled at build time into `SANDBOX_EXAMPLES` (`web/lib/curriculum/generated-examples.ts`) and also served dynamically by `GET /api/examples` as `ExampleProgram`:
 
 | Field | Type | Required? | Notes |
 |---|---|---|---|
@@ -186,13 +351,15 @@ Each curriculum example is keyed by `<id>` (`examples/<id>.pseudo`, optional `<i
 | `defaultInput` | string | no | Trimmed contents of `<id>.in` if present |
 | `expectedOutput` | string | no | Trimmed contents of `<id>.out` if present |
 | `description` | string | yes | Short Indonesian summary |
+| `tag`, `weekBadge` | string | yes (in `SandboxExampleItem`) | Filter chip (`"Dasar" \| "If" \| "Loop" \| "Struct" \| "Kamus"`) and week badge in the Sandbox explorer |
 
 ## Rules (invariants)
 
-- **No silent zero-initialization:** Every declared variable starts at the `UNINITIALIZED` sentinel; reading it before assignment or `input()` raises a runtime error.
+- **No silent zero-initialization:** Every declared variable starts at the `UNINITIALIZED` sentinel; reading it before assignment or `input()` raises a runtime error (and sets `zeroUninitialized: false` on `JudgeVerdict`).
 - **64-bit signed integer wrap-around:** All `integer` arithmetic wraps to `[-9223372036854775808, 9223372036854775807]` to match Go `int64`.
 - **Constant immutability:** Identifiers in `constants` cannot be reassigned or passed to `input()`.
 - **Acyclic types:** Alias chains and `struct` definitions must be finite and non-recursive (enforced by `SemanticChecker`).
 - **Strict boolean conditions:** Conditions in `if`, `else if`, `while`, and `repeat-until` must have type `boolean` (no implicit truthiness).
-- **Infinite-loop & memory guards:** Web execution caps interpreter steps at `500_000`, trace recording caps at `3_000` steps (`truncated: true`), batch test cases time out after `5_000` ms, and idle server SSE sessions are swept after 5 minutes.
-- **Hydration-safe browser storage:** All `localStorage` reads are deferred until after client hydration (`useSyncExternalStore` with server snapshots or post-mount `useEffect`) so SSR and initial client renders match.
+- **Judge verdict precedence & tolerance:** `judgeSubmission()` checks `COMPILE_ERROR` first; after running cases, verdict priority is `TIME_LIMIT_EXCEEDED` > `RUNTIME_ERROR` > `WRONG_ANSWER` (else `ACCEPTED`). Float tolerance (`|a - e| <= tol`) applies only when both tokens match a strict finite numeric regex.
+- **Bounded local history & execution guards:** Submissions are capped at `10` per problem; web execution caps interpreter steps at `500_000`; trace recording caps at `3_000` steps (`truncated: true`); judge/test cases time out after `5_000` ms; idle server SSE sessions are swept after 5 minutes.
+- **Hydration-safe, referentially-stable stores:** All `localStorage` stores use React 19 `useSyncExternalStore` with constant server snapshots and cached parsed snapshots (e.g. `cachedRaw` / `EMPTY_PROGRESS` in `progress-store.ts`) to prevent SSR hydration mismatches and infinite re-render loops.

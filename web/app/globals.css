@@ -3,11 +3,37 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
+  /* NeetCode Light Surface, Border, Brand & Semantic Tokens */
+  --nc-bg-canvas: #f8fafc;
+  --nc-bg-elevated-0: #ffffff;
+  --nc-bg-panel: #ffffff;
+  --nc-bg-card: #ffffff;
+  --nc-bg-interactive: #f1f5f9;
+  --nc-bg-raised: #e2e8f0;
+  --nc-border-subtle: #e2e8f0;
+  --nc-border: #cbd5e1;
+  --nc-border-strong: #94a3b8;
+  --nc-brand: #3b5bdb;
+  --nc-brand-hover: #2b4acb;
+  --nc-brand-tint: #eff6ff;
+  --nc-emerald: #16a34a;
+  --nc-emerald-bright: #15803d;
+  --nc-emerald-tint: #dcfce7;
+  --nc-easy: #15803d;
+  --nc-easy-bg: #dcfce7;
+  --nc-medium: #b45309;
+  --nc-medium-bg: #fef3c7;
+  --nc-hard: #b91c1c;
+  --nc-hard-bg: #fee2e2;
+  --nc-fg: #0f172a;
+  --nc-fg-secondary: #334155;
+  --nc-fg-muted: #475569;
+
   /* Light mode syntax palette (from the reference image: indigo keywords, green strings, amber numbers) */
   --syn-keyword: #4f46e5;
   --syn-type: #0d9488;
@@ -23,6 +49,32 @@
 }
 
 .dark {
+  /* NeetCode Dark Surface, Border, Brand & Semantic Tokens */
+  --nc-bg-canvas: #12141c;
+  --nc-bg-elevated-0: #0e1017;
+  --nc-bg-panel: #151822;
+  --nc-bg-card: #171a24;
+  --nc-bg-interactive: #1d212f;
+  --nc-bg-raised: #23293a;
+  --nc-border-subtle: #202534;
+  --nc-border: #282e3f;
+  --nc-border-strong: #333b52;
+  --nc-brand: #3b5bdb;
+  --nc-brand-hover: #5c7cfa;
+  --nc-brand-tint: #1e2a5e;
+  --nc-emerald: #22c55e;
+  --nc-emerald-bright: #4ade80;
+  --nc-emerald-tint: #102a20;
+  --nc-easy: #4ade80;
+  --nc-easy-bg: #102a20;
+  --nc-medium: #fbbf24;
+  --nc-medium-bg: #2b2110;
+  --nc-hard: #f87171;
+  --nc-hard-bg: #2d161b;
+  --nc-fg: #f8fafc;
+  --nc-fg-secondary: #e2e8f0;
+  --nc-fg-muted: #94a3b8;
+
   /* Dark mode syntax palette (VS Code Dark+) */
   --syn-keyword: #c586c0;
   --syn-type: #4ec9b0;
@@ -35,6 +87,17 @@
   --syn-ident: #9cdcfe;
   --syn-punct: #d4d4d4;
   --syn-plain: #d4d4d4;
+}
+
+/* Interactive DAG dot-grid canvas background */
+.nc-dot-grid {
+  background-image: radial-gradient(circle, #cbd5e1 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .nc-dot-grid {
+  background-image: radial-gradient(circle, #282e3f 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 .no-visible-scrollbar {
@@ -70,4 +133,15 @@ textarea.code-input::selection {
 .editor-caret {
   animation: editor-caret-blink 1.06s step-end infinite;
   animation-delay: 0.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
