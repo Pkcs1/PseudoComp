@@ -213,31 +213,6 @@ export function PracticeView() {
     };
   }, [trackProblems, solvedSet, starredSet]);
 
-  const globalStats = useMemo(() => {
-    let easySolved = 0;
-    let mediumSolved = 0;
-    let hardSolved = 0;
-    for (const p of localizedProblems) {
-      if (!solvedSet.has(p.id)) continue;
-      if (p.difficulty === "easy") easySolved += 1;
-      else if (p.difficulty === "medium") mediumSolved += 1;
-      else hardSolved += 1;
-    }
-    const solvedTotal = easySolved + mediumSolved + hardSolved;
-    const pct =
-      localizedProblems.length > 0
-        ? Math.round((solvedTotal / localizedProblems.length) * 100)
-        : 0;
-    return {
-      solvedTotal,
-      total: localizedProblems.length,
-      pct,
-      easySolved,
-      mediumSolved,
-      hardSolved,
-    };
-  }, [localizedProblems, solvedSet]);
-
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredProblems = useMemo(() => {
@@ -537,55 +512,6 @@ export function PracticeView() {
             </div>
           </div>
 
-          {/* Bottom PROGRES LOKAL Summary Card */}
-          <div className="mt-6 rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-3.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-bold tracking-[0.08em] uppercase text-[var(--nc-fg-muted)]">
-                {locale === "en" ? "Local Progress" : "Progres Lokal"}
-              </span>
-              <span className="rounded bg-sky-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-sky-600 dark:text-sky-400">
-                localStorage
-              </span>
-            </div>
-
-            <div className="mt-2.5 flex items-baseline justify-between">
-              <div className="font-mono text-lg font-bold tabular-nums">
-                <span className="text-[var(--nc-emerald-bright)]">
-                  {globalStats.solvedTotal}
-                </span>
-                <span className="mx-1 text-[var(--nc-fg-muted)]">/</span>
-                <span className="text-[var(--nc-fg)]">{globalStats.total}</span>
-              </div>
-              <span className="font-mono text-xs font-semibold tabular-nums text-[var(--nc-fg-secondary)]">
-                {globalStats.pct}%
-              </span>
-            </div>
-
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
-              <div
-                className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
-                data-nc-bar style={{ width: `${globalStats.pct}%` }}
-              />
-            </div>
-
-            <div className="mt-3 flex items-center justify-between gap-1 text-[11px] font-semibold tabular-nums">
-              <span className="text-[var(--nc-easy)]">
-                {t.common.easy} {globalStats.easySolved}
-              </span>
-              <span className="text-[var(--nc-medium)]">
-                {t.common.medium} {globalStats.mediumSolved}
-              </span>
-              <span className="text-[var(--nc-hard)]">
-                {t.common.hard} {globalStats.hardSolved}
-              </span>
-            </div>
-
-            <p className="mt-2.5 text-[11px] leading-relaxed text-[var(--nc-fg-muted)]">
-              {locale === "en"
-                ? "Saved automatically in your local browser without a cloud account."
-                : "Tersimpan otomatis di browser lokal tanpa akun cloud."}
-            </p>
-          </div>
         </aside>
 
         {/* Main Practice Column */}
