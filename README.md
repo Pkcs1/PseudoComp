@@ -11,7 +11,6 @@ and a Go transpiler.
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
-![Dependencies](https://img.shields.io/badge/Python%20deps-0-3fb950)
 
 [Features](#-features) · [Quick start](#-quick-start) · [Language guide](#-language-guide) · [How it works](#-how-it-works) · [Testing](#-testing)
 
