@@ -54,33 +54,33 @@
 }
 
 .dark {
-  /* Deep Navy-Indigo-Lavender Dark Surface, Border, Brand & Semantic Tokens */
-  --nc-bg-canvas: #0B132B;
-  --nc-bg-elevated-0: #080E20;
-  --nc-bg-panel: #11123D;
-  --nc-bg-card: #1B1A55;
-  --nc-bg-interactive: #2B2F72;
-  --nc-bg-raised: #535C91;
-  --nc-border-subtle: #25286A;
-  --nc-border: #535C91;
-  --nc-border-strong: #9290C3;
-  --nc-brand: #535C91;
-  --nc-brand-hover: #6670A6;
-  --nc-brand-tint: #14164A;
-  --nc-emerald: #36ADA3;
-  --nc-emerald-bright: #5eead4;
-  --nc-emerald-tint: #153b68;
-  --nc-easy: #5eead4;
-  --nc-easy-bg: #153b68;
-  --nc-medium: #fbbf24;
-  --nc-medium-bg: #282c64;
-  --nc-hard: #fda4af;
-  --nc-hard-bg: #35235c;
-  --nc-fg: #f8fafc;
-  --nc-fg-secondary: #e2e8f0;
-  --nc-fg-muted: #bcc0e0;
+  /* LeetCode-style neutral gray dark Surface, Border, Brand & Semantic Tokens */
+  --nc-bg-canvas: #1a1a1a;
+  --nc-bg-elevated-0: #161616;
+  --nc-bg-panel: #282828;
+  --nc-bg-card: #282828;
+  --nc-bg-interactive: #333333;
+  --nc-bg-raised: #3e3e3e;
+  --nc-border-subtle: #333333;
+  --nc-border: #3e3e3e;
+  --nc-border-strong: #8a8a8a;
+  --nc-brand: #4a4a4a;
+  --nc-brand-hover: #5c5c5c;
+  --nc-brand-tint: #2a2a2a;
+  --nc-emerald: #2cbb5d;
+  --nc-emerald-bright: #4ade80;
+  --nc-emerald-tint: #1f3a2c;
+  --nc-easy: #2cbb5d;
+  --nc-easy-bg: #1f3a2c;
+  --nc-medium: #ffb800;
+  --nc-medium-bg: #3d3220;
+  --nc-hard: #ff375f;
+  --nc-hard-bg: #43262b;
+  --nc-fg: #eff1f6;
+  --nc-fg-secondary: #d4d6dc;
+  --nc-fg-muted: #b4b4b4;
 
-  /* Dark mode syntax palette (tuned for crisp legibility on #11123D / #1B1A55) */
+  /* Dark mode syntax palette (tuned for crisp legibility on #282828) */
   --syn-keyword: #f0abfc;
   --syn-type: #5eead4;
   --syn-func: #fde68a;
@@ -101,7 +101,7 @@
 }
 
 .dark .nc-dot-grid {
-  background-image: radial-gradient(circle, #535C91 1px, transparent 1px);
+  background-image: radial-gradient(circle, #3e3e3e 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -123,11 +123,11 @@
  */
 textarea.code-input::selection {
   color: transparent;
-  background-color: rgb(91 69 255 / 0.18);
+  background-color: rgb(128 128 128 / 0.18);
 }
 .dark textarea.code-input::selection {
   color: transparent;
-  background-color: rgb(146 144 195 / 0.35);
+  background-color: rgb(255 255 255 / 0.35);
 }
 
 /* Code editor caret: VS Code-style blink (the element remounts on every move, restarting it). */

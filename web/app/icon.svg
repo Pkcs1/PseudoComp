@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0B132B" stroke="#535C91" stroke-width="3"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#1a1a1a" stroke="#3e3e3e" stroke-width="3"/>
   <text x="32" y="39" text-anchor="middle" textLength="48" lengthAdjust="spacingAndGlyphs" font-family="ui-monospace, Menlo, Consolas, 'Courier New', monospace" font-size="19" font-weight="700" fill="#8E96C7">{<tspan fill="#5eead4">P</tspan>/<tspan fill="#B3B1E6">C</tspan>]</text>
 </svg>

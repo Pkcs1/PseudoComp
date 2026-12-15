@@ -66,7 +66,7 @@ function ToggleSwitch({
         className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-brand)] ${
           checked
             ? "border-transparent bg-[var(--nc-brand)] dark:bg-[var(--nc-emerald)]"
-            : "border-transparent bg-[var(--nc-bg-raised)] dark:border-[var(--nc-border)] dark:bg-[#0B132B]"
+            : "border-transparent bg-[var(--nc-bg-raised)] dark:border-[var(--nc-border)] dark:bg-[#1a1a1a]"
         }`}
       >
         <span

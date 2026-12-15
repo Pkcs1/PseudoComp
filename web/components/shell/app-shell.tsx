@@ -68,12 +68,12 @@ function isEditableTarget(target: EventTarget | null): boolean {
 function BrandMark() {
   return (
     <span
-      className="flex h-7 shrink-0 items-center justify-center rounded-lg border border-[#535C91] bg-[#0B132B] px-1.5 shadow-sm sm:h-8 sm:px-2"
+      className="flex h-7 shrink-0 items-center justify-center rounded-lg border border-[#3e3e3e] bg-[#1a1a1a] px-1.5 shadow-sm sm:h-8 sm:px-2"
       aria-hidden="true"
     >
       <span className="font-mono text-[10px] font-bold leading-none tracking-tighter text-[#8E96C7] sm:text-[11px]">
         {"{"}
-        <span className="text-[#5eead4]">P</span>/<span className="text-[#9290C3] brightness-125">C</span>
+        <span className="text-[#5eead4]">P</span>/<span className="text-[#8a8a8a] brightness-125">C</span>
         {"]"}
       </span>
     </span>

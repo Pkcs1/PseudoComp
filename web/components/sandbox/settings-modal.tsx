@@ -155,17 +155,17 @@ const setRainbow = (patch: Partial<EditorSettings["rainbow"]>) =>
 /** Miniature editor mock-up shown in each theme card. */
 function ThemeThumb({ dark }: { dark: boolean }) {
   return (
-    <div className={cn("h-full w-full p-2 flex flex-col gap-1.5", dark ? "bg-[#0B132B]" : "bg-[#eef0f4]")}>
-      <div className={cn("h-2 rounded-sm", dark ? "bg-[#1B1A55]" : "bg-white")} />
-      <div className={cn("flex-1 rounded-sm p-1.5 space-y-1", dark ? "bg-[#11123D]" : "bg-white")}>
+    <div className={cn("h-full w-full p-2 flex flex-col gap-1.5", dark ? "bg-[#1a1a1a]" : "bg-[#eef0f4]")}>
+      <div className={cn("h-2 rounded-sm", dark ? "bg-[#282828]" : "bg-white")} />
+      <div className={cn("flex-1 rounded-sm p-1.5 space-y-1", dark ? "bg-[#282828]" : "bg-white")}>
         <div className={cn("h-1 w-8 rounded-full", dark ? "bg-[#5eead4]/80" : "bg-[#5b45ff]/70")} />
         <div className="flex gap-1">
           <div className="h-1 w-2 rounded-full bg-transparent" />
-          <div className={cn("h-1 w-10 rounded-full", dark ? "bg-[#535C91]" : "bg-slate-300")} />
+          <div className={cn("h-1 w-10 rounded-full", dark ? "bg-[#3e3e3e]" : "bg-slate-300")} />
         </div>
         <div className="flex gap-1">
           <div className="h-1 w-2 rounded-full bg-transparent" />
-          <div className={cn("h-1 w-6 rounded-full", dark ? "bg-[#9290C3]" : "bg-emerald-500/60")} />
+          <div className={cn("h-1 w-6 rounded-full", dark ? "bg-[#8a8a8a]" : "bg-emerald-500/60")} />
         </div>
       </div>
     </div>

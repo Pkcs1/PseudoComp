@@ -45,7 +45,7 @@ const ACCENT_STYLES: Record<CourseTrack["accent"], AccentStyle> = {
   cobalt: {
     topBar: "bg-[var(--nc-brand)]",
     headerTint:
-      "bg-gradient-to-b from-indigo-500/14 to-transparent dark:from-[#535C91]/35",
+      "bg-gradient-to-b from-indigo-500/14 to-transparent dark:from-[#3e3e3e]/35",
     iconBox:
       "border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-[#5eead4]",
     progressText: "text-[var(--nc-brand)] dark:text-[#5eead4]",

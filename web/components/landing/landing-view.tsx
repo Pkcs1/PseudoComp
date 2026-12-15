@@ -388,10 +388,10 @@ export function LandingView() {
                           top: `${(node.y / DESKTOP_H) * 100}%`,
                           width: `${widthPct}%`,
                         }}
-                        className={`nc-float group absolute -translate-x-1/2 -translate-y-1/2 rounded-xl border bg-[#3b5bdb] px-2.5 py-2 text-white shadow-sm transition-all hover:-translate-y-[53%] hover:bg-[#4666e5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-emerald)] dark:bg-[#1B1A55] dark:hover:bg-[#535C91] ${
+                        className={`nc-float group absolute -translate-x-1/2 -translate-y-1/2 rounded-xl border bg-[#3b5bdb] px-2.5 py-2 text-white shadow-sm transition-all hover:-translate-y-[53%] hover:bg-[#4666e5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-emerald)] dark:bg-[#282828] dark:hover:bg-[#3e3e3e] ${
                           isRecommended
                             ? "border-[var(--nc-emerald-bright)] ring-2 ring-[var(--nc-emerald)] shadow-[0_0_20px_rgba(34,197,94,0.3)] dark:shadow-[0_0_26px_rgba(54,173,163,0.45)]"
-                            : "border-[#5c7cfa]/70 dark:border-[#535C91]"
+                            : "border-[#5c7cfa]/70 dark:border-[#3e3e3e]"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-1.5">
@@ -402,7 +402,7 @@ export function LandingView() {
                             {stat.solved}/{stat.total}
                           </span>
                         </div>
-                        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#152259]/75 dark:bg-[#0B132B]/85">
+                        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#152259]/75 dark:bg-[#1a1a1a]/85">
                           <div
                             className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
                             data-nc-bar style={{ width: `${pct}%` }}
@@ -491,10 +491,10 @@ export function LandingView() {
                           top: `${(node.mobileY / MOBILE_H) * 100}%`,
                           width: `${widthPct}%`,
                         }}
-                        className={`nc-float absolute -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-[#3b5bdb] px-2 py-1.5 text-white shadow-sm dark:bg-[#1B1A55] dark:hover:bg-[#535C91] ${
+                        className={`nc-float absolute -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-[#3b5bdb] px-2 py-1.5 text-white shadow-sm dark:bg-[#282828] dark:hover:bg-[#3e3e3e] ${
                           isRecommended
                             ? "border-[var(--nc-emerald-bright)] ring-2 ring-[var(--nc-emerald)] dark:shadow-[0_0_20px_rgba(54,173,163,0.4)]"
-                            : "border-[#5c7cfa]/70 dark:border-[#535C91]"
+                            : "border-[#5c7cfa]/70 dark:border-[#3e3e3e]"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-1">
@@ -505,7 +505,7 @@ export function LandingView() {
                             {stat.solved}/{stat.total}
                           </span>
                         </div>
-                        <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-[#152259]/75 dark:bg-[#0B132B]/85">
+                        <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-[#152259]/75 dark:bg-[#1a1a1a]/85">
                           <div
                             className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
                             data-nc-bar style={{ width: `${pct}%` }}
