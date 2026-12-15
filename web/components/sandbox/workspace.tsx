@@ -989,7 +989,7 @@ export function Workspace() {
       type="button"
       onClick={handleExportGo}
       title={t.sandbox.go.downloadGo}
-      className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--nc-brand)] px-3 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[var(--nc-brand-hover)]"
+      className="nc-press inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--nc-brand)] px-3 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[var(--nc-brand-hover)]"
     >
       <Download className="h-3.5 w-3.5" />
       <span>{goExportNotice ?? (locale === "en" ? "Export .go" : "Ekspor .go")}</span>
@@ -1043,7 +1043,7 @@ export function Workspace() {
                 type="button"
                 onClick={() => setExampleTag(opt.id)}
                 className={cn(
-                  "cursor-pointer rounded-full px-2 py-0.5 text-[10px] font-semibold transition-colors",
+                  "nc-press cursor-pointer rounded-full px-2 py-0.5 text-[10px] font-semibold transition-colors",
                   active
                     ? "bg-[var(--nc-brand)] text-white"
                     : "border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-muted)] hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
@@ -1063,7 +1063,7 @@ export function Workspace() {
             {locale === "en" ? "No matching examples." : "Tidak ada contoh yang cocok."}
           </p>
         ) : (
-          <ul className="space-y-0.5">
+          <ul key={exampleTag} className="nc-tab-panel-enter space-y-0.5">
             {filteredExamples.map((ex) => {
               const isSelected = activeExampleId === ex.id;
               const hasIn = ex.defaultInput !== undefined && ex.defaultInput.length > 0;
@@ -1121,7 +1121,7 @@ export function Workspace() {
         <button
           type="button"
           onClick={newTab}
-          className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 py-1 font-mono text-[11px] font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)]"
+          className="nc-press inline-flex cursor-pointer items-center gap-1 rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 py-1 font-mono text-[11px] font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)]"
         >
           <Plus className="h-3 w-3" />
           <span>{locale === "en" ? "New" : "Baru"}</span>
@@ -1194,11 +1194,17 @@ export function Workspace() {
         {/* Main 3-column NeetCode Sandbox Layout: [Explorer] | [Editor + Toolbar] | [Go / Results + TestCases] */}
         <div className="flex min-h-0 flex-1 gap-2 overflow-hidden">
           {/* Desktop Collapsible Left Explorer */}
-          {explorerOpen ? (
-            <aside className="hidden w-[252px] shrink-0 flex-col overflow-hidden rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] lg:flex">
-              {explorerBody}
-            </aside>
-          ) : null}
+          <aside
+            aria-hidden={!explorerOpen}
+            className={cn(
+              "hidden shrink-0 flex-col overflow-hidden rounded-xl bg-[var(--nc-bg-panel)] transition-[width,opacity,margin] duration-200 ease-out lg:flex",
+              explorerOpen
+                ? "w-[252px] border border-[var(--nc-border-subtle)] opacity-100"
+                : "pointer-events-none -mr-2 w-0 border-0 opacity-0"
+            )}
+          >
+            <div className="flex h-full min-h-0 w-[252px] flex-col">{explorerBody}</div>
+          </aside>
 
           {/* Mobile Explorer View */}
           {mobilePane === "examples" ? (
@@ -1239,7 +1245,7 @@ export function Workspace() {
                       type="button"
                       onClick={() => setExplorerOpen(true)}
                       title={locale === "en" ? "Show examples explorer" : "Tampilkan daftar contoh"}
-                      className="hidden h-7 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 font-mono text-[11px] font-semibold text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)] lg:inline-flex"
+                      className="nc-press hidden h-7 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 font-mono text-[11px] font-semibold text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)] lg:inline-flex"
                     >
                       <ChevronRight className="h-3.5 w-3.5" />
                       <span>examples/ ({SANDBOX_EXAMPLES.length})</span>
@@ -1250,7 +1256,7 @@ export function Workspace() {
                     type="button"
                     onClick={runCode}
                     className={cn(
-                      "inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors",
+                      "nc-press inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors",
                       isRunning
                         ? "bg-rose-600 text-white hover:bg-rose-500"
                         : "bg-[var(--nc-emerald)] text-[#041309] hover:opacity-90"
@@ -1277,7 +1283,7 @@ export function Workspace() {
                         ? "Inspect step-by-step execution in full Trace Debugger"
                         : "Buka eksekusi kode ini di Tabel Trace layar penuh"
                     }
-                    className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2.5 text-xs font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-brand)] hover:text-[var(--nc-fg)]"
+                    className="nc-press inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2.5 text-xs font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-brand)] hover:text-[var(--nc-fg)]"
                   >
                     <Table2 className="h-3.5 w-3.5 text-sky-500 dark:text-sky-400" />
                     <span>{t.sandbox.panels.trace}</span>
@@ -1291,7 +1297,7 @@ export function Workspace() {
                         ? "Auto-format indentation (4 spaces)"
                         : "Rapikan indentasi 4 spasi otomatis"
                     }
-                    className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2.5 text-xs font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
+                    className="nc-press inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2.5 text-xs font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
                   >
                     {formatFlash ? (
                       <Check className="h-3.5 w-3.5 text-[var(--nc-emerald)]" />
@@ -1305,7 +1311,7 @@ export function Workspace() {
                     type="button"
                     onClick={handleDownloadPseudo}
                     title={locale === "en" ? "Download .pseudo file" : "Unduh berkas .pseudo"}
-                    className="hidden h-7 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 font-mono text-[11px] font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)] sm:inline-flex"
+                    className="nc-press hidden h-7 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 font-mono text-[11px] font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)] sm:inline-flex"
                   >
                     <Download className="h-3 w-3" />
                     <span>.pseudo</span>
@@ -1323,7 +1329,7 @@ export function Workspace() {
                         : "Tampilkan/sembunyikan panel Transpilasi Go berdampingan"
                     }
                     className={cn(
-                      "hidden h-7 cursor-pointer items-center gap-1 rounded-lg border px-2 font-mono text-[11px] font-semibold transition-colors lg:inline-flex",
+                      "nc-press hidden h-7 cursor-pointer items-center gap-1 rounded-lg border px-2 font-mono text-[11px] font-semibold transition-colors lg:inline-flex",
                       showGoTopPane
                         ? "border-cyan-500/50 bg-cyan-500/15 text-cyan-700 dark:text-cyan-300"
                         : "border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-muted)] hover:text-[var(--nc-fg)]"
@@ -1460,8 +1466,9 @@ export function Workspace() {
                 <>
                   {/* Dedicated Live Go Transpiler Top Card (matches nc-06-sandbox-go-ide.png) */}
                   <section
+                    key="go-split-top"
                     className={cn(
-                      "min-h-0 flex-1 lg:h-[var(--top)] lg:flex-none",
+                      "nc-tab-panel-enter min-h-0 flex-1 lg:h-[var(--top)] lg:flex-none",
                       mobilePane === "results" ? "flex flex-col" : "hidden lg:flex lg:flex-col"
                     )}
                   >
@@ -1529,8 +1536,9 @@ export function Workspace() {
               ) : (
                 <>
                   <section
+                    key="standard-results-top"
                     className={cn(
-                      "min-h-0 flex-1 lg:block lg:h-[var(--top)] lg:flex-none",
+                      "nc-tab-panel-enter min-h-0 flex-1 lg:block lg:h-[var(--top)] lg:flex-none",
                       mobilePane === "results" ? "block" : "hidden"
                     )}
                   >

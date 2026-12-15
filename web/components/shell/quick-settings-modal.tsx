@@ -40,6 +40,10 @@ import {
   useThemePreference,
   type ThemePreference,
 } from "@/lib/theme";
+import {
+  useAnimatedPresence,
+  type AnimatedPresenceStage,
+} from "@/lib/use-animated-presence";
 
 export interface QuickSettingsModalProps {
   open: boolean;
@@ -85,7 +89,13 @@ function ToggleSwitch({
   );
 }
 
-function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
+function QuickSettingsModalInner({
+  stage,
+  onClose,
+}: {
+  stage: AnimatedPresenceStage;
+  onClose: () => void;
+}) {
   const locale = useLocale();
   const t = useT();
   const themePref = useThemePreference();
@@ -173,7 +183,11 @@ function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-[2px] p-3 sm:p-4"
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-[2px] p-3 sm:p-4 ${
+        stage === "enter"
+          ? "nc-backdrop-enter"
+          : "nc-backdrop-exit pointer-events-none"
+      }`}
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -182,7 +196,9 @@ function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-label={t.settings.title}
-        className="flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] shadow-2xl"
+        className={`flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] shadow-2xl ${
+          stage === "enter" ? "nc-modal-enter" : "nc-modal-exit"
+        }`}
       >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[var(--nc-border-subtle)] px-5 py-4">
@@ -196,7 +212,7 @@ function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={onClose}
             aria-label={t.common.close}
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-muted)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
+            className="nc-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-muted)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -222,7 +238,7 @@ function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
                     key={opt.value}
                     type="button"
                     onClick={() => setThemePreference(opt.value)}
-                    className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors ${
+                    className={`nc-press flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors ${
                       active
                         ? "border-[var(--nc-brand)] bg-[var(--nc-brand)] text-white shadow-sm"
                         : "border-[var(--nc-border)] bg-[var(--nc-bg-card)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
@@ -247,7 +263,7 @@ function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
               <button
                 type="button"
                 onClick={() => setLocale("id")}
-                className={`cursor-pointer rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors ${
+                className={`nc-press cursor-pointer rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors ${
                   locale === "id"
                     ? "border-[var(--nc-brand)] bg-[var(--nc-brand)] text-white shadow-sm"
                     : "border-[var(--nc-border)] bg-[var(--nc-bg-card)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
@@ -258,7 +274,7 @@ function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
               <button
                 type="button"
                 onClick={() => setLocale("en")}
-                className={`cursor-pointer rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors ${
+                className={`nc-press cursor-pointer rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors ${
                   locale === "en"
                     ? "border-[var(--nc-brand)] bg-[var(--nc-brand)] text-white shadow-sm"
                     : "border-[var(--nc-border)] bg-[var(--nc-bg-card)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
@@ -283,7 +299,7 @@ function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
               <button
                 type="button"
                 onClick={() => resetEditorSettings()}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium text-[var(--nc-fg-muted)] transition-colors hover:bg-[var(--nc-bg-interactive)] hover:text-[var(--nc-fg)]"
+                className="nc-press inline-flex cursor-pointer items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium text-[var(--nc-fg-muted)] transition-colors hover:bg-[var(--nc-bg-interactive)] hover:text-[var(--nc-fg)]"
               >
                 <RotateCcw className="h-3 w-3" />
                 <span>{t.common.reset}</span>
@@ -306,7 +322,7 @@ function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
                         fontSize: clampFontSize(prev.fontSize - 1),
                       }))
                     }
-                    className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)]"
+                    className="nc-press flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)]"
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
@@ -322,7 +338,7 @@ function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
                         fontSize: clampFontSize(prev.fontSize + 1),
                       }))
                     }
-                    className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)]"
+                    className="nc-press flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)]"
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>
@@ -362,7 +378,7 @@ function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
                             tabSize: size,
                           }))
                         }
-                        className={`cursor-pointer rounded-md px-3 py-1 font-mono text-xs font-semibold transition-colors ${
+                        className={`nc-press cursor-pointer rounded-md px-3 py-1 font-mono text-xs font-semibold transition-colors ${
                           active
                             ? "bg-[var(--nc-brand)] text-white shadow-sm"
                             : "text-[var(--nc-fg-muted)] hover:text-[var(--nc-fg)]"
@@ -429,7 +445,7 @@ function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
                       type="button"
                       onClick={() => setSoundVolume(soundVolume > 0 ? 0 : 0.4)}
                       aria-label={t.settings.editor.keySound}
-                      className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)]"
+                      className="nc-press flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)]"
                     >
                       {soundVolume > 0 ? (
                         <Volume2 className="h-3.5 w-3.5 text-[var(--nc-brand)]" />
@@ -488,7 +504,7 @@ function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
               <button
                 type="button"
                 onClick={handleExport}
-                className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] px-3 py-2 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)] hover:bg-[var(--nc-bg-interactive)]"
+                className="nc-press inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] px-3 py-2 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)] hover:bg-[var(--nc-bg-interactive)]"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>{locale === "en" ? "Export" : "Ekspor Progres"}</span>
@@ -496,7 +512,7 @@ function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] px-3 py-2 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)] hover:bg-[var(--nc-bg-interactive)]"
+                className="nc-press inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] px-3 py-2 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)] hover:bg-[var(--nc-bg-interactive)]"
               >
                 <Upload className="h-3.5 w-3.5" />
                 <span>{locale === "en" ? "Import" : "Impor Progres"}</span>
@@ -504,7 +520,7 @@ function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
               <button
                 type="button"
                 onClick={() => setConfirmReset((prev) => !prev)}
-                className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--nc-hard)]/30 bg-[var(--nc-hard-bg)] px-3 py-2 text-xs font-semibold text-[var(--nc-hard)] transition-opacity hover:opacity-90"
+                className="nc-press inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--nc-hard)]/30 bg-[var(--nc-hard-bg)] px-3 py-2 text-xs font-semibold text-[var(--nc-hard)] transition-opacity hover:opacity-90"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>{locale === "en" ? "Reset" : "Reset Progres"}</span>
@@ -513,7 +529,7 @@ function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
 
             {importFeedback ? (
               <div
-                className={`mt-3 flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium ${
+                className={`nc-tab-panel-enter mt-3 flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium ${
                   importFeedback.ok
                     ? "border-[var(--nc-emerald)]/30 bg-[var(--nc-emerald-tint)] text-[var(--nc-emerald-bright)]"
                     : "border-[var(--nc-hard)]/30 bg-[var(--nc-hard-bg)] text-[var(--nc-hard)]"
@@ -525,7 +541,7 @@ function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
             ) : null}
 
             {confirmReset ? (
-              <div className="mt-3 rounded-xl border border-[var(--nc-hard)]/40 bg-[var(--nc-hard-bg)] p-3">
+              <div className="nc-tab-panel-enter mt-3 rounded-xl border border-[var(--nc-hard)]/40 bg-[var(--nc-hard-bg)] p-3">
                 <p className="text-xs font-bold text-[var(--nc-hard)]">
                   {t.settings.storage.resetConfirmTitle}
                 </p>
@@ -536,14 +552,14 @@ function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
                   <button
                     type="button"
                     onClick={() => setConfirmReset(false)}
-                    className="cursor-pointer rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] px-3 py-1.5 text-xs font-semibold text-[var(--nc-fg-secondary)] hover:text-[var(--nc-fg)]"
+                    className="nc-press cursor-pointer rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] px-3 py-1.5 text-xs font-semibold text-[var(--nc-fg-secondary)] hover:text-[var(--nc-fg)]"
                   >
                     {t.common.cancel}
                   </button>
                   <button
                     type="button"
                     onClick={handleConfirmReset}
-                    className="cursor-pointer rounded-lg bg-[var(--nc-hard)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
+                    className="nc-press cursor-pointer rounded-lg bg-[var(--nc-hard)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
                   >
                     {t.settings.storage.resetConfirmAction}
                   </button>
@@ -563,7 +579,7 @@ function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={onClose}
-            className="cursor-pointer rounded-xl bg-[var(--nc-brand)] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--nc-brand-hover)]"
+            className="nc-press cursor-pointer rounded-xl bg-[var(--nc-brand)] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--nc-brand-hover)]"
           >
             {locale === "en" ? "Done" : "Selesai"}
           </button>
@@ -574,6 +590,7 @@ function QuickSettingsModalInner({ onClose }: { onClose: () => void }) {
 }
 
 export function QuickSettingsModal({ open, onClose }: QuickSettingsModalProps) {
-  if (!open) return null;
-  return <QuickSettingsModalInner onClose={onClose} />;
+  const { mounted, stage } = useAnimatedPresence(open, 175);
+  if (!mounted) return null;
+  return <QuickSettingsModalInner stage={stage} onClose={onClose} />;
 }

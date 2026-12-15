@@ -187,6 +187,7 @@ export function CourseLessonView({
   );
   const [mobileSyllabusOpen, setMobileSyllabusOpen] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
+  const [quizAnimKey, setQuizAnimKey] = useState(0);
 
   const completedSet = useMemo(
     () => new Set<string>(progress.completedLessons),
@@ -285,6 +286,7 @@ export function CourseLessonView({
   const handleSelectQuizOption = (optionIndex: number) => {
     const isCorrect = optionIndex === lesson.quiz.correctIndex;
     saveQuizAnswer(lesson.quiz.id, optionIndex, isCorrect);
+    setQuizAnimKey((prev) => prev + 1);
   };
 
   const handleCompleteAndContinue = () => {
@@ -342,7 +344,7 @@ export function CourseLessonView({
               </div>
               <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
                 <div
-                  className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-300"
+                  className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
                   style={{ width: `${trackPct}%` }}
                 />
               </div>
@@ -352,6 +354,7 @@ export function CourseLessonView({
             <div className="flex-1 space-y-2 overflow-y-auto p-3">
               {chapters.map((chapter) => {
                 const isCollapsed = collapsedChapters.has(chapter.title);
+                const isOpen = !isCollapsed;
                 const chapterDone = chapter.lessons.filter((l) =>
                   completedSet.has(`${track.slug}/${l.slug}`)
                 ).length;
@@ -367,15 +370,15 @@ export function CourseLessonView({
                     <button
                       type="button"
                       onClick={() => toggleChapter(chapter.title)}
-                      aria-expanded={!isCollapsed}
+                      aria-expanded={isOpen}
                       className="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2.5 text-left transition-colors hover:bg-[var(--nc-bg-interactive)]/60"
                     >
                       <span className="flex min-w-0 items-center gap-1.5">
-                        {isCollapsed ? (
-                          <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[var(--nc-fg-muted)]" />
-                        ) : (
-                          <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[var(--nc-fg-muted)]" />
-                        )}
+                        <ChevronRight
+                          className={`h-3.5 w-3.5 shrink-0 text-[var(--nc-fg-muted)] transition-transform duration-200 ${
+                            isOpen ? "rotate-90" : ""
+                          }`}
+                        />
                         <span className="truncate text-xs font-bold text-[var(--nc-fg)]">
                           {chapter.title}
                         </span>
@@ -391,56 +394,62 @@ export function CourseLessonView({
                       </span>
                     </button>
 
-                    {!isCollapsed ? (
-                      <div className="space-y-1 border-t border-[var(--nc-border-subtle)] p-1.5">
-                        {chapter.lessons.map((item) => {
-                          const itemKey = `${track.slug}/${item.slug}`;
-                          const isCurrent = item.slug === lesson.slug;
-                          const isDone = completedSet.has(itemKey);
+                    <div
+                      className="nc-accordion-grid"
+                      data-open={isOpen}
+                      aria-hidden={!isOpen}
+                    >
+                      <div className="nc-accordion-inner">
+                        <div className="space-y-1 border-t border-[var(--nc-border-subtle)] p-1.5">
+                          {chapter.lessons.map((item) => {
+                            const itemKey = `${track.slug}/${item.slug}`;
+                            const isCurrent = item.slug === lesson.slug;
+                            const isDone = completedSet.has(itemKey);
 
-                          return (
-                            <Link
-                              key={item.slug}
-                              href={`/courses/${track.slug}/${item.slug}`}
-                              aria-current={isCurrent ? "page" : undefined}
-                              className={`flex items-start gap-2.5 rounded-lg border px-2.5 py-2 transition-colors ${
-                                isCurrent
-                                  ? "border-[var(--nc-brand)] bg-[var(--nc-brand-tint)]/75 text-[var(--nc-fg)]"
-                                  : "border-transparent text-[var(--nc-fg-secondary)] hover:bg-[var(--nc-bg-interactive)] hover:text-[var(--nc-fg)]"
-                              }`}
-                            >
-                              <span className="mt-0.5 shrink-0">
-                                {isCurrent ? (
-                                  <Play className="h-3.5 w-3.5 fill-current text-[var(--nc-brand)] dark:text-[#748ffc]" />
-                                ) : isDone ? (
-                                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--nc-emerald-bright)]" />
-                                ) : (
-                                  <Circle className="h-3.5 w-3.5 text-[var(--nc-fg-muted)]" />
-                                )}
-                              </span>
-                              <span className="min-w-0 flex-1">
-                                <span className="block text-xs font-semibold leading-snug">
-                                  {item.code} {item.title}
-                                </span>
-                                <span className="mt-0.5 flex items-center gap-1.5 font-mono text-[10px] text-[var(--nc-fg-muted)]">
-                                  <span>{item.durationMin} mnt</span>
+                            return (
+                              <Link
+                                key={item.slug}
+                                href={`/courses/${track.slug}/${item.slug}`}
+                                aria-current={isCurrent ? "page" : undefined}
+                                className={`flex items-start gap-2.5 rounded-lg border px-2.5 py-2 transition-colors ${
+                                  isCurrent
+                                    ? "border-[var(--nc-brand)] bg-[var(--nc-brand-tint)]/75 text-[var(--nc-fg)]"
+                                    : "border-transparent text-[var(--nc-fg-secondary)] hover:bg-[var(--nc-bg-interactive)] hover:text-[var(--nc-fg)]"
+                                }`}
+                              >
+                                <span className="mt-0.5 shrink-0">
                                   {isCurrent ? (
-                                    <span className="text-[var(--nc-brand)] dark:text-[#91a7ff]">
-                                      · {locale === "en" ? "Active" : "Aktif"} ·{" "}
-                                      {locale === "en" ? "Quiz" : "Kuis"}
-                                    </span>
+                                    <Play className="h-3.5 w-3.5 fill-current text-[var(--nc-brand)] dark:text-[#748ffc]" />
                                   ) : isDone ? (
-                                    <span className="text-[var(--nc-emerald-bright)]">
-                                      · {t.courses.completedBadge}
-                                    </span>
-                                  ) : null}
+                                    <CheckCircle2 className="h-3.5 w-3.5 text-[var(--nc-emerald-bright)]" />
+                                  ) : (
+                                    <Circle className="h-3.5 w-3.5 text-[var(--nc-fg-muted)]" />
+                                  )}
                                 </span>
-                              </span>
-                            </Link>
-                          );
-                        })}
+                                <span className="min-w-0 flex-1">
+                                  <span className="block text-xs font-semibold leading-snug">
+                                    {item.code} {item.title}
+                                  </span>
+                                  <span className="mt-0.5 flex items-center gap-1.5 font-mono text-[10px] text-[var(--nc-fg-muted)]">
+                                    <span>{item.durationMin} mnt</span>
+                                    {isCurrent ? (
+                                      <span className="text-[var(--nc-brand)] dark:text-[#91a7ff]">
+                                        · {locale === "en" ? "Active" : "Aktif"}{" "}
+                                        · {locale === "en" ? "Quiz" : "Kuis"}
+                                      </span>
+                                    ) : isDone ? (
+                                      <span className="text-[var(--nc-emerald-bright)]">
+                                        · {t.courses.completedBadge}
+                                      </span>
+                                    ) : null}
+                                  </span>
+                                </span>
+                              </Link>
+                            );
+                          })}
+                        </div>
                       </div>
-                    ) : null}
+                    </div>
                   </div>
                 );
               })}
@@ -500,56 +509,65 @@ export function CourseLessonView({
               />
             </button>
 
-            {mobileSyllabusOpen ? (
-              <div className="mt-2 space-y-2 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] p-2.5 shadow-lg">
-                {chapters.map((chapter) => (
-                  <div key={chapter.title}>
-                    <p className="px-2 py-1 text-[10px] font-bold tracking-wider uppercase text-[var(--nc-fg-muted)]">
-                      {chapter.title}
-                    </p>
-                    <div className="space-y-1">
-                      {chapter.lessons.map((item) => {
-                        const isCurrent = item.slug === lesson.slug;
-                        const isDone = completedSet.has(
-                          `${track.slug}/${item.slug}`
-                        );
-                        return (
-                          <Link
-                            key={item.slug}
-                            href={`/courses/${track.slug}/${item.slug}`}
-                            onClick={() => setMobileSyllabusOpen(false)}
-                            className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs ${
-                              isCurrent
-                                ? "bg-[var(--nc-brand-tint)] font-semibold text-[var(--nc-fg)]"
-                                : "text-[var(--nc-fg-secondary)] hover:bg-[var(--nc-bg-interactive)]"
-                            }`}
-                          >
-                            <span className="flex min-w-0 items-center gap-2">
-                              {isDone ? (
-                                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--nc-emerald-bright)]" />
-                              ) : (
-                                <Circle className="h-3.5 w-3.5 shrink-0 text-[var(--nc-fg-muted)]" />
-                              )}
-                              <span className="truncate">
-                                {item.code} {item.title}
+            <div
+              className="nc-accordion-grid"
+              data-open={mobileSyllabusOpen}
+              aria-hidden={!mobileSyllabusOpen}
+            >
+              <div className="nc-accordion-inner">
+                <div className="mt-2 space-y-2 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] p-2.5 shadow-lg">
+                  {chapters.map((chapter) => (
+                    <div key={chapter.title}>
+                      <p className="px-2 py-1 text-[10px] font-bold tracking-wider uppercase text-[var(--nc-fg-muted)]">
+                        {chapter.title}
+                      </p>
+                      <div className="space-y-1">
+                        {chapter.lessons.map((item) => {
+                          const isCurrent = item.slug === lesson.slug;
+                          const isDone = completedSet.has(
+                            `${track.slug}/${item.slug}`
+                          );
+                          return (
+                            <Link
+                              key={item.slug}
+                              href={`/courses/${track.slug}/${item.slug}`}
+                              onClick={() => setMobileSyllabusOpen(false)}
+                              className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs ${
+                                isCurrent
+                                  ? "bg-[var(--nc-brand-tint)] font-semibold text-[var(--nc-fg)]"
+                                  : "text-[var(--nc-fg-secondary)] hover:bg-[var(--nc-bg-interactive)]"
+                              }`}
+                            >
+                              <span className="flex min-w-0 items-center gap-2">
+                                {isDone ? (
+                                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--nc-emerald-bright)]" />
+                                ) : (
+                                  <Circle className="h-3.5 w-3.5 shrink-0 text-[var(--nc-fg-muted)]" />
+                                )}
+                                <span className="truncate">
+                                  {item.code} {item.title}
+                                </span>
                               </span>
-                            </span>
-                            <span className="shrink-0 font-mono text-[10px] text-[var(--nc-fg-muted)]">
-                              {item.durationMin}m
-                            </span>
-                          </Link>
-                        );
-                      })}
+                              <span className="shrink-0 font-mono text-[10px] text-[var(--nc-fg-muted)]">
+                                {item.durationMin}m
+                              </span>
+                            </Link>
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            ) : null}
+            </div>
           </div>
 
           {/* Lesson Content Area */}
           <div className="flex-1 px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
-            <div className="mx-auto max-w-5xl space-y-5">
+            <div
+              key={lesson.slug}
+              className="nc-page-enter mx-auto max-w-5xl space-y-5"
+            >
               {/* Top Header Bar */}
               <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0 flex-1">
@@ -579,7 +597,7 @@ export function CourseLessonView({
                 <button
                   type="button"
                   onClick={handleOpenInSandbox}
-                  className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--nc-brand)] px-4 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[var(--nc-brand-hover)]"
+                  className="nc-press inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--nc-brand)] px-4 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[var(--nc-brand-hover)]"
                 >
                   <Terminal className="h-4 w-4" />
                   <span>{t.courses.lesson.openInSandbox}</span>
@@ -609,7 +627,7 @@ export function CourseLessonView({
                       return (
                         <div
                           key={idx}
-                          className={`flex flex-col justify-between rounded-xl border bg-[var(--nc-bg-panel)] p-3.5 ${tone.border}`}
+                          className={`nc-card-lift flex flex-col justify-between rounded-xl border bg-[var(--nc-bg-panel)] p-3.5 ${tone.border}`}
                         >
                           <div>
                             <div className="flex flex-wrap items-center justify-between gap-1.5">
@@ -685,7 +703,7 @@ export function CourseLessonView({
                           type="button"
                           onClick={handleCopyCode}
                           aria-label={t.common.copy}
-                          className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 text-[11px] font-medium text-[var(--nc-fg-secondary)] transition-colors hover:text-[var(--nc-fg)]"
+                          className="nc-press inline-flex h-7 cursor-pointer items-center gap-1 rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 text-[11px] font-medium text-[var(--nc-fg-secondary)] transition-colors hover:text-[var(--nc-fg)]"
                         >
                           {copiedCode ? (
                             <Check className="h-3 w-3 text-[var(--nc-emerald-bright)]" />
@@ -699,7 +717,7 @@ export function CourseLessonView({
                         <button
                           type="button"
                           onClick={handleOpenInSandbox}
-                          className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md border border-[var(--nc-emerald)]/35 bg-[var(--nc-emerald-tint)] px-2 text-[11px] font-semibold text-[var(--nc-emerald-bright)] transition-opacity hover:opacity-90"
+                          className="nc-press inline-flex h-7 cursor-pointer items-center gap-1 rounded-md border border-[var(--nc-emerald)]/35 bg-[var(--nc-emerald-tint)] px-2 text-[11px] font-semibold text-[var(--nc-emerald-bright)] transition-opacity hover:opacity-90"
                         >
                           <Play className="h-3 w-3" />
                           <span>{locale === "en" ? "Try" : "Coba"}</span>
@@ -873,7 +891,7 @@ export function CourseLessonView({
                               type="button"
                               onClick={() => handleSelectQuizOption(idx)}
                               aria-pressed={isSelected}
-                              className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border px-3.5 py-3 text-left transition-colors ${containerStyle}`}
+                              className={`nc-press flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border px-3.5 py-3 text-left transition-colors ${containerStyle}`}
                             >
                               <span className="flex min-w-0 items-center gap-3">
                                 <span
@@ -899,11 +917,12 @@ export function CourseLessonView({
                       {/* Instant Explanation Feedback Card */}
                       {quizAnswered ? (
                         <div
+                          key={`${lesson.quiz.id}-${quizRecord.selected}-${quizAnimKey}`}
                           role="status"
                           className={`mt-4 rounded-xl border p-4 ${
                             quizCorrect
-                              ? "border-[var(--nc-emerald)]/35 bg-[var(--nc-emerald-tint)]/65"
-                              : "border-[var(--nc-hard)]/35 bg-[var(--nc-hard-bg)]/70"
+                              ? "nc-verdict-accepted border-[var(--nc-emerald)]/35 bg-[var(--nc-emerald-tint)]/65"
+                              : "nc-verdict-shake border-[var(--nc-hard)]/35 bg-[var(--nc-hard-bg)]/70"
                           }`}
                         >
                           <div
@@ -943,7 +962,7 @@ export function CourseLessonView({
               {prevLesson ? (
                 <Link
                   href={`/courses/${track.slug}/${prevLesson.slug}`}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-card)] px-3.5 text-xs font-semibold text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
+                  className="nc-press inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-card)] px-3.5 text-xs font-semibold text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">
@@ -956,7 +975,7 @@ export function CourseLessonView({
               ) : (
                 <Link
                   href="/courses"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-card)] px-3.5 text-xs font-semibold text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
+                  className="nc-press inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-card)] px-3.5 text-xs font-semibold text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">
@@ -980,7 +999,7 @@ export function CourseLessonView({
               <button
                 type="button"
                 onClick={handleCompleteAndContinue}
-                className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-4 text-xs font-semibold transition-colors ${
+                className={`nc-press group inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-4 text-xs font-semibold transition-colors ${
                   isLessonDone
                     ? "bg-[var(--nc-emerald)] text-[#041309] hover:opacity-90"
                     : "bg-[var(--nc-brand)] text-white hover:bg-[var(--nc-brand-hover)]"
@@ -996,7 +1015,7 @@ export function CourseLessonView({
                       ? "Complete Track"
                       : "Selesai & Ke Katalog"}
                 </span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
               </button>
             </div>
           </footer>

@@ -753,7 +753,7 @@ export function TraceDebuggerView() {
       type="button"
       onClick={handleExportCsv}
       disabled={steps.length === 0}
-      className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--nc-brand)] px-3 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[var(--nc-brand-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+      className="nc-press inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--nc-brand)] px-3 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[var(--nc-brand-hover)] disabled:cursor-not-allowed disabled:opacity-50"
     >
       <Download className="h-3.5 w-3.5" />
       <span>{t.trace.actions.exportCsv}</span>
@@ -819,7 +819,10 @@ export function TraceDebuggerView() {
               </div>
 
               {callout ? (
-                <span className="shrink-0 rounded-md border border-[var(--nc-emerald)]/40 bg-[var(--nc-bg-elevated-0)]/90 px-2 py-0.5 text-[10px] font-semibold text-[var(--nc-emerald-bright)]">
+                <span
+                  key={selectedIndex}
+                  className="nc-tab-panel-enter shrink-0 rounded-md border border-[var(--nc-emerald)]/40 bg-[var(--nc-bg-elevated-0)]/90 px-2 py-0.5 text-[10px] font-semibold text-[var(--nc-emerald-bright)]"
+                >
                   {callout}
                 </span>
               ) : isLoopHeader && innermostLoop ? (
@@ -921,7 +924,7 @@ export function TraceDebuggerView() {
 
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--nc-bg-interactive)]">
                   <div
-                    className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-300"
+                    className="h-full rounded-full bg-[var(--nc-emerald)] transition-[width] duration-300 ease-out"
                     style={{ width: `${pct}%` }}
                   />
                 </div>
@@ -969,7 +972,7 @@ export function TraceDebuggerView() {
               type="button"
               onClick={() => setFilter(pill.id)}
               className={cn(
-                "cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors",
+                "nc-press cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors",
                 filter === pill.id
                   ? "bg-[var(--nc-brand)] text-white"
                   : "border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-muted)] hover:text-[var(--nc-fg)]"
@@ -1092,10 +1095,11 @@ export function TraceDebuggerView() {
                         <td key={col} className="whitespace-nowrap px-2.5 py-2 text-center tabular-nums">
                           {ch ? (
                             <span
+                              key={`${step.index}-${col}-${isSelected ? selectedIndex : "row"}`}
                               className={cn(
                                 "inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-bold",
                                 isSelected
-                                  ? "bg-[var(--nc-emerald)] text-[#041309]"
+                                  ? "nc-trace-mutate-flash bg-[var(--nc-emerald)] text-[#041309]"
                                   : "border border-[var(--nc-emerald)]/40 bg-[var(--nc-emerald-tint)] text-[var(--nc-emerald-bright)]"
                               )}
                             >
@@ -1171,11 +1175,11 @@ export function TraceDebuggerView() {
 
               return (
                 <div
-                  key={col}
+                  key={`${col}-${ch ? selectedIndex : "steady"}`}
                   className={cn(
                     "rounded-xl border p-3 transition-colors",
                     ch
-                      ? "border-[var(--nc-emerald)]/55 bg-[var(--nc-emerald-tint)]"
+                      ? "nc-trace-mutate-flash border-[var(--nc-emerald)]/55 bg-[var(--nc-emerald-tint)]"
                       : isUninitialized
                         ? "border-[var(--nc-medium)]/50 bg-[var(--nc-medium-bg)]"
                         : "border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)]"
@@ -1318,7 +1322,7 @@ export function TraceDebuggerView() {
               </label>
               <button
                 type="submit"
-                className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2.5 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-brand)]"
+                className="nc-press inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2.5 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-brand)]"
               >
                 {isExecuting ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--nc-brand)]" />
@@ -1339,7 +1343,7 @@ export function TraceDebuggerView() {
               onClick={() => jumpStep("first")}
               disabled={steps.length === 0}
               title={t.trace.controls.firstStep}
-              className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 text-xs font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)] disabled:opacity-40"
+              className="nc-press inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 text-xs font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)] disabled:opacity-40"
             >
               <ChevronsLeft className="h-3.5 w-3.5" />
               <span className="hidden xl:inline">{locale === "en" ? "First" : "Awal"}</span>
@@ -1349,7 +1353,7 @@ export function TraceDebuggerView() {
               onClick={() => jumpStep("prev")}
               disabled={steps.length === 0}
               title={t.trace.controls.prevStep}
-              className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 text-xs font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)] disabled:opacity-40"
+              className="nc-press inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 text-xs font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)] disabled:opacity-40"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
               <span className="hidden xl:inline">{locale === "en" ? "Prev" : "Mundur"}</span>
@@ -1358,7 +1362,7 @@ export function TraceDebuggerView() {
               type="button"
               onClick={togglePlay}
               disabled={steps.length === 0}
-              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--nc-brand)] px-3 text-xs font-semibold text-white transition-colors hover:bg-[var(--nc-brand-hover)] disabled:opacity-40"
+              className="nc-press inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--nc-brand)] px-3 text-xs font-semibold text-white transition-colors hover:bg-[var(--nc-brand-hover)] disabled:opacity-40"
             >
               {playing ? (
                 <>
@@ -1377,7 +1381,7 @@ export function TraceDebuggerView() {
               onClick={() => jumpStep("next")}
               disabled={steps.length === 0}
               title={t.trace.controls.nextStep}
-              className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 text-xs font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)] disabled:opacity-40"
+              className="nc-press inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 text-xs font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)] disabled:opacity-40"
             >
               <ChevronRight className="h-3.5 w-3.5" />
               <span className="hidden xl:inline">{locale === "en" ? "Next" : "Maju"}</span>
@@ -1387,7 +1391,7 @@ export function TraceDebuggerView() {
               onClick={() => jumpStep("last")}
               disabled={steps.length === 0}
               title={t.trace.controls.lastStep}
-              className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 text-xs font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)] disabled:opacity-40"
+              className="nc-press inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 text-xs font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)] disabled:opacity-40"
             >
               <ChevronsRight className="h-3.5 w-3.5" />
               <span className="hidden xl:inline">{locale === "en" ? "Last" : "Akhir"}</span>
@@ -1410,7 +1414,7 @@ export function TraceDebuggerView() {
               type="button"
               onClick={cycleSpeed}
               title={t.trace.controls.speed}
-              className="inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2.5 font-mono text-xs font-bold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-brand)]"
+              className="nc-press inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2.5 font-mono text-xs font-bold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-brand)]"
             >
               <Gauge className="h-3.5 w-3.5 text-[var(--nc-fg-muted)]" />
               <span>{speed.toFixed(1)}x</span>

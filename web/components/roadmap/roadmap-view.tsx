@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -52,6 +52,16 @@ export function RoadmapView() {
 
   const [mode, setMode] = useState<RoadmapMode>("dag");
   const [confirmReset, setConfirmReset] = useState(false);
+  const [closingNodeId, setClosingNodeId] = useState<DagNodeId | null>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
 
   // Optimistic URL sync without any useEffect setState:
   const rawNodeParam = searchParams.get("node");
@@ -68,6 +78,11 @@ export function RoadmapView() {
 
   const handleSelectNode = useCallback(
     (nodeId: DagNodeId) => {
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
+      setClosingNodeId(null);
       setSelectionOverride({ forParam: rawNodeParam, nodeId });
       router.replace(`/roadmap?node=${nodeId}`, { scroll: false });
     },
@@ -75,9 +90,19 @@ export function RoadmapView() {
   );
 
   const handleCloseDrawer = useCallback(() => {
+    if (selectedNodeId) {
+      setClosingNodeId(selectedNodeId);
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+      }
+      closeTimerRef.current = setTimeout(() => {
+        setClosingNodeId(null);
+        closeTimerRef.current = null;
+      }, 210);
+    }
     setSelectionOverride({ forParam: rawNodeParam, nodeId: null });
     router.replace("/roadmap", { scroll: false });
-  }, [rawNodeParam, router]);
+  }, [rawNodeParam, router, selectedNodeId]);
 
   const {
     solvedSet,
@@ -170,7 +195,11 @@ export function RoadmapView() {
     };
   }, [progress.solvedIds, progress.starredIds]);
 
-  const selectedNode = selectedNodeId ? nodeMap.get(selectedNodeId) ?? null : null;
+  const displayedNodeId = selectedNodeId ?? closingNodeId;
+  const displayedNode = displayedNodeId
+    ? nodeMap.get(displayedNodeId) ?? null
+    : null;
+  const drawerStage: "enter" | "exit" = selectedNodeId ? "enter" : "exit";
   const recommendedStat = nodeStats[recommendedNode.id];
 
   const handleExportJson = () => {
@@ -232,7 +261,7 @@ export function RoadmapView() {
         role="tab"
         aria-selected={mode === "dag"}
         onClick={() => setMode("dag")}
-        className={`cursor-pointer truncate rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
+        className={`nc-press cursor-pointer truncate rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
           mode === "dag"
             ? "bg-[var(--nc-brand)] text-white shadow-xs"
             : "text-[var(--nc-fg-muted)] hover:text-[var(--nc-fg)]"
@@ -245,7 +274,7 @@ export function RoadmapView() {
         role="tab"
         aria-selected={mode === "weeks"}
         onClick={() => setMode("weeks")}
-        className={`cursor-pointer truncate rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
+        className={`nc-press cursor-pointer truncate rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
           mode === "weeks"
             ? "bg-[var(--nc-brand)] text-white shadow-xs"
             : "text-[var(--nc-fg-muted)] hover:text-[var(--nc-fg)]"
@@ -285,7 +314,10 @@ export function RoadmapView() {
         {/* Main Workspace + Right Progress Sidebar */}
         <div className="relative flex min-h-0 flex-1 overflow-hidden">
           {/* Left Canvas / Week Grid Area */}
-          <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
+          <div
+            key={mode}
+            className="nc-tab-panel-enter relative min-h-0 min-w-0 flex-1 overflow-hidden"
+          >
             {mode === "dag" ? (
               <DagCanvas
                 nodes={DAG_NODES}
@@ -314,7 +346,7 @@ export function RoadmapView() {
                     <button
                       type="button"
                       onClick={() => setMode("dag")}
-                      className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] px-3 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)]"
+                      className="nc-press inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] px-3 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)]"
                     >
                       <GitFork className="h-3.5 w-3.5 text-[var(--nc-brand)] dark:text-[#748ffc]" />
                       <span>
@@ -349,7 +381,7 @@ export function RoadmapView() {
                       return (
                         <article
                           key={week.weekNumber}
-                          className={`flex flex-col justify-between rounded-2xl border bg-[var(--nc-bg-card)] p-4 shadow-xs transition-colors hover:border-[var(--nc-border-strong)] ${
+                          className={`nc-card-lift flex flex-col justify-between rounded-2xl border bg-[var(--nc-bg-card)] p-4 shadow-xs hover:border-[var(--nc-border-strong)] hover:shadow-md ${
                             week.isExam
                               ? "border-[var(--nc-medium)]/45"
                               : "border-[var(--nc-border-subtle)]"
@@ -500,7 +532,7 @@ export function RoadmapView() {
 
               <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
                 <div
-                  className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-300"
+                  className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
                   style={{ width: `${overallPercent}%` }}
                 />
               </div>
@@ -529,7 +561,7 @@ export function RoadmapView() {
                       </div>
                       <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
                         <div
-                          className={`h-full rounded-full transition-all duration-300 ${row.barClass}`}
+                          className={`h-full rounded-full transition-all duration-500 ${row.barClass}`}
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -559,10 +591,10 @@ export function RoadmapView() {
               <button
                 type="button"
                 onClick={() => handleSelectNode(recommendedNode.id)}
-                className="mt-3.5 inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--nc-brand)] px-4 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[var(--nc-brand-hover)]"
+                className="nc-press group mt-3.5 inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--nc-brand)] px-4 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[var(--nc-brand-hover)]"
               >
                 <span>{t.roadmap.sidebar.openTopicDrawer}</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
               </button>
             </div>
 
@@ -581,7 +613,7 @@ export function RoadmapView() {
 
             {/* Bottom Utility Buttons: 2-Step Reset + Export JSON */}
             {confirmReset ? (
-              <div className="rounded-xl border border-[var(--nc-hard)]/40 bg-[var(--nc-hard-bg)] p-3">
+              <div className="nc-tab-panel-enter rounded-xl border border-[var(--nc-hard)]/40 bg-[var(--nc-hard-bg)] p-3">
                 <p className="text-xs font-bold text-[var(--nc-hard)]">
                   {t.settings.storage.resetConfirmTitle}
                 </p>
@@ -589,14 +621,14 @@ export function RoadmapView() {
                   <button
                     type="button"
                     onClick={() => setConfirmReset(false)}
-                    className="h-8 cursor-pointer rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] px-2.5 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:bg-[var(--nc-bg-interactive)]"
+                    className="nc-press h-8 cursor-pointer rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] px-2.5 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:bg-[var(--nc-bg-interactive)]"
                   >
                     {t.common.cancel}
                   </button>
                   <button
                     type="button"
                     onClick={handleConfirmReset}
-                    className="h-8 cursor-pointer rounded-lg bg-[var(--nc-hard)] px-2.5 text-xs font-bold text-white transition-opacity hover:opacity-90"
+                    className="nc-press h-8 cursor-pointer rounded-lg bg-[var(--nc-hard)] px-2.5 text-xs font-bold text-white transition-opacity hover:opacity-90"
                   >
                     {t.common.confirm}
                   </button>
@@ -607,7 +639,7 @@ export function RoadmapView() {
                 <button
                   type="button"
                   onClick={() => setConfirmReset(true)}
-                  className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--nc-hard)]/30 bg-[var(--nc-hard-bg)] px-3 text-xs font-semibold text-[var(--nc-hard)] transition-opacity hover:opacity-90"
+                  className="nc-press inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--nc-hard)]/30 bg-[var(--nc-hard-bg)] px-3 text-xs font-semibold text-[var(--nc-hard)] transition-opacity hover:opacity-90"
                 >
                   <RotateCcw className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">{t.roadmap.sidebar.resetProgress}</span>
@@ -616,7 +648,7 @@ export function RoadmapView() {
                 <button
                   type="button"
                   onClick={handleExportJson}
-                  className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-3 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)] hover:bg-[var(--nc-bg-raised)]"
+                  className="nc-press inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-3 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)] hover:bg-[var(--nc-bg-raised)]"
                 >
                   <Download className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">{t.roadmap.sidebar.exportJson}</span>
@@ -643,8 +675,9 @@ export function RoadmapView() {
 
           {/* Slide-Over Topic Drawer (Desktop) / Bottom Sheet (Mobile) */}
           <TopicDrawer
-            node={selectedNode}
-            problems={selectedNode ? nodeStats[selectedNode.id].problems : []}
+            node={displayedNode}
+            stage={drawerStage}
+            problems={displayedNode ? nodeStats[displayedNode.id].problems : []}
             allNodes={DAG_NODES}
             nodeStats={nodeStats}
             solvedSet={solvedSet}

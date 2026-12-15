@@ -327,6 +327,7 @@ export function ProblemJudgeView({
   const [lastExecutionMs, setLastExecutionMs] = useState<number | null>(null);
   const [verdict, setVerdict] = useState<JudgeVerdict | null>(null);
   const [singleRun, setSingleRun] = useState<SingleRunState | null>(null);
+  const [verdictAnimKey, setVerdictAnimKey] = useState(0);
   const [resultCaseIndex, setResultCaseIndex] = useState(0);
 
   const [traceData, setTraceData] = useState<ExecutionTrace | null>(null);
@@ -433,6 +434,7 @@ export function ProblemJudgeView({
         if (switchToTab === "result") {
           setVerdict(null);
           setSingleRun({ mode, caseIndex, result: res.caseResult });
+          setVerdictAnimKey((k) => k + 1);
         }
       } finally {
         setIsRunning(false);
@@ -488,6 +490,7 @@ export function ProblemJudgeView({
       const result = await judgeSubmission(code, judgeInput);
       setVerdict(result);
       setSingleRun(null);
+      setVerdictAnimKey((k) => k + 1);
       setLastExecutionMs(result.totalDurationMs);
 
       const firstFailIdx = result.cases.findIndex((c) => !c.passed);
@@ -649,7 +652,7 @@ export function ProblemJudgeView({
             href={`/problems/${prevProblem.id}`}
             title={`${t.judge.actions.prevProblem}: ${prevProblem.id}. ${prevProblem.title}`}
             aria-label={t.judge.actions.prevProblem}
-            className="flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
+            className="nc-press flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
           >
             <ChevronLeft className="h-4 w-4" />
           </Link>
@@ -671,7 +674,7 @@ export function ProblemJudgeView({
             href={`/problems/${nextProblem.id}`}
             title={`${t.judge.actions.nextProblem}: ${nextProblem.id}. ${nextProblem.title}`}
             aria-label={t.judge.actions.nextProblem}
-            className="flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
+            className="nc-press flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
           >
             <ChevronRight className="h-4 w-4" />
           </Link>
@@ -793,6 +796,7 @@ export function ProblemJudgeView({
 
       {/* Left Pane Scrollable Body */}
       <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
+        <div key={leftTab} className="nc-tab-panel-enter">
         {leftTab === "description" && (
           <div className="space-y-4">
             {/* Title + Solved Pill + Star Toggle */}
@@ -818,7 +822,10 @@ export function ProblemJudgeView({
 
               <div className="flex shrink-0 items-center gap-1.5">
                 {isSolved && (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[var(--nc-emerald)]/40 bg-[var(--nc-emerald-tint)] px-2.5 py-1 text-[11px] font-semibold text-[var(--nc-emerald-bright)]">
+                  <span
+                    key="solved-badge"
+                    className="nc-pop inline-flex items-center gap-1 rounded-full border border-[var(--nc-emerald)]/40 bg-[var(--nc-emerald-tint)] px-2.5 py-1 text-[11px] font-semibold text-[var(--nc-emerald-bright)]"
+                  >
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     <span>{t.common.solved}</span>
                   </span>
@@ -836,14 +843,15 @@ export function ProblemJudgeView({
                         : "Tandai soal"
                   }
                   title={t.common.starred}
-                  className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border transition-colors ${
+                  className={`nc-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border transition-colors ${
                     isStarred
                       ? "border-[var(--nc-medium)]/40 bg-[var(--nc-medium-bg)] text-[var(--nc-medium)]"
                       : "border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-muted)] hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
                   }`}
                 >
                   <Star
-                    className={`h-4 w-4 ${isStarred ? "fill-current" : ""}`}
+                    key={isStarred ? "starred" : "unstarred"}
+                    className={`h-4 w-4 ${isStarred ? "fill-current nc-pop" : ""}`}
                   />
                 </button>
               </div>
@@ -994,11 +1002,13 @@ export function ProblemJudgeView({
                         className="flex w-full cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 text-left transition-colors hover:bg-[var(--nc-bg-interactive)]/50"
                       >
                         <div className="flex min-w-0 items-center gap-2">
-                          {isOpen ? (
-                            <ChevronDown className="h-4 w-4 shrink-0 text-[var(--nc-brand-hover)]" />
-                          ) : (
-                            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--nc-fg-muted)]" />
-                          )}
+                          <ChevronRight
+                            className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                              isOpen
+                                ? "rotate-90 text-[var(--nc-brand-hover)]"
+                                : "text-[var(--nc-fg-muted)]"
+                            }`}
+                          />
                           <Lightbulb className="h-3.5 w-3.5 shrink-0 text-[var(--nc-medium)]" />
                           <span className="truncate text-xs font-semibold text-[var(--nc-fg)]">
                             {isEn ? `Hint ${hint.tier}` : `Petunjuk ${hint.tier}`} —{" "}
@@ -1006,7 +1016,7 @@ export function ProblemJudgeView({
                           </span>
                         </div>
                         <span
-                          className={`shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                          className={`shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold transition-colors ${
                             isOpen
                               ? "border-[var(--nc-brand)]/40 bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-[#93c5fd]"
                               : "border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-muted)]"
@@ -1015,23 +1025,29 @@ export function ProblemJudgeView({
                           {isOpen ? (isEn ? "Open" : "Terbuka") : hint.badge}
                         </span>
                       </button>
-                      {isOpen && (
-                        <div className="border-t border-[var(--nc-border-subtle)] px-4 py-3 text-xs leading-relaxed text-[var(--nc-fg-secondary)]">
-                          <p>{renderInlineMd(hint.content)}</p>
-                          {hint.tier === 3 && (
-                            <div className="mt-2.5 flex flex-wrap gap-2">
-                              <span className="rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-elevated-0)] px-2 py-0.5 font-mono text-[11px] text-[var(--nc-fg)]">
-                                {t.judge.sections.timeComplexity}:{" "}
-                                <strong>{problem.complexity.time}</strong>
-                              </span>
-                              <span className="rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-elevated-0)] px-2 py-0.5 font-mono text-[11px] text-[var(--nc-fg)]">
-                                {t.judge.sections.spaceComplexity}:{" "}
-                                <strong>{problem.complexity.space}</strong>
-                              </span>
-                            </div>
-                          )}
+                      <div
+                        className="nc-accordion-grid"
+                        data-open={isOpen}
+                        aria-hidden={!isOpen}
+                      >
+                        <div className="nc-accordion-inner">
+                          <div className="border-t border-[var(--nc-border-subtle)] px-4 py-3 text-xs leading-relaxed text-[var(--nc-fg-secondary)]">
+                            <p>{renderInlineMd(hint.content)}</p>
+                            {hint.tier === 3 && (
+                              <div className="mt-2.5 flex flex-wrap gap-2">
+                                <span className="rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-elevated-0)] px-2 py-0.5 font-mono text-[11px] text-[var(--nc-fg)]">
+                                  {t.judge.sections.timeComplexity}:{" "}
+                                  <strong>{problem.complexity.time}</strong>
+                                </span>
+                                <span className="rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-elevated-0)] px-2 py-0.5 font-mono text-[11px] text-[var(--nc-fg)]">
+                                  {t.judge.sections.spaceComplexity}:{" "}
+                                  <strong>{problem.complexity.space}</strong>
+                                </span>
+                              </div>
+                            )}
+                          </div>
                         </div>
-                      )}
+                      </div>
                     </div>
                   );
                 })}
@@ -1046,7 +1062,10 @@ export function ProblemJudgeView({
         )}
 
         {leftTab === "editorial" && (
-          <div className="space-y-4">
+          <div
+            key={spoilerRevealed || isSolved ? "revealed" : "locked"}
+            className="nc-tab-panel-enter space-y-4"
+          >
             {!isSolved && !spoilerRevealed ? (
               <div className="flex flex-col items-center justify-center rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] px-6 py-10 text-center">
                 <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-[#93c5fd]">
@@ -1063,7 +1082,7 @@ export function ProblemJudgeView({
                 <button
                   type="button"
                   onClick={() => setSpoilerRevealed(true)}
-                  className="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--nc-brand)] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--nc-brand-hover)]"
+                  className="nc-press mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--nc-brand)] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--nc-brand-hover)]"
                 >
                   <Eye className="h-3.5 w-3.5" />
                   <span>
@@ -1159,7 +1178,7 @@ export function ProblemJudgeView({
                             handleCodeChange(problem.solutionCode, true);
                             setMobileTab("code");
                           }}
-                          className="inline-flex cursor-pointer items-center gap-1 rounded-md bg-[var(--nc-brand)] px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-[var(--nc-brand-hover)]"
+                          className="nc-press inline-flex cursor-pointer items-center gap-1 rounded-md bg-[var(--nc-brand)] px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-[var(--nc-brand-hover)]"
                         >
                           <ArrowRight className="h-3 w-3" />
                           <span>
@@ -1292,6 +1311,7 @@ export function ProblemJudgeView({
             )}
           </div>
         )}
+        </div>
       </div>
     </section>
   );
@@ -1351,7 +1371,7 @@ export function ProblemJudgeView({
                 ? "Format Alpro 1 indentation (4 spaces)"
                 : "Rapikan indentasi Alpro 1 (4 spasi)"
             }
-            className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 py-1 text-[11px] font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
+            className="nc-press inline-flex cursor-pointer items-center gap-1 rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 py-1 text-[11px] font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
           >
             <Sparkles className="h-3 w-3 text-[var(--nc-brand-hover)]" />
             <span>Format</span>
@@ -1359,21 +1379,21 @@ export function ProblemJudgeView({
 
           {/* Reset Button with Inline Confirm */}
           {confirmReset ? (
-            <div className="inline-flex items-center gap-1 rounded-md border border-[var(--nc-hard)]/40 bg-[var(--nc-hard-bg)] px-1.5 py-0.5 text-[11px]">
+            <div className="nc-tab-panel-enter inline-flex items-center gap-1 rounded-md border border-[var(--nc-hard)]/40 bg-[var(--nc-hard-bg)] px-1.5 py-0.5 text-[11px]">
               <span className="font-medium text-[var(--nc-hard)]">
                 {isEn ? "Reset?" : "Reset?"}
               </span>
               <button
                 type="button"
                 onClick={handleConfirmReset}
-                className="cursor-pointer rounded bg-[var(--nc-hard)] px-1.5 py-0.5 font-semibold text-white hover:opacity-90"
+                className="nc-press cursor-pointer rounded bg-[var(--nc-hard)] px-1.5 py-0.5 font-semibold text-white hover:opacity-90"
               >
                 {isEn ? "Yes" : "Ya"}
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmReset(false)}
-                className="cursor-pointer rounded px-1 py-0.5 text-[var(--nc-fg-secondary)] hover:text-[var(--nc-fg)]"
+                className="nc-press cursor-pointer rounded px-1 py-0.5 text-[var(--nc-fg-secondary)] hover:text-[var(--nc-fg)]"
               >
                 {t.common.cancel}
               </button>
@@ -1383,7 +1403,7 @@ export function ProblemJudgeView({
               type="button"
               onClick={() => setConfirmReset(true)}
               title={t.judge.actions.resetStarter}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 py-1 text-[11px] font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
+              className="nc-press inline-flex cursor-pointer items-center gap-1 rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 py-1 text-[11px] font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
             >
               <RotateCcw className="h-3 w-3" />
               <span>{t.common.reset}</span>
@@ -1423,7 +1443,7 @@ export function ProblemJudgeView({
                 key={sym.label}
                 type="button"
                 onClick={() => handleInsertQuickSymbol(sym.insert)}
-                className={`flex h-9 cursor-pointer items-center justify-center rounded-lg border font-mono text-xs font-semibold transition-colors active:scale-95 ${
+                className={`nc-press flex h-9 cursor-pointer items-center justify-center rounded-lg border font-mono text-xs font-semibold transition-colors ${
                   sym.accent
                     ? "border-[var(--nc-brand)]/50 bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-[#93c5fd]"
                     : "border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg)] hover:border-[var(--nc-border-strong)]"
@@ -1437,12 +1457,17 @@ export function ProblemJudgeView({
           {/* Mobile Compact Verdict Summary Card (matching nc-m06) */}
           {verdict && (
             <button
+              key={verdictAnimKey}
               type="button"
               onClick={() => {
                 setConsoleTab("result");
                 setMobileTab("console");
               }}
-              className={`mt-2 flex w-full cursor-pointer flex-col gap-2 rounded-xl border p-2.5 text-left ${verdictPillStyle(verdict.verdict)}`}
+              className={`nc-press mt-2 flex w-full cursor-pointer flex-col gap-2 rounded-xl border p-2.5 text-left ${verdictPillStyle(verdict.verdict)} ${
+                verdict.verdict === "ACCEPTED"
+                  ? "nc-verdict-accepted"
+                  : "nc-verdict-shake"
+              }`}
             >
               <div className="flex items-center justify-between gap-2 text-xs font-bold">
                 <span className="inline-flex items-center gap-1.5">
@@ -1620,6 +1645,7 @@ export function ProblemJudgeView({
 
       {/* Console Tab Body */}
       <div className="min-h-0 flex-1 overflow-hidden">
+        <div key={consoleTab} className="nc-tab-panel-enter h-full min-h-0">
         {/* TAB 1: Test Case */}
         {consoleTab === "testcases" && (
           <div className="h-full space-y-3 overflow-y-auto p-3.5">
@@ -1761,7 +1787,16 @@ export function ProblemJudgeView({
               <>
                 {/* Formal Verdict Banner */}
                 {verdict && (
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div
+                    key={verdictAnimKey}
+                    className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2 ${
+                      verdict.verdict === "ACCEPTED"
+                        ? "nc-verdict-accepted border-[var(--nc-emerald)]/35 bg-[var(--nc-emerald-tint)]/35"
+                        : verdict.verdict === "TIME_LIMIT_EXCEEDED"
+                          ? "nc-verdict-shake border-[var(--nc-medium)]/35 bg-[var(--nc-medium-bg)]/35"
+                          : "nc-verdict-shake border-[var(--nc-hard)]/35 bg-[var(--nc-hard-bg)]/35"
+                    }`}
+                  >
                     <div className="flex items-center gap-2">
                       {verdict.verdict === "ACCEPTED" ? (
                         <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--nc-emerald-bright)]" />
@@ -1810,7 +1845,14 @@ export function ProblemJudgeView({
 
                 {/* Single Run Banner (non-submission) */}
                 {!verdict && singleRun && (
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div
+                    key={verdictAnimKey}
+                    className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2 ${
+                      singleRun.result.passed
+                        ? "nc-verdict-accepted border-[var(--nc-emerald)]/35 bg-[var(--nc-emerald-tint)]/35"
+                        : "nc-verdict-shake border-[var(--nc-hard)]/35 bg-[var(--nc-hard-bg)]/35"
+                    }`}
+                  >
                     <div className="flex items-center gap-2">
                       {singleRun.result.passed ? (
                         <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--nc-emerald-bright)]" />
@@ -2095,6 +2137,7 @@ export function ProblemJudgeView({
             <GoView code={inspectedCode} />
           </div>
         )}
+        </div>
       </div>
     </div>
   );
@@ -2106,7 +2149,7 @@ export function ProblemJudgeView({
         <button
           type="button"
           onClick={() => setConsoleCollapsed((c) => !c)}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2.5 py-1.5 text-xs font-semibold text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
+          className="nc-press inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2.5 py-1.5 text-xs font-semibold text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
         >
           {consoleCollapsed ? (
             <ChevronUp className="h-3.5 w-3.5" />
@@ -2137,7 +2180,7 @@ export function ProblemJudgeView({
           onClick={() => {
             void handleRunSingle();
           }}
-          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-3.5 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)] hover:bg-[var(--nc-bg-raised)] disabled:opacity-50"
+          className="nc-press inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-3.5 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)] hover:bg-[var(--nc-bg-raised)] disabled:opacity-50"
         >
           {isRunning ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -2153,7 +2196,7 @@ export function ProblemJudgeView({
           onClick={() => {
             void handleSubmit();
           }}
-          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--nc-emerald)] px-4 text-xs font-bold text-[#041309] transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="nc-press inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--nc-emerald)] px-4 text-xs font-bold text-[#041309] transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           {isRunning ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -2352,7 +2395,7 @@ export function ProblemJudgeView({
             <button
               type="button"
               onClick={() => setMobileTab("code")}
-              className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--nc-brand)] text-sm font-semibold text-white transition-colors hover:bg-[var(--nc-brand-hover)]"
+              className="nc-press flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--nc-brand)] text-sm font-semibold text-white transition-colors hover:bg-[var(--nc-brand-hover)]"
             >
               <span>{isEn ? "Open Code Tab" : "Buka Tab Kode"}</span>
               <ArrowRight className="h-4 w-4" />
@@ -2366,7 +2409,7 @@ export function ProblemJudgeView({
                   await handleRunSingle();
                   setMobileTab("console");
                 }}
-                className="flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-sm font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)] disabled:opacity-50"
+                className="nc-press flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-sm font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)] disabled:opacity-50"
               >
                 {isRunning ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -2382,7 +2425,7 @@ export function ProblemJudgeView({
                   await handleSubmit();
                   setMobileTab("console");
                 }}
-                className="flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[var(--nc-emerald)] text-sm font-bold text-[#041309] transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="nc-press flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[var(--nc-emerald)] text-sm font-bold text-[#041309] transition-opacity hover:opacity-90 disabled:opacity-50"
               >
                 {isRunning ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

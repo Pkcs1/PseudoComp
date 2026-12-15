@@ -181,7 +181,7 @@ export function LandingView() {
         {/* Hero 2-Column Section */}
         <section className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Curriculum Pill, Headline, Subtitle, CTAs, Privacy Note, 2x2 Stats */}
-          <div className="flex flex-col lg:col-span-6">
+          <div className="nc-page-enter nc-stagger-1 flex flex-col lg:col-span-6">
             <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--nc-emerald)]/30 bg-[var(--nc-emerald-tint)] px-3 py-1 font-mono text-[11px] font-semibold tracking-wide text-[var(--nc-emerald-bright)]">
               <span
                 aria-hidden="true"
@@ -202,16 +202,16 @@ export function LandingView() {
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
                 href="/roadmap"
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--nc-emerald)] px-5 text-sm font-bold text-[#041309] shadow-sm transition-opacity hover:opacity-90 sm:w-auto"
+                className="nc-press group inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--nc-emerald)] px-5 text-sm font-bold text-[#041309] shadow-sm transition-opacity hover:opacity-90 sm:w-auto"
               >
                 <GitFork className="h-4 w-4 shrink-0" />
                 <span>{t.hero.primaryCta}</span>
-                <ArrowRight className="h-4 w-4 shrink-0" />
+                <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
 
               <Link
                 href="/practice"
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-5 text-sm font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)] hover:bg-[var(--nc-bg-raised)] sm:w-auto"
+                className="nc-press inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-5 text-sm font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)] hover:bg-[var(--nc-bg-raised)] sm:w-auto"
               >
                 <ListChecks className="h-4 w-4 shrink-0 text-[var(--nc-fg-secondary)]" />
                 <span>{t.hero.secondaryCta}</span>
@@ -229,7 +229,7 @@ export function LandingView() {
               {statCards.map((card) => (
                 <div
                   key={card.title}
-                  className="flex items-center gap-3 rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-3.5 shadow-xs"
+                  className="nc-card-lift flex items-center gap-3 rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-3.5 shadow-xs hover:border-[var(--nc-border-strong)]"
                 >
                   <span
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${card.iconBg}`}
@@ -251,7 +251,7 @@ export function LandingView() {
           </div>
 
           {/* Right Column: Interactive Mini-DAG Preview Window */}
-          <div className="lg:col-span-6">
+          <div className="nc-page-enter nc-stagger-2 lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] shadow-sm">
               {/* Window Title Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)] px-4 py-3">
@@ -342,24 +342,37 @@ export function LandingView() {
                       const endX = toNode.x;
                       const endY = toNode.y - DESKTOP_NODE_H / 2 - 2;
 
+                      const pathD = buildCubicPath(startX, startY, endX, endY);
+
                       return (
-                        <path
-                          key={`${edge.from}-${edge.to}`}
-                          d={buildCubicPath(startX, startY, endX, endY)}
-                          fill="none"
-                          stroke={
-                            isDone
-                              ? "var(--nc-emerald)"
-                              : "var(--nc-border-strong)"
-                          }
-                          strokeWidth={isDone ? 2.4 : 1.8}
-                          strokeOpacity={isDone ? 0.95 : 0.65}
-                          markerEnd={
-                            isDone
-                              ? "url(#mini-arrow-emerald)"
-                              : "url(#mini-arrow-slate)"
-                          }
-                        />
+                        <g key={`${edge.from}-${edge.to}`}>
+                          <path
+                            d={pathD}
+                            fill="none"
+                            stroke={
+                              isDone
+                                ? "var(--nc-emerald)"
+                                : "var(--nc-border-strong)"
+                            }
+                            strokeWidth={isDone ? 2.4 : 1.8}
+                            strokeOpacity={isDone ? 0.9 : 0.65}
+                            markerEnd={
+                              isDone
+                                ? "url(#mini-arrow-emerald)"
+                                : "url(#mini-arrow-slate)"
+                            }
+                          />
+                          {isDone ? (
+                            <path
+                              d={pathD}
+                              fill="none"
+                              stroke="var(--nc-emerald-bright)"
+                              strokeWidth={2.4}
+                              strokeOpacity={0.7}
+                              className="nc-dag-flow"
+                            />
+                          ) : null}
+                        </g>
                       );
                     })}
                   </svg>
@@ -401,7 +414,7 @@ export function LandingView() {
                         </div>
                         <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#152259]/75">
                           <div
-                            className="h-full rounded-full bg-[#22c55e] transition-all duration-300"
+                            className="h-full rounded-full bg-[#22c55e] transition-all duration-500"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -433,19 +446,32 @@ export function LandingView() {
                       const endX = toNode.mobileX;
                       const endY = toNode.mobileY - MOBILE_NODE_H / 2;
 
+                      const pathD = buildCubicPath(startX, startY, endX, endY);
+
                       return (
-                        <path
-                          key={`m-${edge.from}-${edge.to}`}
-                          d={buildCubicPath(startX, startY, endX, endY)}
-                          fill="none"
-                          stroke={
-                            isDone
-                              ? "var(--nc-emerald)"
-                              : "var(--nc-border-strong)"
-                          }
-                          strokeWidth={isDone ? 2 : 1.5}
-                          strokeOpacity={isDone ? 0.95 : 0.65}
-                        />
+                        <g key={`m-${edge.from}-${edge.to}`}>
+                          <path
+                            d={pathD}
+                            fill="none"
+                            stroke={
+                              isDone
+                                ? "var(--nc-emerald)"
+                                : "var(--nc-border-strong)"
+                            }
+                            strokeWidth={isDone ? 2 : 1.5}
+                            strokeOpacity={isDone ? 0.9 : 0.65}
+                          />
+                          {isDone ? (
+                            <path
+                              d={pathD}
+                              fill="none"
+                              stroke="var(--nc-emerald-bright)"
+                              strokeWidth={2}
+                              strokeOpacity={0.7}
+                              className="nc-dag-flow"
+                            />
+                          ) : null}
+                        </g>
                       );
                     })}
                   </svg>
@@ -491,7 +517,7 @@ export function LandingView() {
                         </div>
                         <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-[#152259]/75">
                           <div
-                            className="h-full rounded-full bg-[#22c55e]"
+                            className="h-full rounded-full bg-[#22c55e] transition-all duration-500"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -508,12 +534,12 @@ export function LandingView() {
                 </code>
                 <Link
                   href={`/roadmap?node=${recommendedNode.id}`}
-                  className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[var(--nc-emerald-bright)] transition-opacity hover:opacity-85"
+                  className="nc-press group inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[var(--nc-emerald-bright)] transition-opacity hover:opacity-85"
                 >
                   <span>
                     {t.hero.previewContinuePrefix} {recommendedLabel}
                   </span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
               </div>
             </div>
@@ -523,12 +549,12 @@ export function LandingView() {
         {/* Bottom 3-Column Bento Feature Row */}
         <section
           aria-label={locale === "en" ? "Platform modules" : "Modul platform"}
-          className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3"
+          className="nc-page-enter nc-stagger-3 mt-10 grid grid-cols-1 gap-4 md:grid-cols-3"
         >
           {/* Card 1: Courses */}
           <Link
             href="/courses"
-            className="group flex flex-col justify-between rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-5 shadow-xs transition-all hover:border-[var(--nc-border-strong)]"
+            className="nc-card-lift group flex flex-col justify-between rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-5 shadow-xs hover:border-[var(--nc-border-strong)] hover:shadow-md"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -573,7 +599,7 @@ export function LandingView() {
           {/* Card 2: Practice 143 Accordion */}
           <Link
             href="/practice"
-            className="group flex flex-col justify-between rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-5 shadow-xs transition-all hover:border-[var(--nc-border-strong)]"
+            className="nc-card-lift group flex flex-col justify-between rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-5 shadow-xs hover:border-[var(--nc-border-strong)] hover:shadow-md"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -618,7 +644,7 @@ export function LandingView() {
           {/* Card 3: Dual-Engine Sandbox & Trace & Go */}
           <Link
             href="/sandbox"
-            className="group flex flex-col justify-between rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-5 shadow-xs transition-all hover:border-[var(--nc-border-strong)]"
+            className="nc-card-lift group flex flex-col justify-between rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-5 shadow-xs hover:border-[var(--nc-border-strong)] hover:shadow-md"
           >
             <div>
               <div className="flex items-center justify-between gap-2">

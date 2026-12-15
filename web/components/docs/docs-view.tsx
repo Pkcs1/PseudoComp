@@ -745,7 +745,7 @@ export function DocsView() {
     <button
       type="button"
       onClick={handleOpenQuiz}
-      className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--nc-brand)] px-3.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[var(--nc-brand-hover)]"
+      className="nc-press inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--nc-brand)] px-3.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[var(--nc-brand-hover)]"
     >
       <Zap className="h-3.5 w-3.5" />
       <span>{locale === "en" ? "Start Quiz" : "Mulai Kuis"}</span>
@@ -774,7 +774,7 @@ export function DocsView() {
                   type="button"
                   onClick={() => setMode("cheatsheet")}
                   className={cn(
-                    "flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors",
+                    "nc-press flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors",
                     mode === "cheatsheet"
                       ? "bg-[var(--nc-brand)] text-white shadow-xs"
                       : "border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
@@ -788,7 +788,7 @@ export function DocsView() {
                   type="button"
                   onClick={() => setMode("quiz")}
                   className={cn(
-                    "flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors",
+                    "nc-press flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors",
                     mode === "quiz"
                       ? "bg-[var(--nc-brand)] text-white shadow-xs"
                       : "border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
@@ -814,7 +814,7 @@ export function DocsView() {
                   type="button"
                   onClick={() => setMode("ebnf")}
                   className={cn(
-                    "flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors",
+                    "nc-press flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors",
                     mode === "ebnf"
                       ? "bg-[var(--nc-brand)] text-white shadow-xs"
                       : "border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
@@ -919,6 +919,7 @@ export function DocsView() {
           {/* =============================================================== */}
           {/* MODE 1: CHEATSHEET SINTAKS + 7-CHAPTER SPECIFICATION REFERENCE  */}
           {/* =============================================================== */}
+          <div key={mode} className="nc-tab-panel-enter">
           {mode === "cheatsheet" ? (
             <div className="space-y-6">
               {/* Header */}
@@ -949,7 +950,7 @@ export function DocsView() {
               {/* 2x2 NeetCode Bento Grid (matches nc-08-cheatsheets-spec.png) */}
               <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
                 {/* Card 1: Kerangka Wajib & Aturan Kamus */}
-                <section className="flex flex-col justify-between rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-4 shadow-xs">
+                <section className="nc-page-enter nc-stagger-1 nc-card-lift flex flex-col justify-between rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-4 shadow-xs">
                   <div>
                     <div className="mb-3 flex items-center justify-between gap-2">
                       <h2 className="text-sm font-bold text-[var(--nc-fg)]">
@@ -1004,7 +1005,7 @@ export function DocsView() {
                 </section>
 
                 {/* Card 2: Operator Aritmetika, Pembagian & Logika */}
-                <section className="flex flex-col rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-4 shadow-xs">
+                <section className="nc-page-enter nc-stagger-2 nc-card-lift flex flex-col rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-4 shadow-xs">
                   <div className="mb-3 flex items-center justify-between gap-2">
                     <h2 className="text-sm font-bold text-[var(--nc-fg)]">
                       {locale === "en"
@@ -1093,7 +1094,7 @@ export function DocsView() {
                 </section>
 
                 {/* Card 3: Presedensi Operator 9 Tingkat */}
-                <section className="rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-4 shadow-xs">
+                <section className="nc-page-enter nc-stagger-3 nc-card-lift rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-4 shadow-xs">
                   <div className="mb-3 flex items-center justify-between gap-2">
                     <h2 className="text-sm font-bold text-[var(--nc-fg)]">
                       {locale === "en"
@@ -1140,7 +1141,7 @@ export function DocsView() {
                 </section>
 
                 {/* Card 4: Pola Perulangan & Tipe Bentukan Struct */}
-                <section className="flex flex-col justify-between rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-4 shadow-xs">
+                <section className="nc-page-enter nc-stagger-4 nc-card-lift flex flex-col justify-between rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-4 shadow-xs">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <h2 className="text-sm font-bold text-[var(--nc-fg)]">
@@ -1262,7 +1263,7 @@ p2 = p1 // value copy Go`}
                 <button
                   type="button"
                   onClick={handleOpenQuiz}
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--nc-emerald)] px-4 py-2.5 text-xs font-bold text-[#041309] shadow-xs transition-opacity hover:opacity-90"
+                  className="nc-press inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--nc-emerald)] px-4 py-2.5 text-xs font-bold text-[#041309] shadow-xs transition-opacity hover:opacity-90"
                 >
                   <span>
                     {locale === "en"
@@ -1467,7 +1468,7 @@ p2 = p1 // value copy Go`}
 
                     <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--nc-bg-interactive)]">
                       <div
-                        className="h-full rounded-full bg-[var(--nc-brand)] transition-all duration-300"
+                        className="h-full rounded-full bg-[var(--nc-brand)] transition-[width] duration-500 ease-out"
                         style={{ width: `${Math.round(((quizIndex + 1) / totalQuestions) * 100)}%` }}
                       />
                     </div>
@@ -1500,7 +1501,7 @@ p2 = p1 // value copy Go`}
                           disabled={isAnswered}
                           onClick={() => handleChooseOption(idx)}
                           className={cn(
-                            "flex w-full items-start gap-3 rounded-xl border px-3.5 py-3 text-left text-sm transition-all",
+                            "nc-press flex w-full items-start gap-3 rounded-xl border px-3.5 py-3 text-left text-sm transition-all",
                             !isAnswered &&
                               "cursor-pointer border-[var(--nc-border)] bg-[var(--nc-bg-panel)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-brand)] hover:text-[var(--nc-fg)]",
                             isAnswered &&
@@ -1545,11 +1546,12 @@ p2 = p1 // value copy Go`}
                   {/* Instant Explanation Card */}
                   {selectedOption !== undefined ? (
                     <div
+                      key={`${currentQuestion.id}-${selectedOption}`}
                       className={cn(
                         "rounded-xl border p-3.5 text-sm leading-relaxed",
                         selectedOption === currentQuestion.correctIndex
-                          ? "border-[var(--nc-emerald)]/40 bg-[var(--nc-emerald-tint)]"
-                          : "border-[var(--nc-medium)]/40 bg-[var(--nc-medium-bg)]"
+                          ? "nc-verdict-accepted border-[var(--nc-emerald)]/40 bg-[var(--nc-emerald-tint)]"
+                          : "nc-verdict-shake border-[var(--nc-medium)]/40 bg-[var(--nc-medium-bg)]"
                       )}
                     >
                       <div className="mb-1 flex items-center gap-1.5 text-xs font-bold text-[var(--nc-fg)]">
@@ -1567,7 +1569,7 @@ p2 = p1 // value copy Go`}
                     <button
                       type="button"
                       onClick={handleRetakeQuiz}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-3 py-1.5 text-xs font-semibold text-[var(--nc-fg-muted)] transition-colors hover:text-[var(--nc-fg)]"
+                      className="nc-press inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-3 py-1.5 text-xs font-semibold text-[var(--nc-fg-muted)] transition-colors hover:text-[var(--nc-fg)]"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                       <span>{t.common.reset}</span>
@@ -1577,7 +1579,7 @@ p2 = p1 // value copy Go`}
                       type="button"
                       disabled={selectedOption === undefined}
                       onClick={handleNextOrFinishQuiz}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--nc-brand)] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[var(--nc-brand-hover)] disabled:cursor-not-allowed disabled:opacity-45"
+                      className="nc-press inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--nc-brand)] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[var(--nc-brand-hover)] disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       <span>
                         {quizIndex < totalQuestions - 1
@@ -1619,7 +1621,7 @@ p2 = p1 // value copy Go`}
                       <button
                         type="button"
                         onClick={handleRetakeQuiz}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--nc-brand)] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[var(--nc-brand-hover)]"
+                        className="nc-press inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--nc-brand)] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[var(--nc-brand-hover)]"
                       >
                         <RotateCcw className="h-3.5 w-3.5" />
                         <span>{t.docs.flashQuiz.retakeQuiz}</span>
@@ -1627,7 +1629,7 @@ p2 = p1 // value copy Go`}
                       <button
                         type="button"
                         onClick={() => setMode("cheatsheet")}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-4 py-2 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-brand)]"
+                        className="nc-press inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-4 py-2 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-brand)]"
                       >
                         <BookOpen className="h-3.5 w-3.5" />
                         <span>{t.docs.tabs.cheatsheet}</span>
@@ -1807,7 +1809,7 @@ p2 = p1 // value copy Go`}
                 </span>
                 <Link
                   href="/sandbox"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--nc-brand)] px-3 py-1.5 font-semibold text-white transition-colors hover:bg-[var(--nc-brand-hover)]"
+                  className="nc-press inline-flex items-center gap-1.5 rounded-lg bg-[var(--nc-brand)] px-3 py-1.5 font-semibold text-white transition-colors hover:bg-[var(--nc-brand-hover)]"
                 >
                   <Terminal className="h-3.5 w-3.5" />
                   <span>{t.nav.openSandbox}</span>
@@ -1815,6 +1817,7 @@ p2 = p1 // value copy Go`}
               </div>
             </div>
           ) : null}
+          </div>
         </div>
       </div>
     </AppShell>

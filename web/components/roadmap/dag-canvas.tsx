@@ -376,6 +376,7 @@ export function DagCanvas({
           height: `${stageH}px`,
           transform: `translate3d(${transform.x}px, ${transform.y}px, 0) scale(${transform.scale})`,
           transformOrigin: "0 0",
+          transition: isDragging ? "none" : "transform 240ms var(--nc-ease-out)",
         }}
         className="absolute left-0 top-0 will-change-transform"
       >
@@ -449,24 +450,37 @@ export function DagCanvas({
               (edge.from === selectedNodeId || edge.to === selectedNodeId);
             const isDimmed = selectedNodeId !== null && !touchesSelected;
             const useEmerald = prereqComplete;
+            const showFlowOverlay = prereqComplete || touchesSelected;
+            const pathD = buildCubicPath(startX, startY, endX, endY);
 
             return (
-              <path
-                key={`${edge.from}-${edge.to}`}
-                d={buildCubicPath(startX, startY, endX, endY)}
-                fill="none"
-                stroke={
-                  useEmerald ? "var(--nc-emerald)" : "var(--nc-border-strong)"
-                }
-                strokeWidth={useEmerald ? 2.4 : 1.8}
-                strokeOpacity={isDimmed ? 0.25 : useEmerald ? 0.95 : 0.7}
-                markerEnd={
-                  useEmerald
-                    ? "url(#dag-arrow-emerald)"
-                    : "url(#dag-arrow-slate)"
-                }
-                className="transition-opacity duration-200"
-              />
+              <g key={`${edge.from}-${edge.to}`}>
+                <path
+                  d={pathD}
+                  fill="none"
+                  stroke={
+                    useEmerald ? "var(--nc-emerald)" : "var(--nc-border-strong)"
+                  }
+                  strokeWidth={useEmerald ? 2.4 : 1.8}
+                  strokeOpacity={isDimmed ? 0.25 : useEmerald ? 0.92 : 0.7}
+                  markerEnd={
+                    useEmerald
+                      ? "url(#dag-arrow-emerald)"
+                      : "url(#dag-arrow-slate)"
+                  }
+                  className="transition-opacity duration-200"
+                />
+                {showFlowOverlay && !isDimmed ? (
+                  <path
+                    d={pathD}
+                    fill="none"
+                    stroke="var(--nc-emerald-bright)"
+                    strokeWidth={useEmerald ? 2.4 : 2}
+                    strokeOpacity={useEmerald ? 0.75 : 0.55}
+                    className="nc-dag-flow"
+                  />
+                ) : null}
+              </g>
             );
           })}
         </svg>
@@ -521,11 +535,11 @@ export function DagCanvas({
                 width: `${nodeW}px`,
                 height: `${nodeH}px`,
               }}
-              className={`group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-xl border bg-[#3b5bdb] text-left text-white transition-all duration-200 hover:bg-[#4666e5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-emerald)] ${
+              className={`group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-xl border bg-[#3b5bdb] text-left text-white transition-all duration-200 hover:scale-[1.02] hover:bg-[#4666e5] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-emerald)] ${
                 isCompact ? "px-2.5 py-2" : "px-4 py-3"
               } ${
                 isHighlighted
-                  ? "z-10 border-[#4ade80] ring-2 ring-[#22c55e] shadow-[0_0_26px_rgba(34,197,94,0.42)]"
+                  ? "nc-emerald-pulse z-10 border-[#4ade80] ring-2 ring-[#22c55e] shadow-[0_0_26px_rgba(34,197,94,0.42)]"
                   : "border-[#5c7cfa]/80 shadow-md shadow-black/15 dark:shadow-black/35"
               } ${isDimmed ? "opacity-35 hover:opacity-85" : "opacity-100"}`}
             >
@@ -560,7 +574,7 @@ export function DagCanvas({
                 }`}
               >
                 <div
-                  className="h-full rounded-full bg-[#22c55e] transition-all duration-300"
+                  className="h-full rounded-full bg-[#22c55e] transition-all duration-500"
                   style={{ width: `${pct}%` }}
                 />
               </div>
@@ -594,7 +608,7 @@ export function DagCanvas({
           onClick={() => zoomAtCenter(-ZOOM_STEP)}
           aria-label={t.roadmap.controls.zoomOut}
           title={t.roadmap.controls.zoomOut}
-          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[var(--nc-fg-secondary)] transition-colors hover:bg-[var(--nc-bg-interactive)] hover:text-[var(--nc-fg)]"
+          className="nc-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[var(--nc-fg-secondary)] transition-colors hover:bg-[var(--nc-bg-interactive)] hover:text-[var(--nc-fg)]"
         >
           <Minus className="h-3.5 w-3.5" />
         </button>
@@ -608,7 +622,7 @@ export function DagCanvas({
           onClick={() => zoomAtCenter(ZOOM_STEP)}
           aria-label={t.roadmap.controls.zoomIn}
           title={t.roadmap.controls.zoomIn}
-          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[var(--nc-fg-secondary)] transition-colors hover:bg-[var(--nc-bg-interactive)] hover:text-[var(--nc-fg)]"
+          className="nc-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[var(--nc-fg-secondary)] transition-colors hover:bg-[var(--nc-bg-interactive)] hover:text-[var(--nc-fg)]"
         >
           <Plus className="h-3.5 w-3.5" />
         </button>
@@ -623,7 +637,7 @@ export function DagCanvas({
           onClick={handleFit}
           aria-label={t.roadmap.controls.fitView}
           title={t.roadmap.controls.fitView}
-          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[var(--nc-fg-secondary)] transition-colors hover:bg-[var(--nc-bg-interactive)] hover:text-[var(--nc-fg)]"
+          className="nc-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[var(--nc-fg-secondary)] transition-colors hover:bg-[var(--nc-bg-interactive)] hover:text-[var(--nc-fg)]"
         >
           <Maximize2 className="h-3.5 w-3.5" />
         </button>
@@ -633,7 +647,7 @@ export function DagCanvas({
           onClick={handleCenter}
           aria-label={t.roadmap.controls.centerView}
           title={t.roadmap.controls.centerView}
-          className="hidden h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[var(--nc-fg-secondary)] transition-colors hover:bg-[var(--nc-bg-interactive)] hover:text-[var(--nc-fg)] sm:flex"
+          className="nc-press hidden h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[var(--nc-fg-secondary)] transition-colors hover:bg-[var(--nc-bg-interactive)] hover:text-[var(--nc-fg)] sm:flex"
         >
           <Crosshair className="h-3.5 w-3.5" />
         </button>
@@ -643,7 +657,7 @@ export function DagCanvas({
           onClick={handleReset}
           aria-label={t.roadmap.controls.resetView}
           title={t.roadmap.controls.resetView}
-          className="hidden h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[var(--nc-fg-secondary)] transition-colors hover:bg-[var(--nc-bg-interactive)] hover:text-[var(--nc-fg)] sm:flex"
+          className="nc-press hidden h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[var(--nc-fg-secondary)] transition-colors hover:bg-[var(--nc-bg-interactive)] hover:text-[var(--nc-fg)] sm:flex"
         >
           <RotateCcw className="h-3.5 w-3.5" />
         </button>

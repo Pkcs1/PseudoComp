@@ -380,16 +380,16 @@ export function PracticeView() {
                   const count = trackCounts[track.id];
                   const label = locale === "en" ? track.titleEn : track.titleId;
                   return (
-                    <button
-                      key={track.id}
-                      type="button"
-                      onClick={() => setActiveTrack(track.id)}
-                      className={`group flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-colors ${
-                        active
-                          ? "border-[var(--nc-brand)] bg-[var(--nc-brand-tint)]/65 text-[var(--nc-fg)] shadow-sm"
-                          : "border-transparent bg-transparent text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-subtle)] hover:bg-[var(--nc-bg-interactive)]"
-                      }`}
-                    >
+                      <button
+                        key={track.id}
+                        type="button"
+                        onClick={() => setActiveTrack(track.id)}
+                        className={`nc-press group flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-colors ${
+                          active
+                            ? "border-[var(--nc-brand)] bg-[var(--nc-brand-tint)]/65 text-[var(--nc-fg)] shadow-sm"
+                            : "border-transparent bg-transparent text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-subtle)] hover:bg-[var(--nc-bg-interactive)]"
+                        }`}
+                      >
                       <div className="flex min-w-0 items-center gap-2.5">
                         <TrackIcon
                           trackId={track.id}
@@ -436,7 +436,7 @@ export function PracticeView() {
                       prev === "unsolved" ? "all" : "unsolved"
                     )
                   }
-                  className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
+                  className={`nc-press flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
                     statusFilter === "unsolved"
                       ? "bg-[var(--nc-bg-interactive)] font-semibold text-[var(--nc-fg)] ring-1 ring-[var(--nc-border-strong)]"
                       : "text-[var(--nc-fg-secondary)] hover:bg-[var(--nc-bg-interactive)]/70 hover:text-[var(--nc-fg)]"
@@ -456,7 +456,7 @@ export function PracticeView() {
                 <button
                   type="button"
                   onClick={() => setStarredOnly((prev) => !prev)}
-                  className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
+                  className={`nc-press flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
                     starredOnly
                       ? "bg-[var(--nc-medium-bg)] font-semibold text-[var(--nc-medium)] ring-1 ring-[var(--nc-medium)]/40"
                       : "text-[var(--nc-fg-secondary)] hover:bg-[var(--nc-bg-interactive)]/70 hover:text-[var(--nc-fg)]"
@@ -482,7 +482,7 @@ export function PracticeView() {
                 <button
                   type="button"
                   onClick={() => setGoReadyOnly((prev) => !prev)}
-                  className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
+                  className={`nc-press flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
                     goReadyOnly
                       ? "bg-sky-500/15 font-semibold text-sky-600 ring-1 ring-sky-500/35 dark:text-sky-400"
                       : "text-[var(--nc-fg-secondary)] hover:bg-[var(--nc-bg-interactive)]/70 hover:text-[var(--nc-fg)]"
@@ -530,7 +530,7 @@ export function PracticeView() {
 
             <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
               <div
-                className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-300"
+                className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
                 style={{ width: `${globalStats.pct}%` }}
               />
             </div>
@@ -559,7 +559,7 @@ export function PracticeView() {
         <div className="min-w-0 flex-1 px-4 py-4 sm:px-6 sm:py-5 lg:px-7">
           <div className="mx-auto max-w-5xl space-y-4">
             {/* Top Track Pill Tabs + Curriculum Badge */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="nc-page-enter flex flex-wrap items-center justify-between gap-3">
               <div
                 role="tablist"
                 aria-label={locale === "en" ? "Study tracks" : "Jalur belajar"}
@@ -574,7 +574,7 @@ export function PracticeView() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveTrack(track.id)}
-                      className={`shrink-0 cursor-pointer rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                      className={`nc-press shrink-0 cursor-pointer rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                         active
                           ? "border-[var(--nc-brand)] bg-[var(--nc-brand)] text-white shadow-sm"
                           : "border-[var(--nc-border)] bg-[var(--nc-bg-card)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
@@ -598,7 +598,7 @@ export function PracticeView() {
             </div>
 
             {/* Track Progress Banner */}
-            <section className="rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] px-4 py-3.5 sm:px-5">
+            <section className="nc-page-enter nc-stagger-1 rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] px-4 py-3.5 sm:px-5">
               <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
                   <h1 className="text-sm font-bold text-[var(--nc-fg)] sm:text-[15px]">
@@ -626,7 +626,7 @@ export function PracticeView() {
 
               <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
                 <div
-                  className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-300"
+                  className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
                   style={{ width: `${trackStats.pct}%` }}
                 />
               </div>
@@ -722,7 +722,7 @@ export function PracticeView() {
                   onClick={() => setStarredOnly((prev) => !prev)}
                   aria-pressed={starredOnly}
                   title={t.practice.filters.starredOnly}
-                  className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors lg:hidden ${
+                  className={`nc-press inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors lg:hidden ${
                     starredOnly
                       ? "border-[var(--nc-medium)]/40 bg-[var(--nc-medium-bg)] text-[var(--nc-medium)]"
                       : "border-[var(--nc-border)] bg-[var(--nc-bg-card)] text-[var(--nc-fg-secondary)]"
@@ -740,7 +740,7 @@ export function PracticeView() {
                 <button
                   type="button"
                   onClick={handleToggleExpandAll}
-                  className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-card)] px-3 text-xs font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
+                  className="nc-press inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-card)] px-3 text-xs font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
                 >
                   {allVisibleExpanded ? (
                     <ChevronsDownUp className="h-3.5 w-3.5" />
@@ -757,9 +757,9 @@ export function PracticeView() {
                 <button
                   type="button"
                   onClick={handleRandomProblem}
-                  className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-3.5 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-brand)] hover:bg-[var(--nc-brand-tint)]/50"
+                  className="nc-press group inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-3.5 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-brand)] hover:bg-[var(--nc-brand-tint)]/50"
                 >
-                  <Shuffle className="h-3.5 w-3.5 text-[var(--nc-brand)] dark:text-[#748ffc]" />
+                  <Shuffle className="h-3.5 w-3.5 text-[var(--nc-brand)] transition-transform duration-200 group-hover:rotate-12 dark:text-[#748ffc]" />
                   <span>
                     {locale === "en" ? "Random Problem" : "Acak Soal"}
                   </span>
@@ -844,11 +844,11 @@ export function PracticeView() {
                         className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[var(--nc-bg-interactive)]/50"
                       >
                         <div className="flex min-w-0 items-center gap-2.5">
-                          {isExpanded ? (
-                            <ChevronDown className="h-4 w-4 shrink-0 text-[var(--nc-fg-muted)]" />
-                          ) : (
-                            <ChevronRight className="h-4 w-4 shrink-0 text-[var(--nc-fg-muted)]" />
-                          )}
+                          <ChevronRight
+                            className={`h-4 w-4 shrink-0 text-[var(--nc-fg-muted)] transition-transform duration-200 ${
+                              isExpanded ? "rotate-90" : ""
+                            }`}
+                          />
                           <h2 className="truncate text-[13px] font-bold text-[var(--nc-fg)] sm:text-sm">
                             {index}. {groupTitle}
                           </h2>
@@ -871,7 +871,7 @@ export function PracticeView() {
                           </span>
                           <div className="hidden h-1.5 w-24 overflow-hidden rounded-full bg-[var(--nc-bg-raised)] sm:block">
                             <div
-                              className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-300"
+                              className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
                               style={{ width: `${groupPct}%` }}
                             />
                           </div>
@@ -881,160 +881,175 @@ export function PracticeView() {
                       {/* Mobile Slim Progress Bar Under Header */}
                       <div className="h-[3px] w-full bg-[var(--nc-bg-raised)] sm:hidden">
                         <div
-                          className="h-full bg-[var(--nc-emerald)] transition-all duration-300"
+                          className="h-full bg-[var(--nc-emerald)] transition-all duration-500"
                           style={{ width: `${groupPct}%` }}
                         />
                       </div>
 
-                      {/* Expanded Problem Table */}
-                      {isExpanded ? (
-                        <div className="border-t border-[var(--nc-border-subtle)]">
-                          {/* Desktop Table Columns Header */}
-                          <div className="hidden grid-cols-[52px_44px_minmax(0,1fr)_96px_156px] items-center gap-2 border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-4 py-2 text-[11px] font-semibold text-[var(--nc-fg-muted)] md:grid">
-                            <span>{t.practice.table.status}</span>
-                            <span>{t.practice.table.star}</span>
-                            <span>
-                              {locale === "en"
-                                ? "Problem Title & ID"
-                                : "Judul Soal & ID"}
-                            </span>
-                            <span className="text-center">
-                              {locale === "en" ? "Difficulty" : "Kesulitan"}
-                            </span>
-                            <span className="text-right">Trace &amp; Go</span>
-                          </div>
+                      {/* Smooth Animated Problem Table Accordion */}
+                      <div
+                        className="nc-accordion-grid"
+                        data-open={isExpanded}
+                        aria-hidden={!isExpanded}
+                      >
+                        <div className="nc-accordion-inner">
+                          <div className="border-t border-[var(--nc-border-subtle)]">
+                            {/* Desktop Table Columns Header */}
+                            <div className="hidden grid-cols-[52px_44px_minmax(0,1fr)_96px_156px] items-center gap-2 border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-4 py-2 text-[11px] font-semibold text-[var(--nc-fg-muted)] md:grid">
+                              <span>{t.practice.table.status}</span>
+                              <span>{t.practice.table.star}</span>
+                              <span>
+                                {locale === "en"
+                                  ? "Problem Title & ID"
+                                  : "Judul Soal & ID"}
+                              </span>
+                              <span className="text-center">
+                                {locale === "en" ? "Difficulty" : "Kesulitan"}
+                              </span>
+                              <span className="text-right">Trace &amp; Go</span>
+                            </div>
 
-                          <div className="divide-y divide-[var(--nc-border-subtle)]">
-                            {items.map((problem) => {
-                              const isSolved = solvedSet.has(problem.id);
-                              const isStarred = starredSet.has(problem.id);
+                            <div className="divide-y divide-[var(--nc-border-subtle)]">
+                              {items.map((problem) => {
+                                const isSolved = solvedSet.has(problem.id);
+                                const isStarred = starredSet.has(problem.id);
 
-                              return (
-                                <div
-                                  key={problem.id}
-                                  className="flex items-center justify-between gap-2.5 px-3.5 py-2.5 transition-colors hover:bg-[var(--nc-bg-interactive)]/45 md:grid md:grid-cols-[52px_44px_minmax(0,1fr)_96px_156px] md:gap-2 md:px-4"
-                                >
-                                  {/* Solved Checkbox */}
-                                  <div className="flex shrink-0 items-center">
-                                    <button
-                                      type="button"
-                                      onClick={() =>
-                                        toggleSolvedManual(problem.id)
-                                      }
-                                      aria-label={
-                                        isSolved
-                                          ? t.roadmap.drawer.unmarkSolved
-                                          : t.roadmap.drawer.markSolved
-                                      }
-                                      aria-pressed={isSolved}
-                                      className={`flex h-5 w-5 cursor-pointer items-center justify-center rounded-md border transition-colors ${
-                                        isSolved
-                                          ? "border-[var(--nc-emerald)] bg-[var(--nc-emerald)] text-[#041309]"
-                                          : "border-[var(--nc-border-strong)] bg-transparent text-transparent hover:border-[var(--nc-emerald)]"
-                                      }`}
-                                    >
-                                      <Check
-                                        className="h-3.5 w-3.5"
-                                        strokeWidth={3}
-                                      />
-                                    </button>
-                                  </div>
-
-                                  {/* Star Button (desktop visible, mobile visible too) */}
-                                  <div className="hidden shrink-0 items-center md:flex">
-                                    <button
-                                      type="button"
-                                      onClick={() => toggleStarred(problem.id)}
-                                      aria-label={t.practice.table.star}
-                                      aria-pressed={isStarred}
-                                      className={`cursor-pointer rounded p-1 transition-colors ${
-                                        isStarred
-                                          ? "text-[var(--nc-medium)]"
-                                          : "text-[var(--nc-fg-muted)]/60 hover:text-[var(--nc-medium)]"
-                                      }`}
-                                    >
-                                      <Star
-                                        className={`h-4 w-4 ${
-                                          isStarred ? "fill-current" : ""
+                                return (
+                                  <div
+                                    key={problem.id}
+                                    className="flex items-center justify-between gap-2.5 px-3.5 py-2.5 transition-colors hover:bg-[var(--nc-bg-interactive)]/45 md:grid md:grid-cols-[52px_44px_minmax(0,1fr)_96px_156px] md:gap-2 md:px-4"
+                                  >
+                                    {/* Solved Checkbox */}
+                                    <div className="flex shrink-0 items-center">
+                                      <button
+                                        key={isSolved ? "solved" : "unsolved"}
+                                        type="button"
+                                        onClick={() =>
+                                          toggleSolvedManual(problem.id)
+                                        }
+                                        aria-label={
+                                          isSolved
+                                            ? t.roadmap.drawer.unmarkSolved
+                                            : t.roadmap.drawer.markSolved
+                                        }
+                                        aria-pressed={isSolved}
+                                        className={`nc-press flex h-5 w-5 cursor-pointer items-center justify-center rounded-md border transition-colors ${
+                                          isSolved
+                                            ? "nc-pop border-[var(--nc-emerald)] bg-[var(--nc-emerald)] text-[#041309]"
+                                            : "border-[var(--nc-border-strong)] bg-transparent text-transparent hover:border-[var(--nc-emerald)]"
                                         }`}
-                                      />
-                                    </button>
-                                  </div>
+                                      >
+                                        <Check
+                                          className="h-3.5 w-3.5"
+                                          strokeWidth={3}
+                                        />
+                                      </button>
+                                    </div>
 
-                                  {/* Clickable Problem Title + ID Badge */}
-                                  <div className="flex min-w-0 flex-1 items-center gap-2">
-                                    <Link
-                                      href={`/problems/${problem.id}`}
-                                      className="group flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1 focus:outline-none"
-                                    >
-                                      <span className="truncate text-[13px] font-semibold text-[var(--nc-fg)] transition-colors group-hover:text-[var(--nc-brand)] dark:group-hover:text-[#748ffc]">
-                                        {problem.title}
-                                      </span>
-                                      <span className="shrink-0 rounded-md border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--nc-fg-muted)] group-hover:border-[var(--nc-border)]">
-                                        {problem.id}
-                                      </span>
-                                    </Link>
-                                  </div>
-
-                                  {/* Difficulty Pill */}
-                                  <div className="flex shrink-0 items-center md:justify-center">
-                                    <DifficultyBadge
-                                      difficulty={problem.difficulty}
-                                      label={difficultyLabel(problem.difficulty)}
-                                    />
-                                  </div>
-
-                                  {/* Desktop Trace & Go Action Buttons */}
-                                  <div className="hidden items-center justify-end gap-1.5 md:flex">
-                                    <Link
-                                      href={`/trace?problem=${problem.id}`}
-                                      className="inline-flex h-7 items-center gap-1 rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)]/70 px-2.5 text-[11px] font-semibold text-[var(--nc-brand)] transition-colors hover:bg-[var(--nc-brand)] hover:text-white dark:text-[#91a7ff] dark:hover:text-white"
-                                    >
-                                      <Table2 className="h-3 w-3" />
-                                      <span>Trace</span>
-                                    </Link>
-                                    <Link
-                                      href={`/sandbox?problem=${problem.id}&tab=go`}
-                                      className="inline-flex h-7 items-center gap-1 rounded-md border border-sky-500/35 bg-sky-500/12 px-2.5 text-[11px] font-semibold text-sky-600 transition-colors hover:bg-sky-500 hover:text-white dark:text-sky-400 dark:hover:text-white"
-                                    >
-                                      <Code2 className="h-3 w-3" />
-                                      <span>Go</span>
-                                    </Link>
-                                  </div>
-
-                                  {/* Mobile Right Arrow & Star */}
-                                  <div className="flex shrink-0 items-center gap-1 md:hidden">
-                                    <button
-                                      type="button"
-                                      onClick={() => toggleStarred(problem.id)}
-                                      aria-label={t.practice.table.star}
-                                      aria-pressed={isStarred}
-                                      className={`cursor-pointer rounded p-1 ${
-                                        isStarred
-                                          ? "text-[var(--nc-medium)]"
-                                          : "text-[var(--nc-fg-muted)]/60"
-                                      }`}
-                                    >
-                                      <Star
-                                        className={`h-3.5 w-3.5 ${
-                                          isStarred ? "fill-current" : ""
+                                    {/* Star Button (desktop visible) */}
+                                    <div className="hidden shrink-0 items-center md:flex">
+                                      <button
+                                        type="button"
+                                        onClick={() => toggleStarred(problem.id)}
+                                        aria-label={t.practice.table.star}
+                                        aria-pressed={isStarred}
+                                        className={`nc-press cursor-pointer rounded p-1 transition-colors ${
+                                          isStarred
+                                            ? "text-[var(--nc-medium)]"
+                                            : "text-[var(--nc-fg-muted)]/60 hover:text-[var(--nc-medium)]"
                                         }`}
+                                      >
+                                        <Star
+                                          key={isStarred ? "starred" : "plain"}
+                                          className={`h-4 w-4 ${
+                                            isStarred
+                                              ? "nc-pop fill-current"
+                                              : ""
+                                          }`}
+                                        />
+                                      </button>
+                                    </div>
+
+                                    {/* Clickable Problem Title + ID Badge */}
+                                    <div className="flex min-w-0 flex-1 items-center gap-2">
+                                      <Link
+                                        href={`/problems/${problem.id}`}
+                                        className="group flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1 focus:outline-none"
+                                      >
+                                        <span className="truncate text-[13px] font-semibold text-[var(--nc-fg)] transition-colors group-hover:text-[var(--nc-brand)] dark:group-hover:text-[#748ffc]">
+                                          {problem.title}
+                                        </span>
+                                        <span className="shrink-0 rounded-md border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--nc-fg-muted)] group-hover:border-[var(--nc-border)]">
+                                          {problem.id}
+                                        </span>
+                                      </Link>
+                                    </div>
+
+                                    {/* Difficulty Pill */}
+                                    <div className="flex shrink-0 items-center md:justify-center">
+                                      <DifficultyBadge
+                                        difficulty={problem.difficulty}
+                                        label={difficultyLabel(
+                                          problem.difficulty
+                                        )}
                                       />
-                                    </button>
-                                    <Link
-                                      href={`/problems/${problem.id}`}
-                                      aria-label={`${t.roadmap.drawer.solveCta} ${problem.id}`}
-                                      className="flex h-7 w-7 items-center justify-center rounded-md text-[var(--nc-fg-muted)] hover:bg-[var(--nc-bg-interactive)] hover:text-[var(--nc-fg)]"
-                                    >
-                                      <ArrowRight className="h-4 w-4" />
-                                    </Link>
+                                    </div>
+
+                                    {/* Desktop Trace & Go Action Buttons */}
+                                    <div className="hidden items-center justify-end gap-1.5 md:flex">
+                                      <Link
+                                        href={`/trace?problem=${problem.id}`}
+                                        className="nc-press inline-flex h-7 items-center gap-1 rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)]/70 px-2.5 text-[11px] font-semibold text-[var(--nc-brand)] transition-colors hover:bg-[var(--nc-brand)] hover:text-white dark:text-[#91a7ff] dark:hover:text-white"
+                                      >
+                                        <Table2 className="h-3 w-3" />
+                                        <span>Trace</span>
+                                      </Link>
+                                      <Link
+                                        href={`/sandbox?problem=${problem.id}&tab=go`}
+                                        className="nc-press inline-flex h-7 items-center gap-1 rounded-md border border-sky-500/35 bg-sky-500/12 px-2.5 text-[11px] font-semibold text-sky-600 transition-colors hover:bg-sky-500 hover:text-white dark:text-sky-400 dark:hover:text-white"
+                                      >
+                                        <Code2 className="h-3 w-3" />
+                                        <span>Go</span>
+                                      </Link>
+                                    </div>
+
+                                    {/* Mobile Right Arrow & Star */}
+                                    <div className="flex shrink-0 items-center gap-1 md:hidden">
+                                      <button
+                                        type="button"
+                                        onClick={() => toggleStarred(problem.id)}
+                                        aria-label={t.practice.table.star}
+                                        aria-pressed={isStarred}
+                                        className={`nc-press cursor-pointer rounded p-1 ${
+                                          isStarred
+                                            ? "text-[var(--nc-medium)]"
+                                            : "text-[var(--nc-fg-muted)]/60"
+                                        }`}
+                                      >
+                                        <Star
+                                          key={isStarred ? "starred" : "plain"}
+                                          className={`h-3.5 w-3.5 ${
+                                            isStarred
+                                              ? "nc-pop fill-current"
+                                              : ""
+                                          }`}
+                                        />
+                                      </button>
+                                      <Link
+                                        href={`/problems/${problem.id}`}
+                                        aria-label={`${t.roadmap.drawer.solveCta} ${problem.id}`}
+                                        className="flex h-7 w-7 items-center justify-center rounded-md text-[var(--nc-fg-muted)] hover:bg-[var(--nc-bg-interactive)] hover:text-[var(--nc-fg)]"
+                                      >
+                                        <ArrowRight className="h-4 w-4" />
+                                      </Link>
+                                    </div>
                                   </div>
-                                </div>
-                              );
-                            })}
+                                );
+                              })}
+                            </div>
                           </div>
                         </div>
-                      ) : null}
+                      </div>
                     </section>
                   );
                 })}

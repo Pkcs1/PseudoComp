@@ -9,7 +9,6 @@ import {
   Box,
   CheckCircle2,
   ChevronDown,
-  ChevronUp,
   Circle,
   Code2,
   Layers,
@@ -245,7 +244,7 @@ export function CoursesCatalogView() {
     >
       <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
         {/* Header + Overall Progress Card */}
-        <header className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+        <header className="nc-page-enter flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono text-[11px] font-bold tracking-[0.12em] uppercase text-sky-600 dark:text-sky-400">
               {locale === "en"
@@ -279,7 +278,7 @@ export function CoursesCatalogView() {
 
             <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
               <div
-                className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-300"
+                className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
                 style={{ width: `${overallStats.pct}%` }}
               />
             </div>
@@ -307,7 +306,7 @@ export function CoursesCatalogView() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveFilter(pill.id)}
-                className={`shrink-0 cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                className={`nc-press shrink-0 cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                   active
                     ? "border-[var(--nc-brand)] bg-[var(--nc-brand)] text-white shadow-sm"
                     : "border-[var(--nc-border)] bg-[var(--nc-bg-card)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
@@ -324,7 +323,7 @@ export function CoursesCatalogView() {
           aria-label={locale === "en" ? "Course tracks" : "Jalur kursus"}
           className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2"
         >
-          {visibleTracks.map((track) => {
+          {visibleTracks.map((track, idx) => {
             const style = ACCENT_STYLES[track.accent];
             const totalInTrack = track.lessons.length;
             const completedInTrack = track.lessons.filter((l) =>
@@ -356,11 +355,17 @@ export function CoursesCatalogView() {
             }
 
             const syllabusOpen = expandedSyllabus.has(track.slug);
+            const staggerClass =
+              idx === 0
+                ? "nc-stagger-1"
+                : idx === 1
+                  ? "nc-stagger-1"
+                  : "nc-stagger-2";
 
             return (
               <article
                 key={track.slug}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] transition-colors hover:border-[var(--nc-border)]"
+                className={`nc-page-enter nc-card-lift flex flex-col overflow-hidden rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] hover:border-[var(--nc-border)] ${staggerClass}`}
               >
                 {/* Top Colored Accent Strip */}
                 <div className={`h-1 w-full ${style.topBar}`} />
@@ -421,7 +426,7 @@ export function CoursesCatalogView() {
                       </div>
                       <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
                         <div
-                          className={`h-full rounded-full transition-all duration-300 ${style.progressFill}`}
+                          className={`h-full rounded-full transition-all duration-500 ${style.progressFill}`}
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -432,36 +437,36 @@ export function CoursesCatalogView() {
                   <div className="mt-5 flex flex-wrap items-center gap-2.5">
                     <Link
                       href={primaryHref}
-                      className={`inline-flex h-9 items-center gap-2 rounded-lg px-4 text-xs font-semibold transition-colors ${
+                      className={`nc-press group inline-flex h-9 items-center gap-2 rounded-lg px-4 text-xs font-semibold transition-colors ${
                         completedInTrack === totalInTrack && totalInTrack > 0
                           ? "border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg)] hover:border-[var(--nc-border-strong)]"
                           : style.primaryBtn
                       }`}
                     >
                       <span>{primaryLabel}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                     </Link>
 
                     <button
                       type="button"
                       onClick={() => toggleSyllabus(track.slug)}
                       aria-expanded={syllabusOpen}
-                      className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] px-3.5 text-xs font-semibold text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
+                      className="nc-press inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] px-3.5 text-xs font-semibold text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
                     >
                       <span>
                         {locale === "en" ? "View Syllabus" : "Lihat Silabus"}
                       </span>
-                      {syllabusOpen ? (
-                        <ChevronUp className="h-3.5 w-3.5" />
-                      ) : (
-                        <ChevronDown className="h-3.5 w-3.5" />
-                      )}
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                          syllabusOpen ? "rotate-180" : ""
+                        }`}
+                      />
                     </button>
 
                     {track.slug === "transpilasi-go" ? (
                       <Link
                         href="/sandbox?tab=go"
-                        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 text-xs font-semibold text-sky-600 transition-colors hover:bg-sky-500/20 dark:text-sky-400"
+                        className="nc-press inline-flex h-9 items-center gap-1.5 rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 text-xs font-semibold text-sky-600 transition-colors hover:bg-sky-500/20 dark:text-sky-400"
                       >
                         <Code2 className="h-3.5 w-3.5" />
                         <span>
@@ -471,47 +476,53 @@ export function CoursesCatalogView() {
                     ) : null}
                   </div>
 
-                  {/* Inline Expandable Syllabus Drawer */}
-                  {syllabusOpen ? (
-                    <div className="mt-4 rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] p-3">
-                      <p className="mb-2 px-1 text-[11px] font-bold tracking-wider uppercase text-[var(--nc-fg-muted)]">
-                        {t.courses.lesson.syllabus} ({completedInTrack}/
-                        {totalInTrack})
-                      </p>
-                      <ul className="space-y-1">
-                        {track.lessons.map((lesson) => {
-                          const done = completedSet.has(
-                            `${track.slug}/${lesson.slug}`
-                          );
-                          return (
-                            <li key={lesson.slug}>
-                              <Link
-                                href={`/courses/${track.slug}/${lesson.slug}`}
-                                className="flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-xs transition-colors hover:bg-[var(--nc-bg-interactive)]"
-                              >
-                                <span className="flex min-w-0 items-center gap-2">
-                                  {done ? (
-                                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--nc-emerald-bright)]" />
-                                  ) : (
-                                    <Circle className="h-3.5 w-3.5 shrink-0 text-[var(--nc-fg-muted)]" />
-                                  )}
-                                  <span className="font-mono text-[11px] text-[var(--nc-fg-muted)]">
-                                    {lesson.code}
+                  {/* Smooth Expandable Syllabus Drawer */}
+                  <div
+                    className="nc-accordion-grid"
+                    data-open={syllabusOpen}
+                    aria-hidden={!syllabusOpen}
+                  >
+                    <div className="nc-accordion-inner">
+                      <div className="mt-4 rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] p-3">
+                        <p className="mb-2 px-1 text-[11px] font-bold tracking-wider uppercase text-[var(--nc-fg-muted)]">
+                          {t.courses.lesson.syllabus} ({completedInTrack}/
+                          {totalInTrack})
+                        </p>
+                        <ul className="space-y-1">
+                          {track.lessons.map((lesson) => {
+                            const done = completedSet.has(
+                              `${track.slug}/${lesson.slug}`
+                            );
+                            return (
+                              <li key={lesson.slug}>
+                                <Link
+                                  href={`/courses/${track.slug}/${lesson.slug}`}
+                                  className="flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-xs transition-colors hover:bg-[var(--nc-bg-interactive)]"
+                                >
+                                  <span className="flex min-w-0 items-center gap-2">
+                                    {done ? (
+                                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--nc-emerald-bright)]" />
+                                    ) : (
+                                      <Circle className="h-3.5 w-3.5 shrink-0 text-[var(--nc-fg-muted)]" />
+                                    )}
+                                    <span className="font-mono text-[11px] text-[var(--nc-fg-muted)]">
+                                      {lesson.code}
+                                    </span>
+                                    <span className="truncate font-medium text-[var(--nc-fg)]">
+                                      {lesson.title}
+                                    </span>
                                   </span>
-                                  <span className="truncate font-medium text-[var(--nc-fg)]">
-                                    {lesson.title}
+                                  <span className="shrink-0 font-mono text-[10px] text-[var(--nc-fg-muted)]">
+                                    {lesson.durationMin} mnt
                                   </span>
-                                </span>
-                                <span className="shrink-0 font-mono text-[10px] text-[var(--nc-fg-muted)]">
-                                  {lesson.durationMin} mnt
-                                </span>
-                              </Link>
-                            </li>
-                          );
-                        })}
-                      </ul>
+                                </Link>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
                     </div>
-                  ) : null}
+                  </div>
                 </div>
               </article>
             );
@@ -540,11 +551,17 @@ export function CoursesCatalogView() {
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {quickGuides.map((guide) => (
+            {quickGuides.map((guide, idx) => (
               <Link
                 key={guide.id}
                 href={guide.href}
-                className="group flex flex-col justify-between rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-4 transition-colors hover:border-[var(--nc-border-strong)]"
+                className={`nc-page-enter nc-card-lift group flex flex-col justify-between rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-4 hover:border-[var(--nc-border-strong)] ${
+                  idx === 0
+                    ? "nc-stagger-1"
+                    : idx === 1
+                      ? "nc-stagger-2"
+                      : "nc-stagger-3"
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">

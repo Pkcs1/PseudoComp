@@ -34,6 +34,11 @@
   --nc-fg-secondary: #334155;
   --nc-fg-muted: #475569;
 
+  /* NeetCode Motion Easing Tokens */
+  --nc-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --nc-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --nc-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
   /* Light mode syntax palette (from the reference image: indigo keywords, green strings, amber numbers) */
   --syn-keyword: #4f46e5;
   --syn-type: #0d9488;
@@ -133,6 +138,305 @@ textarea.code-input::selection {
 .editor-caret {
   animation: editor-caret-blink 1.06s step-end infinite;
   animation-delay: 0.5s;
+}
+
+/* ==========================================================================
+   NeetCode Motion System (GPU-composited transitions & micro-interactions)
+   ========================================================================== */
+
+@keyframes nc-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nc-page-enter {
+  animation: nc-page-enter 320ms var(--nc-ease-out) both;
+}
+
+.nc-stagger-1 {
+  animation-delay: 45ms;
+}
+
+.nc-stagger-2 {
+  animation-delay: 90ms;
+}
+
+.nc-stagger-3 {
+  animation-delay: 135ms;
+}
+
+.nc-stagger-4 {
+  animation-delay: 180ms;
+}
+
+@keyframes nc-tab-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nc-tab-panel-enter {
+  animation: nc-tab-panel-enter 190ms var(--nc-ease-out) both;
+}
+
+@keyframes nc-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nc-backdrop-exit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.nc-backdrop-enter {
+  animation: nc-backdrop-enter 180ms ease-out forwards;
+}
+
+.nc-backdrop-exit {
+  animation: nc-backdrop-exit 170ms ease-in forwards;
+}
+
+@keyframes nc-modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes nc-modal-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+}
+
+.nc-modal-enter {
+  animation: nc-modal-enter 210ms var(--nc-ease-out) forwards;
+}
+
+.nc-modal-exit {
+  animation: nc-modal-exit 165ms ease-in forwards;
+}
+
+@keyframes nc-drawer-sheet-enter {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes nc-drawer-sheet-exit {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes nc-drawer-side-enter {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes nc-drawer-side-exit {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.nc-drawer-enter {
+  animation: nc-drawer-sheet-enter 240ms var(--nc-ease-out) forwards;
+}
+
+.nc-drawer-exit {
+  animation: nc-drawer-sheet-exit 190ms ease-in forwards;
+}
+
+@media (min-width: 1024px) {
+  .nc-drawer-enter {
+    animation: nc-drawer-side-enter 240ms var(--nc-ease-out) forwards;
+  }
+
+  .nc-drawer-exit {
+    animation: nc-drawer-side-exit 190ms ease-in forwards;
+  }
+}
+
+.nc-accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 240ms var(--nc-ease-in-out), opacity 190ms ease;
+}
+
+.nc-accordion-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.nc-accordion-grid[data-open="false"] {
+  pointer-events: none;
+}
+
+.nc-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.nc-press {
+  transition: transform 130ms var(--nc-ease-out);
+}
+
+.nc-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.nc-card-lift {
+  transition: transform 220ms var(--nc-ease-out), box-shadow 220ms ease, border-color 180ms ease;
+}
+
+.nc-card-lift:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes nc-pop {
+  0% {
+    transform: scale(0.76);
+  }
+  55% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.nc-pop {
+  animation: nc-pop 260ms var(--nc-ease-spring);
+}
+
+@keyframes nc-dag-dash {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.nc-dag-flow {
+  stroke-dasharray: 6 8;
+  animation: nc-dag-dash 1.6s linear infinite;
+}
+
+@keyframes nc-emerald-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.34);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+  }
+}
+
+.nc-emerald-pulse {
+  animation: nc-emerald-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes nc-verdict-accepted {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.42);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.01) translateY(0);
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.14);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+.nc-verdict-accepted {
+  animation: nc-verdict-accepted 280ms var(--nc-ease-out) both;
+}
+
+@keyframes nc-verdict-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-4px);
+  }
+  40% {
+    transform: translateX(4px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.nc-verdict-shake {
+  animation: nc-verdict-shake 280ms var(--nc-ease-out);
+}
+
+@keyframes nc-trace-mutate-flash {
+  0% {
+    transform: scale(0.985);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.38);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+.nc-trace-mutate-flash {
+  animation: nc-trace-mutate-flash 420ms var(--nc-ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {

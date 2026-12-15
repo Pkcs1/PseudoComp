@@ -29,6 +29,10 @@ import {
 import { toggleLocale, useLocale, useT } from "@/lib/locale";
 import { useProgress } from "@/lib/progress-store";
 import { setThemePreference, useIsDark } from "@/lib/theme";
+import {
+  useAnimatedPresence,
+  type AnimatedPresenceStage,
+} from "@/lib/use-animated-presence";
 
 export interface CommandPaletteProps {
   open: boolean;
@@ -129,9 +133,11 @@ function DifficultyBadge({
 }
 
 function CommandPaletteInner({
+  stage,
   onClose,
   onOpenSettings,
 }: {
+  stage: AnimatedPresenceStage;
   onClose: () => void;
   onOpenSettings?: () => void;
 }) {
@@ -153,8 +159,10 @@ function CommandPaletteInner({
   );
 
   useEffect(() => {
-    inputRef.current?.focus();
-  }, []);
+    if (stage === "enter") {
+      inputRef.current?.focus();
+    }
+  }, [stage]);
 
   const grouped = useMemo(() => {
     const navigate = (href: string) => {
@@ -502,7 +510,11 @@ function CommandPaletteInner({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 backdrop-blur-[2px] px-3 pt-[8vh] sm:px-4 sm:pt-[10vh]"
+      className={`fixed inset-0 z-50 flex items-start justify-center bg-black/60 backdrop-blur-[2px] px-3 pt-[8vh] sm:px-4 sm:pt-[10vh] ${
+        stage === "enter"
+          ? "nc-backdrop-enter"
+          : "nc-backdrop-exit pointer-events-none"
+      }`}
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -512,7 +524,9 @@ function CommandPaletteInner({
         role="dialog"
         aria-modal="true"
         aria-label={t.commandPalette.placeholder}
-        className="w-full max-w-2xl overflow-hidden rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] shadow-2xl"
+        className={`w-full max-w-2xl overflow-hidden rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] shadow-2xl ${
+          stage === "enter" ? "nc-modal-enter" : "nc-modal-exit"
+        }`}
       >
         {/* Search Input Header */}
         <div className="flex items-center gap-3 border-b border-[var(--nc-border-subtle)] px-4 py-3.5">
@@ -540,7 +554,7 @@ function CommandPaletteInner({
               type="button"
               onClick={onClose}
               aria-label={t.common.close}
-              className="cursor-pointer rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--nc-fg-muted)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
+              className="nc-press cursor-pointer rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--nc-fg-muted)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
             >
               ESC
             </button>
@@ -580,7 +594,7 @@ function CommandPaletteInner({
                         data-palette-idx={idx}
                         onMouseEnter={() => setSelectedIndex(idx)}
                         onClick={item.onSelect}
-                        className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors focus:outline-none ${
+                        className={`nc-press flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors focus:outline-none ${
                           isActive
                             ? "border-[var(--nc-brand)] bg-[var(--nc-brand-tint)]"
                             : "border-transparent hover:bg-[var(--nc-bg-interactive)]"
@@ -667,6 +681,13 @@ export function CommandPalette({
   onClose,
   onOpenSettings,
 }: CommandPaletteProps) {
-  if (!open) return null;
-  return <CommandPaletteInner onClose={onClose} onOpenSettings={onOpenSettings} />;
+  const { mounted, stage } = useAnimatedPresence(open, 175);
+  if (!mounted) return null;
+  return (
+    <CommandPaletteInner
+      stage={stage}
+      onClose={onClose}
+      onOpenSettings={onOpenSettings}
+    />
+  );
 }

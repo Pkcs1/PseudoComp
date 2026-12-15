@@ -25,6 +25,7 @@ import type { DagNodeStat } from "./dag-canvas";
 
 export interface TopicDrawerProps {
   node: DagNodeSpec | null;
+  stage?: "enter" | "exit";
   problems: ProblemItem[];
   allNodes: DagNodeSpec[];
   nodeStats: Record<DagNodeId, DagNodeStat>;
@@ -61,6 +62,7 @@ function getDifficultyBadge(
 
 export function TopicDrawer({
   node,
+  stage = "enter",
   problems,
   allNodes,
   nodeStats,
@@ -73,7 +75,7 @@ export function TopicDrawer({
   const t = useT();
 
   useEffect(() => {
-    if (!node) return;
+    if (!node || stage === "exit") return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         onClose();
@@ -81,7 +83,7 @@ export function TopicDrawer({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [node, onClose]);
+  }, [node, stage, onClose]);
 
   const { prereqNodes, allPrereqsDone, nextNode, nextProblem } = useMemo(() => {
     if (!node) {
@@ -149,9 +151,13 @@ export function TopicDrawer({
         ? "Continue:"
         : "Lanjut:";
 
+  const isExiting = stage === "exit";
+
   return (
     <div
-      className="fixed inset-0 z-40 flex items-end justify-end lg:absolute lg:inset-0"
+      className={`fixed inset-0 z-40 flex items-end justify-end lg:absolute lg:inset-0 ${
+        isExiting ? "pointer-events-none" : ""
+      }`}
       role="dialog"
       aria-modal="true"
       aria-label={nodeTitle}
@@ -161,11 +167,17 @@ export function TopicDrawer({
         type="button"
         aria-label={t.common.close}
         onClick={onClose}
-        className="absolute inset-0 bg-black/45 backdrop-blur-[1px] lg:bg-black/25"
+        className={`absolute inset-0 bg-black/45 backdrop-blur-[1px] lg:bg-black/25 ${
+          isExiting ? "nc-backdrop-exit" : "nc-backdrop-enter"
+        }`}
       />
 
       {/* Drawer Panel (Desktop Slide-Over Right / Mobile Bottom Sheet) */}
-      <aside className="relative z-10 flex max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-2xl border-t border-[var(--nc-border)] bg-[var(--nc-bg-panel)] shadow-2xl lg:h-full lg:max-h-none lg:w-[540px] lg:rounded-none lg:border-l lg:border-t-0">
+      <aside
+        className={`relative z-10 flex max-h-[85dvh] w-full flex-col overflow-hidden rounded-t-2xl border-t border-[var(--nc-border)] bg-[var(--nc-bg-panel)] shadow-2xl lg:h-full lg:max-h-none lg:w-[540px] lg:rounded-none lg:border-l lg:border-t-0 ${
+          isExiting ? "nc-drawer-exit" : "nc-drawer-enter"
+        }`}
+      >
         {/* Mobile Bottom Sheet Handle */}
         <div className="flex justify-center pt-2.5 pb-1 lg:hidden" aria-hidden="true">
           <span className="h-1.5 w-11 rounded-full bg-[var(--nc-border-strong)]" />
@@ -188,7 +200,7 @@ export function TopicDrawer({
               type="button"
               onClick={onClose}
               aria-label={t.common.close}
-              className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
+              className="nc-press flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -225,7 +237,7 @@ export function TopicDrawer({
 
             <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
               <div
-                className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-300"
+                className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
                 style={{ width: `${percent}%` }}
               />
             </div>
@@ -233,7 +245,7 @@ export function TopicDrawer({
             <div className="mt-3 flex items-center gap-2">
               <Link
                 href={node.courseHref}
-                className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-3 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)] hover:bg-[var(--nc-bg-raised)]"
+                className="nc-press inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-3 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)] hover:bg-[var(--nc-bg-raised)]"
               >
                 <BookOpen className="h-3.5 w-3.5 shrink-0 text-[var(--nc-brand)] dark:text-[#748ffc]" />
                 <span className="truncate">
@@ -245,7 +257,7 @@ export function TopicDrawer({
 
               <Link
                 href={sandboxHref}
-                className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[var(--nc-brand)] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--nc-brand-hover)]"
+                className="nc-press inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[var(--nc-brand)] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--nc-brand-hover)]"
               >
                 <Play className="h-3.5 w-3.5 shrink-0 fill-current" />
                 <span>Sandbox</span>
@@ -264,22 +276,22 @@ export function TopicDrawer({
             <>
               {/* Desktop Problem Table (sm+) */}
               <div className="hidden overflow-hidden rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] sm:block">
-                <table className="w-full border-collapse text-left">
+                <table className="w-full table-fixed border-collapse text-left">
                   <thead>
                     <tr className="border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)] text-[11px] font-semibold text-[var(--nc-fg-muted)]">
-                      <th className="w-11 px-3 py-2.5 text-center">
+                      <th className="w-11 px-2 py-2.5 text-center">
                         {t.practice.table.status}
                       </th>
-                      <th className="w-9 px-1.5 py-2.5 text-center">
+                      <th className="w-8 px-1 py-2.5 text-center">
                         {locale === "en" ? "Star" : "Star"}
                       </th>
-                      <th className="px-2.5 py-2.5">
+                      <th className="px-2 py-2.5">
                         {locale === "en" ? "Alpro 1 Problem" : "Soal Alpro 1"}
                       </th>
-                      <th className="w-20 px-2 py-2.5 text-center">
+                      <th className="w-[68px] px-1.5 py-2.5 text-center">
                         {t.practice.table.difficulty}
                       </th>
-                      <th className="w-28 px-3 py-2.5 text-right">
+                      <th className="w-[92px] px-2 py-2.5 text-right">
                         {locale === "en" ? "Trace & Go" : "Trace & Go"}
                       </th>
                     </tr>
@@ -299,7 +311,7 @@ export function TopicDrawer({
                           key={problem.id}
                           className="transition-colors hover:bg-[var(--nc-bg-interactive)]/60"
                         >
-                          <td className="px-3 py-2.5 text-center">
+                          <td className="px-2 py-2.5 text-center">
                             <button
                               type="button"
                               onClick={() => toggleSolvedManual(problem.id)}
@@ -309,37 +321,43 @@ export function TopicDrawer({
                                   : `${t.roadmap.drawer.markSolved}: ${problem.title}`
                               }
                               aria-pressed={isSolved}
-                              className={`mx-auto flex h-5 w-5 cursor-pointer items-center justify-center rounded-md border transition-colors ${
+                              className={`nc-press mx-auto flex h-5 w-5 cursor-pointer items-center justify-center rounded-md border transition-colors ${
                                 isSolved
                                   ? "border-[var(--nc-emerald)] bg-[var(--nc-emerald)] text-[#041309]"
                                   : "border-[var(--nc-border-strong)] bg-transparent text-transparent hover:border-[var(--nc-emerald)]"
                               }`}
                             >
-                              <Check className="h-3.5 w-3.5 stroke-[3]" />
+                              <Check
+                                key={isSolved ? "solved" : "unsolved"}
+                                className={`h-3.5 w-3.5 stroke-[3] ${
+                                  isSolved ? "nc-pop" : ""
+                                }`}
+                              />
                             </button>
                           </td>
 
-                          <td className="px-1.5 py-2.5 text-center">
+                          <td className="px-1 py-2.5 text-center">
                             <button
                               type="button"
                               onClick={() => toggleStarred(problem.id)}
                               aria-label={`Star ${problem.title}`}
                               aria-pressed={isStarred}
-                              className={`mx-auto flex h-6 w-6 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-[var(--nc-bg-raised)] ${
+                              className={`nc-press mx-auto flex h-6 w-6 cursor-pointer items-center justify-center rounded-md transition-colors hover:bg-[var(--nc-bg-raised)] ${
                                 isStarred
                                   ? "text-amber-500 dark:text-amber-400"
                                   : "text-[var(--nc-fg-muted)] hover:text-[var(--nc-fg)]"
                               }`}
                             >
                               <Star
+                                key={isStarred ? "starred" : "unstarred"}
                                 className={`h-3.5 w-3.5 ${
-                                  isStarred ? "fill-current" : ""
+                                  isStarred ? "nc-pop fill-current" : ""
                                 }`}
                               />
                             </button>
                           </td>
 
-                          <td className="min-w-0 px-2.5 py-2.5">
+                          <td className="min-w-0 px-2 py-2.5">
                             <Link
                               href={`/problems/${problem.id}`}
                               className="group block min-w-0"
@@ -353,25 +371,25 @@ export function TopicDrawer({
                             </Link>
                           </td>
 
-                          <td className="px-2 py-2.5 text-center">
+                          <td className="px-1.5 py-2.5 text-center">
                             <span
-                              className={`inline-flex rounded-md border px-2 py-0.5 text-[10px] font-bold ${diff.className}`}
+                              className={`inline-flex rounded-md border px-1.5 py-0.5 text-[10px] font-bold ${diff.className}`}
                             >
                               {diff.label}
                             </span>
                           </td>
 
-                          <td className="px-3 py-2.5">
-                            <div className="flex items-center justify-end gap-1.5">
+                          <td className="px-2 py-2.5">
+                            <div className="flex items-center justify-end gap-1">
                               <Link
                                 href={`/trace?problem=${problem.id}`}
-                                className="rounded-md border border-[var(--nc-brand)]/30 bg-[var(--nc-brand-tint)] px-2 py-1 font-mono text-[10px] font-semibold text-[var(--nc-brand)] transition-opacity hover:opacity-85 dark:text-[#91a7ff]"
+                                className="nc-press rounded-md border border-[var(--nc-brand)]/30 bg-[var(--nc-brand-tint)] px-1.5 py-1 font-mono text-[10px] font-semibold text-[var(--nc-brand)] transition-opacity hover:opacity-85 dark:text-[#91a7ff]"
                               >
                                 Trace
                               </Link>
                               <Link
                                 href={`/sandbox?problem=${problem.id}&tab=go`}
-                                className="rounded-md border border-sky-500/30 bg-sky-500/10 px-2 py-1 font-mono text-[10px] font-semibold text-sky-700 transition-opacity hover:opacity-85 dark:text-sky-300"
+                                className="nc-press rounded-md border border-sky-500/30 bg-sky-500/10 px-1.5 py-1 font-mono text-[10px] font-semibold text-sky-700 transition-opacity hover:opacity-85 dark:text-sky-300"
                               >
                                 Go
                               </Link>
@@ -415,13 +433,18 @@ export function TopicDrawer({
                               : t.roadmap.drawer.markSolved
                           }
                           aria-pressed={isSolved}
-                          className={`flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors ${
+                          className={`nc-press flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors ${
                             isSolved
                               ? "border-[var(--nc-emerald)] bg-[var(--nc-emerald-tint)] text-[var(--nc-emerald-bright)]"
                               : "border-[var(--nc-border-strong)] text-transparent"
                           }`}
                         >
-                          <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                          <Check
+                            key={isSolved ? "m-solved" : "m-unsolved"}
+                            className={`h-3.5 w-3.5 stroke-[2.5] ${
+                              isSolved ? "nc-pop" : ""
+                            }`}
+                          />
                         </button>
 
                         <Link
@@ -443,15 +466,16 @@ export function TopicDrawer({
                           onClick={() => toggleStarred(problem.id)}
                           aria-label={`Star ${problem.title}`}
                           aria-pressed={isStarred}
-                          className={`flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg ${
+                          className={`nc-press flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg ${
                             isStarred
                               ? "text-amber-500 dark:text-amber-400"
                               : "text-[var(--nc-fg-muted)]"
                           }`}
                         >
                           <Star
+                            key={isStarred ? "m-starred" : "m-unstarred"}
                             className={`h-3.5 w-3.5 ${
-                              isStarred ? "fill-current" : ""
+                              isStarred ? "nc-pop fill-current" : ""
                             }`}
                           />
                         </button>
@@ -501,7 +525,7 @@ export function TopicDrawer({
             <button
               type="button"
               onClick={() => onSelectNode(nextNode.id)}
-              className="min-w-0 cursor-pointer text-left transition-opacity hover:opacity-80"
+              className="nc-press min-w-0 cursor-pointer text-left transition-opacity hover:opacity-80"
             >
               <p className="text-[10px] font-medium uppercase tracking-wide text-[var(--nc-fg-muted)]">
                 {locale === "en" ? "Next Topic" : "Topik Berikutnya"}
@@ -524,12 +548,12 @@ export function TopicDrawer({
           {nextProblem ? (
             <Link
               href={`/problems/${nextProblem.id}`}
-              className="inline-flex h-10 max-w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--nc-emerald)] px-4 text-xs font-bold text-[#041309] shadow-sm transition-opacity hover:opacity-90"
+              className="nc-press group inline-flex h-10 max-w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--nc-emerald)] px-4 text-xs font-bold text-[#041309] shadow-sm transition-opacity hover:opacity-90"
             >
               <span className="truncate">
                 {footerCtaPrefix} {nextProblem.title}
               </span>
-              <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
           ) : null}
         </div>
