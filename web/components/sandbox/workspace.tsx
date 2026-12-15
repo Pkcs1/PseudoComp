@@ -8,9 +8,7 @@ import {
   Code2,
   Download,
   FlaskConical,
-  Play,
   Settings,
-  Square,
   Table2,
   Terminal as TerminalIcon,
 } from "lucide-react";
@@ -853,29 +851,6 @@ export function Workspace() {
               {/* Sandbox Action Strip (matches nc-06-sandbox-go-ide.png) */}
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-2.5 py-1.5">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={runCode}
-                    className={cn(
-                      "nc-press inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors",
-                      isRunning
-                        ? "bg-rose-600 text-white hover:bg-rose-500"
-                        : "bg-[var(--nc-emerald)] text-[#041718] hover:opacity-90"
-                    )}
-                  >
-                    {isRunning ? (
-                      <>
-                        <Square className="h-3 w-3 fill-current" />
-                        <span>{t.sandbox.toolbar.stop}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Play className="h-3 w-3 fill-current" />
-                        <span>{t.sandbox.toolbar.run}</span>
-                      </>
-                    )}
-                  </button>
-
                   <button
                     type="button"
                     onClick={handleOpenTrace}
