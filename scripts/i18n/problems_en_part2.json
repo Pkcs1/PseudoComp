@@ -1,0 +1,443 @@
+{
+  "IF-08": {
+    "title": "Cars for a Field Trip",
+    "descriptionMd": "One car seats 7 people. **Input:** `N` students. **Output:** minimum number of cars required (ceiling division).",
+    "inputSpec": "`N` students",
+    "outputSpec": "minimum number of cars required (ceiling division)"
+  },
+  "IF-09": {
+    "title": "Multiples of Three and Five",
+    "descriptionMd": "**Input:** a positive integer. **Output:** `Kelipatan 3` if divisible by 3 and/or `Kelipatan 5` if divisible by 5 (both, in order 3 then 5, if both conditions hold). Print nothing if divisible by neither.",
+    "inputSpec": "a positive integer",
+    "outputSpec": "`Kelipatan 3` if divisible by 3 and/or `Kelipatan 5` if divisible by 5 (both, in order 3 then 5, if both conditions hold). Print nothing if divisible by neither",
+    "editorialNotes": "Use two separate `if` statements, not `else if`: for 15, both conditions must execute."
+  },
+  "IF-10": {
+    "title": "Most and Fewest Goals",
+    "descriptionMd": "**Input:** four integers (goals scored by four teams). **Output:** the highest goal count followed by the lowest. Without using a loop: compare each value one by one against the current candidate.",
+    "inputSpec": "four integers (goals scored by four teams)",
+    "outputSpec": "the highest goal count followed by the lowest. Without using a loop: compare each value one by one against the current candidate"
+  },
+  "IF-11": {
+    "title": "Largest and Smallest of Three Numbers",
+    "descriptionMd": "**Input:** three integers. **Output:** two lines: `Terbesar x`, `Terkecil y`.",
+    "inputSpec": "three integers",
+    "outputSpec": "two lines: `Terbesar x`, `Terkecil y`"
+  },
+  "IF-12": {
+    "title": "ID Card (KTP) Eligibility",
+    "descriptionMd": "An ID card (KTP) can be issued if the applicant is at least 17 years old **and** has a family card (Kartu Keluarga). **Input:** age (integer), then a boolean indicating whether they have a family card. **Output:** `bisa membuat KTP` or `belum bisa membuat KTP`.",
+    "inputSpec": "age (integer), then a boolean indicating whether they have a family card",
+    "outputSpec": "`bisa membuat KTP` or `belum bisa membuat KTP`"
+  },
+  "IF-13": {
+    "title": "CLO Assessment Discount",
+    "descriptionMd": "A 35% discount is given to students currently taking a CLO assessment. **Input:** total purchase amount (real), boolean indicating whether taking the assessment. **Output:** final amount to pay.",
+    "inputSpec": "total purchase amount (real), boolean indicating whether taking the assessment",
+    "outputSpec": "final amount to pay"
+  },
+  "IF-14": {
+    "title": "Vowel, Consonant, or Not a Letter",
+    "descriptionMd": "**Input:** a single character. **Output:** `vokal`, `konsonan`, or `bukan huruf`.",
+    "inputSpec": "a single character",
+    "outputSpec": "`vokal`, `konsonan`, or `bukan huruf`",
+    "editorialNotes": "Check \"not a letter\" (`bukan huruf`) either first or last, never in the middle: the `else if` order determines the result."
+  },
+  "IF-15": {
+    "title": "TAK Predicate",
+    "descriptionMd": "Student Activity Transcript (TAK). The index (0–4) determines the predicate: `< 2.00` `Poor`; `2.00–2.75` `Fair`; `2.76–3.00` `Sastifactory` (exact spelling from the lecture slide); `3.01–3.50` `Very Good`; `> 3.50` `Excellent`. **Input:** a real number. **Output:** the predicate.",
+    "inputSpec": "a real number",
+    "outputSpec": "the predicate",
+    "editorialNotes": "Use upper bounds only (`<=`) in an `else if` chain. Lower bounds are already guaranteed by previous branches, and values in gaps (e.g., 2.755) will no longer slip through."
+  },
+  "IF-16": {
+    "title": "Triangle Type (Simple)",
+    "descriptionMd": "**Input:** three positive integers (side lengths). **Output:** `Segitiga Sama Sisi`, `Segitiga Sama Kaki`, or `Segitiga Sembarang`. This problem does not check whether the three sides actually form a valid triangle (see `IF-35` for the complete version).",
+    "inputSpec": "three positive integers (side lengths)",
+    "outputSpec": "`Segitiga Sama Sisi`, `Segitiga Sama Kaki`, or `Segitiga Sembarang`. This problem does not check whether the three sides actually form a valid triangle (see `IF-35` for the complete version)"
+  },
+  "IF-17": {
+    "title": "Profit Change",
+    "descriptionMd": "**Input:** **previous** month's profit, then **this** month's profit (real). **Output:** `Peningkatan sebesar x`, `Penurunan sebesar x`, or `Tetap`.",
+    "inputSpec": "**previous** month's profit, then **this** month's profit (real)",
+    "outputSpec": "`Peningkatan sebesar x`, `Penurunan sebesar x`, or `Tetap`"
+  },
+  "IF-18": {
+    "title": "24-Hour to 12-Hour Clock",
+    "descriptionMd": "**Input:** an hour from 0–23. **Output:** the hour in 12-hour format with `AM` or `PM`. Hour 0 becomes `12 AM`, and hour 12 becomes `12 PM`.",
+    "inputSpec": "an hour from 0–23",
+    "outputSpec": "the hour in 12-hour format with `AM` or `PM`. Hour 0 becomes `12 AM`, and hour 12 becomes `12 PM`"
+  },
+  "IF-19": {
+    "title": "Course Grade (NAM to NMK)",
+    "descriptionMd": "`NAM > 80` gives `A`; `> 72.5` gives `AB`; `> 65` gives `B`; `> 57.5` gives `BC`; `> 50` gives `C`; `> 40` gives `D`; otherwise `E`. **Input:** NAM (real). **Output:** NMK (letter grade).",
+    "inputSpec": "NAM (real)",
+    "outputSpec": "NMK (letter grade)",
+    "editorialNotes": "The sample program in the module (intended for debugging) uses **separate `if` statements** instead of `else if`, so `80.1` satisfies multiple conditions and the final result gets overwritten by the last matching block. It also assigns to the wrong variable (`nam` instead of `nmk`). The correct solution uses a single `else if` chain so only one branch executes."
+  },
+  "IF-20": {
+    "title": "Drinking Water Safety (pH)",
+    "descriptionMd": "Water is safe to drink if its pH is between 6.5 and 8.6 (inclusive). Valid pH values must lie in the range 0–14. **Input:** a real number. **Output:** `Air layak minum`, `Air tidak layak minum`, or `Nilai pH tidak valid. Nilai pH harus antara 0 dan 14.`",
+    "inputSpec": "a real number",
+    "outputSpec": "`Air layak minum`, `Air tidak layak minum`, or `Nilai pH tidak valid. Nilai pH harus antara 0 dan 14.`",
+    "editorialNotes": "Check validity first, then check drinkability."
+  },
+  "IF-21": {
+    "title": "Carnivorous Plants",
+    "descriptionMd": "Carnivorous plants native to Indonesia: `nepenthes`, `drosera`. Non-native carnivorous plants: `venus`, `sarracenia`. **Input:** plant name (lowercase). **Output:** `Termasuk Tanaman Karnivora` followed by `Asli Indonesia` or `Bukan Asli Indonesia`; or `Tidak termasuk Tanaman Karnivora`.",
+    "inputSpec": "plant name (lowercase)",
+    "outputSpec": "`Termasuk Tanaman Karnivora` followed by `Asli Indonesia` or `Bukan Asli Indonesia`; or `Tidak termasuk Tanaman Karnivora`"
+  },
+  "IF-22": {
+    "title": "Parking Fee by Vehicle Type and Duration",
+    "descriptionMd": "Rates for 1–2 hours / more than 2 hours: `Motor` 7000 / 9000; `Mobil` 15000 / 20000; `Truk` 25000 / 35000. **Input:** vehicle type (`Motor`, `Mobil`, `Truk`), parking duration in hours (integer). **Output:** `Tarif Parkir: Rp x`. If the vehicle type is unrecognized or duration < 1, print `Jenis kendaraan atau durasi parkir tidak valid` followed by `Tarif Parkir: Rp 0`.",
+    "inputSpec": "vehicle type (`Motor`, `Mobil`, `Truk`), parking duration in hours (integer)",
+    "outputSpec": "`Tarif Parkir: Rp x`. If the vehicle type is unrecognized or duration < 1, print `Jenis kendaraan atau durasi parkir tidak valid` followed by `Tarif Parkir: Rp 0`"
+  },
+  "IF-23": {
+    "title": "Hourly Parking Fee",
+    "descriptionMd": "Hourly rates: `motor` 2000, `mobil` 5000, `truk` 8000. Any duration under 1 hour is billed as 1 hour. **Input:** vehicle type (lowercase: `motor`, `mobil`, or `truk`), duration (integer). **Output:** `Rp total`.",
+    "inputSpec": "vehicle type (lowercase: `motor`, `mobil`, or `truk`), duration (integer)",
+    "outputSpec": "`Rp total`"
+  },
+  "IF-24": {
+    "title": "Sport Club (Which Week)",
+    "descriptionMd": "A swimming allowance of `S` visits, used at most once per day, with 7 days per week. **Input:** `S ≥ 0`. **Output:** the earliest week in which the allowance runs out. Because the compiler cannot concatenate numbers directly into strings, `Minggu ke-` and the number are separated by a space (source example: `Minggu ke-2`).",
+    "inputSpec": "`S ≥ 0`",
+    "outputSpec": "the earliest week in which the allowance runs out. Because the compiler cannot concatenate numbers directly into strings, `Minggu ke-` and the number are separated by a space (source example: `Minggu ke-2`)"
+  },
+  "IF-25": {
+    "title": "Novel",
+    "descriptionMd": "Same pattern as `IF-24`: a novel has `P` pages, and you read at most `R` pages per day. **Input:** `P R`. **Output:** `N hari` (minimum number of days).",
+    "inputSpec": "`P R`",
+    "outputSpec": "`N hari` (minimum number of days)"
+  },
+  "IF-26": {
+    "title": "Capped Discount",
+    "descriptionMd": "A discount of `x%` capped at a maximum of `y` rupiah. **Input:** `x y z` (`z` is the total purchase amount). **Output:** `N rupiah` to be paid.",
+    "inputSpec": "`x y z` (`z` is the total purchase amount)",
+    "outputSpec": "`N rupiah` to be paid"
+  },
+  "IF-27": {
+    "title": "Ice Cream",
+    "descriptionMd": "An ice cream reward is earned if any of the following holds: (a) bedroom ≥ 60%, playroom ≥ 75%, garden ≥ 60%; (b) bedroom ≥ 80% and garden ≥ 80%; (c) bedroom = 100%. **Input:** cleanliness percentages for bedroom, playroom, and garden. **Output:** `Ice Cream` or `Tidak`.",
+    "inputSpec": "cleanliness percentages for bedroom, playroom, and garden",
+    "outputSpec": "`Ice Cream` or `Tidak`"
+  },
+  "IF-28": {
+    "title": "Playground Fee",
+    "descriptionMd": "The rate is 65,000/hour for the first 2 hours, then 20,000/hour for each additional hour. Membership discounts: `Gold` gets 50% off, `Silver` gets 25% off, `None` gets no discount. **Input:** membership tier (`Gold`, `Silver`, `None`), duration (positive integer). **Output:** `IDR total`.",
+    "inputSpec": "membership tier (`Gold`, `Silver`, `None`), duration (positive integer)",
+    "outputSpec": "`IDR total`"
+  },
+  "IF-29": {
+    "title": "Two Equal Characters (Case-Insensitive)",
+    "descriptionMd": "Two characters are considered equal if both are letters and represent the same letter regardless of case. The ASCII code difference between uppercase and lowercase letters is 32. **Input:** two space-separated characters. **Output:** `Ya` or `Tidak`.",
+    "inputSpec": "two space-separated characters",
+    "outputSpec": "`Ya` or `Tidak`"
+  },
+  "IF-30": {
+    "title": "Steady Temperature",
+    "descriptionMd": "**Input:** five real numbers (consecutive temperature readings). **Output:** `Stabil naik/turun` if strictly increasing **or** strictly decreasing, otherwise `Tidak stabil`.",
+    "inputSpec": "five real numbers (consecutive temperature readings)",
+    "outputSpec": "`Stabil naik/turun` if strictly increasing **or** strictly decreasing, otherwise `Tidak stabil`"
+  },
+  "IF-31": {
+    "title": "Car Service",
+    "descriptionMd": "The workshop is open from 08:00 to 20:00. **Input:** arrival hour, arrival minute, and service duration (in minutes). **Output:** completion hour and minute, or `Silakan datang kembali besok` if completion goes past 20:00.",
+    "inputSpec": "arrival hour, arrival minute, and service duration (in minutes)",
+    "outputSpec": "completion hour and minute, or `Silakan datang kembali besok` if completion goes past 20:00",
+    "editorialNotes": "Convert everything to total minutes, add them, compare against closing time, then convert back to hours and minutes."
+  },
+  "IF-32": {
+    "title": "Tourist Attraction Parking Duration (12-Hour Clock)",
+    "descriptionMd": "The tourist site is open 07:00–17:00, and times are written in 12-hour format (so `1`–`6` mean afternoon). **Input:** `h1 m1 h2 m2` (start and end times). **Output:** `hh jam mm menit`.",
+    "inputSpec": "`h1 m1 h2 m2` (start and end times)",
+    "outputSpec": "`hh jam mm menit`",
+    "editorialNotes": "Convert hours `1`–`6` to 24-hour format by adding 12. Hours `7`–`12` are already in 24-hour format."
+  },
+  "IF-33": {
+    "title": "Year-End Promo",
+    "descriptionMd": "Rules: a **membership card** is granted if the customer agrees to sign up. A 10% **discount** applies if purchase ≥ 100,000. A 75,000 **cashback** applies if purchase ≥ 200,000 **and** the customer has a card; cashback is deducted after the discount. **Input:** total purchase (integer), boolean indicating willingness to get a card. **Output:** four lines: `Kartu? x`, `Diskon? x`, `Cashback? x`, `Rp. total`. (Eligibility thresholds are checked against the initial purchase; the source problem does not elaborate further.)",
+    "inputSpec": "total purchase (integer), boolean indicating willingness to get a card",
+    "outputSpec": "four lines: `Kartu? x`, `Diskon? x`, `Cashback? x`, `Rp. total`. (Eligibility thresholds are checked against the initial purchase; the source problem does not elaborate further.)"
+  },
+  "IF-34": {
+    "title": "Postal Fee",
+    "descriptionMd": "Parcel weight is given in grams. Split it into `kg` and remainder `sisa` grams. Cost per kg: 10,000. Remainder cost: Rp 5 per gram if `sisa` ≥ 500, or Rp 15 per gram if `sisa` < 500. The remainder is **free** if total weight exceeds 10 kg (10,000 grams). **Input:** weight (grams). **Output:** `kg`, `sisa`, kg cost, billed remainder cost, and total cost.",
+    "inputSpec": "weight (grams)",
+    "outputSpec": "`kg`, `sisa`, kg cost, billed remainder cost, and total cost"
+  },
+  "IF-35": {
+    "title": "Triangle Type (Complete)",
+    "descriptionMd": "Three sides form a valid triangle if the sum of the two shorter sides is greater than the longest side. **Input:** three positive integers. **Output:** `Segitiga sama sisi`, `Segitiga sama kaki`, `Segitiga siku-siku` (Pythagorean), `Segitiga sembarang`, or `Bukan segitiga`.",
+    "inputSpec": "three positive integers",
+    "outputSpec": "`Segitiga sama sisi`, `Segitiga sama kaki`, `Segitiga siku-siku` (Pythagorean), `Segitiga sembarang`, or `Bukan segitiga`",
+    "editorialNotes": "Sort the three sides first so `c` is the largest (using three `if` statements + a temporary variable), then check triangle validity, then classify its type."
+  },
+  "LOOP-01": {
+    "title": "Sum of Even Numbers Until Odd",
+    "descriptionMd": "**Input:** consecutive positive integers; stop when an odd integer appears (do not add that odd number). **Output:** sum of all preceding even integers.",
+    "inputSpec": "consecutive positive integers; stop when an odd integer appears (do not add that odd number)",
+    "outputSpec": "sum of all preceding even integers"
+  },
+  "LOOP-02": {
+    "title": "Sequence 1 to N (While and Repeat-Until)",
+    "descriptionMd": "**Input:** a positive integer `N`. **Output:** `1 2 ... N`. Two solutions: continuation condition `iterasi != N` (`while`) and termination condition `iterasi == N` (`repeat-until`). Both are valid for `N ≥ 1`.",
+    "inputSpec": "a positive integer `N`",
+    "outputSpec": "`1 2 ... N`. Two solutions: continuation condition `iterasi != N` (`while`) and termination condition `iterasi == N` (`repeat-until`). Both are valid for `N ≥ 1`",
+    "editorialNotes": "**Alternative solution:**\n\n```pseudo\nprogram BarisanRepeat\nkamus\n    n, iterasi : integer\nalgoritma\n    input(n)\n    iterasi = 0\n    repeat\n        iterasi = iterasi + 1\n        output(iterasi)\n    until iterasi == n\nendprogram\n```"
+  },
+  "LOOP-03": {
+    "title": "Token Login",
+    "descriptionMd": "The valid token is `12345abcde`. **Input:** repeated token attempts until the valid token is entered. **Output:** `Selamat Anda berhasil login`.",
+    "inputSpec": "repeated token attempts until the valid token is entered",
+    "outputSpec": "`Selamat Anda berhasil login`"
+  },
+  "LOOP-04": {
+    "title": "Repeat Word Printing (Repeat-Until)",
+    "descriptionMd": "**Input:** a word and a repeat count `n ≥ 1`. **Output:** that word printed on `n` lines. With `repeat-until`, the loop body always runs at least once, so `n = 0` would still print one line. The problem guarantees `n ≥ 1`.",
+    "inputSpec": "a word and a repeat count `n ≥ 1`",
+    "outputSpec": "that word printed on `n` lines. With `repeat-until`, the loop body always runs at least once, so `n = 0` would still print one line. The problem guarantees `n ≥ 1`"
+  },
+  "LOOP-05": {
+    "title": "Prompt Until Positive Integer",
+    "descriptionMd": "**Input:** integers entered repeatedly until a positive integer is given. **Output:** `N adalah bilangan bulat positif` for the first positive integer.",
+    "inputSpec": "integers entered repeatedly until a positive integer is given",
+    "outputSpec": "`N adalah bilangan bulat positif` for the first positive integer"
+  },
+  "LOOP-06": {
+    "title": "Factorial Expansion",
+    "descriptionMd": "**Input:** `n ≥ 0`. **Output:** `n x (n-1) x ... x 1` (for 0 and 1: `1`).",
+    "inputSpec": "`n ≥ 0`",
+    "outputSpec": "`n x (n-1) x ... x 1` (for 0 and 1: `1`)",
+    "editorialNotes": "Every term except the last is printed with `\" x\"` after it; the final term `1` is printed separately."
+  },
+  "LOOP-07": {
+    "title": "Wallet Balance",
+    "descriptionMd": "**Input:** transactions (integers; positive for income, negative for expenses), terminated by `0`. **Output:** final balance.",
+    "inputSpec": "transactions (integers; positive for income, negative for expenses), terminated by `0`",
+    "outputSpec": "final balance"
+  },
+  "LOOP-08": {
+    "title": "Digit Count",
+    "descriptionMd": "**Input:** a positive integer. **Output:** its number of digits.",
+    "inputSpec": "a positive integer",
+    "outputSpec": "its number of digits"
+  },
+  "LOOP-09": {
+    "title": "Extract Digits from Right",
+    "descriptionMd": "**Input:** a positive integer `X`. **Output:** each digit starting from the rightmost digit, followed by the sum of all digits.",
+    "inputSpec": "a positive integer `X`",
+    "outputSpec": "each digit starting from the rightmost digit, followed by the sum of all digits"
+  },
+  "LOOP-10": {
+    "title": "Div and Mod via Subtraction",
+    "descriptionMd": "Compute `x mod y` and `x div y` **without** using the `mod`, `div`, or `/` operators. **Input:** integers `x ≥ 0`, `y > 0`. **Output:** two lines: `x mod y = result` followed by `x div y = result`.",
+    "inputSpec": "integers `x ≥ 0`, `y > 0`",
+    "outputSpec": "two lines: `x mod y = result` followed by `x div y = result`",
+    "editorialNotes": "Repeatedly subtract `y` from the remainder until remainder < `y`; the number of subtractions is the `div` quotient, and the final remainder is `mod`."
+  },
+  "LOOP-11": {
+    "title": "Multiple Check via Repeated Subtraction",
+    "descriptionMd": "**Input:** positive integers `X Y`. Repeatedly subtract `Y` from `X` until the result is ≤ 0, printing each intermediate result. **Output:** every subtraction result, followed by `true` if `X` is a multiple of `Y` (final result is `0`), or `false` otherwise.",
+    "inputSpec": "positive integers `X Y`. Repeatedly subtract `Y` from `X` until the result is ≤ 0, printing each intermediate result",
+    "outputSpec": "every subtraction result, followed by `true` if `X` is a multiple of `Y` (final result is `0`), or `false` otherwise",
+    "editorialNotes": "Well suited for `repeat-until`: the first subtraction always occurs, and the stopping condition is checked afterward."
+  },
+  "LOOP-12": {
+    "title": "Count Failed Logins",
+    "descriptionMd": "Valid username and password: `admin` and `admin` (lowercase, case-sensitive). **Input:** `username password` pairs repeated until valid. **Output:** number of failed attempts, followed by `Login berhasil`.",
+    "inputSpec": "`username password` pairs repeated until valid",
+    "outputSpec": "number of failed attempts, followed by `Login berhasil`"
+  },
+  "LOOP-13": {
+    "title": "Cups of Coffee",
+    "descriptionMd": "You have `n` units of sugar and `m` units of coffee; one cup requires `x` sugar and `y` coffee. **Input:** `n m x y`. **Output:** maximum number of cups that can be made. Use a loop.",
+    "inputSpec": "`n m x y`",
+    "outputSpec": "maximum number of cups that can be made. Use a loop"
+  },
+  "LOOP-14": {
+    "title": "Filling a Water Tank",
+    "descriptionMd": "**Input:** tank capacity `T`, followed by bucket volumes one by one (positive integers). **Output:** after each bucket is poured, output a boolean (`true` if the tank is full, i.e., total ≥ `T`, otherwise `false`). Stop as soon as the tank is full.",
+    "inputSpec": "tank capacity `T`, followed by bucket volumes one by one (positive integers)",
+    "outputSpec": "after each bucket is poured, output a boolean (`true` if the tank is full, i.e., total ≥ `T`, otherwise `false`). Stop as soon as the tank is full"
+  },
+  "LOOP-15": {
+    "title": "Fibonacci Sequence",
+    "descriptionMd": "**Input:** `N ≥ 2`. **Output:** the first `N` Fibonacci numbers: `0 1 1 2 3 ...`.",
+    "inputSpec": "`N ≥ 2`",
+    "outputSpec": "the first `N` Fibonacci numbers: `0 1 1 2 3 ...`"
+  },
+  "LOOP-16": {
+    "title": "Donations Until Target",
+    "descriptionMd": "**Input:** donation target, followed by each donor's contribution until total ≥ target. **Output:** for each donor, one line containing `donor-number donation running-total`; on the final line, `total donor-count`. (The original source uses sentences like `Donatur 1: Menyumbang 100. Total terkumpul: 100`, which cannot be formatted directly because numbers cannot be concatenated into strings.)",
+    "inputSpec": "donation target, followed by each donor's contribution until total ≥ target",
+    "outputSpec": "for each donor, one line containing `donor-number donation running-total`; on the final line, `total donor-count`. (The original source uses sentences like `Donatur 1: Menyumbang 100. Total terkumpul: 100`, which cannot be formatted directly because numbers cannot be concatenated into strings.)"
+  },
+  "LOOP-17": {
+    "title": "Consecutive-Digit Number",
+    "descriptionMd": "A consecutive-digit number has an absolute difference of exactly 1 between every pair of adjacent digits. **Input:** a positive integer. **Output:** boolean.",
+    "inputSpec": "a positive integer",
+    "outputSpec": "boolean",
+    "editorialNotes": "Store the previous digit (`sebelum`) and compare it with the current digit. The difference is valid if it is `1` or `-1`."
+  },
+  "LOOP-18": {
+    "title": "Square Root via Newton Iteration",
+    "descriptionMd": "Approximate `√x` using `y₁ = ½·y + ½·(x / y)`, repeating until `|y₁ − y| ≤ ε` with `ε = 0.0000001`. **Input:** `x > 0` (real). **Output:** approximation of `√x`.",
+    "inputSpec": "`x > 0` (real)",
+    "outputSpec": "approximation of `√x`"
+  },
+  "LOOP-19": {
+    "title": "Approximating π (Leibniz Series)",
+    "descriptionMd": "`π/4 = 1 − 1/3 + 1/5 − 1/7 + ...`. The `i`-th term (0-indexed) is `(−1)ⁱ / (2i + 1)`. **Input:** number of terms `N`. **Output:** approximation of `π`. (In the source material, `N = 1,000,000` yields `3.1415951`.)",
+    "inputSpec": "number of terms `N`",
+    "outputSpec": "approximation of `π`. (In the source material, `N = 1,000,000` yields `3.1415951`.)"
+  },
+  "COMP-01": {
+    "title": "Odd Numbers up to n",
+    "descriptionMd": "**Input:** an integer `n`. **Output:** all odd numbers from 1 up to `n`.",
+    "inputSpec": "an integer `n`",
+    "outputSpec": "all odd numbers from 1 up to `n`"
+  },
+  "COMP-02": {
+    "title": "Count Odd Numbers",
+    "descriptionMd": "**Input:** a positive integer `n`. **Output:** `Terdapat k bilangan ganjil`, where `k` is the count of odd numbers from 1 to `n`. Use a loop, not a closed-form formula.",
+    "inputSpec": "a positive integer `n`",
+    "outputSpec": "`Terdapat k bilangan ganjil`, where `k` is the count of odd numbers from 1 to `n`. Use a loop, not a closed-form formula"
+  },
+  "COMP-03": {
+    "title": "Factors of a Number",
+    "descriptionMd": "**Input:** a positive integer `x`. **Output:** all factors of `x` (integers that evenly divide `x`), in ascending order.",
+    "inputSpec": "a positive integer `x`",
+    "outputSpec": "all factors of `x` (integers that evenly divide `x`), in ascending order"
+  },
+  "COMP-04": {
+    "title": "Largest Digit",
+    "descriptionMd": "**Input:** a positive integer. **Output:** its largest digit.",
+    "inputSpec": "a positive integer",
+    "outputSpec": "its largest digit"
+  },
+  "COMP-05": {
+    "title": "Search Digit",
+    "descriptionMd": "**Input:** a digit `x` and a positive integer `n`. **Output:** `true` if `x` appears as one of the digits of `n`, otherwise `false`.",
+    "inputSpec": "a digit `x` and a positive integer `n`",
+    "outputSpec": "`true` if `x` appears as one of the digits of `n`, otherwise `false`"
+  },
+  "COMP-06": {
+    "title": "Count Non-Zero Even Digits",
+    "descriptionMd": "Count non-zero even digits (for example, `1000000` gives `0`, so the digit `0` is not counted). **Input:** a positive integer. **Output:** the number of non-zero even digits.",
+    "inputSpec": "a positive integer",
+    "outputSpec": "the number of non-zero even digits"
+  },
+  "COMP-07": {
+    "title": "Prime Number",
+    "descriptionMd": "A prime number has exactly two distinct factors (1 and itself). `1` is not prime. **Input:** a positive integer. **Output:** boolean (the original module outputs text `prima` / `bukan prima`).",
+    "inputSpec": "a positive integer",
+    "outputSpec": "boolean (the original module outputs text `prima` / `bukan prima`)"
+  },
+  "COMP-08": {
+    "title": "Number Pattern (Constant Rows)",
+    "descriptionMd": "**Input:** a positive integer `n`. **Output:** `n` rows; row `j` contains the number `j` repeated `n` times. The inner loop prints one row, and the outer loop iterates over the rows.",
+    "inputSpec": "a positive integer `n`",
+    "outputSpec": "`n` rows; row `j` contains the number `j` repeated `n` times. The inner loop prints one row, and the outer loop iterates over the rows"
+  },
+  "COMP-09": {
+    "title": "Number Pattern A (Rows 1..n)",
+    "descriptionMd": "**Input:** `n`. **Output:** `n` rows, each row containing `1 2 ... n`.",
+    "inputSpec": "`n`",
+    "outputSpec": "`n` rows, each row containing `1 2 ... n`"
+  },
+  "COMP-10": {
+    "title": "Mode of Zero and x",
+    "descriptionMd": "**Input:** ten integers. The first is `x`; each of the remaining nine is either `0` or `x`. **Output:** `Modus = 0` or `Modus = x` (the most frequently occurring value).",
+    "inputSpec": "ten integers. The first is `x`; each of the remaining nine is either `0` or `x`",
+    "outputSpec": "`Modus = 0` or `Modus = x` (the most frequently occurring value)"
+  },
+  "COMP-11": {
+    "title": "Median of Zero and y",
+    "descriptionMd": "Nine numbers, each either `0` or `y`, given unsorted. Once sorted, the median is the 5th element. **Input:** `y`, followed by nine integers. **Output:** `Median bernilai 0` or `Median bernilai y`.\n\nThe median is `y` if `y` appears at least 5 times; otherwise it is `0`. So simply sum the nine numbers and compare the total with `5 × y`.",
+    "inputSpec": "`y`, followed by nine integers",
+    "outputSpec": "`Median bernilai 0` or `Median bernilai y`"
+  },
+  "COMP-12": {
+    "title": "Number Pattern B (Hollow Square)",
+    "descriptionMd": "**Input:** `n`. **Output:** an `n × n` square. The first row contains `1` repeated `n` times; the last row contains `n` repeated `n` times; middle row `j` contains `j` in the first and last columns, with spaces in between. A cell prints a digit if it lies on the first or last row, or the first or last column.",
+    "inputSpec": "`n`",
+    "outputSpec": "an `n × n` square. The first row contains `1` repeated `n` times; the last row contains `n` repeated `n` times; middle row `j` contains `j` in the first and last columns, with spaces in between. A cell prints a digit if it lies on the first or last row, or the first or last column"
+  },
+  "COMP-13": {
+    "title": "Number Pattern X",
+    "descriptionMd": "**Input:** an odd integer `n`. **Output:** an `X` shape made of numbers: row `j` prints `j` in column `j` and column `n + 1 − j`, with spaces elsewhere. The center cell (`j = n + 1 − j`) is printed only once.",
+    "inputSpec": "an odd integer `n`",
+    "outputSpec": "an `X` shape made of numbers: row `j` prints `j` in column `j` and column `n + 1 − j`, with spaces elsewhere. The center cell (`j = n + 1 − j`) is printed only once"
+  },
+  "COMP-14": {
+    "title": "Decimal to Binary",
+    "descriptionMd": "**Input:** a positive integer. **Output:** its binary representation, most significant (leftmost) bit first. Examples: `159 → 10011111`, `1000000 → 11110100001001000000` (20 bits, which exceeds 64-bit integer limits if stored as a base-10 number, so print the bits one by one). The compiler prints one bit per line, while the source prints them continuously on one line.\n\nNote: the lecture slide wrote `159 → 10011100`, which is actually `156`. The correct value is `159 = 128 + 16 + 8 + 4 + 2 + 1 = 10011111`.\n\nIdea: find the largest power of 2 such that `p ≤ n`, then for each `p` from largest down to 1 print `n div p`, update `n` to `n mod p`, and divide `p` by 2.",
+    "inputSpec": "a positive integer",
+    "outputSpec": "its binary representation, most significant (leftmost) bit first. Examples: `159 → 10011111`, `1000000 → 11110100001001000000` (20 bits, which exceeds 64-bit integer limits if stored as a base-10 number, so print the bits one by one). The compiler prints one bit per line, while the source prints them continuously on one line"
+  },
+  "COMP-15": {
+    "title": "Flower Ribbon",
+    "descriptionMd": "A \"ribbon\" (`pita`) is a string of flower names separated by ` - `. **Input:** `N`, followed by `N` single-word flower names. **Output:** `Pita:` followed by the ribbon contents (each name followed by ` - `). For `N = 0`, the ribbon is empty. See `SEQ-09` for the version using the `SELESAI` sentinel.",
+    "inputSpec": "`N`, followed by `N` single-word flower names",
+    "outputSpec": "`Pita:` followed by the ribbon contents (each name followed by ` - `). For `N = 0`, the ribbon is empty. See `SEQ-09` for the version using the `SELESAI` sentinel"
+  },
+  "SEQ-01": {
+    "title": "Widest Leaf",
+    "descriptionMd": "**Input:** `n` leaves (`n ≥ 1`), followed by `n` leaf widths. **Output:** the largest width. Initialize the maximum with the first data value.",
+    "inputSpec": "`n` leaves (`n ≥ 1`), followed by `n` leaf widths",
+    "outputSpec": "the largest width. Initialize the maximum with the first data value"
+  },
+  "SEQ-02": {
+    "title": "Average with Sentinel 9999",
+    "descriptionMd": "**Input:** real numbers terminated by `9999` (sentinel, not included in the calculation). **Output:** the average, or `tidak ada data` if the sentinel appears immediately.",
+    "inputSpec": "real numbers terminated by `9999` (sentinel, not included in the calculation)",
+    "outputSpec": "the average, or `tidak ada data` if the sentinel appears immediately"
+  },
+  "SEQ-03": {
+    "title": "Buahbatu Toll Gate",
+    "descriptionMd": "Vehicle classes are `A`, `B`, and `C`. **Input:** space-separated characters; stops upon encountering any character other than `A`, `B`, or `C`. **Output:** three lines `Tipe A = n`, `Tipe B = n`, `Tipe C = n`.",
+    "inputSpec": "space-separated characters; stops upon encountering any character other than `A`, `B`, or `C`",
+    "outputSpec": "three lines `Tipe A = n`, `Tipe B = n`, `Tipe C = n`"
+  },
+  "SEQ-04": {
+    "title": "Temperature Sensor",
+    "descriptionMd": "**Input:** integer temperatures; terminates when `0` appears **twice consecutively**. **Output:** highest, lowest, and average temperature. The final zero (the second of the terminating pair) is excluded, while the first zero of the pair is still counted.",
+    "inputSpec": "integer temperatures; terminates when `0` appears **twice consecutively**",
+    "outputSpec": "highest, lowest, and average temperature. The final zero (the second of the terminating pair) is excluded, while the first zero of the pair is still counted",
+    "editorialNotes": "Track the previous reading (`sebelum`) and initialize it to a non-zero value so a leading zero is not mistaken for the terminator. The first element initializes both the maximum and minimum."
+  },
+  "SEQ-05": {
+    "title": "Maximum with Sentinel and Empty Case",
+    "descriptionMd": "**Input:** integers terminated by `9999`. **Output:** the largest value, or `tidak ada data` if no data is given. Uses the \"handle first element separately\" pattern so it also works when all values are negative.",
+    "inputSpec": "integers terminated by `9999`",
+    "outputSpec": "the largest value, or `tidak ada data` if no data is given. Uses the \"handle first element separately\" pattern so it also works when all values are negative"
+  },
+  "SEQ-06": {
+    "title": "Count Occurrences of \"go\"",
+    "descriptionMd": "Count how many times `go` (lowercase) appears consecutively. **Input:** space-separated characters terminated by `.` (in the source material characters are written without spaces; this compiler reads token by token, so spaces are required). **Output:** number of occurrences.",
+    "inputSpec": "space-separated characters terminated by `.` (in the source material characters are written without spaces; this compiler reads token by token, so spaces are required)",
+    "outputSpec": "number of occurrences",
+    "editorialNotes": "The flag `lihatG` records whether the previous character was `g`."
+  },
+  "SEQ-07": {
+    "title": "Arithmetic Sequence",
+    "descriptionMd": "**Input:** `n`, followed by `n` integers. **Output:** `Deret tidak valid` if `n < 3`; `Jumlah total: S` if the difference between consecutive terms is constant; otherwise `Bukan deret aritmatika`. All `n` integers must be read.\n\nNote: the reference code in the module never initializes `selisih` and never accumulates `total` inside the loop (a bug). The solution below has been fixed.",
+    "inputSpec": "`n`, followed by `n` integers",
+    "outputSpec": "`Deret tidak valid` if `n < 3`; `Jumlah total: S` if the difference between consecutive terms is constant; otherwise `Bukan deret aritmatika`. All `n` integers must be read"
+  },
+  "SEQ-08": {
+    "title": "String Search in a Collection",
+    "descriptionMd": "**Input:** target string `x`, integer `n`, followed by `n` strings. **Output:** four values in order: (a) whether `x` exists (boolean), (b) 1-based position of its first occurrence (`0` if not found), (c) how many times `x` appears, and (d) whether `x` appears at least twice (boolean).",
+    "inputSpec": "target string `x`, integer `n`, followed by `n` strings",
+    "outputSpec": "four values in order: (a) whether `x` exists (boolean), (b) 1-based position of its first occurrence (`0` if not found), (c) how many times `x` appears, and (d) whether `x` appears at least twice (boolean)"
+  },
+  "SEQ-09": {
+    "title": "Flower Ribbon with SELESAI Sentinel",
+    "descriptionMd": "**Input:** repeated flower names, terminated by `SELESAI`. **Output:** `Pita:` and its contents, followed by `Bunga: k`.",
+    "inputSpec": "repeated flower names, terminated by `SELESAI`",
+    "outputSpec": "`Pita:` and its contents, followed by `Bunga: k`"
+  }
+}

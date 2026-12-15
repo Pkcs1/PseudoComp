@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ExecutionTrace, TraceLoopFrame, TraceStep } from "@/lib/engine";
+import { useLocale } from "@/lib/locale";
 
 type TraceMode = "steps" | "loops" | "table";
 type State = Record<string, string | null>;
@@ -98,8 +99,69 @@ function parseCondition(line: string): string | null {
   return m ? m[1] : null;
 }
 
-const fmt = (v: string | null | undefined) =>
-  v === null || v === undefined ? "belum diisi" : v;
+const fmt = (v: string | null | undefined, isEn: boolean) =>
+  v === null || v === undefined ? (isEn ? "(uninitialized)" : "belum diisi") : v;
+
+function localizeTraceNote(note: string | undefined, isEn: boolean): string | undefined {
+  if (!note || !isEn) return note;
+
+  if (note === "Kondisi BENAR, jadi isi blok ini dijalankan.") {
+    return "Condition is TRUE, so this block runs.";
+  }
+  if (note === "Kondisi SALAH, jadi isi blok ini dilewati.") {
+    return "Condition is FALSE, so this block is skipped.";
+  }
+  if (note === "Semua kondisi di atas SALAH, jadi isi blok else dijalankan.") {
+    return "All conditions above are FALSE, so the else block runs.";
+  }
+  if (note === "Kondisi masih BENAR, jadi isi loop dijalankan.") {
+    return "Condition is still TRUE, so the loop body runs.";
+  }
+  if (note === "Kondisi sudah SALAH dari awal, jadi isi loop tidak dijalankan sama sekali.") {
+    return "Condition is already FALSE at the start, so the loop body does not run at all.";
+  }
+  if (note === "Isi repeat langsung dijalankan (repeat selalu jalan minimal sekali).") {
+    return "The repeat body runs immediately (a repeat loop always executes at least once).";
+  }
+  if (note === "Isi repeat dijalankan lagi.") {
+    return "The repeat body runs again.";
+  }
+  if (note === "Kondisi until masih SALAH, jadi loop diulang lagi.") {
+    return "The until condition is still FALSE, so the loop repeats.";
+  }
+
+  let m = note.match(/^(.+?) = (.+?)\. Karena (.+?) ([≤≥]) (.+?), isi loop dijalankan\.$/);
+  if (m) {
+    return `${m[1]} = ${m[2]}. Since ${m[3]} ${m[4]} ${m[5]}, the loop body runs.`;
+  }
+
+  m = note.match(/^(.+?) ([><]) (.+?), jadi isi loop tidak dijalankan sama sekali\.$/);
+  if (m) {
+    return `${m[1]} ${m[2]} ${m[3]}, so the loop body does not run at all.`;
+  }
+
+  m = note.match(
+    /^Nilai (.+?) berikutnya adalah (.+?), dan (.+?) ([><]) (.+?), jadi loop berhenti setelah (\d+) putaran\.$/
+  );
+  if (m) {
+    const count = Number(m[6]);
+    return `The next value of ${m[1]} is ${m[2]}, and ${m[3]} ${m[4]} ${m[5]}, so the loop stops after ${count} ${count === 1 ? "iteration" : "iterations"}.`;
+  }
+
+  m = note.match(/^Kondisi sekarang SALAH, jadi loop berhenti setelah (\d+) putaran\.$/);
+  if (m) {
+    const count = Number(m[1]);
+    return `Condition is now FALSE, so the loop stops after ${count} ${count === 1 ? "iteration" : "iterations"}.`;
+  }
+
+  m = note.match(/^Kondisi until sudah BENAR, jadi loop berhenti setelah (\d+) putaran\.$/);
+  if (m) {
+    const count = Number(m[1]);
+    return `The until condition is now TRUE, so the loop stops after ${count} ${count === 1 ? "iteration" : "iterations"}.`;
+  }
+
+  return note;
+}
 
 function numericDelta(
   before: string | null | undefined,
@@ -121,23 +183,23 @@ function numericDelta(
 
 function Code({ children }: { children: React.ReactNode }) {
   return (
-    <code className="px-1.5 py-0.5 rounded bg-[#f1f5f9] text-[#0f172a] font-mono text-xs border border-[#e2e8f0] dark:bg-neutral-800 dark:text-neutral-100 dark:border-neutral-700">
+    <code className="px-1.5 py-0.5 rounded bg-[#f1f5f9] text-[#0f172a] font-mono text-xs border border-[#e2e8f0] dark:bg-[var(--nc-bg-interactive)] dark:text-[var(--nc-fg)] dark:border-[var(--nc-border)]">
       {children}
     </code>
   );
 }
 
-function Val({ v }: { v: string | null | undefined }) {
+function Val({ v, isEn }: { v: string | null | undefined; isEn: boolean }) {
   return (
     <strong
       className={cn(
         "font-mono font-semibold",
         v === null || v === undefined
-          ? "text-[#94a3b8] font-sans font-normal italic"
-          : "text-[#0f172a] dark:text-white"
+          ? "text-[#94a3b8] dark:text-[var(--nc-fg-muted)] font-sans font-normal italic"
+          : "text-[#0f172a] dark:text-[var(--nc-fg)]"
       )}
     >
-      {fmt(v)}
+      {fmt(v, isEn)}
     </strong>
   );
 }
@@ -168,47 +230,58 @@ function DeltaBadge({
 
 const KIND_STYLE: Record<
   string,
-  { icon: React.ElementType; label: string; color: string; bg: string }
+  { icon: React.ElementType; labelId: string; labelEn: string; color: string; bg: string }
 > = {
   assign: {
     icon: Calculator,
-    label: "Hitung & Simpan",
+    labelId: "Hitung & Simpan",
+    labelEn: "Compute & Store",
     color: "text-sky-700 dark:text-sky-300",
     bg: "bg-sky-50 border-sky-200 dark:bg-sky-500/10 dark:border-sky-500/25",
   },
   input: {
     icon: Keyboard,
-    label: "Baca Input",
+    labelId: "Baca Input",
+    labelEn: "Read Input",
     color: "text-emerald-700 dark:text-emerald-300",
     bg: "bg-emerald-50 border-emerald-200 dark:bg-emerald-500/10 dark:border-emerald-500/25",
   },
   output: {
     icon: Printer,
-    label: "Tampilkan Output",
+    labelId: "Tampilkan Output",
+    labelEn: "Print Output",
     color: "text-orange-700 dark:text-orange-300",
     bg: "bg-orange-50 border-orange-200 dark:bg-orange-500/10 dark:border-orange-500/25",
   },
   if: {
     icon: GitBranch,
-    label: "Cek Kondisi If",
+    labelId: "Cek Kondisi If",
+    labelEn: "Check If Condition",
     color: "text-fuchsia-700 dark:text-fuchsia-300",
     bg: "bg-fuchsia-50 border-fuchsia-200 dark:bg-fuchsia-500/10 dark:border-fuchsia-500/25",
   },
   else: {
     icon: GitBranch,
-    label: "Masuk Cabang Else",
+    labelId: "Masuk Cabang Else",
+    labelEn: "Enter Else Branch",
     color: "text-fuchsia-700 dark:text-fuchsia-300",
     bg: "bg-fuchsia-50 border-fuchsia-200 dark:bg-fuchsia-500/10 dark:border-fuchsia-500/25",
   },
   "loop-check": {
     icon: RotateCcw,
-    label: "Cek Kondisi Until",
+    labelId: "Cek Kondisi Until",
+    labelEn: "Check Until Condition",
     color: "text-purple-700 dark:text-purple-300",
     bg: "bg-purple-50 border-purple-200 dark:bg-purple-500/10 dark:border-purple-500/25",
   },
 };
 
-function explain(step: TraceStep, prev: State, sourceLine: string): React.ReactNode[] {
+function explain(
+  step: TraceStep,
+  prev: State,
+  sourceLine: string,
+  isEn: boolean
+): React.ReactNode[] {
   const out: React.ReactNode[] = [];
   if (step.kind === "assign") {
     const a = parseAssign(sourceLine);
@@ -217,9 +290,12 @@ function explain(step: TraceStep, prev: State, sourceLine: string): React.ReactN
     if (a && hasVariable(a.expr, prev)) {
       out.push(
         <span key="calc">
-          Masukkan nilai variabel ke rumus: <Code>{a.expr}</Code>{" "}
+          {isEn
+            ? "Substitute variable values into expression: "
+            : "Masukkan nilai variabel ke rumus: "}
+          <Code>{a.expr}</Code>{" "}
           <ArrowRight className="inline w-3 h-3 text-[#64748b]" />{" "}
-          <Code>{substitute(a.expr, prev)}</Code> = <Val v={after} />
+          <Code>{substitute(a.expr, prev)}</Code> = <Val v={after} isEn={isEn} />
         </span>
       );
     }
@@ -228,19 +304,47 @@ function explain(step: TraceStep, prev: State, sourceLine: string): React.ReactN
       out.push(
         before === null || before === undefined ? (
           <span key="res">
-            Variabel <Code>{target}</Code> diisi nilai awal <Val v={after} />
+            {isEn ? (
+              <>
+                Variable <Code>{target}</Code> is initialized to <Val v={after} isEn={isEn} />
+              </>
+            ) : (
+              <>
+                Variabel <Code>{target}</Code> diisi nilai awal <Val v={after} isEn={isEn} />
+              </>
+            )}
           </span>
         ) : before === after ? (
           <span key="res">
-            Nilai <Code>{target}</Code> <strong>tetap</strong> <Val v={after} />{" "}
-            <span className="text-[#64748b] dark:text-neutral-400">
-              (hasil hitung sama dengan nilai sebelumnya)
-            </span>
+            {isEn ? (
+              <>
+                Value of <Code>{target}</Code> <strong>stays</strong> <Val v={after} isEn={isEn} />{" "}
+                <span className="text-[#64748b] dark:text-[var(--nc-fg-muted)]">
+                  (computed result equals the previous value)
+                </span>
+              </>
+            ) : (
+              <>
+                Nilai <Code>{target}</Code> <strong>tetap</strong> <Val v={after} isEn={isEn} />{" "}
+                <span className="text-[#64748b] dark:text-[var(--nc-fg-muted)]">
+                  (hasil hitung sama dengan nilai sebelumnya)
+                </span>
+              </>
+            )}
           </span>
         ) : (
           <span key="res">
-            Nilai <Code>{target}</Code> berubah dari <Val v={before} /> menjadi{" "}
-            <Val v={after} />
+            {isEn ? (
+              <>
+                Value of <Code>{target}</Code> changes from <Val v={before} isEn={isEn} /> to{" "}
+                <Val v={after} isEn={isEn} />
+              </>
+            ) : (
+              <>
+                Nilai <Code>{target}</Code> berubah dari <Val v={before} isEn={isEn} /> menjadi{" "}
+                <Val v={after} isEn={isEn} />
+              </>
+            )}
             <DeltaBadge before={before} after={after} />
           </span>
         )
@@ -249,18 +353,26 @@ function explain(step: TraceStep, prev: State, sourceLine: string): React.ReactN
   } else if (step.kind === "input") {
     out.push(
       <span key="in">
-        Membaca input pengguna:{" "}
+        {isEn ? "Reading user input: " : "Membaca input pengguna: "}
         {step.changes.length === 0 ? (
-          "nilai sama dengan nilai sebelumnya"
+          isEn ? "value unchanged from previous value" : "nilai sama dengan nilai sebelumnya"
         ) : (
           step.changes.map((c, i) => (
             <React.Fragment key={c.name}>
               {i > 0 && ", "}
-              variabel <Code>{c.name}</Code> diisi <Val v={c.after} />
+              {isEn ? (
+                <>
+                  variable <Code>{c.name}</Code> set to <Val v={c.after} isEn={isEn} />
+                </>
+              ) : (
+                <>
+                  variabel <Code>{c.name}</Code> diisi <Val v={c.after} isEn={isEn} />
+                </>
+              )}
               {c.before !== null && c.before !== undefined && (
-                <span className="text-[#64748b] dark:text-neutral-400">
+                <span className="text-[#64748b] dark:text-[var(--nc-fg-muted)]">
                   {" "}
-                  (sebelumnya <Val v={c.before} />)
+                  ({isEn ? "previously" : "sebelumnya"} <Val v={c.before} isEn={isEn} />)
                 </span>
               )}
             </React.Fragment>
@@ -271,8 +383,8 @@ function explain(step: TraceStep, prev: State, sourceLine: string): React.ReactN
   } else if (step.kind === "output") {
     out.push(
       <span key="out">
-        Mencetak ke layar:{" "}
-        <span className="px-2 py-0.5 rounded bg-[#0f172a] font-mono text-xs text-emerald-300 dark:bg-black border border-neutral-700">
+        {isEn ? "Printing to screen: " : "Mencetak ke layar: "}
+        <span className="px-2 py-0.5 rounded bg-[#0f172a] font-mono text-xs text-emerald-300 dark:bg-[var(--nc-bg-elevated-0)] dark:text-[var(--nc-emerald-bright)] border border-neutral-700 dark:border-[var(--nc-border)]">
           {step.output || " "}
         </span>
       </span>
@@ -282,7 +394,8 @@ function explain(step: TraceStep, prev: State, sourceLine: string): React.ReactN
     if (cond) {
       out.push(
         <span key="cond">
-          Periksa syarat: <Code>{cond}</Code>
+          {isEn ? "Check condition: " : "Periksa syarat: "}
+          <Code>{cond}</Code>
           {hasVariable(cond, prev) && (
             <>
               {" "}
@@ -291,19 +404,25 @@ function explain(step: TraceStep, prev: State, sourceLine: string): React.ReactN
             </>
           )}{" "}
           <ArrowRight className="inline w-3 h-3 text-[#64748b]" />{" "}
-          <CondBadge ok={step.condition} />
+          <CondBadge ok={step.condition} isEn={isEn} />
         </span>
       );
     }
-    if (step.note) out.push(<span key="note">{step.note}</span>);
+    const note = localizeTraceNote(step.note, isEn);
+    if (note) out.push(<span key="note">{note}</span>);
   } else if (step.note) {
-    out.push(<span key="note">{step.note}</span>);
+    out.push(<span key="note">{localizeTraceNote(step.note, isEn)}</span>);
   }
   return out;
 }
 
 /** Short single-line summary used in the classic Tabel Trace "Keterangan" column. */
-function shortSummary(step: TraceStep, prev: State, sourceLine: string): string {
+function shortSummary(
+  step: TraceStep,
+  prev: State,
+  sourceLine: string,
+  isEn: boolean
+): string {
   if (step.kind === "assign") {
     const a = parseAssign(sourceLine);
     const target = a?.target ?? step.changes[0]?.name;
@@ -312,22 +431,28 @@ function shortSummary(step: TraceStep, prev: State, sourceLine: string): string 
     const calcPart =
       a && hasVariable(a.expr, prev) ? `${substitute(a.expr, prev)} = ${after ?? "?"}; ` : "";
     if (!target) return calcPart;
-    if (before === null || before === undefined) return `${calcPart}${target} diisi ${after}`;
-    if (before === after) return `${calcPart}${target} tetap ${after}`;
+    if (before === null || before === undefined) {
+      return isEn ? `${calcPart}${target} set to ${after}` : `${calcPart}${target} diisi ${after}`;
+    }
+    if (before === after) {
+      return isEn ? `${calcPart}${target} stays ${after}` : `${calcPart}${target} tetap ${after}`;
+    }
     const d = numericDelta(before, after);
     return `${calcPart}${target}: ${before} → ${after}${d ? ` (${d})` : ""}`;
   }
   if (step.kind === "input") {
-    if (step.changes.length === 0) return "Input nilai yang sama";
+    if (step.changes.length === 0) {
+      return isEn ? "Input matches previous value" : "Input nilai yang sama";
+    }
     return step.changes.map((c) => `input ${c.name} = ${c.after}`).join(", ");
   }
   if (step.kind === "output") {
-    return `Layar mencetak: ${step.output ?? ""}`;
+    return isEn ? `Printed: ${step.output ?? ""}` : `Layar mencetak: ${step.output ?? ""}`;
   }
-  return step.note ?? "";
+  return localizeTraceNote(step.note, isEn) ?? "";
 }
 
-function CondBadge({ ok }: { ok?: boolean }) {
+function CondBadge({ ok, isEn }: { ok?: boolean; isEn: boolean }) {
   if (ok === undefined) return null;
   return (
     <span
@@ -338,12 +463,19 @@ function CondBadge({ ok }: { ok?: boolean }) {
           : "bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300"
       )}
     >
-      {ok ? "BENAR ✓" : "SALAH ✗"}
+      {ok ? (isEn ? "TRUE ✓" : "BENAR ✓") : isEn ? "FALSE ✗" : "SALAH ✗"}
     </span>
   );
 }
 
-function loopTitle(f: Pick<TraceLoopFrame, "kind" | "label">) {
+function loopTitle(f: Pick<TraceLoopFrame, "kind" | "label">, isEn: boolean) {
+  if (isEn) {
+    return f.kind === "for"
+      ? `Loop ${f.label}`
+      : f.kind === "while"
+      ? "while loop"
+      : "repeat-until loop";
+  }
   return f.kind === "for"
     ? `Perulangan ${f.label}`
     : f.kind === "while"
@@ -391,6 +523,7 @@ export function TraceView({
   isRunning,
   onJumpTo,
 }: TraceViewProps) {
+  const isEn = useLocale() === "en";
   const [mode, setMode] = useState<TraceMode>("steps");
   const [onlyChanges, setOnlyChanges] = useState(false);
   const [selectedRaw, setSelected] = useState(0);
@@ -545,32 +678,38 @@ export function TraceView({
   /* ---------------------------- empty state ---------------------------- */
   if (steps.length === 0) {
     return (
-      <div className="h-full min-h-0 overflow-y-auto p-4 space-y-3 text-[13px] leading-relaxed text-[#475569] dark:text-neutral-400 font-sans">
-        <div className="p-3.5 rounded-xl border border-[#e4e4df] bg-[#fbfbfa] dark:border-neutral-800 dark:bg-[#12151b] space-y-2">
-          <p className="font-semibold text-[#0f172a] dark:text-neutral-200 flex items-center gap-2">
+      <div className="h-full min-h-0 overflow-y-auto p-4 space-y-3 text-[13px] leading-relaxed text-[#475569] dark:text-[var(--nc-fg-muted)] font-sans">
+        <div className="p-3.5 rounded-xl border border-[#e4e4df] bg-[#fbfbfa] dark:border-[var(--nc-border-subtle)] dark:bg-[var(--nc-bg-card)] space-y-2">
+          <p className="font-semibold text-[#0f172a] dark:text-[var(--nc-fg)] flex items-center gap-2">
             <Lightbulb className="w-4 h-4 text-amber-500" />
-            <span>Cara Menggunakan Fitur Trace</span>
+            <span>{isEn ? "How to Use Execution Trace" : "Cara Menggunakan Fitur Trace"}</span>
           </p>
           <p>
             {isRunning
-              ? "Program sedang berjalan… jika program meminta input di tab Terminal, masukkan nilainya terlebih dahulu. Trace akan langsung muncul!"
+              ? isEn
+                ? "Program is running… if it asks for input in the Terminal tab, enter the values first. The trace will appear right away!"
+                : "Program sedang berjalan… jika program meminta input di tab Terminal, masukkan nilainya terlebih dahulu. Trace akan langsung muncul!"
+              : isEn
+              ? "Click Run (or press Ctrl + Enter) to see how your code executes line by line and how variable values change on each loop iteration."
               : "Klik tombol Jalankan (atau tekan Ctrl + Enter) untuk melihat bagaimana kode kamu dieksekusi baris demi baris dan bagaimana nilai variabel berubah di setiap putaran loop."}
           </p>
         </div>
         {columns.length > 0 && (
           <div>
-            <p className="mb-1.5 text-xs font-medium text-[#64748b] dark:text-neutral-400">
-              Variabel yang siap dilacak ({columns.length}):
+            <p className="mb-1.5 text-xs font-medium text-[#64748b] dark:text-[var(--nc-fg-muted)]">
+              {isEn
+                ? `Variables ready to trace (${columns.length}):`
+                : `Variabel yang siap dilacak (${columns.length}):`}
             </p>
             <div className="flex flex-wrap gap-1.5">
               {columns.map((c) => (
                 <span
                   key={c}
-                  className="px-2.5 py-1 rounded-lg border border-[#e4e4df] bg-white text-xs font-mono text-[#0f172a] dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200"
+                  className="px-2.5 py-1 rounded-lg border border-[#e4e4df] bg-white text-xs font-mono text-[#0f172a] dark:border-[var(--nc-border-subtle)] dark:bg-[var(--nc-bg-card)] dark:text-[var(--nc-fg)]"
                 >
                   {c}
                   {declared[c] && (
-                    <span className="ml-1.5 text-[#4f46e5] dark:text-[#4ec9b0]">
+                    <span className="ml-1.5 text-[#4f46e5] dark:text-[var(--nc-emerald-bright)]">
                       : {declared[c]}
                     </span>
                   )}
@@ -591,17 +730,27 @@ export function TraceView({
   return (
     <div className="h-full min-h-0 flex flex-col font-sans">
       {/* ------------------------------ Toolbar ------------------------------ */}
-      <div className="flex flex-wrap items-center gap-2 px-3 py-1.5 border-b border-[#f1f1ee] dark:border-neutral-800/80 text-xs bg-[#fbfbfa] dark:bg-[#12151b]">
-        <div className="flex items-center p-0.5 rounded-lg bg-[#f1f1ee] border border-[#e2e2dc] dark:bg-neutral-950 dark:border-neutral-800">
+      <div className="flex flex-wrap items-center gap-2 px-3 py-1.5 border-b border-[#f1f1ee] dark:border-[var(--nc-border-subtle)] text-xs bg-[#fbfbfa] dark:bg-[var(--nc-bg-card)]">
+        <div className="flex items-center p-0.5 rounded-lg bg-[#f1f1ee] border border-[#e2e2dc] dark:bg-[var(--nc-bg-elevated-0)] dark:border-[var(--nc-border-subtle)]">
           {(
             [
-              { id: "steps", label: "Langkah demi Langkah", icon: ListOrdered },
+              {
+                id: "steps",
+                label: isEn ? "Step by Step" : "Langkah demi Langkah",
+                icon: ListOrdered,
+              },
               {
                 id: "loops",
-                label: `Per Putaran Loop${loopRuns.length > 0 ? ` (${loopRuns.length})` : ""}`,
+                label: isEn
+                  ? `By Loop Iteration${loopRuns.length > 0 ? ` (${loopRuns.length})` : ""}`
+                  : `Per Putaran Loop${loopRuns.length > 0 ? ` (${loopRuns.length})` : ""}`,
                 icon: Repeat,
               },
-              { id: "table", label: "Tabel Trace", icon: Table2 },
+              {
+                id: "table",
+                label: isEn ? "Trace Table" : "Tabel Trace",
+                icon: Table2,
+              },
             ] as const
           ).map((t) => (
             <button
@@ -611,8 +760,8 @@ export function TraceView({
               className={cn(
                 "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md font-medium transition-all cursor-pointer",
                 mode === t.id
-                  ? "bg-white text-[#0f172a] shadow-xs dark:bg-neutral-800 dark:text-white"
-                  : "text-[#64748b] hover:text-[#0f172a] dark:text-neutral-400 dark:hover:text-neutral-200"
+                  ? "bg-white text-[#0f172a] shadow-xs dark:bg-[var(--nc-bg-interactive)] dark:text-[var(--nc-fg)]"
+                  : "text-[#64748b] hover:text-[#0f172a] dark:text-[var(--nc-fg-muted)] dark:hover:text-[var(--nc-fg)]"
               )}
             >
               <t.icon className="w-3.5 h-3.5" /> {t.label}
@@ -622,10 +771,16 @@ export function TraceView({
 
         {(mode === "steps" || mode === "table") && (
           <div className="ml-auto flex items-center gap-1">
-            <IconBtn title="Ke langkah pertama" onClick={() => go("first")}>
+            <IconBtn
+              title={isEn ? "Go to first step" : "Ke langkah pertama"}
+              onClick={() => go("first")}
+            >
               <ChevronsLeft className="w-4 h-4" />
             </IconBtn>
-            <IconBtn title="Langkah sebelumnya" onClick={() => go("prev")}>
+            <IconBtn
+              title={isEn ? "Previous step" : "Langkah sebelumnya"}
+              onClick={() => go("prev")}
+            >
               <ChevronLeft className="w-4 h-4" />
             </IconBtn>
             <button
@@ -636,20 +791,36 @@ export function TraceView({
                 }
                 setPlaying((p) => !p);
               }}
-              title={playing ? "Jeda simulasi" : "Putar langkah demi langkah secara otomatis"}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium bg-[#5b45ff] text-white hover:bg-[#4f46e5] dark:bg-emerald-600 dark:hover:bg-emerald-500 cursor-pointer"
+              title={
+                playing
+                  ? isEn
+                    ? "Pause playback"
+                    : "Jeda simulasi"
+                  : isEn
+                  ? "Auto-play step by step"
+                  : "Putar langkah demi langkah secara otomatis"
+              }
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-semibold bg-[#5b45ff] text-white hover:bg-[#4f46e5] dark:bg-[var(--nc-emerald)] dark:hover:bg-[#3dc2b7] dark:text-[#041718] cursor-pointer"
             >
               {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-              {playing ? "Jeda" : "Putar"}
+              {playing ? (isEn ? "Pause" : "Jeda") : isEn ? "Play" : "Putar"}
             </button>
-            <IconBtn title="Langkah berikutnya" onClick={() => go("next")}>
+            <IconBtn
+              title={isEn ? "Next step" : "Langkah berikutnya"}
+              onClick={() => go("next")}
+            >
               <ChevronRight className="w-4 h-4" />
             </IconBtn>
-            <IconBtn title="Ke langkah terakhir" onClick={() => go("last")}>
+            <IconBtn
+              title={isEn ? "Go to last step" : "Ke langkah terakhir"}
+              onClick={() => go("last")}
+            >
               <ChevronsRight className="w-4 h-4" />
             </IconBtn>
-            <span className="ml-1 px-2 py-0.5 rounded bg-[#f1f1ee] dark:bg-neutral-800 tabular-nums text-[11px] font-medium text-[#475569] dark:text-neutral-300">
-              Langkah {selected + 1} / {steps.length}
+            <span className="ml-1 px-2 py-0.5 rounded bg-[#f1f1ee] dark:bg-[var(--nc-bg-interactive)] tabular-nums text-[11px] font-medium text-[#475569] dark:text-[var(--nc-fg-secondary)]">
+              {isEn
+                ? `Step ${selected + 1} / ${steps.length}`
+                : `Langkah ${selected + 1} / ${steps.length}`}
             </span>
           </div>
         )}
@@ -658,7 +829,9 @@ export function TraceView({
       {trace?.truncated && (
         <div className="flex items-center gap-1.5 px-3 py-1 text-xs bg-amber-500/10 text-amber-700 dark:text-amber-300">
           <TriangleAlert className="w-3.5 h-3.5" />
-          Program sangat panjang — menampilkan {trace.maxSteps} langkah pertama.
+          {isEn
+            ? `Program is very long — showing the first ${trace.maxSteps} steps.`
+            : `Program sangat panjang — menampilkan ${trace.maxSteps} langkah pertama.`}
         </div>
       )}
 
@@ -668,22 +841,25 @@ export function TraceView({
       {mode === "steps" && (
         <>
           {/* Live Variable Memory Box */}
-          <div className="px-3 py-2 border-b border-[#f1f1ee] dark:border-neutral-800/80 bg-[#fbfbfa] dark:bg-[#101319]">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#64748b] dark:text-neutral-400 mb-1.5">
+          <div className="px-3 py-2 border-b border-[#f1f1ee] dark:border-[var(--nc-border-subtle)] bg-[#fbfbfa] dark:bg-[var(--nc-bg-elevated-0)]/60">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#64748b] dark:text-[var(--nc-fg-muted)] mb-1.5">
               <span>
-                Isi variabel pada{" "}
-                <strong className="text-[#0f172a] dark:text-neutral-200">
-                  Langkah #{selected + 1}
+                {isEn ? "Variable values at " : "Isi variabel pada "}
+                <strong className="text-[#0f172a] dark:text-[var(--nc-fg)]">
+                  {isEn ? `Step #${selected + 1}` : `Langkah #${selected + 1}`}
                 </strong>{" "}
-                (Baris {current.line})
+                ({isEn ? `Line ${current.line}` : `Baris ${current.line}`})
                 {activeLoop && (
-                  <span className="ml-1.5 px-1.5 py-0.5 rounded bg-[#ede9fe] text-[#4f46e5] font-medium dark:bg-purple-500/20 dark:text-purple-300">
-                    {loopTitle(activeLoop)} · Putaran ke-{activeLoop.iteration}
+                  <span className="ml-1.5 px-1.5 py-0.5 rounded bg-[#ede9fe] text-[#4f46e5] font-medium dark:bg-[var(--nc-bg-raised)] dark:text-[var(--nc-emerald-bright)]">
+                    {loopTitle(activeLoop, isEn)} ·{" "}
+                    {isEn ? `Iteration #${activeLoop.iteration}` : `Putaran ke-${activeLoop.iteration}`}
                   </span>
                 )}
               </span>
-              <span className="text-[10px] text-[#94a3b8]">
-                Kotak kuning = baru saja berubah di langkah ini
+              <span className="text-[10px] text-[#94a3b8] dark:text-[var(--nc-fg-muted)]">
+                {isEn
+                  ? "Yellow box = changed in this step"
+                  : "Kotak kuning = baru saja berubah di langkah ini"}
               </span>
             </div>
 
@@ -697,33 +873,35 @@ export function TraceView({
                     className={cn(
                       "min-w-20 px-2.5 py-1 rounded-lg border font-mono transition-all",
                       ch
-                        ? "border-amber-400 bg-amber-50 shadow-2xs dark:border-amber-500/50 dark:bg-amber-500/15"
-                        : "border-[#e4e4df] bg-white dark:border-neutral-800 dark:bg-neutral-900"
+                        ? "border-amber-400 bg-amber-50 shadow-2xs dark:border-amber-400/60 dark:bg-amber-500/15"
+                        : "border-[#e4e4df] bg-white dark:border-[var(--nc-border-subtle)] dark:bg-[var(--nc-bg-card)]"
                     )}
                   >
                     <div className="flex items-center justify-between gap-1.5 text-[10px]">
-                      <span className="font-semibold text-[#475569] dark:text-neutral-300">
+                      <span className="font-semibold text-[#475569] dark:text-[var(--nc-fg-secondary)]">
                         {c}
                       </span>
                       {declared[c] && (
-                        <span className="text-[9px] text-[#4f46e5] dark:text-[#4ec9b0]">
+                        <span className="text-[9px] text-[#4f46e5] dark:text-[var(--nc-emerald-bright)]">
                           {declared[c]}
                         </span>
                       )}
                     </div>
-                    <div className="mt-0.5 flex items-baseline gap-1 text-sm font-bold text-[#0f172a] dark:text-white">
+                    <div className="mt-0.5 flex items-baseline gap-1 text-sm font-bold text-[#0f172a] dark:text-[var(--nc-fg)]">
                       {val !== null && val !== undefined ? (
                         <span>{val}</span>
                       ) : (
-                        <span className="text-[11px] font-sans font-normal italic text-[#94a3b8]">
-                          belum diisi
+                        <span className="text-[11px] font-sans font-normal italic text-[#94a3b8] dark:text-[var(--nc-fg-muted)]">
+                          {isEn ? "(uninitialized)" : "belum diisi"}
                         </span>
                       )}
                       {ch && <DeltaBadge before={ch.before} after={ch.after} />}
                     </div>
                     {ch && (
                       <div className="text-[10px] font-sans text-amber-800 dark:text-amber-300">
-                        dari {ch.before ?? "belum diisi"}
+                        {isEn
+                          ? `from ${ch.before ?? "(uninitialized)"}`
+                          : `dari ${ch.before ?? "belum diisi"}`}
                       </div>
                     )}
                   </div>
@@ -733,11 +911,11 @@ export function TraceView({
           </div>
 
           {/* Quick Jump to Loop Iterations + Filter Bar */}
-          <div className="flex flex-wrap items-center gap-2 px-3 py-1.5 text-[11px] text-[#64748b] dark:text-neutral-400 border-b border-[#f1f1ee] dark:border-neutral-800/80">
+          <div className="flex flex-wrap items-center gap-2 px-3 py-1.5 text-[11px] text-[#64748b] dark:text-[var(--nc-fg-muted)] border-b border-[#f1f1ee] dark:border-[var(--nc-border-subtle)]">
             {loopStartSteps.length > 0 && loopStartSteps.length <= 25 ? (
               <div className="flex items-center gap-1 flex-wrap">
-                <span className="font-medium text-[#475569] dark:text-neutral-300">
-                  Lompat ke Putaran:
+                <span className="font-medium text-[#475569] dark:text-[var(--nc-fg-secondary)]">
+                  {isEn ? "Jump to Iteration:" : "Lompat ke Putaran:"}
                 </span>
                 {loopStartSteps.map((ls) => {
                   const f = ls.loops[ls.loops.length - 1];
@@ -755,8 +933,8 @@ export function TraceView({
                       className={cn(
                         "px-1.5 py-0.5 rounded text-[10px] font-medium transition-colors cursor-pointer",
                         isCurrentIter
-                          ? "bg-[#5b45ff] text-white dark:bg-purple-500"
-                          : "bg-[#f1f1ee] text-[#475569] hover:bg-[#e2e2dc] dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-emerald-600 dark:hover:text-white"
+                          ? "bg-[#5b45ff] text-white dark:bg-[var(--nc-emerald)] dark:text-[#041718] font-semibold"
+                          : "bg-[#f1f1ee] text-[#475569] hover:bg-[#e2e2dc] dark:bg-[var(--nc-bg-interactive)] dark:text-[var(--nc-fg-secondary)] dark:hover:bg-[var(--nc-bg-raised)] dark:hover:text-[var(--nc-fg)]"
                       )}
                     >
                       #{f.iteration}
@@ -766,8 +944,10 @@ export function TraceView({
               </div>
             ) : (
               <span className="inline-flex items-center gap-1">
-                <Lightbulb className="w-3 h-3 text-amber-500" /> Klik langkah mana saja untuk
-                melihat isi variabel pada saat itu.
+                <Lightbulb className="w-3 h-3 text-amber-500" />{" "}
+                {isEn
+                  ? "Click any step to inspect variable values at that point."
+                  : "Klik langkah mana saja untuk melihat isi variabel pada saat itu."}
               </span>
             )}
 
@@ -776,9 +956,9 @@ export function TraceView({
                 type="checkbox"
                 checked={onlyChanges}
                 onChange={(e) => setOnlyChanges(e.target.checked)}
-                className="accent-[#5b45ff]"
+                className="accent-[#5b45ff] dark:accent-[var(--nc-emerald)]"
               />
-              Hanya langkah yang mengubah nilai
+              {isEn ? "Only steps that change values" : "Hanya langkah yang mengubah nilai"}
             </label>
           </div>
 
@@ -804,35 +984,41 @@ export function TraceView({
                     className={cn(
                       "rounded-xl px-3 py-2 cursor-pointer border text-[13px] transition-all",
                       isEnd
-                        ? "bg-emerald-50/90 border-emerald-300 text-emerald-950 dark:bg-emerald-500/10 dark:border-emerald-500/30 dark:text-emerald-200"
-                        : "bg-[#ede9fe]/90 border-[#c4b5fd] text-[#2e1065] dark:bg-purple-500/15 dark:border-purple-500/35 dark:text-purple-100",
-                      isSel && "ring-2 ring-[#5b45ff] dark:ring-emerald-400"
+                        ? "bg-emerald-50/90 border-emerald-300 text-emerald-950 dark:bg-[var(--nc-emerald-tint)]/75 dark:border-[var(--nc-emerald)]/45 dark:text-[var(--nc-emerald-bright)]"
+                        : "bg-[#ede9fe]/90 border-[#c4b5fd] text-[#2e1065] dark:bg-[var(--nc-bg-card)] dark:border-[var(--nc-border-strong)] dark:text-[var(--nc-fg)]",
+                      isSel && "ring-2 ring-[#5b45ff] dark:ring-[var(--nc-emerald)]"
                     )}
                   >
                     <div className="flex items-center gap-2 font-semibold">
                       {isEnd ? (
-                        <CircleCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                        <CircleCheck className="w-4 h-4 text-emerald-600 dark:text-[var(--nc-emerald-bright)] shrink-0" />
                       ) : (
-                        <Repeat className="w-4 h-4 text-[#5b45ff] dark:text-purple-300 shrink-0" />
+                        <Repeat className="w-4 h-4 text-[#5b45ff] dark:text-[var(--nc-emerald-bright)] shrink-0" />
                       )}
                       <span>
                         {isEnd
-                          ? "Perulangan Selesai"
-                          : `${frame ? loopTitle(frame) : "Perulangan"} — Mulai Putaran ke-${frame?.iteration}`}
+                          ? isEn
+                            ? "Loop Finished"
+                            : "Perulangan Selesai"
+                          : isEn
+                          ? `${frame ? loopTitle(frame, isEn) : "Loop"} — Start Iteration #${frame?.iteration}`
+                          : `${frame ? loopTitle(frame, isEn) : "Perulangan"} — Mulai Putaran ke-${frame?.iteration}`}
                       </span>
-                      <code className="ml-1 px-1.5 py-0.5 rounded bg-white/70 dark:bg-black/30 font-mono text-[11px] font-normal">
+                      <code className="ml-1 px-1.5 py-0.5 rounded bg-white/70 dark:bg-[var(--nc-bg-elevated-0)]/70 font-mono text-[11px] font-normal">
                         {stripComment(line)}
                       </code>
-                      <StepNo n={s.index + 1} line={s.line} onJumpTo={onJumpTo} />
+                      <StepNo n={s.index + 1} line={s.line} onJumpTo={onJumpTo} isEn={isEn} />
                     </div>
-                    <div className="text-xs mt-1 pl-6 opacity-90">{s.note}</div>
+                    <div className="text-xs mt-1 pl-6 opacity-90">
+                      {localizeTraceNote(s.note, isEn)}
+                    </div>
                   </div>
                 );
               }
 
               const style = KIND_STYLE[s.kind] ?? KIND_STYLE.assign;
               const Icon = style.icon;
-              const lines = explain(s, prevOf(s), line);
+              const lines = explain(s, prevOf(s), line, isEn);
               const stepLoop = s.loops[s.loops.length - 1];
               return (
                 <div
@@ -845,10 +1031,10 @@ export function TraceView({
                   className={cn(
                     "rounded-xl px-3 py-2 cursor-pointer border transition-all",
                     s.loops.length > 0 &&
-                      "border-l-4 border-l-[#a78bfa] dark:border-l-purple-500/60",
+                      "border-l-4 border-l-[#a78bfa] dark:border-l-[var(--nc-emerald)]",
                     isSel
-                      ? "bg-[#f5f3ff] border-[#5b45ff] ring-1 ring-[#5b45ff] dark:bg-neutral-800/70 dark:border-emerald-400 dark:ring-emerald-400"
-                      : "bg-white border-[#e5e7eb] hover:border-[#c7d2fe] dark:bg-[#11141b] dark:border-neutral-800 dark:hover:border-neutral-700"
+                      ? "bg-[#f5f3ff] border-[#5b45ff] ring-1 ring-[#5b45ff] dark:bg-[var(--nc-bg-interactive)]/80 dark:border-[var(--nc-emerald)] dark:ring-[var(--nc-emerald)]"
+                      : "bg-white border-[#e5e7eb] hover:border-[#c7d2fe] dark:bg-[var(--nc-bg-card)] dark:border-[var(--nc-border-subtle)] dark:hover:border-[var(--nc-border-strong)]"
                   )}
                 >
                   <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -860,20 +1046,20 @@ export function TraceView({
                       )}
                     >
                       <Icon className="w-3 h-3 shrink-0" />
-                      {style.label}
+                      {isEn ? style.labelEn : style.labelId}
                     </span>
-                    <code className="font-mono font-semibold text-[#0f172a] dark:text-neutral-100">
+                    <code className="font-mono font-semibold text-[#0f172a] dark:text-[var(--nc-fg)]">
                       {stripComment(line)}
                     </code>
                     {stepLoop && (
-                      <span className="px-1.5 py-0.5 rounded bg-[#f3e8ff] text-[#6b21a8] dark:bg-purple-500/15 dark:text-purple-300 text-[10px] font-medium">
-                        Putaran ke-{stepLoop.iteration}
+                      <span className="px-1.5 py-0.5 rounded bg-[#f3e8ff] text-[#6b21a8] dark:bg-[var(--nc-bg-raised)] dark:text-[var(--nc-emerald-bright)] text-[10px] font-medium">
+                        {isEn ? `Iteration #${stepLoop.iteration}` : `Putaran ke-${stepLoop.iteration}`}
                       </span>
                     )}
-                    <StepNo n={s.index + 1} line={s.line} onJumpTo={onJumpTo} />
+                    <StepNo n={s.index + 1} line={s.line} onJumpTo={onJumpTo} isEn={isEn} />
                   </div>
                   {lines.length > 0 && (
-                    <div className="mt-1.5 pl-1 space-y-1 text-[13px] leading-relaxed text-[#334155] dark:text-neutral-300">
+                    <div className="mt-1.5 pl-1 space-y-1 text-[13px] leading-relaxed text-[#334155] dark:text-[var(--nc-fg-secondary)]">
                       {lines.map((l, i) => (
                         <div key={i} className="flex items-center gap-1.5 flex-wrap">
                           <span className="text-[#94a3b8] select-none">•</span>
@@ -897,22 +1083,54 @@ export function TraceView({
           <div className="flex gap-2.5 p-3 rounded-xl bg-sky-50 border border-sky-200 text-[13px] leading-relaxed text-sky-950 dark:bg-sky-500/10 dark:border-sky-500/25 dark:text-sky-100">
             <Lightbulb className="w-4 h-4 shrink-0 mt-0.5 text-sky-600 dark:text-sky-400" />
             <div className="space-y-1">
-              <div className="font-semibold">Cara Membaca Tabel Putaran Loop:</div>
-              <div>
-                • Setiap baris adalah <strong>1 putaran (iterasi)</strong> dari loop. Kamu bisa
-                melihat bagaimana nilai variabel berubah dari <strong>awal putaran → akhir putaran</strong>{" "}
-                (contoh: <code className="px-1 rounded bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-200 font-mono">0 → 1 (+1)</code>).
+              <div className="font-semibold">
+                {isEn
+                  ? "How to Read the Loop Iteration Table:"
+                  : "Cara Membaca Tabel Putaran Loop:"}
               </div>
               <div>
-                • Klik baris putaran mana saja (atau tombol <strong>Rincian</strong>) untuk melihat{" "}
-                <strong>perhitungan baris demi baris</strong> di dalam putaran tersebut!
+                {isEn ? (
+                  <>
+                    • Each row is <strong>1 iteration</strong> of the loop. You can see how variable
+                    values change from <strong>start of iteration → end of iteration</strong> (e.g.{" "}
+                    <code className="px-1 rounded bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-200 font-mono">
+                      0 → 1 (+1)
+                    </code>
+                    ).
+                  </>
+                ) : (
+                  <>
+                    • Setiap baris adalah <strong>1 putaran (iterasi)</strong> dari loop. Kamu bisa
+                    melihat bagaimana nilai variabel berubah dari{" "}
+                    <strong>awal putaran → akhir putaran</strong> (contoh:{" "}
+                    <code className="px-1 rounded bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-200 font-mono">
+                      0 → 1 (+1)
+                    </code>
+                    ).
+                  </>
+                )}
+              </div>
+              <div>
+                {isEn ? (
+                  <>
+                    • Click any iteration row (or the <strong>Details</strong> button) to see the{" "}
+                    <strong>line-by-line calculation</strong> inside that iteration!
+                  </>
+                ) : (
+                  <>
+                    • Klik baris putaran mana saja (atau tombol <strong>Rincian</strong>) untuk
+                    melihat <strong>perhitungan baris demi baris</strong> di dalam putaran tersebut!
+                  </>
+                )}
               </div>
             </div>
           </div>
 
           {loopRuns.length === 0 && (
-            <div className="p-6 text-center rounded-xl border border-[#e4e4df] dark:border-neutral-800 text-[13px] text-[#64748b] dark:text-neutral-400">
-              Program ini tidak menjalankan perulangan (loop).
+            <div className="p-6 text-center rounded-xl border border-[#e4e4df] dark:border-[var(--nc-border-subtle)] text-[13px] text-[#64748b] dark:text-[var(--nc-fg-muted)]">
+              {isEn
+                ? "This program did not execute any loops."
+                : "Program ini tidak menjalankan perulangan (loop)."}
             </div>
           )}
 
@@ -923,32 +1141,43 @@ export function TraceView({
             return (
               <div
                 key={run.frame.id}
-                className="border border-[#e4e4df] rounded-xl overflow-hidden bg-white dark:border-neutral-800 dark:bg-[#101319] shadow-2xs"
+                className="border border-[#e4e4df] rounded-xl overflow-hidden bg-white dark:border-[var(--nc-border-subtle)] dark:bg-[var(--nc-bg-panel)] shadow-2xs"
               >
                 {/* Loop Card Header */}
-                <div className="px-3.5 py-2.5 bg-[#f4f4f0] dark:bg-[#141820] border-b border-[#e4e4df] dark:border-neutral-800">
+                <div className="px-3.5 py-2.5 bg-[#f4f4f0] dark:bg-[var(--nc-bg-card)] border-b border-[#e4e4df] dark:border-[var(--nc-border-subtle)]">
                   <div className="flex flex-wrap items-center gap-2 text-[13px]">
-                    <Repeat className="w-4 h-4 text-[#5b45ff] dark:text-purple-400" />
-                    <span className="font-bold text-[#0f172a] dark:text-white">
-                      {loopTitle(run.frame)}
+                    <Repeat className="w-4 h-4 text-[#5b45ff] dark:text-[var(--nc-emerald-bright)]" />
+                    <span className="font-bold text-[#0f172a] dark:text-[var(--nc-fg)]">
+                      {loopTitle(run.frame, isEn)}
                     </span>
                     <button
                       type="button"
                       onClick={() => onJumpTo(run.frame.line, 1)}
-                      className="px-2 py-0.5 rounded bg-white border border-[#e2e2dc] font-mono text-xs text-[#4f46e5] hover:underline dark:bg-neutral-900 dark:border-neutral-700 dark:text-sky-400 cursor-pointer"
-                      title="Klik untuk menuju baris ini di editor"
+                      className="px-2 py-0.5 rounded bg-white border border-[#e2e2dc] font-mono text-xs text-[#4f46e5] hover:underline dark:bg-[var(--nc-bg-elevated-0)] dark:border-[var(--nc-border)] dark:text-[var(--nc-emerald-bright)] cursor-pointer"
+                      title={
+                        isEn
+                          ? "Click to jump to this line in the editor"
+                          : "Klik untuk menuju baris ini di editor"
+                      }
                     >
-                      {stripComment(sourceLines[run.frame.line - 1] ?? "")} (Baris {run.frame.line})
+                      {stripComment(sourceLines[run.frame.line - 1] ?? "")} (
+                      {isEn ? `Line ${run.frame.line}` : `Baris ${run.frame.line}`})
                     </button>
-                    <span className="ml-auto px-2 py-0.5 rounded-full bg-[#ede9fe] text-[#4f46e5] dark:bg-purple-500/20 dark:text-purple-300 text-xs font-semibold">
-                      Total {iterations.length} putaran
+                    <span className="ml-auto px-2 py-0.5 rounded-full bg-[#ede9fe] text-[#4f46e5] dark:bg-[var(--nc-bg-raised)] dark:text-[var(--nc-emerald-bright)] text-xs font-semibold">
+                      {isEn
+                        ? `${iterations.length} ${iterations.length === 1 ? "iteration" : "iterations"} total`
+                        : `Total ${iterations.length} putaran`}
                     </span>
                   </div>
                   {run.parents.length > 0 && (
-                    <div className="text-xs text-[#64748b] dark:text-neutral-400 mt-1">
-                      Berada di dalam:{" "}
+                    <div className="text-xs text-[#64748b] dark:text-[var(--nc-fg-muted)] mt-1">
+                      {isEn ? "Nested inside: " : "Berada di dalam: "}
                       {run.parents
-                        .map((p) => `${loopTitle(p)} (Putaran ke-${p.iteration})`)
+                        .map((p) =>
+                          isEn
+                            ? `${loopTitle(p, true)} (Iteration #${p.iteration})`
+                            : `${loopTitle(p, false)} (Putaran ke-${p.iteration})`
+                        )
                         .join(" › ")}
                     </div>
                   )}
@@ -957,47 +1186,53 @@ export function TraceView({
                 {/* Per-Iteration Table */}
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-[13px] border-collapse">
-                    <thead className="text-xs bg-[#fbfbfa] text-[#475569] dark:bg-[#12161f] dark:text-neutral-400">
-                      <tr className="border-b border-[#e4e4df] dark:border-neutral-800">
-                        <th className="py-2 px-3 font-semibold w-36">Putaran</th>
+                    <thead className="text-xs bg-[#fbfbfa] text-[#475569] dark:bg-[var(--nc-bg-elevated-0)] dark:text-[var(--nc-fg-muted)]">
+                      <tr className="border-b border-[#e4e4df] dark:border-[var(--nc-border-subtle)]">
+                        <th className="py-2 px-3 font-semibold w-36">
+                          {isEn ? "Iteration" : "Putaran"}
+                        </th>
                         {vars.map((v) => (
                           <th key={v} className="py-2 px-3 font-mono">
                             <div className="flex items-center gap-1.5">
-                              <span className="font-bold text-[#0f172a] dark:text-[#9cdcfe]">
+                              <span className="font-bold text-[#0f172a] dark:text-[#7dd3fc]">
                                 {v}
                               </span>
                               {v === run.counterVar && (
-                                <span className="px-1.5 py-0.2 rounded bg-[#ede9fe] text-[#4f46e5] dark:bg-purple-500/20 dark:text-purple-300 font-sans text-[10px] font-medium">
-                                  penghitung
+                                <span className="px-1.5 py-0.2 rounded bg-[#ede9fe] text-[#4f46e5] dark:bg-[var(--nc-bg-raised)] dark:text-[var(--nc-emerald-bright)] font-sans text-[10px] font-medium">
+                                  {isEn ? "counter" : "penghitung"}
                                 </span>
                               )}
                             </div>
                           </th>
                         ))}
                         {hasOutput && (
-                          <th className="py-2 px-3 font-semibold">Output di Layar</th>
+                          <th className="py-2 px-3 font-semibold">
+                            {isEn ? "Screen Output" : "Output di Layar"}
+                          </th>
                         )}
-                        <th className="py-2 px-3 text-right font-semibold w-28">Cara Hitung</th>
+                        <th className="py-2 px-3 text-right font-semibold w-28">
+                          {isEn ? "Breakdown" : "Cara Hitung"}
+                        </th>
                       </tr>
                     </thead>
                     <tbody className="font-mono">
                       {/* Initial State Row before Iteration 1 */}
-                      <tr className="border-b border-[#e4e4df] bg-[#f8fafc] dark:bg-neutral-900/50 dark:border-neutral-800 text-[#64748b] dark:text-neutral-400">
+                      <tr className="border-b border-[#e4e4df] bg-[#f8fafc] dark:bg-[var(--nc-bg-card)]/65 dark:border-[var(--nc-border-subtle)] text-[#64748b] dark:text-[var(--nc-fg-muted)]">
                         <td className="py-2 px-3 font-sans font-medium italic">
-                          Sebelum Loop
+                          {isEn ? "Before Loop" : "Sebelum Loop"}
                         </td>
                         {vars.map((v) => (
                           <td key={v} className="py-2 px-3">
                             {run.initial[v] ?? (
-                              <span className="italic font-sans text-xs text-[#94a3b8]">
-                                belum diisi
+                              <span className="italic font-sans text-xs text-[#94a3b8] dark:text-[var(--nc-fg-muted)]">
+                                {isEn ? "(uninitialized)" : "belum diisi"}
                               </span>
                             )}
                           </td>
                         ))}
                         {hasOutput && <td className="py-2 px-3 font-sans text-xs italic">–</td>}
-                        <td className="py-2 px-3 text-right font-sans text-[11px] text-[#94a3b8]">
-                          Nilai awal
+                        <td className="py-2 px-3 text-right font-sans text-[11px] text-[#94a3b8] dark:text-[var(--nc-fg-muted)]">
+                          {isEn ? "Initial values" : "Nilai awal"}
                         </td>
                       </tr>
 
@@ -1012,18 +1247,18 @@ export function TraceView({
                                 setExpandedIter((prev) => ({ ...prev, [key]: !prev[key] }))
                               }
                               className={cn(
-                                "border-b border-[#f1f1ee] dark:border-neutral-800/70 cursor-pointer transition-colors",
+                                "border-b border-[#f1f1ee] dark:border-[var(--nc-border-subtle)] cursor-pointer transition-colors",
                                 isExpanded
-                                  ? "bg-[#f5f3ff]/70 dark:bg-purple-950/20"
-                                  : "hover:bg-[#fbfbfa] dark:hover:bg-neutral-800/30"
+                                  ? "bg-[#f5f3ff]/70 dark:bg-[var(--nc-bg-interactive)]/60"
+                                  : "hover:bg-[#fbfbfa] dark:hover:bg-[var(--nc-bg-card)]/65"
                               )}
                             >
                               <td className="py-2 px-3 font-sans">
-                                <div className="font-bold text-[#4f46e5] dark:text-purple-300">
-                                  Putaran ke-{it.iteration}
+                                <div className="font-bold text-[#4f46e5] dark:text-[var(--nc-emerald-bright)]">
+                                  {isEn ? `Iteration #${it.iteration}` : `Putaran ke-${it.iteration}`}
                                 </div>
                                 {run.counterVar && (
-                                  <div className="text-[11px] font-mono text-[#64748b] dark:text-neutral-400">
+                                  <div className="text-[11px] font-mono text-[#64748b] dark:text-[var(--nc-fg-muted)]">
                                     {run.counterVar} = {it.endState[run.counterVar]}
                                   </div>
                                 )}
@@ -1041,7 +1276,7 @@ export function TraceView({
                                   return (
                                     <td
                                       key={v}
-                                      className="py-2 px-3 font-bold text-[#4f46e5] dark:text-purple-300"
+                                      className="py-2 px-3 font-bold text-[#4f46e5] dark:text-[var(--nc-emerald-bright)]"
                                     >
                                       {after ?? "–"}
                                     </td>
@@ -1052,9 +1287,9 @@ export function TraceView({
                                   return (
                                     <td
                                       key={v}
-                                      className="py-2 px-3 bg-emerald-50/70 dark:bg-emerald-500/10"
+                                      className="py-2 px-3 bg-emerald-50/70 dark:bg-[var(--nc-emerald-tint)]/50"
                                     >
-                                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200 text-xs font-semibold">
+                                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-[var(--nc-emerald-tint)] dark:text-[var(--nc-emerald-bright)] text-xs font-semibold">
                                         input: {after}
                                       </span>
                                     </td>
@@ -1065,15 +1300,15 @@ export function TraceView({
                                   return (
                                     <td
                                       key={v}
-                                      className="py-2 px-3 bg-amber-50/80 dark:bg-amber-500/10 tabular-nums"
+                                      className="py-2 px-3 bg-amber-50/80 dark:bg-amber-500/15 tabular-nums"
                                     >
                                       <div className="flex items-center gap-1 flex-wrap">
-                                        <span className="text-xs text-[#64748b] dark:text-neutral-400">
-                                          {before ?? "kosong"}
+                                        <span className="text-xs text-[#64748b] dark:text-[var(--nc-fg-muted)]">
+                                          {before ?? (isEn ? "empty" : "kosong")}
                                         </span>
-                                        <ArrowRight className="w-3 h-3 text-amber-600 dark:text-amber-400 shrink-0" />
+                                        <ArrowRight className="w-3 h-3 text-amber-600 dark:text-amber-300 shrink-0" />
                                         <span className="font-bold text-[#0f172a] dark:text-amber-100">
-                                          {after ?? "kosong"}
+                                          {after ?? (isEn ? "empty" : "kosong")}
                                         </span>
                                         <DeltaBadge before={before} after={after} />
                                       </div>
@@ -1084,20 +1319,20 @@ export function TraceView({
                                 return (
                                   <td
                                     key={v}
-                                    className="py-2 px-3 text-[#64748b] dark:text-neutral-500 tabular-nums"
+                                    className="py-2 px-3 text-[#64748b] dark:text-[var(--nc-fg-muted)] tabular-nums"
                                   >
                                     {after !== null && after !== undefined ? (
                                       <span>
                                         {wasTouched && (
-                                          <span className="font-sans text-[11px] text-[#94a3b8] mr-1">
-                                            tetap
+                                          <span className="font-sans text-[11px] text-[#94a3b8] dark:text-[var(--nc-fg-muted)] mr-1">
+                                            {isEn ? "same" : "tetap"}
                                           </span>
                                         )}
                                         {after}
                                       </span>
                                     ) : (
-                                      <span className="font-sans text-xs italic text-[#cbd5e1]">
-                                        belum diisi
+                                      <span className="font-sans text-xs italic text-[#cbd5e1] dark:text-[var(--nc-fg-muted)]/60">
+                                        {isEn ? "(uninitialized)" : "belum diisi"}
                                       </span>
                                     )}
                                   </td>
@@ -1107,11 +1342,11 @@ export function TraceView({
                               {hasOutput && (
                                 <td className="py-2 px-3">
                                   {it.outputs.length > 0 ? (
-                                    <span className="px-2 py-0.5 rounded bg-[#0f172a] text-emerald-300 text-xs font-mono dark:bg-black">
+                                    <span className="px-2 py-0.5 rounded bg-[#0f172a] text-emerald-300 text-xs font-mono dark:bg-[var(--nc-bg-elevated-0)] dark:text-[var(--nc-emerald-bright)]">
                                       {it.outputs.join(" | ")}
                                     </span>
                                   ) : (
-                                    <span className="text-[#cbd5e1]">–</span>
+                                    <span className="text-[#cbd5e1] dark:text-[var(--nc-fg-muted)]/50">–</span>
                                   )}
                                 </td>
                               )}
@@ -1119,9 +1354,17 @@ export function TraceView({
                               <td className="py-2 px-3 text-right font-sans">
                                 <button
                                   type="button"
-                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-[#4f46e5] hover:bg-[#ede9fe] dark:text-purple-300 dark:hover:bg-emerald-600 dark:hover:text-white transition-colors cursor-pointer"
+                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium text-[#4f46e5] hover:bg-[#ede9fe] dark:text-[var(--nc-emerald-bright)] dark:hover:bg-[var(--nc-bg-raised)] dark:hover:text-[var(--nc-fg)] transition-colors cursor-pointer"
                                 >
-                                  <span>{isExpanded ? "Tutup" : "Rincian"}</span>
+                                  <span>
+                                    {isExpanded
+                                      ? isEn
+                                        ? "Hide"
+                                        : "Tutup"
+                                      : isEn
+                                      ? "Details"
+                                      : "Rincian"}
+                                  </span>
                                   {isExpanded ? (
                                     <ChevronUp className="w-3.5 h-3.5" />
                                   ) : (
@@ -1133,33 +1376,35 @@ export function TraceView({
 
                             {/* Expanded Step-by-Step Breakdown inside this Iteration */}
                             {isExpanded && (
-                              <tr className="border-b border-[#e4e4df] dark:border-neutral-800 bg-[#fbfbfa] dark:bg-[#0d1016]">
+                              <tr className="border-b border-[#e4e4df] dark:border-[var(--nc-border-subtle)] bg-[#fbfbfa] dark:bg-[var(--nc-bg-elevated-0)]/70">
                                 <td
                                   colSpan={vars.length + (hasOutput ? 3 : 2)}
                                   className="px-4 py-3 font-sans"
                                 >
-                                  <div className="text-xs font-semibold text-[#475569] dark:text-neutral-300 mb-2">
-                                    Urutan proses di dalam Putaran ke-{it.iteration}:
+                                  <div className="text-xs font-semibold text-[#475569] dark:text-[var(--nc-fg-secondary)] mb-2">
+                                    {isEn
+                                      ? `Step-by-step execution inside Iteration #${it.iteration}:`
+                                      : `Urutan proses di dalam Putaran ke-${it.iteration}:`}
                                   </div>
-                                  <div className="space-y-1.5 pl-2 border-l-2 border-[#c4b5fd] dark:border-purple-500/40">
+                                  <div className="space-y-1.5 pl-2 border-l-2 border-[#c4b5fd] dark:border-[var(--nc-emerald)]/60">
                                     {it.steps.map((st, idx) => {
                                       const stLine = sourceLines[st.line - 1] ?? "";
                                       const stExplain =
                                         st.kind === "loop"
-                                          ? [<span key="l">{st.note}</span>]
-                                          : explain(st, prevOf(st), stLine);
+                                          ? [<span key="l">{localizeTraceNote(st.note, isEn)}</span>]
+                                          : explain(st, prevOf(st), stLine, isEn);
                                       return (
                                         <div
                                           key={st.index}
-                                          className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2.5 text-xs py-1 px-2 rounded-lg bg-white border border-[#eef0f3] dark:bg-neutral-900 dark:border-neutral-800"
+                                          className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2.5 text-xs py-1 px-2 rounded-lg bg-white border border-[#eef0f3] dark:bg-[var(--nc-bg-card)] dark:border-[var(--nc-border-subtle)]"
                                         >
-                                          <span className="font-mono text-[11px] text-[#94a3b8] shrink-0">
-                                            {idx + 1}. Baris {st.line}:
+                                          <span className="font-mono text-[11px] text-[#94a3b8] dark:text-[var(--nc-fg-muted)] shrink-0">
+                                            {idx + 1}. {isEn ? "Line" : "Baris"} {st.line}:
                                           </span>
-                                          <code className="font-mono font-semibold text-[#0f172a] dark:text-neutral-200 shrink-0">
+                                          <code className="font-mono font-semibold text-[#0f172a] dark:text-[var(--nc-fg)] shrink-0">
                                             {stripComment(stLine)}
                                           </code>
-                                          <span className="text-[#475569] dark:text-neutral-300 space-x-2">
+                                          <span className="text-[#475569] dark:text-[var(--nc-fg-secondary)] space-x-2">
                                             {stExplain.map((node, i) => (
                                               <span key={i}>
                                                 {i > 0 && " · "}
@@ -1182,24 +1427,31 @@ export function TraceView({
                 </div>
 
                 {/* Loop End Explanation & Total Change Footer */}
-                <div className="px-3.5 py-2.5 bg-emerald-50/80 border-t border-emerald-200 text-xs text-emerald-950 dark:bg-emerald-500/10 dark:border-emerald-500/20 dark:text-emerald-200 space-y-1">
+                <div className="px-3.5 py-2.5 bg-emerald-50/80 border-t border-emerald-200 text-xs text-emerald-950 dark:bg-[var(--nc-emerald-tint)]/75 dark:border-[var(--nc-emerald)]/35 dark:text-[var(--nc-fg)] space-y-1">
                   {run.endNote && (
                     <div className="flex items-center gap-1.5 font-medium">
-                      <CircleCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <CircleCheck className="w-4 h-4 text-emerald-600 dark:text-[var(--nc-emerald-bright)] shrink-0" />
                       <span>
-                        <strong>Mengapa loop berhenti?</strong> {run.endNote}
+                        <strong>
+                          {isEn ? "Why did the loop stop?" : "Mengapa loop berhenti?"}
+                        </strong>{" "}
+                        {localizeTraceNote(run.endNote, isEn)}
                       </span>
                     </div>
                   )}
                   {vars.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-5 text-[11px] text-emerald-800 dark:text-emerald-300">
-                      <span className="font-semibold">Hasil akhir setelah loop selesai:</span>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-5 text-[11px] text-emerald-800 dark:text-[var(--nc-emerald-bright)]">
+                      <span className="font-semibold">
+                        {isEn
+                          ? "Final values after the loop finished:"
+                          : "Hasil akhir setelah loop selesai:"}
+                      </span>
                       {vars
                         .filter((v) => v !== run.counterVar)
                         .map((v) => (
                           <span key={v} className="font-mono">
-                            <strong>{v}</strong>: {run.initial[v] ?? "kosong"} →{" "}
-                            <strong>{run.finalState[v] ?? "kosong"}</strong>
+                            <strong>{v}</strong>: {run.initial[v] ?? (isEn ? "empty" : "kosong")} →{" "}
+                            <strong>{run.finalState[v] ?? (isEn ? "empty" : "kosong")}</strong>
                           </span>
                         ))}
                     </div>
@@ -1210,8 +1462,10 @@ export function TraceView({
           })}
 
           {loopRuns.length > MAX_LOOP_RUNS && (
-            <div className="text-xs text-[#94a3b8]">
-              … {loopRuns.length - MAX_LOOP_RUNS} eksekusi loop lainnya tidak ditampilkan.
+            <div className="text-xs text-[#94a3b8] dark:text-[var(--nc-fg-muted)]">
+              {isEn
+                ? `… ${loopRuns.length - MAX_LOOP_RUNS} more loop executions hidden.`
+                : `… ${loopRuns.length - MAX_LOOP_RUNS} eksekusi loop lainnya tidak ditampilkan.`}
             </div>
           )}
         </div>
@@ -1223,23 +1477,27 @@ export function TraceView({
       {mode === "table" && (
         <div className="flex-1 min-h-0 overflow-auto">
           <table className="w-full text-left text-xs border-collapse">
-            <thead className="sticky top-0 z-10 bg-[#f4f4f0] text-[#475569] text-[11px] font-semibold dark:bg-[#141820] dark:text-neutral-400">
-              <tr className="border-b border-[#e4e4df] dark:border-neutral-800">
+            <thead className="sticky top-0 z-10 bg-[#f4f4f0] text-[#475569] text-[11px] font-semibold dark:bg-[var(--nc-bg-card)] dark:text-[var(--nc-fg-muted)]">
+              <tr className="border-b border-[#e4e4df] dark:border-[var(--nc-border-subtle)]">
                 <th className="py-2 px-2.5 w-9">#</th>
-                <th className="py-2 px-2.5">Baris</th>
-                <th className="py-2 px-2.5">Kode yang Dijalankan</th>
-                <th className="py-2 px-2.5">Putaran Loop</th>
+                <th className="py-2 px-2.5">{isEn ? "Line" : "Baris"}</th>
+                <th className="py-2 px-2.5">
+                  {isEn ? "Executed Code" : "Kode yang Dijalankan"}
+                </th>
+                <th className="py-2 px-2.5">{isEn ? "Loop Iteration" : "Putaran Loop"}</th>
                 {columns.map((c) => (
                   <th key={c} className="py-2 px-2.5 whitespace-nowrap font-mono">
-                    <div className="text-[#0f172a] dark:text-[#9cdcfe]">{c}</div>
+                    <div className="text-[#0f172a] dark:text-[#7dd3fc]">{c}</div>
                     {declared[c] && (
-                      <div className="text-[9px] font-normal text-[#4f46e5] dark:text-[#4ec9b0]">
+                      <div className="text-[9px] font-normal text-[#4f46e5] dark:text-[var(--nc-emerald-bright)]">
                         {declared[c]}
                       </div>
                     )}
                   </th>
                 ))}
-                <th className="py-2 px-3 min-w-64">Penjelasan (Apa yang Terjadi)</th>
+                <th className="py-2 px-3 min-w-64">
+                  {isEn ? "Explanation (What Happened)" : "Penjelasan (Apa yang Terjadi)"}
+                </th>
               </tr>
             </thead>
             <tbody className="font-mono">
@@ -1256,16 +1514,16 @@ export function TraceView({
                     }}
                     onClick={() => setSelected(s.index)}
                     className={cn(
-                      "cursor-pointer border-b border-[#f1f1ee] dark:border-neutral-800/60",
+                      "cursor-pointer border-b border-[#f1f1ee] dark:border-[var(--nc-border-subtle)]",
                       s.iterationStart &&
-                        "border-t-2 border-t-[#a78bfa] dark:border-t-purple-500/50",
-                      s.kind === "loop-end" && "bg-emerald-50/40 dark:bg-emerald-950/15",
+                        "border-t-2 border-t-[#a78bfa] dark:border-t-[var(--nc-emerald)]",
+                      s.kind === "loop-end" && "bg-emerald-50/40 dark:bg-[var(--nc-emerald-tint)]/40",
                       isSel
-                        ? "bg-[#ede9fe]/70 dark:bg-purple-950/30"
-                        : "hover:bg-[#fbfbfa] dark:hover:bg-neutral-800/25"
+                        ? "bg-[#ede9fe]/70 dark:bg-[var(--nc-bg-interactive)]/80"
+                        : "hover:bg-[#fbfbfa] dark:hover:bg-[var(--nc-bg-card)]/65"
                     )}
                   >
-                    <td className="py-1.5 px-2.5 text-[#94a3b8] tabular-nums">{s.index + 1}</td>
+                    <td className="py-1.5 px-2.5 text-[#94a3b8] dark:text-[var(--nc-fg-muted)] tabular-nums">{s.index + 1}</td>
                     <td className="py-1.5 px-2.5">
                       <button
                         type="button"
@@ -1273,27 +1531,29 @@ export function TraceView({
                           e.stopPropagation();
                           onJumpTo(s.line, 1);
                         }}
-                        title="Tampilkan baris ini di editor"
-                        className="text-[#4f46e5] hover:underline dark:text-sky-400 tabular-nums cursor-pointer"
+                        title={
+                          isEn ? "Show this line in the editor" : "Tampilkan baris ini di editor"
+                        }
+                        className="text-[#4f46e5] hover:underline dark:text-[var(--nc-emerald-bright)] tabular-nums cursor-pointer"
                       >
                         {s.line}
                       </button>
                     </td>
                     <td
-                      className="py-1.5 px-2.5 max-w-56 truncate text-[#0f172a] dark:text-neutral-200"
+                      className="py-1.5 px-2.5 max-w-56 truncate text-[#0f172a] dark:text-[var(--nc-fg)]"
                       title={stripComment(srcLine)}
                     >
                       {stripComment(srcLine)}
                     </td>
                     <td className="py-1.5 px-2.5 font-sans whitespace-nowrap">
                       {s.loops.length === 0 ? (
-                        <span className="text-[#cbd5e1] dark:text-neutral-600">–</span>
+                        <span className="text-[#cbd5e1] dark:text-[var(--nc-fg-muted)]/50">–</span>
                       ) : (
                         s.loops.map((f, i) => (
                           <React.Fragment key={f.id}>
                             {i > 0 && <span className="mx-0.5 text-[#94a3b8]">›</span>}
-                            <span className="px-1.5 py-0.5 rounded bg-[#ede9fe] text-[#4f46e5] text-[10px] font-medium dark:bg-purple-500/15 dark:text-purple-300">
-                              Putaran ke-{f.iteration}
+                            <span className="px-1.5 py-0.5 rounded bg-[#ede9fe] text-[#4f46e5] text-[10px] font-medium dark:bg-[var(--nc-bg-raised)] dark:text-[var(--nc-emerald-bright)]">
+                              {isEn ? `Iter #${f.iteration}` : `Putaran ke-${f.iteration}`}
                             </span>
                           </React.Fragment>
                         ))
@@ -1309,7 +1569,7 @@ export function TraceView({
                             "py-1.5 px-2.5 whitespace-nowrap tabular-nums",
                             ch
                               ? "bg-amber-100/90 text-amber-950 font-bold dark:bg-amber-500/20 dark:text-amber-100"
-                              : "text-[#64748b] dark:text-neutral-500"
+                              : "text-[#64748b] dark:text-[var(--nc-fg-muted)]"
                           )}
                         >
                           {ch && ch.before !== null && ch.before !== undefined ? (
@@ -1322,13 +1582,13 @@ export function TraceView({
                           ) : v !== null && v !== undefined ? (
                             v
                           ) : (
-                            <span className="text-[#cbd5e1] dark:text-neutral-600">–</span>
+                            <span className="text-[#cbd5e1] dark:text-[var(--nc-fg-muted)]/50">–</span>
                           )}
                         </td>
                       );
                     })}
-                    <td className="py-1.5 px-3 font-sans text-[#334155] dark:text-neutral-300">
-                      {shortSummary(s, prev, srcLine)}
+                    <td className="py-1.5 px-3 font-sans text-[#334155] dark:text-[var(--nc-fg-secondary)]">
+                      {shortSummary(s, prev, srcLine, isEn)}
                     </td>
                   </tr>
                 );
@@ -1354,8 +1614,9 @@ function IconBtn({
     <button
       type="button"
       title={title}
+      aria-label={title}
       onClick={onClick}
-      className="p-1 rounded-md text-[#475569] hover:bg-[#edeef0] dark:text-neutral-300 dark:hover:bg-emerald-600 dark:hover:text-white transition-colors cursor-pointer"
+      className="p-1 rounded-md text-[#475569] hover:bg-[#edeef0] dark:text-[var(--nc-fg-secondary)] dark:hover:bg-[var(--nc-bg-raised)] dark:hover:text-[var(--nc-fg)] transition-colors cursor-pointer"
     >
       {children}
     </button>
@@ -1366,25 +1627,31 @@ function StepNo({
   n,
   line,
   onJumpTo,
+  isEn,
 }: {
   n: number;
   line: number;
   onJumpTo: (l: number, c: number) => void;
+  isEn: boolean;
 }) {
   return (
-    <span className="ml-auto shrink-0 flex items-center gap-2 text-[11px] font-normal text-[#64748b] dark:text-neutral-400">
+    <span className="ml-auto shrink-0 flex items-center gap-2 text-[11px] font-normal text-[#64748b] dark:text-[var(--nc-fg-muted)]">
       <button
         type="button"
         onClick={(e) => {
           e.stopPropagation();
           onJumpTo(line, 1);
         }}
-        title="Klik untuk menuju baris ini di editor"
-        className="hover:underline hover:text-[#4f46e5] dark:hover:text-sky-400 cursor-pointer"
+        title={
+          isEn
+            ? "Click to jump to this line in the editor"
+            : "Klik untuk menuju baris ini di editor"
+        }
+        className="hover:underline hover:text-[#4f46e5] dark:hover:text-[var(--nc-emerald-bright)] cursor-pointer"
       >
-        Baris {line}
+        {isEn ? `Line ${line}` : `Baris ${line}`}
       </button>
-      <span className="tabular-nums font-mono text-[10px] text-[#94a3b8]">#{n}</span>
+      <span className="tabular-nums font-mono text-[10px] text-[#94a3b8] dark:text-[var(--nc-fg-muted)]">#{n}</span>
     </span>
   );
 }

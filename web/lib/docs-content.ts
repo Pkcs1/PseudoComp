@@ -1486,3 +1486,10 @@ Lulus: 3 dari 4 siswa`,
     ],
   },
 ];
+
+import { DOC_SECTIONS_EN } from "./docs-content-en";
+
+export function getDocSections(locale: "id" | "en"): DocSection[] {
+  return locale === "en" ? DOC_SECTIONS_EN : DOC_SECTIONS;
+}
+

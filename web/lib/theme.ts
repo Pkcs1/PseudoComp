@@ -11,25 +11,38 @@ const DARK_QUERY = "(prefers-color-scheme: dark)";
 const listeners = new Set<() => void>();
 
 function readPreference(): ThemePreference {
+  if (typeof window === "undefined") return "dark";
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    return saved === "dark" || saved === "system" ? saved : "light";
+    if (saved === "light" || saved === "dark" || saved === "system") {
+      return saved;
+    }
+    return "dark";
   } catch {
-    return "light";
+    return "dark";
   }
 }
 
 function resolveDark(pref: ThemePreference): boolean {
-  return pref === "dark" || (pref === "system" && window.matchMedia(DARK_QUERY).matches);
+  if (pref === "dark") return true;
+  if (pref === "light") return false;
+  return typeof window !== "undefined" && window.matchMedia(DARK_QUERY).matches;
 }
 
 /** Put the `dark` class on <html> to match the preference. */
 function apply(pref: ThemePreference) {
-  document.documentElement.classList.toggle("dark", resolveDark(pref));
+  if (typeof document !== "undefined") {
+    document.documentElement.classList.toggle("dark", resolveDark(pref));
+  }
 }
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
+  if (typeof window === "undefined") {
+    return () => {
+      listeners.delete(listener);
+    };
+  }
   const media = window.matchMedia(DARK_QUERY);
   const onSystemChange = () => {
     if (readPreference() === "system") {
@@ -38,7 +51,7 @@ function subscribe(listener: () => void) {
     }
   };
   const onStorage = (e: StorageEvent) => {
-    if (e.key === STORAGE_KEY) {
+    if (e.key === STORAGE_KEY || e.key === null) {
       apply(readPreference());
       listener();
     }
@@ -62,16 +75,16 @@ export function setThemePreference(pref: ThemePreference) {
   listeners.forEach((l) => l());
 }
 
-/** The saved choice (light / dark / system). */
+/** The saved choice (light / dark / system). Defaults to "dark" when unset. */
 export function useThemePreference(): ThemePreference {
-  return useSyncExternalStore(subscribe, readPreference, () => "light");
+  return useSyncExternalStore(subscribe, readPreference, () => "dark");
 }
 
-/** Whether the page is currently dark (after resolving "system"). */
+/** Whether the page is currently dark (after resolving "system"). Defaults to true. */
 export function useIsDark(): boolean {
   return useSyncExternalStore(
     subscribe,
     () => resolveDark(readPreference()),
-    () => false
+    () => true
   );
 }

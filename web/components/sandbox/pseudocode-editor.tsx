@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { downloadTextFile, getDownloadFilename } from "@/lib/download";
+import { useLocale } from "@/lib/locale";
 import {
   useEditorSettings,
   updateEditorSettings,
@@ -167,6 +168,7 @@ export function PseudocodeEditor({
   fileName = "program.pseudo",
   tabBar,
 }: PseudocodeEditorProps) {
+  const isEn = useLocale() === "en";
   const isMinimized = windowMode === "minimized";
   const isMaximized = windowMode === "maximized";
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
@@ -619,15 +621,15 @@ export function PseudocodeEditor({
   return (
     <div
       className={cn(
-        "flex flex-col min-h-0 rounded-xl border border-[#e4e4df] bg-[#ffffff] shadow-sm dark:border-neutral-800 dark:bg-[#0d0f12] dark:shadow-2xl overflow-hidden transition-colors",
+        "flex flex-col min-h-0 rounded-xl border border-[#e4e4df] bg-[#ffffff] shadow-sm dark:border-[var(--nc-border-subtle)] dark:bg-[var(--nc-bg-panel)] dark:shadow-2xl overflow-hidden transition-colors",
         isMinimized ? "h-auto" : "h-full"
       )}
     >
       {/* Top Window Header (Option 2 Window Header Style with Light Palette & Dark Toggle) */}
       <div
         className={cn(
-          "flex items-center justify-between px-3 sm:px-4 py-2 sm:py-2.5 bg-[#fbfbfa] dark:bg-[#12151b] select-none gap-2",
-          !isMinimized && "border-b border-[#e5e5df] dark:border-neutral-800/90"
+          "flex items-center justify-between px-3 sm:px-4 py-2 sm:py-2.5 bg-[#fbfbfa] dark:bg-[var(--nc-bg-card)] select-none gap-2",
+          !isMinimized && "border-b border-[#e5e5df] dark:border-[var(--nc-border-subtle)]"
         )}
       >
         <div className="flex items-center gap-3">
@@ -636,8 +638,8 @@ export function PseudocodeEditor({
             <button
               type="button"
               onClick={clearCode}
-              title="Hapus semua kode"
-              aria-label="Hapus semua kode"
+              title={isEn ? "Clear all code" : "Hapus semua kode"}
+              aria-label={isEn ? "Clear all code" : "Hapus semua kode"}
               className="inline-flex items-center justify-center w-3 h-3 rounded-full bg-[#ff5f56] hover:bg-[#e0443e] transition-colors cursor-pointer"
             >
               <X
@@ -648,8 +650,24 @@ export function PseudocodeEditor({
             <button
               type="button"
               onClick={onToggleMinimize}
-              title={isMinimized ? "Kembalikan editor" : "Perkecil editor"}
-              aria-label={isMinimized ? "Kembalikan editor" : "Perkecil editor"}
+              title={
+                isMinimized
+                  ? isEn
+                    ? "Restore editor"
+                    : "Kembalikan editor"
+                  : isEn
+                  ? "Minimize editor"
+                  : "Perkecil editor"
+              }
+              aria-label={
+                isMinimized
+                  ? isEn
+                    ? "Restore editor"
+                    : "Kembalikan editor"
+                  : isEn
+                  ? "Minimize editor"
+                  : "Perkecil editor"
+              }
               className="inline-flex items-center justify-center w-3 h-3 rounded-full bg-[#ffbd2e] hover:bg-[#dea123] transition-colors cursor-pointer"
             >
               <Minus
@@ -660,8 +678,24 @@ export function PseudocodeEditor({
             <button
               type="button"
               onClick={onToggleMaximize}
-              title={isMaximized ? "Keluar mode fokus" : "Perbesar editor (mode fokus)"}
-              aria-label={isMaximized ? "Keluar mode fokus" : "Perbesar editor (mode fokus)"}
+              title={
+                isMaximized
+                  ? isEn
+                    ? "Exit focus mode"
+                    : "Keluar mode fokus"
+                  : isEn
+                  ? "Maximize editor (focus mode)"
+                  : "Perbesar editor (mode fokus)"
+              }
+              aria-label={
+                isMaximized
+                  ? isEn
+                    ? "Exit focus mode"
+                    : "Keluar mode fokus"
+                  : isEn
+                  ? "Maximize editor (focus mode)"
+                  : "Perbesar editor (mode fokus)"
+              }
               className="inline-flex items-center justify-center w-3 h-3 rounded-full bg-[#27c93f] hover:bg-[#1aab29] transition-colors cursor-pointer"
             >
               {isMaximized ? (
@@ -680,13 +714,13 @@ export function PseudocodeEditor({
 
           {/* Badges */}
           <div className="flex items-center gap-2">
-            <span className="px-2 py-0.5 rounded-md bg-[#5b45ff] text-white font-mono text-[11px] font-bold shadow-xs dark:bg-purple-500/20 dark:border dark:border-purple-500/30 dark:text-purple-300">
-              KODE PSEUDOCODE
+            <span className="px-2 py-0.5 rounded-md bg-[#5b45ff] text-white font-mono text-[11px] font-bold shadow-xs dark:bg-[var(--nc-bg-raised)] dark:border dark:border-[var(--nc-border-strong)] dark:text-[var(--nc-emerald-bright)]">
+              {isEn ? "PSEUDOCODE" : "KODE PSEUDOCODE"}
             </span>
-            <span className="text-[#64748b] dark:text-neutral-400 font-mono text-xs hidden sm:inline-flex items-center gap-1.5">
+            <span className="text-[#64748b] dark:text-[var(--nc-fg-muted)] font-mono text-xs hidden sm:inline-flex items-center gap-1.5">
               <span className="max-w-[16rem] truncate">{fileName}</span>
-              <span className="text-[#cbd5e1] dark:text-neutral-600">•</span>
-              <span className="text-[#16a34a] dark:text-emerald-400/80">UTF-8</span>
+              <span className="text-[#cbd5e1] dark:text-[var(--nc-fg-muted)]/60">•</span>
+              <span className="text-[#16a34a] dark:text-[var(--nc-emerald-bright)]">UTF-8</span>
             </span>
           </div>
         </div>
@@ -701,19 +735,23 @@ export function PseudocodeEditor({
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium bg-rose-600 hover:bg-rose-500 text-white shadow-sm transition-all cursor-pointer font-mono"
             >
               <Square className="w-3 h-3 fill-current" />
-              <span>Hentikan</span>
+              <span>{isEn ? "Stop" : "Hentikan"}</span>
             </button>
           ) : (
             <button
               type="button"
               onClick={onRun}
-              title="Jalankan kode pseudocode (Ctrl + Enter)"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-[#5b45ff] hover:bg-[#4f46e5] text-white shadow-xs dark:bg-emerald-600 dark:hover:bg-emerald-500 transition-all cursor-pointer font-mono"
+              title={
+                isEn
+                  ? "Run pseudocode (Ctrl + Enter)"
+                  : "Jalankan kode pseudocode (Ctrl + Enter)"
+              }
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-[#5b45ff] hover:bg-[#4f46e5] text-white shadow-xs dark:bg-[var(--nc-emerald)] dark:hover:bg-[#3dc2b7] dark:text-[#041718] transition-all cursor-pointer font-mono"
             >
               <Play className="w-3 h-3 fill-current" />
-              <span>Jalankan</span>
+              <span>{isEn ? "Run" : "Jalankan"}</span>
               {lastExecutionMs !== null && lastExecutionMs !== undefined && (
-                <span className="ml-1 text-[10px] text-[#ede9fe] bg-[#4338ca] dark:bg-emerald-700/60 dark:text-emerald-200 px-1 rounded">
+                <span className="ml-1 text-[10px] text-[#ede9fe] bg-[#4338ca] dark:bg-[#041718]/20 dark:text-[#041718] px-1 rounded">
                   {lastExecutionMs}ms
                 </span>
               )}
@@ -721,22 +759,26 @@ export function PseudocodeEditor({
           )}
 
           {/* Zoom (code only) */}
-          <div className="inline-flex items-center rounded-lg border border-[#e2e2dc] bg-[#f1f1ee] text-[#475569] dark:border-neutral-700/80 dark:bg-neutral-800/80 dark:text-neutral-300 font-mono text-xs">
+          <div className="inline-flex items-center rounded-lg border border-[#e2e2dc] bg-[#f1f1ee] text-[#475569] dark:border-[var(--nc-border)] dark:bg-[var(--nc-bg-interactive)] dark:text-[var(--nc-fg-secondary)] font-mono text-xs">
             <button
               type="button"
               onClick={() => zoom(-1)}
               disabled={fontSize <= FONT_SIZE_MIN}
-              title="Perkecil kode (Ctrl + -)"
-              aria-label="Perkecil kode"
-              className="px-1.5 py-1 rounded-l-lg hover:bg-[#e4e4df] hover:text-[#0f172a] dark:hover:bg-emerald-600 dark:hover:text-white disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+              title={isEn ? "Zoom out code (Ctrl + -)" : "Perkecil kode (Ctrl + -)"}
+              aria-label={isEn ? "Zoom out code" : "Perkecil kode"}
+              className="px-1.5 py-1 rounded-l-lg hover:bg-[#e4e4df] hover:text-[#0f172a] dark:hover:bg-[var(--nc-bg-raised)] dark:hover:text-[var(--nc-fg)] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
             >
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
             <button
               type="button"
               onClick={() => zoom(null)}
-              title="Kembalikan ukuran kode (Ctrl + 0)"
-              className="min-w-[3.25rem] px-1 py-1 text-center tabular-nums hover:bg-[#e4e4df] hover:text-[#0f172a] dark:hover:bg-emerald-600 dark:hover:text-white transition-colors cursor-pointer"
+              title={
+                isEn
+                  ? "Reset code zoom (Ctrl + 0)"
+                  : "Kembalikan ukuran kode (Ctrl + 0)"
+              }
+              className="min-w-[3.25rem] px-1 py-1 text-center tabular-nums hover:bg-[#e4e4df] hover:text-[#0f172a] dark:hover:bg-[var(--nc-bg-raised)] dark:hover:text-[var(--nc-fg)] transition-colors cursor-pointer"
             >
               {Math.round((fontSize / DEFAULT_EDITOR_SETTINGS.fontSize) * 100)}%
             </button>
@@ -744,9 +786,9 @@ export function PseudocodeEditor({
               type="button"
               onClick={() => zoom(1)}
               disabled={fontSize >= FONT_SIZE_MAX}
-              title="Perbesar kode (Ctrl + =)"
-              aria-label="Perbesar kode"
-              className="px-1.5 py-1 rounded-r-lg hover:bg-[#e4e4df] hover:text-[#0f172a] dark:hover:bg-emerald-600 dark:hover:text-white disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+              title={isEn ? "Zoom in code (Ctrl + =)" : "Perbesar kode (Ctrl + =)"}
+              aria-label={isEn ? "Zoom in code" : "Perbesar kode"}
+              className="px-1.5 py-1 rounded-r-lg hover:bg-[#e4e4df] hover:text-[#0f172a] dark:hover:bg-[var(--nc-bg-raised)] dark:hover:text-[var(--nc-fg)] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
             >
               <ZoomIn className="w-3.5 h-3.5" />
             </button>
@@ -756,18 +798,20 @@ export function PseudocodeEditor({
           <button
             type="button"
             onClick={copyCode}
-            title="Salin isi program"
-            className="group inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded-lg border border-[#e2e2dc] bg-[#f1f1ee] hover:bg-[#e4e4df] text-[#475569] hover:text-[#0f172a] dark:border-neutral-700/80 dark:bg-neutral-800/80 dark:text-neutral-300 dark:hover:bg-emerald-600 dark:hover:border-emerald-500 dark:hover:text-white transition-all cursor-pointer"
+            title={isEn ? "Copy program code" : "Salin isi program"}
+            className="group inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded-lg border border-[#e2e2dc] bg-[#f1f1ee] hover:bg-[#e4e4df] text-[#475569] hover:text-[#0f172a] dark:border-[var(--nc-border)] dark:bg-[var(--nc-bg-interactive)] dark:text-[var(--nc-fg-secondary)] dark:hover:bg-[var(--nc-bg-raised)] dark:hover:border-[var(--nc-border-strong)] dark:hover:text-[var(--nc-fg)] transition-all cursor-pointer"
           >
             {copied ? (
               <>
-                <Check className="w-3 h-3 text-[#16a34a] dark:text-emerald-400 dark:group-hover:text-white" />
-                <span className="text-[#16a34a] dark:text-emerald-400 dark:group-hover:text-white">Disalin</span>
+                <Check className="w-3 h-3 text-[#16a34a] dark:text-[var(--nc-emerald-bright)]" />
+                <span className="text-[#16a34a] dark:text-[var(--nc-emerald-bright)]">
+                  {isEn ? "Copied" : "Disalin"}
+                </span>
               </>
             ) : (
               <>
                 <Copy className="w-3 h-3" />
-                <span>Salin</span>
+                <span>{isEn ? "Copy" : "Salin"}</span>
               </>
             )}
           </button>
@@ -779,20 +823,26 @@ export function PseudocodeEditor({
             disabled={!downloadFilename}
             title={
               downloadFilename
-                ? `Unduh sebagai ${downloadFilename}`
+                ? isEn
+                  ? `Download as ${downloadFilename}`
+                  : `Unduh sebagai ${downloadFilename}`
+                : isEn
+                ? "Write 'program <name>' first to download"
                 : "Tulis 'program <nama>' terlebih dahulu untuk mengunduh"
             }
-            className="group inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded-lg border border-[#e2e2dc] bg-[#f1f1ee] hover:bg-[#e4e4df] text-[#475569] hover:text-[#0f172a] dark:border-neutral-700/80 dark:bg-neutral-800/80 dark:text-neutral-300 dark:hover:bg-emerald-600 dark:hover:border-emerald-500 dark:hover:text-white disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
+            className="group inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded-lg border border-[#e2e2dc] bg-[#f1f1ee] hover:bg-[#e4e4df] text-[#475569] hover:text-[#0f172a] dark:border-[var(--nc-border)] dark:bg-[var(--nc-bg-interactive)] dark:text-[var(--nc-fg-secondary)] dark:hover:bg-[var(--nc-bg-raised)] dark:hover:border-[var(--nc-border-strong)] dark:hover:text-[var(--nc-fg)] disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
           >
             {downloaded ? (
               <>
-                <Check className="w-3 h-3 text-[#16a34a] dark:text-emerald-400 dark:group-hover:text-white" />
-                <span className="text-[#16a34a] dark:text-emerald-400 dark:group-hover:text-white">Diunduh</span>
+                <Check className="w-3 h-3 text-[#16a34a] dark:text-[var(--nc-emerald-bright)]" />
+                <span className="text-[#16a34a] dark:text-[var(--nc-emerald-bright)]">
+                  {isEn ? "Downloaded" : "Diunduh"}
+                </span>
               </>
             ) : (
               <>
                 <Download className="w-3 h-3" />
-                <span>Unduh</span>
+                <span>{isEn ? "Download" : "Unduh"}</span>
               </>
             )}
           </button>
@@ -805,13 +855,13 @@ export function PseudocodeEditor({
           {/* Code Editor Body */}
           <div
             ref={editorBodyRef}
-            className="relative flex-1 min-h-0 flex overflow-hidden font-mono bg-[#ffffff] dark:bg-[#0d0f12]"
+            className="relative flex-1 min-h-0 flex overflow-hidden font-mono bg-[#ffffff] dark:bg-[var(--nc-bg-panel)]"
             style={{ fontSize, "--lh": `${lineHeight}px` } as React.CSSProperties}
           >
         {/* Line Numbers Gutter */}
         <div
           ref={lineNumbersRef}
-          className="shrink-0 select-none py-3 bg-[#f8f8f6] border-r border-[#e5e5df] text-right pr-3 font-mono text-[#94a3b8] dark:bg-[#0a0c0f] dark:border-neutral-800/70 dark:text-neutral-500 overflow-hidden"
+          className="shrink-0 select-none py-3 bg-[#f8f8f6] border-r border-[#e5e5df] text-right pr-3 font-mono text-[#94a3b8] dark:bg-[var(--nc-bg-elevated-0)] dark:border-[var(--nc-border-subtle)] dark:text-[var(--nc-fg-muted)]/75 overflow-hidden"
           style={{ width: Math.round((48 * fontSize) / 14), fontSize: Math.round((fontSize * 6) / 7) }}
         >
           {Array.from({ length: lineCount }).map((_, i) => {
@@ -827,7 +877,7 @@ export function PseudocodeEditor({
                 className={cn(
                   "h-[var(--lh)] leading-[var(--lh)] flex items-center justify-end relative transition-colors",
                   style && cn(style.gutter, style.lineBg, "font-bold"),
-                  isCurrent && !style && "text-[#0f172a] font-semibold dark:text-neutral-300"
+                  isCurrent && !style && "text-[#0f172a] font-semibold dark:text-[var(--nc-fg)]"
                 )}
               >
                 {top?.severity === "error" && (
@@ -869,13 +919,13 @@ export function PseudocodeEditor({
                   className={cn(
                     "h-[var(--lh)] leading-[var(--lh)] whitespace-pre relative flex items-center",
                     diagStyle && cn(diagStyle.lineBg, "rounded-sm"),
-                    isCurrent && !diagStyle && guideWidth === 0 && "bg-[#f8f8f6] dark:bg-neutral-800/20"
+                    isCurrent && !diagStyle && guideWidth === 0 && "bg-[#f8f8f6] dark:bg-[var(--nc-bg-interactive)]/35"
                   )}
                 >
                   {isCurrent && !diagStyle && guideWidth > 0 && (
                     <span
                       aria-hidden="true"
-                      className="absolute top-0 bottom-0 right-0 pointer-events-none bg-[#f8f8f6] dark:bg-neutral-800/20"
+                      className="absolute top-0 bottom-0 right-0 pointer-events-none bg-[#f8f8f6] dark:bg-[var(--nc-bg-interactive)]/35"
                       style={{ left: `${guideWidth}ch` }}
                     />
                   )}
@@ -909,7 +959,7 @@ export function PseudocodeEditor({
                     <span
                       key={`${cursorPos.col}:${code.length}`}
                       aria-hidden="true"
-                      className="editor-caret absolute top-1/2 -translate-y-1/2 w-[2px] rounded-full bg-[#5b45ff] dark:bg-sky-400 pointer-events-none z-30"
+                      className="editor-caret absolute top-1/2 -translate-y-1/2 w-[2px] rounded-full bg-[#5b45ff] dark:bg-[var(--nc-emerald-bright)] pointer-events-none z-30"
                       style={{
                         left: `${visualWidth(line.slice(0, cursorPos.col - 1), tabSize) + Math.max(0, cursorPos.col - 1 - line.length)}ch`,
                         height: Math.round(fontSize * 1.3),
@@ -1017,8 +1067,12 @@ export function PseudocodeEditor({
             autoCapitalize="off"
             autoCorrect="off"
             style={{ tabSize, fontSize }}
-            placeholder="Tulis kode pseudocode di sini (atau muat contoh)..."
-            className="relative z-20 w-full h-full resize-none py-3 px-4 bg-transparent outline-none border-none text-transparent caret-transparent placeholder:text-[#94a3b8] dark:placeholder:text-neutral-600 font-mono leading-[var(--lh)] code-input overflow-auto whitespace-pre m-0"
+            placeholder={
+              isEn
+                ? "Write pseudocode here (or load an example)..."
+                : "Tulis kode pseudocode di sini (atau muat contoh)..."
+            }
+            className="relative z-20 w-full h-full resize-none py-3 px-4 bg-transparent outline-none border-none text-transparent caret-transparent placeholder:text-[#94a3b8] dark:placeholder:text-[var(--nc-fg-muted)]/60 font-mono leading-[var(--lh)] code-input overflow-auto whitespace-pre m-0"
           />
 
           {/* 3. IntelliSense suggestion popup */}
@@ -1033,35 +1087,46 @@ export function PseudocodeEditor({
               listRef={suggestListRef}
               onHover={(index) => updateSuggest({ ...suggest, index })}
               onAccept={acceptSuggestion}
+              isEn={isEn}
             />
           )}
         </div>
       </div>
 
       {/* Editor Footer / Status Rail */}
-      <div className="flex items-center justify-between gap-3 px-3 sm:px-4 py-2 border-t border-[#e5e5df] bg-[#fbfbfa] text-[11px] whitespace-nowrap font-mono text-[#64748b] dark:border-neutral-800/80 dark:bg-[#101318] dark:text-neutral-400 select-none">
+      <div className="flex items-center justify-between gap-3 px-3 sm:px-4 py-2 border-t border-[#e5e5df] bg-[#fbfbfa] text-[11px] whitespace-nowrap font-mono text-[#64748b] dark:border-[var(--nc-border-subtle)] dark:bg-[var(--nc-bg-card)] dark:text-[var(--nc-fg-muted)] select-none">
         <div className="flex items-center gap-3">
           <span>
-            Baris <span className="text-[#0f172a] dark:text-neutral-200 font-semibold">{cursorPos.line}</span>, Kolom{" "}
-            <span className="text-[#0f172a] dark:text-neutral-200 font-semibold">{cursorPos.col}</span>
+            {isEn ? "Line" : "Baris"}{" "}
+            <span className="text-[#0f172a] dark:text-[var(--nc-fg)] font-semibold">{cursorPos.line}</span>,{" "}
+            {isEn ? "Col" : "Kolom"}{" "}
+            <span className="text-[#0f172a] dark:text-[var(--nc-fg)] font-semibold">{cursorPos.col}</span>
           </span>
-          <span className="text-[#cbd5e1] dark:text-neutral-700">|</span>
-          <span>{lineCount} baris</span>
-          <span className="hidden sm:inline text-[#cbd5e1] dark:text-neutral-700">|</span>
-          <span className="hidden sm:inline">{code.length} karakter</span>
+          <span className="text-[#cbd5e1] dark:text-[var(--nc-fg-muted)]/60">|</span>
+          <span>
+            {isEn
+              ? `${lineCount} ${lineCount === 1 ? "line" : "lines"}`
+              : `${lineCount} baris`}
+          </span>
+          <span className="hidden sm:inline text-[#cbd5e1] dark:text-[var(--nc-fg-muted)]/60">|</span>
+          <span className="hidden sm:inline">
+            {isEn
+              ? `${code.length} ${code.length === 1 ? "char" : "chars"}`
+              : `${code.length} karakter`}
+          </span>
         </div>
         {/* Keyboard shortcuts: irrelevant on touch-sized screens */}
         <div className="hidden md:flex items-center gap-2">
-          <kbd className="px-1.5 py-0.5 rounded bg-[#edeef0] border border-[#e2e2dc] text-[#334155] dark:bg-neutral-800 dark:border-neutral-700 dark:text-neutral-300 text-[10px]">
+          <kbd className="px-1.5 py-0.5 rounded bg-[#edeef0] border border-[#e2e2dc] text-[#334155] dark:bg-[var(--nc-bg-interactive)] dark:border-[var(--nc-border)] dark:text-[var(--nc-fg-secondary)] text-[10px]">
             Ctrl + Enter
           </kbd>
-          <span>Jalankan</span>
+          <span>{isEn ? "Run" : "Jalankan"}</span>
           {onRunTests && (
             <>
-              <kbd className="ml-2 hidden sm:inline px-1.5 py-0.5 rounded bg-[#edeef0] border border-[#e2e2dc] text-[#334155] dark:bg-neutral-800 dark:border-neutral-700 dark:text-neutral-300 text-[10px]">
+              <kbd className="ml-2 hidden sm:inline px-1.5 py-0.5 rounded bg-[#edeef0] border border-[#e2e2dc] text-[#334155] dark:bg-[var(--nc-bg-interactive)] dark:border-[var(--nc-border)] dark:text-[var(--nc-fg-secondary)] text-[10px]">
                 Ctrl + Shift + Enter
               </kbd>
-              <span className="hidden sm:inline">Tes</span>
+              <span className="hidden sm:inline">{isEn ? "Tests" : "Tes"}</span>
             </>
           )}
         </div>
@@ -1083,6 +1148,7 @@ function SuggestWidget({
   listRef,
   onHover,
   onAccept,
+  isEn,
 }: {
   suggest: SuggestState;
   code: string;
@@ -1093,6 +1159,7 @@ function SuggestWidget({
   listRef: React.RefObject<HTMLDivElement | null>;
   onHover: (index: number) => void;
   onAccept: (item: CompletionItem) => void;
+  isEn: boolean;
 }) {
   const lineIdx = code.slice(0, suggest.from).split("\n").length - 1;
   const lineText = code.split("\n")[lineIdx] ?? "";
@@ -1105,7 +1172,7 @@ function SuggestWidget({
   const selected = suggest.items[suggest.index];
   return (
     <div
-      className="absolute z-30 w-72 max-w-[calc(100%-1rem)] rounded-lg border border-[#e2e2dc] bg-white shadow-lg dark:border-neutral-700 dark:bg-[#161a21] dark:shadow-black/50 text-xs overflow-hidden"
+      className="absolute z-30 w-72 max-w-[calc(100%-1rem)] rounded-lg border border-[#e2e2dc] bg-white shadow-lg dark:border-[var(--nc-border)] dark:bg-[var(--nc-bg-card)] dark:shadow-black/50 text-xs overflow-hidden"
       style={{
         left: `max(0.5rem, min(${PAD_LEFT_PX - scroll.left + col * charPx}px, calc(100% - 18.5rem)))`,
         ...(above
@@ -1114,7 +1181,7 @@ function SuggestWidget({
       }}
       onMouseDown={(e) => e.preventDefault()}
       role="listbox"
-      aria-label="Saran kode"
+      aria-label={isEn ? "Code suggestions" : "Saran kode"}
     >
       <div
         ref={listRef}
@@ -1135,8 +1202,8 @@ function SuggestWidget({
               className={cn(
                 "flex items-center gap-2 px-2 cursor-pointer",
                 active
-                  ? "bg-[#5b45ff]/10 text-[#0f172a] dark:bg-sky-500/15 dark:text-white"
-                  : "text-[#334155] hover:bg-[#f1f1ee] dark:text-neutral-300 dark:hover:bg-neutral-800/60"
+                  ? "bg-[#5b45ff]/10 text-[#0f172a] dark:bg-[var(--nc-bg-raised)] dark:text-[var(--nc-fg)]"
+                  : "text-[#334155] hover:bg-[#f1f1ee] dark:text-[var(--nc-fg-secondary)] dark:hover:bg-[var(--nc-bg-interactive)]"
               )}
               style={{ height: SUGGEST_ROW_PX }}
               onMouseEnter={() => onHover(i)}
@@ -1151,13 +1218,13 @@ function SuggestWidget({
                 {badge.label}
               </span>
               <span className="truncate">
-                <span className="font-bold text-[#5b45ff] dark:text-sky-300">
+                <span className="font-bold text-[#5b45ff] dark:text-[var(--nc-emerald-bright)]">
                   {item.label.slice(0, matchLen)}
                 </span>
                 {item.label.slice(matchLen)}
               </span>
               {item.detail && (
-                <span className="ml-auto pl-2 truncate text-[10px] text-[#94a3b8] dark:text-neutral-500">
+                <span className="ml-auto pl-2 truncate text-[10px] text-[#94a3b8] dark:text-[var(--nc-fg-muted)]">
                   {item.detail}
                 </span>
               )}
@@ -1166,7 +1233,7 @@ function SuggestWidget({
         })}
       </div>
       {selected?.doc && (
-        <div className="px-2.5 py-1.5 border-t border-[#ecece7] bg-[#fbfbfa] text-[11px] leading-snug text-[#475569] dark:border-neutral-800 dark:bg-[#12151b] dark:text-neutral-400 whitespace-normal">
+        <div className="px-2.5 py-1.5 border-t border-[#ecece7] bg-[#fbfbfa] text-[11px] leading-snug text-[#475569] dark:border-[var(--nc-border-subtle)] dark:bg-[var(--nc-bg-panel)] dark:text-[var(--nc-fg-muted)] whitespace-normal">
           {selected.doc}
         </div>
       )}

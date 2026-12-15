@@ -1,41 +1,60 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
+  CheckCircle2,
+  CircleX,
   Code2,
-  FileText,
-  Terminal as TerminalIcon,
+  Download,
   FlaskConical,
+  Play,
   Settings,
+  Square,
+  Table2,
+  Terminal as TerminalIcon,
 } from "lucide-react";
-import Link from "next/link";
+import { AppShell } from "@/components/shell";
 import { PseudocodeEditor, JumpRequest } from "./pseudocode-editor";
 import { ResultsPane, TerminalEntry } from "./results-pane";
 import { TestCasesPanel } from "./test-cases-panel";
 import { EditorTabs, EditorTab, tabLabel } from "./editor-tabs";
-import { runTestCase, TestCase, TestResult } from "@/lib/test-runner";
-import { cn } from "@/lib/utils";
 import { SettingsModal } from "./settings-modal";
 import { SoundVolumeControl } from "./sound-volume-control";
+import {
+  SANDBOX_EXAMPLES,
+  getLocalizedProblemById,
+} from "@/lib/curriculum";
+import { downloadTextFile, extractProgramName } from "@/lib/download";
+import { useLocale, useT } from "@/lib/locale";
 import { useSoundVolume, setSoundVolume } from "@/lib/sound-volume";
-import type { InspectResult } from "@/lib/engine";
+import { runTestCase, TestCase, TestResult } from "@/lib/test-runner";
 import { useAudioSprite } from "@/lib/use-audio";
+import { cn } from "@/lib/utils";
 import {
   inspectSource,
   executePseudocode,
-  ExecutionHandle,
-  VariableSnapshot,
-  ExecutionTrace,
-  Diagnostic,
+  transpileToGo,
+  type InspectResult,
+  type ExecutionHandle,
+  type VariableSnapshot,
+  type ExecutionTrace,
+  type Diagnostic,
 } from "@/lib/engine";
 
 /** Delay before re-checking the code after a keystroke (like Error Lens' delay). */
 const INSPECT_DEBOUNCE_MS = 250;
 
 let testCaseSeq = 0;
-const newTestCase = (): TestCase => ({ id: `case-${++testCaseSeq}`, input: "", expected: "" });
+const newTestCase = (input = "", expected = ""): TestCase => ({
+  id: `case-${++testCaseSeq}`,
+  input,
+  expected,
+});
 
 const TABS_STORAGE_KEY = "pseudo-editor-tabs";
+const SANDBOX_HANDOFF_KEY = "pseudo-sandbox-handoff";
+const TRACE_HANDOFF_KEY = "pseudo-trace-handoff";
 
 const newTabId = () => `tab-${crypto.randomUUID()}`;
 
@@ -47,14 +66,39 @@ function nextUntitledName(tabs: EditorTab[]): string {
   return `Untitled-${n}`;
 }
 
-const FIRST_TAB: EditorTab = { id: "tab-initial", untitledName: "Untitled-1", code: "" };
+const DEFAULT_SAMPLE = SANDBOX_EXAMPLES.find((e) => e.id === "tabung_properti") ?? SANDBOX_EXAMPLES[0];
+
+const FIRST_TAB: EditorTab = {
+  id: "tab-initial",
+  untitledName: DEFAULT_SAMPLE ? DEFAULT_SAMPLE.filename : "Untitled-1",
+  code: DEFAULT_SAMPLE ? DEFAULT_SAMPLE.code : "",
+};
 /** Tabs before anything is restored or edited; never written to storage. */
 const INITIAL_TABS: EditorTab[] = [FIRST_TAB];
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
-/** Which pane is visible on small screens (below `lg`, panes are shown one at a time). */
 type MobilePane = "code" | "results" | "tests";
+
+interface SandboxHandoffPayload {
+  code?: string;
+  title?: string;
+  input?: string;
+  expected?: string;
+  tab?: string;
+}
+
+function readDraftFromProgress(problemId: string): string | null {
+  try {
+    const raw = localStorage.getItem("pseudo-v2-progress");
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { drafts?: Record<string, unknown> };
+    const draft = parsed?.drafts?.[problemId];
+    return typeof draft === "string" && draft.trim() ? draft : null;
+  } catch {
+    return null;
+  }
+}
 
 /** Drag handle between two panes (LeetCode style). Double-click resets the split. */
 function ResizeHandle({
@@ -62,12 +106,14 @@ function ResizeHandle({
   containerRef,
   onResize,
   onReset,
+  title,
   className,
 }: {
   axis: "x" | "y";
   containerRef: React.RefObject<HTMLDivElement | null>;
   onResize: (pct: number) => void;
   onReset: () => void;
+  title: string;
   className?: string;
 }) {
   const [dragging, setDragging] = useState(false);
@@ -83,7 +129,7 @@ function ResizeHandle({
         axis === "x"
           ? ((ev.clientX - rect.left) / rect.width) * 100
           : ((ev.clientY - rect.top) / rect.height) * 100;
-      onResize(clamp(pct, 20, 80));
+      onResize(clamp(pct, 22, 78));
     };
     const up = () => {
       setDragging(false);
@@ -102,7 +148,7 @@ function ResizeHandle({
     <div
       role="separator"
       aria-orientation={axis === "x" ? "vertical" : "horizontal"}
-      title="Geser untuk mengubah ukuran (klik dua kali untuk reset)"
+      title={title}
       onPointerDown={onPointerDown}
       onDoubleClick={onReset}
       className={cn(
@@ -114,10 +160,10 @@ function ResizeHandle({
       <div
         className={cn(
           "rounded-full transition-colors",
-          axis === "x" ? "w-[3px] h-10" : "h-[3px] w-10",
+          axis === "x" ? "h-10 w-[3px]" : "h-[3px] w-10",
           dragging
-            ? "bg-[#5b45ff] dark:bg-sky-400"
-            : "bg-[#d4d4cf] group-hover:bg-[#5b45ff] dark:bg-neutral-700 dark:group-hover:bg-sky-400"
+            ? "bg-[var(--nc-brand)]"
+            : "bg-[var(--nc-border)] group-hover:bg-[var(--nc-brand)]"
         )}
       />
     </div>
@@ -125,40 +171,59 @@ function ResizeHandle({
 }
 
 export function Workspace() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const locale = useLocale();
+  const isEn = locale === "en";
+  const t = useT();
+  const localeRef = useRef(locale);
+  useEffect(() => {
+    localeRef.current = locale;
+  }, [locale]);
+
+  const resizeHandleTitle = isEn
+    ? "Drag to resize (double-click to reset)"
+    : "Geser untuk mengubah ukuran (klik dua kali untuk reset)";
+
   // Editor tabs: each tab holds its own program; `code` is the active tab's text.
   const [tabs, setTabs] = useState<EditorTab[]>(INITIAL_TABS);
   const [activeTabId, setActiveTabId] = useState<string>(FIRST_TAB.id);
-  const activeTab = tabs.find((t) => t.id === activeTabId) ?? tabs[0];
+  const activeTab = tabs.find((tab) => tab.id === activeTabId) ?? tabs[0];
   const code = activeTab.code;
   const setCode = useCallback(
     (value: string) => {
-      setTabs((prev) => prev.map((t) => (t.id === activeTabId ? { ...t, code: value } : t)));
+      setTabs((prev) => prev.map((tab) => (tab.id === activeTabId ? { ...tab, code: value } : tab)));
     },
     [activeTabId]
   );
+
+  // Runtime state
   const [entries, setEntries] = useState<TerminalEntry[]>([]);
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [isWaitingInput, setIsWaitingInput] = useState<boolean>(false);
-  const [inspectData, setInspectData] = useState<InspectResult | null>(null);
+  const [inspectData, setInspectData] = useState<InspectResult | null>(() =>
+    FIRST_TAB.code.trim() ? inspectSource(FIRST_TAB.code) : null
+  );
   const [variableSnapshot, setVariableSnapshot] = useState<VariableSnapshot | null>(null);
   const [trace, setTrace] = useState<ExecutionTrace | null>(null);
   const [lastExecutionMs, setLastExecutionMs] = useState<number | null>(null);
-  // Error raised while the program was running (shown inline until the code changes).
-  // Tagged with the code it came from, so it disappears as soon as the code is edited.
   const [runtimeError, setRuntimeError] = useState<{ diag: Diagnostic; code: string } | null>(null);
   const [jumpTo, setJumpTo] = useState<JumpRequest | null>(null);
   const [mobilePane, setMobilePane] = useState<MobilePane>("code");
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [goExportNotice, setGoExportNotice] = useState<string | null>(null);
   const closeSettings = useCallback(() => setSettingsOpen(false), []);
 
-  // Test cases (run the program against fixed input/expected output)
-  const [testCases, setTestCases] = useState<TestCase[]>(() => [newTestCase()]);
+  // Test cases
+  const [testCases, setTestCases] = useState<TestCase[]>(() => [
+    newTestCase(DEFAULT_SAMPLE?.defaultInput ?? "", DEFAULT_SAMPLE?.expectedOutput ?? ""),
+  ]);
   const [testResults, setTestResults] = useState<Record<string, TestResult | undefined>>({});
   const [runningTests, setRunningTests] = useState<Set<string>>(() => new Set());
 
-  // LeetCode-style split sizes (percent) & macOS window mode
-  const DEFAULT_LEFT = 52;
-  const DEFAULT_TOP = 55;
+  // Split sizes (percent) & window mode
+  const DEFAULT_LEFT = 54;
+  const DEFAULT_TOP = 54;
   const [leftPct, setLeftPct] = useState(DEFAULT_LEFT);
   const [topPct, setTopPct] = useState(DEFAULT_TOP);
   const [editorMode, setEditorMode] = useState<"normal" | "minimized" | "maximized">("normal");
@@ -172,9 +237,7 @@ export function Workspace() {
     soundVolume
   );
 
-  const handleVolumeChange = setSoundVolume;
-
-  // Ctrl/Cmd + , opens the settings popup from anywhere (like VS Code).
+  // Ctrl/Cmd + , opens editor settings modal
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key === ",") {
@@ -186,33 +249,139 @@ export function Workspace() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // Restore tabs saved in an earlier visit (after mount, to avoid a hydration mismatch).
+  // Restore saved tabs + apply URL query (?example, ?problem, ?code, ?tab=go) or sessionStorage handoff.
+  // Scheduled via queueMicrotask so it runs post-hydration without synchronous setState in useEffect.
+  const queryKey = searchParams.toString();
   useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(TABS_STORAGE_KEY) ?? "null");
-      if (saved && Array.isArray(saved.tabs) && saved.tabs.length > 0) {
-        const restored: EditorTab[] = saved.tabs
-          .filter((t: unknown): t is EditorTab => {
-            const o = t as EditorTab;
-            return !!o && typeof o.id === "string" && typeof o.code === "string" && typeof o.untitledName === "string";
-          })
-          .map((t: EditorTab) => ({ id: t.id, untitledName: t.untitledName, code: t.code }));
-        if (restored.length > 0) {
-          // Reading storage must wait until after hydration, so this runs in an effect.
-          // eslint-disable-next-line react-hooks/set-state-in-effect
-          setTabs(restored);
-          setActiveTabId(
-            restored.some((t) => t.id === saved.activeId) ? saved.activeId : restored[0].id
-          );
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+
+      // 1. Load saved localStorage tabs
+      let baseTabs: EditorTab[] = INITIAL_TABS;
+      let baseActiveId: string = FIRST_TAB.id;
+      try {
+        const saved = JSON.parse(localStorage.getItem(TABS_STORAGE_KEY) ?? "null") as {
+          tabs?: unknown[];
+          activeId?: string;
+        } | null;
+        if (saved && Array.isArray(saved.tabs) && saved.tabs.length > 0) {
+          const restored: EditorTab[] = saved.tabs
+            .filter((item): item is EditorTab => {
+              const obj = item as Partial<EditorTab> | null;
+              return (
+                Boolean(obj) &&
+                typeof obj?.id === "string" &&
+                typeof obj?.code === "string" &&
+                typeof obj?.untitledName === "string"
+              );
+            })
+            .map((item) => ({
+              id: item.id,
+              untitledName: item.untitledName,
+              code: item.code,
+            }));
+          if (restored.length > 0) {
+            baseTabs = restored;
+            baseActiveId = restored.some((item) => item.id === saved.activeId)
+              ? (saved.activeId as string)
+              : restored[0].id;
+          }
+        }
+      } catch {
+        // ignore corrupt storage
+      }
+
+      // 2. Check incoming handoff (URL query params or sessionStorage)
+      const params = new URLSearchParams(queryKey);
+      const problemParam = params.get("problem");
+      const codeParam = params.get("code");
+
+      let handoffCode: string | null = null;
+      let handoffName: string | null = null;
+      let handoffCases: TestCase[] | null = null;
+
+      if (problemParam) {
+        const prob = getLocalizedProblemById(problemParam, localeRef.current);
+        if (prob) {
+          handoffCode = readDraftFromProgress(prob.id) ?? prob.starterCode;
+          handoffName = `${prob.id}.pseudo`;
+          if (prob.testCases.length > 0) {
+            handoffCases = prob.testCases
+              .slice(0, 5)
+              .map((tc) => newTestCase(tc.input, tc.expected));
+          }
+        }
+      } else if (codeParam) {
+        handoffCode = codeParam;
+        handoffName = "snippet.pseudo";
+      } else {
+        try {
+          const rawHandoff = sessionStorage.getItem(SANDBOX_HANDOFF_KEY);
+          if (rawHandoff) {
+            sessionStorage.removeItem(SANDBOX_HANDOFF_KEY);
+            try {
+              const parsed = JSON.parse(rawHandoff) as SandboxHandoffPayload;
+              if (typeof parsed.code === "string" && parsed.code.trim()) {
+                handoffCode = parsed.code;
+                handoffName = parsed.title?.trim() || "handoff.pseudo";
+                if (parsed.input !== undefined || parsed.expected !== undefined) {
+                  handoffCases = [newTestCase(parsed.input ?? "", parsed.expected ?? "")];
+                }
+              }
+            } catch {
+              if (rawHandoff.trim()) {
+                handoffCode = rawHandoff;
+                handoffName = "handoff.pseudo";
+              }
+            }
+          }
+        } catch {
+          // ignore storage access issues
         }
       }
-    } catch {
-      // ignore corrupt storage
-    }
-  }, []);
 
-  // Persist tabs so work survives a reload. The untouched starting tab is skipped,
-  // so it can't overwrite saved tabs before they are restored.
+      let nextTabs = baseTabs;
+      let nextActiveId = baseActiveId;
+
+      if (handoffCode !== null) {
+        const existing = baseTabs.find((item) => item.code.trim() === handoffCode.trim());
+        if (existing) {
+          nextActiveId = existing.id;
+        } else {
+          const freshTab: EditorTab = {
+            id: newTabId(),
+            untitledName: handoffName ?? nextUntitledName(baseTabs),
+            code: handoffCode,
+          };
+          const replaceSingleEmpty = baseTabs.length === 1 && !baseTabs[0].code.trim();
+          nextTabs = replaceSingleEmpty ? [freshTab] : [...baseTabs, freshTab];
+          nextActiveId = freshTab.id;
+        }
+      }
+
+      if (nextTabs !== INITIAL_TABS || nextActiveId !== FIRST_TAB.id) {
+        setTabs(nextTabs);
+        setActiveTabId(nextActiveId);
+        const activeCode = nextTabs.find((item) => item.id === nextActiveId)?.code ?? "";
+        try {
+          setInspectData(activeCode.trim() ? inspectSource(activeCode) : null);
+        } catch {
+          setInspectData(null);
+        }
+      }
+      if (handoffCases && handoffCases.length > 0) {
+        setTestCases(handoffCases);
+        setTestResults({});
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [queryKey]);
+
+  // Persist tabs so work survives reload
   useEffect(() => {
     if (tabs === INITIAL_TABS) return;
     try {
@@ -225,17 +394,15 @@ export function Workspace() {
   const selectTab = useCallback(
     (id: string) => {
       if (id === activeTabId) return;
-      const target = tabs.find((t) => t.id === id);
+      const target = tabs.find((tab) => tab.id === id);
       if (!target) return;
       soundDown("Enter");
       setActiveTabId(id);
-      // Show the new tab's diagnostics right away instead of after the debounce.
       try {
         setInspectData(target.code.trim() ? inspectSource(target.code) : null);
       } catch {
         setInspectData(null);
       }
-      // Focus the editor of the newly opened tab.
       setJumpTo({ line: 1, col: 1, nonce: Date.now() });
       setMobilePane("code");
       setEditorMode((m) => (m === "minimized" ? "normal" : m));
@@ -256,19 +423,22 @@ export function Workspace() {
 
   const closeTab = useCallback(
     (id: string) => {
-      const idx = tabs.findIndex((t) => t.id === id);
+      const idx = tabs.findIndex((tab) => tab.id === id);
       if (idx < 0) return;
       const tab = tabs[idx];
       if (
         tab.code.trim() &&
-        !window.confirm(`Tutup "${tabLabel(tab)}"? Kode di tab ini akan hilang.`)
+        !window.confirm(
+          locale === "en"
+            ? `Close "${tabLabel(tab)}"? Unsaved changes in this tab will be lost.`
+            : `Tutup "${tabLabel(tab)}"? Kode di tab ini akan hilang.`
+        )
       ) {
         return;
       }
       soundDown("Backspace");
-      const remaining = tabs.filter((t) => t.id !== id);
+      const remaining = tabs.filter((item) => item.id !== id);
       if (remaining.length === 0) {
-        // Closing the last tab leaves a fresh empty one.
         const fresh: EditorTab = { id: newTabId(), untitledName: "Untitled-1", code: "" };
         setTabs([fresh]);
         setActiveTabId(fresh.id);
@@ -277,7 +447,6 @@ export function Workspace() {
       }
       setTabs(remaining);
       if (id === activeTabId) {
-        // Like VS Code: open the tab to the right, else the one to the left.
         const next = remaining[Math.min(idx, remaining.length - 1)];
         setActiveTabId(next.id);
         try {
@@ -287,15 +456,14 @@ export function Workspace() {
         }
       }
     },
-    [tabs, activeTabId, soundDown]
+    [tabs, activeTabId, soundDown, locale]
   );
 
-  // Alt + N: new tab, Alt + W: close tab, Alt + → / ←: next / previous tab.
-  // (Ctrl + T / W / Tab are reserved by browsers.)
+  // Alt+N: new tab, Alt+W: close tab, Alt+Arrow: switch tab
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const step = (dir: number) => {
-        const idx = tabs.findIndex((t) => t.id === activeTabId);
+        const idx = tabs.findIndex((tab) => tab.id === activeTabId);
         selectTab(tabs[(idx + dir + tabs.length) % tabs.length].id);
       };
       if (e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === "n") {
@@ -313,7 +481,7 @@ export function Workspace() {
     return () => window.removeEventListener("keydown", onKey);
   }, [tabs, activeTabId, selectTab, newTab, closeTab]);
 
-  // Live in-browser inspection (lexer + parser + checker + lint) on code changes
+  // Live debounced inspection
   useEffect(() => {
     const timer = setTimeout(() => {
       try {
@@ -325,7 +493,6 @@ export function Workspace() {
     return () => clearTimeout(timer);
   }, [code]);
 
-  // Static diagnostics + the runtime error from the last run (if not already listed).
   const diagnostics = useMemo<Diagnostic[]>(() => {
     if (!code.trim()) return [];
     const list = inspectData?.diagnostics ?? [];
@@ -336,6 +503,10 @@ export function Workspace() {
     return list;
   }, [code, inspectData, runtimeError]);
 
+  const errorCount = useMemo(
+    () => diagnostics.filter((d) => d.severity === "error").length,
+    [diagnostics]
+  );
   const handleJumpToDiagnostic = useCallback((line: number, col: number) => {
     setJumpTo({ line, col, nonce: Date.now() });
     setMobilePane("code");
@@ -351,6 +522,48 @@ export function Workspace() {
     soundDown("Enter");
     setEditorMode((m) => (m === "maximized" ? "normal" : "maximized"));
   }, [soundDown]);
+
+  const handleDownloadPseudo = useCallback(() => {
+    if (!code.trim()) return;
+    soundDown("Enter");
+    const name = extractProgramName(code) ?? tabLabel(activeTab).replace(/\.pseudo$/i, "");
+    downloadTextFile(code, `${name || "program"}.pseudo`);
+  }, [code, activeTab, soundDown]);
+
+  const handleExportGo = useCallback(() => {
+    if (!code.trim()) {
+      setGoExportNotice(isEn ? "Editor is empty" : "Editor kosong");
+      setTimeout(() => setGoExportNotice(null), 2000);
+      return;
+    }
+    const res = transpileToGo(code);
+    if (!res.ok) {
+      setGoExportNotice(isEn ? "Fix errors first" : "Perbaiki error dulu");
+      setTimeout(() => setGoExportNotice(null), 2400);
+      return;
+    }
+    const progName = (extractProgramName(code) ?? "main").toLowerCase();
+    downloadTextFile(res.code, `${progName}.go`);
+    setGoExportNotice(isEn ? "Exported .go" : "Diekspor .go");
+    setTimeout(() => setGoExportNotice(null), 1600);
+  }, [code, isEn]);
+
+  const handleOpenTrace = useCallback(() => {
+    soundDown("Enter");
+    try {
+      sessionStorage.setItem(
+        TRACE_HANDOFF_KEY,
+        JSON.stringify({
+          code,
+          title: tabLabel(activeTab),
+          input: testCases[0]?.input ?? "",
+        })
+      );
+    } catch {
+      // ignore storage errors
+    }
+    router.push("/trace");
+  }, [code, activeTab, testCases, router, soundDown]);
 
   const runTests = async (ids: string[]) => {
     if (runningTests.size > 0 || ids.length === 0) return;
@@ -381,7 +594,6 @@ export function Workspace() {
 
   const updateTestCase = (id: string, patch: Partial<Pick<TestCase, "input" | "expected">>) => {
     setTestCases((prev) => prev.map((tc) => (tc.id === id ? { ...tc, ...patch } : tc)));
-    // The old result no longer matches what's in the row.
     setTestResults((prev) => ({ ...prev, [id]: undefined }));
   };
 
@@ -405,10 +617,12 @@ export function Workspace() {
       {
         id: crypto.randomUUID(),
         type: "system",
-        text: "[Eksekusi program dihentikan pengguna]",
+        text: isEn
+          ? "[Program execution stopped by user]"
+          : "[Eksekusi program dihentikan pengguna]",
       },
     ]);
-  }, []);
+  }, [isEn]);
 
   const runCode = () => {
     if (isRunning) {
@@ -423,7 +637,6 @@ export function Workspace() {
     setIsWaitingInput(false);
     setTrace(null);
 
-    // Add command banner
     setEntries((prev) => [
       ...prev,
       {
@@ -433,7 +646,6 @@ export function Workspace() {
       },
     ]);
 
-    // Inspect
     setInspectData(inspectSource(code));
 
     try {
@@ -454,8 +666,8 @@ export function Workspace() {
         onVariablesSnapshot: (snap) => {
           setVariableSnapshot(snap);
         },
-        onTrace: (t) => {
-          setTrace(t);
+        onTrace: (tr) => {
+          setTrace(tr);
         },
         onError: (err, durationMs) => {
           setIsWaitingInput(false);
@@ -514,11 +726,13 @@ export function Workspace() {
           id: crypto.randomUUID(),
           type: "error",
           error: {
-            category: "kesalahan eksekusi",
+            category: isEn ? "execution error" : "kesalahan eksekusi",
             message: msg,
             line: 1,
             col: 1,
-            formatted: `Gagal menjalankan program: ${msg}`,
+            formatted: isEn
+              ? `Failed to run program: ${msg}`
+              : `Gagal menjalankan program: ${msg}`,
           },
         },
       ]);
@@ -529,7 +743,6 @@ export function Workspace() {
     soundDown("Enter");
     setIsWaitingInput(false);
 
-    // Append to console history
     setEntries((prev) => [
       ...prev,
       {
@@ -544,228 +757,313 @@ export function Workspace() {
     }
   };
 
+  const exportGoCta = (
+    <button
+      type="button"
+      onClick={handleExportGo}
+      title={t.sandbox.go.downloadGo}
+      className="nc-press inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--nc-brand)] px-3 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[var(--nc-brand-hover)]"
+    >
+      <Download className="h-3.5 w-3.5" />
+      <span>{goExportNotice ?? (locale === "en" ? "Export .go" : "Ekspor .go")}</span>
+    </button>
+  );
+
   return (
-    <div className="flex flex-col w-full h-dvh gap-2 p-2 select-text overflow-hidden">
-      {/* Top Navigation & App Header */}
-      <header className="relative z-40 flex items-center justify-between gap-2 px-3 sm:px-4 py-2 rounded-xl border border-[#e5e5df] bg-[#fbfbfa]/95 shadow-sm text-[#0f172a] backdrop-blur-md dark:border-neutral-800 dark:bg-[#0d0f12]/95 dark:text-white transition-colors">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex items-center justify-center shrink-0 w-7 h-7 rounded-lg bg-[#ede9fe] border border-[#ddd6fe] text-[#5b45ff] dark:bg-purple-500/10 dark:border-purple-500/30 dark:text-purple-400">
-            <Code2 className="w-4 h-4" />
-          </div>
-          <span className="font-bold text-sm tracking-tight text-[#0f172a] dark:text-white font-mono truncate">
-            PseudoComp
-          </span>
-          <span className="hidden sm:inline px-1.5 py-0.5 rounded bg-[#edeef0] border border-[#e2e2dc] text-[#475569] dark:bg-neutral-800 dark:border-neutral-700 dark:text-neutral-300 text-[10px] font-mono">
-            v1.2
-          </span>
-          <span className="hidden md:flex text-[11px] text-[#16a34a] dark:text-emerald-400 items-center gap-1 font-medium font-mono">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#16a34a] dark:bg-emerald-400 inline-block" />
-            client engine online
-          </span>
-        </div>
-        {/* Global Controls */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* Documentation page */}
-          <Link
-            href="/docs"
-            title="Buka dokumentasi bahasa pseudocode"
-            className="group inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-[#e2e2dc] bg-[#fbfbfa] hover:bg-[#edeef0] text-[#475569] hover:text-[#0f172a] dark:border-neutral-700/80 dark:bg-neutral-800/80 dark:text-neutral-300 dark:hover:bg-emerald-600 dark:hover:border-emerald-500 dark:hover:text-white text-xs font-mono font-medium transition-all"
-          >
-            <FileText className="w-3.5 h-3.5 text-[#5b45ff] dark:text-sky-400 dark:group-hover:text-white transition-colors" />
-            <span className="hidden sm:inline">Dokumentasi</span>
-          </Link>
-
-          {/* Sound Volume Control */}
-          <SoundVolumeControl
-            volume={soundVolume}
-            onVolumeChange={handleVolumeChange}
-            onPreviewClick={(v) => playClickPreview(v)}
-          />
-
-          {/* Settings (theme, indentation, indent rainbow) */}
-          <button
-            type="button"
-            onClick={() => {
-              soundDown("Enter");
-              setSettingsOpen(true);
-            }}
-            title="Pengaturan (Ctrl + ,)"
-            aria-label="Pengaturan"
-            className="inline-flex items-center justify-center w-8 h-8 rounded-xl border border-[#e2e2dc] bg-[#fbfbfa] hover:bg-[#edeef0] text-[#475569] hover:text-[#0f172a] transition-all cursor-pointer dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-emerald-600 dark:hover:border-emerald-500 dark:hover:text-white"
-          >
-            <Settings className="w-4 h-4" />
-          </button>
-        </div>
-      </header>
-
-      {/* Mobile pane switcher (below lg only one pane is visible at a time) */}
-      <nav
-        aria-label="Pilih panel"
-        className="lg:hidden grid grid-cols-3 gap-1 p-1 rounded-xl border border-[#e5e5df] bg-[#f1f1ee] dark:border-neutral-800 dark:bg-neutral-900/80 font-mono text-xs"
-      >
-        {(
-          [
-            { id: "code", label: "Kode", icon: <Code2 className="w-3.5 h-3.5" /> },
-            {
-              id: "results",
-              label: "Hasil",
-              icon: <TerminalIcon className="w-3.5 h-3.5" />,
-              badge: diagnostics.length || (isRunning ? "•" : null),
-            },
-            { id: "tests", label: "Tes", icon: <FlaskConical className="w-3.5 h-3.5" /> },
-          ] as { id: MobilePane; label: string; icon: React.ReactNode; badge?: number | string | null }[]
-        ).map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => setMobilePane(tab.id)}
-            aria-pressed={mobilePane === tab.id}
-            className={cn(
-              "inline-flex items-center justify-center gap-1.5 py-1.5 rounded-lg font-medium transition-all cursor-pointer",
-              mobilePane === tab.id
-                ? "bg-white text-[#0f172a] shadow-xs dark:bg-neutral-800 dark:text-white"
-                : "text-[#64748b] dark:text-neutral-400"
-            )}
-          >
-            {tab.icon}
-            <span>{tab.label}</span>
-            {tab.badge ? (
-              <span className="min-w-4 px-1 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 text-[10px] font-semibold leading-4">
-                {tab.badge}
-              </span>
-            ) : null}
-          </button>
-        ))}
-      </nav>
-
-      {/* MAIN: LeetCode-style split — editor | (test cases / results) */}
-      <div
-        ref={mainRef}
-        className={cn(
-          "flex flex-col flex-1 min-h-0",
-          editorMode === "minimized" ? "gap-2" : "lg:flex-row"
-        )}
-        style={{ "--left": `${leftPct}%`, "--top": `${topPct}%` } as React.CSSProperties}
-      >
-        {/* Left: Code Editor */}
-        <section
-          className={cn(
-            "relative z-10 min-h-0 lg:min-w-0",
-            editorMode === "minimized"
-              ? "shrink-0 block"
-              : editorMode === "maximized"
-                ? "flex-1 block"
-                : cn(
-                    "flex-1 lg:flex-none lg:block lg:w-[var(--left)]",
-                    mobilePane === "code" ? "block" : "hidden"
-                  )
-          )}
+    <AppShell activeNav="sandbox" fullHeight ctaSlot={exportGoCta}>
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-[var(--nc-bg-canvas)] p-2 select-text">
+        {/* Mobile Pane Switcher (< lg) */}
+        <nav
+          aria-label={locale === "en" ? "Select panel" : "Pilih panel"}
+          className="mb-2 grid grid-cols-3 gap-1 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] p-1 font-mono text-[11px] lg:hidden"
         >
-          <PseudocodeEditor
-            key={activeTab.id}
-            fileName={tabLabel(activeTab)}
-            tabBar={
-              <EditorTabs
-                tabs={tabs}
-                activeId={activeTab.id}
-                onSelect={selectTab}
-                onClose={closeTab}
-                onNew={newTab}
+          {(
+            [
+              { id: "code", label: locale === "en" ? "Code" : "Kode", icon: <Code2 className="h-3.5 w-3.5" /> },
+              {
+                id: "results",
+                label: locale === "en" ? "Output" : "Hasil",
+                icon: <TerminalIcon className="h-3.5 w-3.5" />,
+                badge: diagnostics.length || (isRunning ? "•" : null),
+              },
+              { id: "tests", label: locale === "en" ? "Tests" : "Tes", icon: <FlaskConical className="h-3.5 w-3.5" /> },
+            ] as Array<{
+              id: MobilePane;
+              label: string;
+              icon: React.ReactNode;
+              badge?: number | string | null;
+            }>
+          ).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setMobilePane(tab.id)}
+              aria-pressed={mobilePane === tab.id}
+              className={cn(
+                "inline-flex cursor-pointer items-center justify-center gap-1 rounded-lg py-1.5 font-medium transition-all",
+                mobilePane === tab.id
+                  ? "bg-[var(--nc-brand)] text-white shadow-xs"
+                  : "text-[var(--nc-fg-muted)] hover:text-[var(--nc-fg)]"
+              )}
+            >
+              {tab.icon}
+              <span>{tab.label}</span>
+              {tab.badge ? (
+                <span
+                  className={cn(
+                    "min-w-4 rounded-full px-1 text-[10px] font-semibold leading-4",
+                    mobilePane === tab.id
+                      ? "bg-white/20 text-white"
+                      : "bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)]"
+                  )}
+                >
+                  {tab.badge}
+                </span>
+              ) : null}
+            </button>
+          ))}
+        </nav>
+
+        {/* Main 3-column NeetCode Sandbox Layout: [Explorer] | [Editor + Toolbar] | [Go / Results + TestCases] */}
+        <div className="flex min-h-0 flex-1 gap-2 overflow-hidden">
+          {/* Center + Right Resizable Split */}
+          <div
+            ref={mainRef}
+            className={cn(
+              "min-h-0 min-w-0 flex-1 flex-col",
+              "flex",
+              editorMode === "minimized" ? "gap-2" : "lg:flex-row"
+            )}
+            style={{ "--left": `${leftPct}%`, "--top": `${topPct}%` } as React.CSSProperties}
+          >
+            {/* Center Column: Sandbox Action Bar + PseudocodeEditor + Status Footer */}
+            <section
+              className={cn(
+                "relative z-10 flex min-h-0 flex-col gap-1.5 lg:min-w-0",
+                editorMode === "minimized"
+                  ? "shrink-0"
+                  : editorMode === "maximized"
+                    ? "flex-1"
+                    : cn(
+                        "flex-1 lg:w-[var(--left)] lg:flex-none",
+                        mobilePane === "code" ? "flex" : "hidden lg:flex"
+                      )
+              )}
+            >
+              {/* Sandbox Action Strip (matches nc-06-sandbox-go-ide.png) */}
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-2.5 py-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={runCode}
+                    className={cn(
+                      "nc-press inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors",
+                      isRunning
+                        ? "bg-rose-600 text-white hover:bg-rose-500"
+                        : "bg-[var(--nc-emerald)] text-[#041718] hover:opacity-90"
+                    )}
+                  >
+                    {isRunning ? (
+                      <>
+                        <Square className="h-3 w-3 fill-current" />
+                        <span>{t.sandbox.toolbar.stop}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Play className="h-3 w-3 fill-current" />
+                        <span>{t.sandbox.toolbar.run}</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleOpenTrace}
+                    title={
+                      locale === "en"
+                        ? "Inspect step-by-step execution in full Trace Debugger"
+                        : "Buka eksekusi kode ini di Tabel Trace layar penuh"
+                    }
+                    className="nc-press inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2.5 text-xs font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-brand)] hover:text-[var(--nc-fg)]"
+                  >
+                    <Table2 className="h-3.5 w-3.5 text-sky-500 dark:text-[#5eead4]" />
+                    <span>{t.sandbox.panels.trace}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleDownloadPseudo}
+                    title={locale === "en" ? "Download .pseudo file" : "Unduh berkas .pseudo"}
+                    className="nc-press hidden h-7 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 font-mono text-[11px] font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)] sm:inline-flex"
+                  >
+                    <Download className="h-3 w-3" />
+                    <span>.pseudo</span>
+                  </button>
+                </div>
+
+                {/* Right status cluster */}
+                <div className="flex items-center gap-1.5">
+                  {errorCount === 0 ? (
+                    <span className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[var(--nc-emerald)]/35 bg-[var(--nc-emerald-tint)] px-2.5 font-mono text-[11px] font-semibold text-[var(--nc-emerald-bright)]">
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                      <span>
+                        Kamus Valid · 0 {isEn ? "Errors" : "Error"}
+                      </span>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const firstErr = diagnostics.find((d) => d.severity === "error");
+                        if (firstErr) handleJumpToDiagnostic(firstErr.line, firstErr.col);
+                      }}
+                      className="nc-press inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-hard)]/40 bg-[var(--nc-hard-bg)] px-2.5 font-mono text-[11px] font-semibold text-[var(--nc-hard)]"
+                    >
+                      <CircleX className="h-3.5 w-3.5 shrink-0" />
+                      <span>
+                        {errorCount} {isEn ? (errorCount === 1 ? "Error" : "Errors") : "Error"}
+                      </span>
+                    </button>
+                  )}
+
+                  <SoundVolumeControl
+                    volume={soundVolume}
+                    onVolumeChange={setSoundVolume}
+                    onPreviewClick={(v) => playClickPreview(v)}
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundDown("Enter");
+                      setSettingsOpen(true);
+                    }}
+                    title={locale === "en" ? "Editor settings (Ctrl+,)" : "Pengaturan editor (Ctrl+,)"}
+                    aria-label={locale === "en" ? "Editor settings" : "Pengaturan editor"}
+                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-muted)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
+                  >
+                    <Settings className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Editor Component */}
+              <div className="min-h-0 flex-1">
+                <PseudocodeEditor
+                  key={activeTab.id}
+                  fileName={tabLabel(activeTab)}
+                  tabBar={
+                    <EditorTabs
+                      tabs={tabs}
+                      activeId={activeTab.id}
+                      onSelect={selectTab}
+                      onClose={closeTab}
+                      onNew={newTab}
+                    />
+                  }
+                  code={code}
+                  onChange={setCode}
+                  onRun={runCode}
+                  onRunTests={runAllTests}
+                  isRunning={isRunning}
+                  onStop={stopExecution}
+                  diagnostics={diagnostics}
+                  jumpTo={jumpTo}
+                  onKeyDownSound={soundDown}
+                  onKeyUpSound={soundUp}
+                  lastExecutionMs={lastExecutionMs}
+                  windowMode={editorMode}
+                  onToggleMinimize={toggleEditorMinimize}
+                  onToggleMaximize={toggleEditorMaximize}
+                />
+              </div>
+            </section>
+
+            {editorMode === "normal" && (
+              <ResizeHandle
+                axis="x"
+                containerRef={mainRef}
+                onResize={setLeftPct}
+                onReset={() => setLeftPct(DEFAULT_LEFT)}
+                title={resizeHandleTitle}
+                className="hidden lg:flex"
               />
-            }
-            code={code}
-            onChange={setCode}
-            onRun={runCode}
-            onRunTests={runAllTests}
-            isRunning={isRunning}
-            onStop={stopExecution}
-            diagnostics={diagnostics}
-            jumpTo={jumpTo}
-            onKeyDownSound={soundDown}
-            onKeyUpSound={soundUp}
-            lastExecutionMs={lastExecutionMs}
-            windowMode={editorMode}
-            onToggleMinimize={toggleEditorMinimize}
-            onToggleMaximize={toggleEditorMaximize}
-          />
-        </section>
-
-        {editorMode === "normal" && (
-          <ResizeHandle
-            axis="x"
-            containerRef={mainRef}
-            onResize={setLeftPct}
-            onReset={() => setLeftPct(DEFAULT_LEFT)}
-            className="hidden lg:flex"
-          />
-        )}
-
-        {/* Right: Problems / Terminal / Kamus (top) + Test cases (bottom) */}
-        <div
-          ref={rightRef}
-          className={cn(
-            "flex-col flex-1 min-h-0 lg:min-w-0",
-            editorMode === "maximized"
-              ? "hidden"
-              : editorMode === "minimized"
-                ? "flex"
-                : cn("lg:flex", mobilePane === "code" ? "hidden" : "flex")
-          )}
-        >
-          <section
-            className={cn(
-              "flex-1 min-h-0 lg:flex-none lg:block lg:h-[var(--top)]",
-              mobilePane === "results" ? "block" : "hidden"
             )}
-          >
-            <ResultsPane
-              entries={entries}
-              isRunning={isRunning}
-              isWaitingInput={isWaitingInput}
-              onSendInput={handleSendInput}
-              onClear={() => setEntries([])}
-              inspectData={inspectData}
-              variableSnapshot={variableSnapshot}
-              trace={trace}
-              lastExecutionMs={lastExecutionMs}
-              onKeyDownSound={soundDown}
-              onKeyUpSound={soundUp}
-              diagnostics={diagnostics}
-              onJumpTo={handleJumpToDiagnostic}
-              code={code}
-            />
-          </section>
 
-          <ResizeHandle
-            axis="y"
-            containerRef={rightRef}
-            onResize={setTopPct}
-            onReset={() => setTopPct(DEFAULT_TOP)}
-            className="hidden lg:flex"
-          />
+            {/* Right Column: Live Go Transpiler (when Go Split active) or ResultsPane (top) + TestCasesPanel / ResultsPane (bottom) */}
+            <div
+              ref={rightRef}
+              className={cn(
+                "min-h-0 flex-1 flex-col lg:min-w-0",
+                editorMode === "maximized"
+                  ? "hidden"
+                  : editorMode === "minimized"
+                    ? "flex"
+                    : cn("lg:flex", mobilePane === "code" ? "hidden" : "flex")
+              )}
+            >
+              {(
+                <>
+                  <section
+                    key="standard-results-top"
+                    className={cn(
+                      "nc-tab-panel-enter min-h-0 flex-1 lg:block lg:h-[var(--top)] lg:flex-none",
+                      mobilePane === "results" ? "block" : "hidden"
+                    )}
+                  >
+                    <ResultsPane
+                      entries={entries}
+                      isRunning={isRunning}
+                      isWaitingInput={isWaitingInput}
+                      onSendInput={handleSendInput}
+                      onClear={() => setEntries([])}
+                      inspectData={inspectData}
+                      variableSnapshot={variableSnapshot}
+                      trace={trace}
+                      lastExecutionMs={lastExecutionMs}
+                      onKeyDownSound={soundDown}
+                      onKeyUpSound={soundUp}
+                      diagnostics={diagnostics}
+                      onJumpTo={handleJumpToDiagnostic}
+                      code={code}
+                    />
+                  </section>
 
-          <section
-            className={cn(
-              "flex-1 min-h-0 lg:block",
-              mobilePane === "tests" ? "block" : "hidden"
-            )}
-          >
-            <TestCasesPanel
-              cases={testCases}
-              results={testResults}
-              running={runningTests}
-              onChangeCase={updateTestCase}
-              onAddCase={addTestCase}
-              onRemoveCase={removeTestCase}
-              onRunCase={(id) => runTests([id])}
-              onRunAll={runAllTests}
-              onJumpToLine={(line) => handleJumpToDiagnostic(line, 1)}
-            />
-          </section>
+                  <ResizeHandle
+                    axis="y"
+                    containerRef={rightRef}
+                    onResize={setTopPct}
+                    onReset={() => setTopPct(DEFAULT_TOP)}
+                    title={resizeHandleTitle}
+                    className="hidden lg:flex"
+                  />
+
+                  <section
+                    className={cn(
+                      "min-h-0 flex-1 lg:block",
+                      mobilePane === "tests" ? "block" : "hidden"
+                    )}
+                  >
+                    <TestCasesPanel
+                      cases={testCases}
+                      results={testResults}
+                      running={runningTests}
+                      onChangeCase={updateTestCase}
+                      onAddCase={addTestCase}
+                      onRemoveCase={removeTestCase}
+                      onRunCase={(id) => runTests([id])}
+                      onRunAll={runAllTests}
+                      onJumpToLine={(line) => handleJumpToDiagnostic(line, 1)}
+                    />
+                  </section>
+                </>
+              )}
+            </div>
+          </div>
         </div>
       </div>
 
       <SettingsModal open={settingsOpen} onClose={closeSettings} onSound={() => soundDown("Enter")} />
-    </div>
+    </AppShell>
   );
 }

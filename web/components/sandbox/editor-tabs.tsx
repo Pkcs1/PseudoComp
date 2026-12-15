@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import { FileCode2, Plus, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { extractProgramName } from "@/lib/download";
+import { useLocale } from "@/lib/locale";
 
 export interface EditorTab {
   id: string;
@@ -28,6 +29,7 @@ interface EditorTabsProps {
 
 /** VS Code-style tab strip above the code editor. */
 export function EditorTabs({ tabs, activeId, onSelect, onClose, onNew }: EditorTabsProps) {
+  const isEn = useLocale() === "en";
   const activeRef = useRef<HTMLDivElement | null>(null);
 
   // Keep the active tab visible when the strip overflows.
@@ -38,12 +40,12 @@ export function EditorTabs({ tabs, activeId, onSelect, onClose, onNew }: EditorT
   return (
     <div
       role="tablist"
-      aria-label="Tab file"
+      aria-label={isEn ? "File tabs" : "Tab file"}
       onDoubleClick={(e) => {
         // Double-clicking the empty part of the strip opens a new tab (like VS Code).
         if (e.target === e.currentTarget) onNew();
       }}
-      className="flex items-stretch shrink-0 overflow-x-auto bg-[#f4f4f1] border-b border-[#e5e5df] dark:bg-[#0a0c0f] dark:border-neutral-800/90 select-none [scrollbar-width:thin]"
+      className="flex items-stretch shrink-0 overflow-x-auto bg-[#f4f4f1] border-b border-[#e5e5df] dark:bg-[var(--nc-bg-elevated-0)] dark:border-[var(--nc-border-subtle)] select-none [scrollbar-width:thin]"
     >
       {tabs.map((tab) => {
         const active = tab.id === activeId;
@@ -70,19 +72,19 @@ export function EditorTabs({ tabs, activeId, onSelect, onClose, onNew }: EditorT
               }
             }}
             className={cn(
-              "group relative flex items-center gap-1.5 shrink-0 max-w-[12rem] pl-3 pr-1.5 py-1.5 border-r border-[#e5e5df] dark:border-neutral-800/90 font-mono text-xs cursor-pointer transition-colors",
+              "group relative flex items-center gap-1.5 shrink-0 max-w-[12rem] pl-3 pr-1.5 py-1.5 border-r border-[#e5e5df] dark:border-[var(--nc-border-subtle)] font-mono text-xs cursor-pointer transition-colors",
               active
-                ? "bg-[#ffffff] text-[#0f172a] dark:bg-[#0d0f12] dark:text-white"
-                : "text-[#64748b] hover:bg-[#ebebe7] hover:text-[#0f172a] dark:text-neutral-500 dark:hover:bg-neutral-900 dark:hover:text-neutral-200"
+                ? "bg-[#ffffff] text-[#0f172a] dark:bg-[var(--nc-bg-panel)] dark:text-[var(--nc-fg)]"
+                : "text-[#64748b] hover:bg-[#ebebe7] hover:text-[#0f172a] dark:text-[var(--nc-fg-muted)] dark:hover:bg-[var(--nc-bg-card)] dark:hover:text-[var(--nc-fg)]"
             )}
           >
             {active && (
-              <span className="absolute inset-x-0 top-0 h-[2px] bg-[#5b45ff] dark:bg-emerald-400" />
+              <span className="absolute inset-x-0 top-0 h-[2px] bg-[#5b45ff] dark:bg-[var(--nc-emerald)]" />
             )}
             <FileCode2
               className={cn(
                 "w-3.5 h-3.5 shrink-0",
-                active ? "text-[#5b45ff] dark:text-sky-400" : "opacity-70"
+                active ? "text-[#5b45ff] dark:text-[var(--nc-emerald-bright)]" : "opacity-70"
               )}
             />
             <span className="truncate">{label}</span>
@@ -92,10 +94,10 @@ export function EditorTabs({ tabs, activeId, onSelect, onClose, onNew }: EditorT
                 e.stopPropagation();
                 onClose(tab.id);
               }}
-              title="Tutup tab"
-              aria-label={`Tutup ${label}`}
+              title={isEn ? "Close tab" : "Tutup tab"}
+              aria-label={isEn ? `Close ${label}` : `Tutup ${label}`}
               className={cn(
-                "inline-flex items-center justify-center w-4 h-4 rounded hover:bg-[#e4e4df] dark:hover:bg-neutral-700 transition-opacity cursor-pointer",
+                "inline-flex items-center justify-center w-4 h-4 rounded hover:bg-[#e4e4df] dark:hover:bg-[var(--nc-bg-raised)] transition-opacity cursor-pointer",
                 active ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus:opacity-100"
               )}
             >
@@ -107,9 +109,9 @@ export function EditorTabs({ tabs, activeId, onSelect, onClose, onNew }: EditorT
       <button
         type="button"
         onClick={onNew}
-        title="Tab baru"
-        aria-label="Tab baru"
-        className="inline-flex items-center justify-center shrink-0 px-2.5 text-[#64748b] hover:bg-[#ebebe7] hover:text-[#0f172a] dark:text-neutral-500 dark:hover:bg-neutral-900 dark:hover:text-neutral-200 transition-colors cursor-pointer"
+        title={isEn ? "New tab" : "Tab baru"}
+        aria-label={isEn ? "New tab" : "Tab baru"}
+        className="inline-flex items-center justify-center shrink-0 px-2.5 text-[#64748b] hover:bg-[#ebebe7] hover:text-[#0f172a] dark:text-[var(--nc-fg-muted)] dark:hover:bg-[var(--nc-bg-card)] dark:hover:text-[var(--nc-fg)] transition-colors cursor-pointer"
       >
         <Plus className="w-3.5 h-3.5" />
       </button>

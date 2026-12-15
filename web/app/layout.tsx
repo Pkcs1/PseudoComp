@@ -1,22 +1,27 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import { ScrollReveal } from "@/components/shell/scroll-reveal";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "PseudoComp & Interactive Sandbox | Telkom Alpro 1",
+  title: "PseudoComp | Alpro 1 Pseudocode Roadmap, Judge & Sandbox",
   description:
-    "Web-based compiler, interactive terminal runner, and syntax inspector for Telkom University Algoritma dan Pemrograman 1 (Alpro 1) Pseudocode.",
+    "Platform belajar interaktif, bank soal auto-judge, tabel trace, transpilasi Go, dan sandbox IDE untuk Algoritma dan Pemrograman 1 (CAK1BAB3) Telkom University.",
 };
+
+const THEME_BOOT_SCRIPT = `(function(){try{var t=localStorage.getItem("pseudo-theme");var d=t==="light"?false:t==="system"?window.matchMedia("(prefers-color-scheme: dark)").matches:true;document.documentElement.classList.toggle("dark",d);var l=localStorage.getItem("pseudo-locale");if(l==="en"||l==="id"){document.documentElement.lang=l;}}catch(e){document.documentElement.classList.add("dark");}})()`;
 
 export default function RootLayout({
   children,
@@ -27,17 +32,14 @@ export default function RootLayout({
     <html
       lang="id"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
     >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("pseudo-theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");}else{document.documentElement.classList.remove("dark");}}catch(e){}})()`,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
       </head>
-      <body className="min-h-full flex flex-col bg-[#eef0f4] text-[#0f172a] dark:bg-neutral-950 dark:text-neutral-100 selection:bg-[#5b45ff]/20 dark:selection:bg-sky-400/30 transition-colors">
+      <body className="min-h-full flex flex-col bg-[var(--nc-bg-canvas)] text-[var(--nc-fg)] font-sans selection:bg-[var(--nc-brand)]/25 transition-colors">
         {children}
+        <ScrollReveal />
       </body>
     </html>
   );

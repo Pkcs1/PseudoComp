@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { DocsView } from "@/components/docs/docs-view";
 
 export const metadata: Metadata = {
-  title: "Dokumentasi Pseudocode | Telkom Alpro 1",
+  title: "Referensi, Cheatsheet & Kuis Kilat Alpro 1 | PseudoComp",
   description:
-    "Panduan bahasa pseudocode Alpro 1: struktur program, tipe data, input/output, operator, percabangan, dan perulangan.",
+    "Cheatsheet sintaks Alpro 1 (CAK1BAB3), 9 tingkat presedensi operator, kuis kilat 15 soal interaktif, spesifikasi formal EBNF, dan paritas Go.",
 };
 
 export default function DocsPage() {

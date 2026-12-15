@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { InspectResult } from "@/lib/engine";
+import { useLocale } from "@/lib/locale";
 
 export interface TerminalEntry {
   id: string;
@@ -49,6 +50,7 @@ export function InteractiveTerminal({
   onKeyDownSound,
   onKeyUpSound,
 }: InteractiveTerminalProps) {
+  const isEn = useLocale() === "en";
   const [activeTab, setActiveTab] = useState<"console" | "kamus">("console");
   const [inputValue, setInputValue] = useState("");
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -86,9 +88,9 @@ export function InteractiveTerminal({
   };
 
   return (
-    <div className="flex flex-col h-full min-h-0 rounded-xl border border-neutral-800 bg-neutral-900 shadow-xl overflow-hidden transition-colors dark:border-neutral-800 dark:bg-neutral-950">
+    <div className="flex flex-col h-full min-h-0 rounded-xl border border-neutral-800 bg-neutral-900 shadow-xl overflow-hidden transition-colors dark:border-[var(--nc-border-subtle)] dark:bg-[var(--nc-bg-panel)]">
       {/* Terminal Title Bar & Tabs */}
-      <div className="flex items-center justify-between px-4 py-2.5 border-b border-neutral-800/80 bg-neutral-900/90 select-none">
+      <div className="flex items-center justify-between px-4 py-2.5 border-b border-neutral-800/80 bg-neutral-900/90 dark:border-[var(--nc-border-subtle)] dark:bg-[var(--nc-bg-card)] select-none">
         <div className="flex items-center gap-3">
           {/* Traffic lights */}
           <div className="flex items-center gap-1.5 mr-1">
@@ -98,19 +100,19 @@ export function InteractiveTerminal({
           </div>
 
           {/* Tab Selector */}
-          <div className="flex items-center p-0.5 rounded-lg bg-neutral-950/70 border border-neutral-800/80 text-xs">
+          <div className="flex items-center p-0.5 rounded-lg bg-neutral-950/70 border border-neutral-800/80 dark:bg-[var(--nc-bg-elevated-0)] dark:border-[var(--nc-border-subtle)] text-xs">
             <button
               type="button"
               onClick={() => setActiveTab("console")}
               className={cn(
                 "inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-medium transition-all cursor-pointer",
                 activeTab === "console"
-                  ? "bg-neutral-800 text-white shadow-sm"
-                  : "text-neutral-400 hover:text-neutral-200"
+                  ? "bg-neutral-800 text-white shadow-sm dark:bg-[var(--nc-bg-interactive)] dark:text-[var(--nc-fg)]"
+                  : "text-neutral-400 hover:text-neutral-200 dark:text-[var(--nc-fg-muted)] dark:hover:text-[var(--nc-fg)]"
               )}
             >
-              <TerminalIcon className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Console</span>
+              <TerminalIcon className="w-3.5 h-3.5 text-emerald-400 dark:text-[var(--nc-emerald-bright)]" />
+              <span>{isEn ? "Console" : "Konsol"}</span>
             </button>
 
             <button
@@ -119,12 +121,12 @@ export function InteractiveTerminal({
               className={cn(
                 "inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-medium transition-all cursor-pointer",
                 activeTab === "kamus"
-                  ? "bg-neutral-800 text-white shadow-sm"
-                  : "text-neutral-400 hover:text-neutral-200"
+                  ? "bg-neutral-800 text-white shadow-sm dark:bg-[var(--nc-bg-interactive)] dark:text-[var(--nc-fg)]"
+                  : "text-neutral-400 hover:text-neutral-200 dark:text-[var(--nc-fg-muted)] dark:hover:text-[var(--nc-fg)]"
               )}
             >
-              <TableProperties className="w-3.5 h-3.5 text-sky-400" />
-              <span>Kamus & Simbol</span>
+              <TableProperties className="w-3.5 h-3.5 text-sky-400 dark:text-[var(--nc-emerald-bright)]" />
+              <span>{isEn ? "Kamus & Symbols" : "Kamus & Simbol"}</span>
             </button>
           </div>
         </div>
@@ -134,12 +136,20 @@ export function InteractiveTerminal({
           {isRunning ? (
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-500/30">
               <Loader2 className="w-3 h-3 animate-spin text-amber-400" />
-              <span>{isWaitingInput ? "Menunggu Masukan..." : "Sedang Berjalan"}</span>
+              <span>
+                {isWaitingInput
+                  ? isEn
+                    ? "Waiting for Input..."
+                    : "Menunggu Masukan..."
+                  : isEn
+                  ? "Running"
+                  : "Sedang Berjalan"}
+              </span>
             </div>
           ) : (
-            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono text-neutral-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-500/80 inline-block mr-1" />
-              <span>Siap</span>
+            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono text-neutral-400 dark:text-[var(--nc-fg-muted)]">
+              <span className="w-2 h-2 rounded-full bg-emerald-500/80 dark:bg-[var(--nc-emerald)] inline-block mr-1" />
+              <span>{isEn ? "Ready" : "Siap"}</span>
             </div>
           )}
 
@@ -147,8 +157,9 @@ export function InteractiveTerminal({
             <button
               type="button"
               onClick={onClear}
-              title="Bersihkan layar konsol"
-              className="p-1 rounded-md text-neutral-400 hover:text-white hover:bg-neutral-800/80 transition-colors cursor-pointer"
+              title={isEn ? "Clear console output" : "Bersihkan layar konsol"}
+              aria-label={isEn ? "Clear console output" : "Bersihkan layar konsol"}
+              className="p-1 rounded-md text-neutral-400 hover:text-white hover:bg-neutral-800/80 dark:text-[var(--nc-fg-muted)] dark:hover:text-[var(--nc-fg)] dark:hover:bg-[var(--nc-bg-raised)] transition-colors cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
             </button>
@@ -226,14 +237,16 @@ export function InteractiveTerminal({
                       <AlertCircle className="w-4 h-4 shrink-0" />
                       <span>[{entry.error.category.toUpperCase()}]</span>
                       <span className="text-xs text-rose-300/80">
-                        Baris {entry.error.line}, Kolom {entry.error.col}
+                        {isEn
+                          ? `Line ${entry.error.line}, Column ${entry.error.col}`
+                          : `Baris ${entry.error.line}, Kolom ${entry.error.col}`}
                       </span>
                     </div>
                     <div className="text-xs text-rose-100 whitespace-pre-wrap">
                       {entry.error.message}
                     </div>
                     {entry.error.formatted && (
-                      <pre className="p-2.5 rounded bg-black/50 border border-rose-500/20 font-mono text-xs text-rose-300 overflow-x-auto whitespace-pre">
+                      <pre className="p-2.5 rounded bg-black/50 dark:bg-[var(--nc-bg-elevated-0)]/80 border border-rose-500/20 font-mono text-xs text-rose-300 overflow-x-auto whitespace-pre">
                         {entry.error.formatted}
                       </pre>
                     )}
@@ -245,11 +258,13 @@ export function InteractiveTerminal({
                 return (
                   <div
                     key={entry.id}
-                    className="pt-2 text-[11px] text-neutral-500 flex items-center gap-1.5"
+                    className="pt-2 text-[11px] text-neutral-500 dark:text-[var(--nc-fg-muted)] flex items-center gap-1.5"
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 dark:text-[var(--nc-emerald-bright)]" />
                     <span>
-                      [Program selesai dijalankan {entry.durationMs !== undefined ? `dalam ${entry.durationMs}ms` : ""}]
+                      {isEn
+                        ? `[Program finished${entry.durationMs !== undefined ? ` in ${entry.durationMs}ms` : ""}]`
+                        : `[Program selesai dijalankan${entry.durationMs !== undefined ? ` dalam ${entry.durationMs}ms` : ""}]`}
                     </span>
                   </div>
                 );
@@ -276,6 +291,7 @@ export function InteractiveTerminal({
                     onKeyDown={handleInputKeyDown}
                     onKeyUp={(e) => onKeyUpSound?.(e.key)}
                     placeholder=""
+                    aria-label={isEn ? "Program input" : "Masukan program"}
                     className="w-full bg-transparent border-none outline-none font-mono text-xs text-cyan-200 placeholder:text-neutral-600 focus:ring-0"
                   />
                   <span className="inline-block font-mono font-bold text-cyan-400 text-sm animate-pulse ml-0.5 select-none">
@@ -284,10 +300,10 @@ export function InteractiveTerminal({
                 </div>
                 <button
                   type="submit"
-                  title="Kirim masukan (Enter)"
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-cyan-600/20 border border-cyan-500/40 text-cyan-300 text-[10px] hover:bg-cyan-600/30 cursor-pointer"
+                  title={isEn ? "Send input (Enter)" : "Kirim masukan (Enter)"}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-cyan-600/20 border border-cyan-500/40 text-cyan-300 text-[10px] hover:bg-cyan-600/30 dark:bg-[var(--nc-emerald)] dark:border-[var(--nc-emerald)] dark:text-[#041718] dark:hover:bg-[#3dc2b7] font-semibold cursor-pointer"
                 >
-                  <span>Kirim</span>
+                  <span>{isEn ? "Send" : "Kirim"}</span>
                   <CornerDownLeft className="w-3 h-3" />
                 </button>
               </form>
@@ -308,31 +324,38 @@ export function InteractiveTerminal({
           <div className="h-full min-h-0 overflow-y-auto p-4 space-y-4">
             {!inspectData ? (
               <div className="text-neutral-500 text-center py-8">
-                Klik &quot;Jalankan&quot; atau tunggu parsing kode untuk melihat tabel kamus.
+                {isEn
+                  ? 'Click "Run" or wait for code parsing to view the Kamus table.'
+                  : 'Klik "Jalankan" atau tunggu parsing kode untuk melihat tabel kamus.'}
               </div>
             ) : (
               <>
                 {/* Variabel */}
                 <div className="space-y-2">
                   <h3 className="font-semibold text-emerald-400 text-xs uppercase tracking-wider">
-                    Variabel Terdaftar ({Object.keys(inspectData.kamus.variables || {}).length})
+                    {isEn ? "Declared Variables" : "Variabel Terdaftar"} (
+                    {Object.keys(inspectData.kamus.variables || {}).length})
                   </h3>
                   {Object.keys(inspectData.kamus.variables || {}).length === 0 ? (
                     <div className="text-neutral-500 italic text-[11px]">
-                      Tidak ada variabel dideklarasikan
+                      {isEn ? "No variables declared" : "Tidak ada variabel dideklarasikan"}
                     </div>
                   ) : (
-                    <div className="border border-neutral-800 rounded-lg overflow-hidden">
+                    <div className="border border-neutral-800 dark:border-[var(--nc-border-subtle)] rounded-lg overflow-hidden">
                       <table className="w-full text-left text-xs">
-                        <thead className="bg-neutral-950/80 text-neutral-400 border-b border-neutral-800">
+                        <thead className="bg-neutral-950/80 text-neutral-400 border-b border-neutral-800 dark:bg-[var(--nc-bg-elevated-0)] dark:text-[var(--nc-fg-muted)] dark:border-[var(--nc-border-subtle)]">
                           <tr>
-                            <th className="py-2 px-3 font-medium">Nama Variabel</th>
-                            <th className="py-2 px-3 font-medium">Tipe Data</th>
+                            <th className="py-2 px-3 font-medium">
+                              {isEn ? "Variable Name" : "Nama Variabel"}
+                            </th>
+                            <th className="py-2 px-3 font-medium">
+                              {isEn ? "Data Type" : "Tipe Data"}
+                            </th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-neutral-800/60 bg-neutral-900/40">
+                        <tbody className="divide-y divide-neutral-800/60 bg-neutral-900/40 dark:divide-[var(--nc-border-subtle)] dark:bg-[var(--nc-bg-card)]">
                           {Object.entries(inspectData.kamus.variables).map(([name, type]) => (
-                            <tr key={name} className="hover:bg-neutral-800/30">
+                            <tr key={name} className="hover:bg-neutral-800/30 dark:hover:bg-[var(--nc-bg-interactive)]/45">
                               <td className="py-1.5 px-3 font-mono text-cyan-300">{name}</td>
                               <td className="py-1.5 px-3 font-mono text-purple-300">{type}</td>
                             </tr>
@@ -346,11 +369,11 @@ export function InteractiveTerminal({
                 {/* Konstanta */}
                 <div className="space-y-2">
                   <h3 className="font-semibold text-amber-400 text-xs uppercase tracking-wider">
-                    Konstanta ({inspectData.kamus.constants?.length || 0})
+                    {isEn ? "Constants" : "Konstanta"} ({inspectData.kamus.constants?.length || 0})
                   </h3>
                   {!inspectData.kamus.constants?.length ? (
                     <div className="text-neutral-500 italic text-[11px]">
-                      Tidak ada konstanta
+                      {isEn ? "No constants declared" : "Tidak ada konstanta"}
                     </div>
                   ) : (
                     <div className="flex flex-wrap gap-2">
@@ -369,23 +392,24 @@ export function InteractiveTerminal({
                 {/* Structs */}
                 <div className="space-y-2">
                   <h3 className="font-semibold text-sky-400 text-xs uppercase tracking-wider">
-                    Tipe Bentukan (Struct) ({Object.keys(inspectData.kamus.structs || {}).length})
+                    {isEn ? "Custom Types (Struct)" : "Tipe Bentukan (Struct)"} (
+                    {Object.keys(inspectData.kamus.structs || {}).length})
                   </h3>
                   {Object.keys(inspectData.kamus.structs || {}).length === 0 ? (
                     <div className="text-neutral-500 italic text-[11px]">
-                      Tidak ada struct dideklarasikan
+                      {isEn ? "No structs declared" : "Tidak ada struct dideklarasikan"}
                     </div>
                   ) : (
                     <div className="space-y-2">
                       {Object.entries(inspectData.kamus.structs).map(([stName, fields]) => (
                         <div
                           key={stName}
-                          className="p-3 rounded-lg border border-neutral-800 bg-neutral-950/60"
+                          className="p-3 rounded-lg border border-neutral-800 bg-neutral-950/60 dark:border-[var(--nc-border-subtle)] dark:bg-[var(--nc-bg-card)]"
                         >
                           <div className="font-mono font-semibold text-sky-300 mb-1.5">
                             type {stName} : &lt; ... &gt;
                           </div>
-                          <div className="pl-3 border-l-2 border-neutral-800 space-y-1">
+                          <div className="pl-3 border-l-2 border-neutral-800 dark:border-[var(--nc-border)] space-y-1">
                             {Object.entries(fields).map(([fname, ftype]) => (
                               <div key={fname} className="text-neutral-300 font-mono text-[11px]">
                                 <span className="text-neutral-400">{fname}</span> :{" "}
@@ -402,11 +426,12 @@ export function InteractiveTerminal({
                 {/* Aliases */}
                 <div className="space-y-2">
                   <h3 className="font-semibold text-rose-400 text-xs uppercase tracking-wider">
-                    Alias Tipe ({Object.keys(inspectData.kamus.aliases || {}).length})
+                    {isEn ? "Type Aliases" : "Alias Tipe"} (
+                    {Object.keys(inspectData.kamus.aliases || {}).length})
                   </h3>
                   {Object.keys(inspectData.kamus.aliases || {}).length === 0 ? (
                     <div className="text-neutral-500 italic text-[11px]">
-                      Tidak ada alias tipe
+                      {isEn ? "No type aliases" : "Tidak ada alias tipe"}
                     </div>
                   ) : (
                     <div className="flex flex-wrap gap-2">

@@ -1,24 +1,193 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import React, { useMemo, useState } from "react";
 import {
-  ArrowLeft,
+  ArrowRight,
+  Award,
   BookOpen,
   Check,
+  CheckCircle2,
+  ChevronRight,
+  CircleX,
   Copy,
   Info,
+  Lightbulb,
+  RotateCcw,
   Search,
   TriangleAlert,
-  Code2,
-  Lightbulb,
-  CircleX,
-  CheckCircle2,
+  Zap,
 } from "lucide-react";
+import { AppShell } from "@/components/shell";
+import { getLocalizedFlashQuiz } from "@/lib/curriculum";
+import { getDocSections, DocBlock, DocExample, DocMistake, DocSection } from "@/lib/docs-content";
+import { useLocale, useT } from "@/lib/locale";
+import { saveFlashQuizScore, useProgress } from "@/lib/progress-store";
+import { TOKEN_STYLE, tokenizeLine } from "@/lib/syntax-highlighter";
 import { cn } from "@/lib/utils";
-import { tokenizeLine, TOKEN_STYLE } from "@/lib/syntax-highlighter";
-import { DOC_SECTIONS, DocBlock, DocExample, DocMistake, DocSection } from "@/lib/docs-content";
-import { ThemeToggle } from "@/components/sandbox/theme-toggle";
+
+type DocsMode = "cheatsheet" | "quiz";
+
+interface SpecChapter {
+  id: string;
+  number: number;
+  titleId: string;
+  titleEn: string;
+  sectionIds: string[];
+}
+
+const SPEC_CHAPTERS: SpecChapter[] = [
+  {
+    id: "ch-1",
+    number: 1,
+    titleId: "1. Kerangka & Kamus",
+    titleEn: "1. Skeleton & Kamus",
+    sectionIds: [
+      "apa-itu-pseudocode",
+      "program-pertama",
+      "struktur-program",
+      "komentar",
+      "variabel",
+      "konstanta",
+    ],
+  },
+  {
+    id: "ch-2",
+    number: 2,
+    titleId: "2. Tipe Data & Literal",
+    titleEn: "2. Data Types & Literals",
+    sectionIds: ["tipe-data", "assignment", "input", "output"],
+  },
+  {
+    id: "ch-3",
+    number: 3,
+    titleId: "3. Operator & Presedensi",
+    titleEn: "3. Operators & Precedence",
+    sectionIds: ["operator", "prioritas"],
+  },
+  {
+    id: "ch-4",
+    number: 4,
+    titleId: "4. Percabangan if-else",
+    titleEn: "4. Branching (if-else)",
+    sectionIds: ["if"],
+  },
+  {
+    id: "ch-5",
+    number: 5,
+    titleId: "5. Kalang for/while/repeat",
+    titleEn: "5. Loops (for/while/repeat)",
+    sectionIds: ["for", "while", "repeat", "memilih-perulangan"],
+  },
+  {
+    id: "ch-6",
+    number: 6,
+    titleId: "6. Tipe Bentukan Struct",
+    titleEn: "6. Struct & Records",
+    sectionIds: ["tipe-bentukan", "contoh-lengkap"],
+  },
+  {
+    id: "ch-7",
+    number: 7,
+    titleId: "7. Transpilasi Go & Trace",
+    titleEn: "7. Go Transpilation & Tools",
+    sectionIds: ["error-peringatan", "test-case", "shortcut", "kata-kunci"],
+  },
+];
+
+const SKELETON_SNIPPET_ID = `program NamaProgram
+kamus
+    constant PI : real = 3.14
+    type bilangan : integer
+    x, y : bilangan // awal: UNINITIALIZED
+algoritma
+    input(x)
+    output(x * PI)
+endprogram`;
+
+const SKELETON_SNIPPET_EN = `program ProgramName
+kamus
+    constant PI : real = 3.14
+    type bilangan : integer
+    x, y : bilangan // initially: UNINITIALIZED
+algoritma
+    input(x)
+    output(x * PI)
+endprogram`;
+
+const PRECEDENCE_LEVELS = [
+  {
+    level: 1,
+    ops: "( )  len(s)  .",
+    assocId: "—",
+    assocEn: "—",
+    descId: "Pengelompokan, panjang string & akses field",
+    descEn: "Grouping, string length & struct field access",
+  },
+  {
+    level: 2,
+    ops: "^",
+    assocId: "Kanan -> kiri",
+    assocEn: "Right -> left",
+    descId: "Pangkat (asosiatif kanan -> kiri)",
+    descEn: "Exponentiation (right-associative: 2^3^2 = 512)",
+  },
+  {
+    level: 3,
+    ops: "+  -  (unary)",
+    assocId: "Kanan -> kiri",
+    assocEn: "Right -> left",
+    descId: "Tanda positif / negatif unary",
+    descEn: "Unary positive / negation",
+  },
+  {
+    level: 4,
+    ops: "*  /  div  mod  <<  >>  &",
+    assocId: "Kiri -> kanan",
+    assocEn: "Left -> right",
+    descId: "Kali, bagi real/bulat, sisa, geser bit, bitwise AND",
+    descEn: "Multiply, real/int division, remainder, bit shifts, bitwise AND",
+  },
+  {
+    level: 5,
+    ops: "+  -  |",
+    assocId: "Kiri -> kanan",
+    assocEn: "Left -> right",
+    descId: "Tambah / gabung string, kurang, bitwise OR",
+    descEn: "Addition / string concat, subtraction, bitwise OR",
+  },
+  {
+    level: 6,
+    ops: "<  <=  >  >=  ==  !=  <>",
+    assocId: "Non-asosiatif",
+    assocEn: "Non-associative",
+    descId: "Perbandingan (non-asosiatif)",
+    descEn: "Relational comparisons (non-associative)",
+  },
+  {
+    level: 7,
+    ops: "not",
+    assocId: "Kanan -> kiri",
+    assocEn: "Right -> left",
+    descId: "Negasi logika boolean",
+    descEn: "Boolean logical negation",
+  },
+  {
+    level: 8,
+    ops: "and",
+    assocId: "Kiri -> kanan",
+    assocEn: "Left -> right",
+    descId: "DAN logika (short-circuit)",
+    descEn: "Logical AND (short-circuit)",
+  },
+  {
+    level: 9,
+    ops: "or",
+    assocId: "Kiri -> kanan",
+    assocEn: "Left -> right",
+    descId: "ATAU logika (short-circuit)",
+    descEn: "Logical OR (short-circuit)",
+  },
+];
 
 // ---------------------------------------------------------------------------
 // Inline text: `code`, **bold**, *italic*
@@ -32,7 +201,7 @@ function Inline({ text }: { text: string }) {
           return (
             <code
               key={i}
-              className="px-1 py-px rounded bg-[#f1f1ee] border border-[#e5e5df] text-[0.85em] font-mono text-[#4f46e5] dark:bg-neutral-800/80 dark:border-neutral-700/70 dark:text-sky-300"
+              className="rounded border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-1 py-px font-mono text-[0.85em] text-[var(--nc-brand)] dark:text-[#5eead4]"
             >
               {part.slice(1, -1)}
             </code>
@@ -40,7 +209,7 @@ function Inline({ text }: { text: string }) {
         }
         if (part.startsWith("**") && part.endsWith("**")) {
           return (
-            <strong key={i} className="font-semibold text-[#0f172a] dark:text-neutral-100">
+            <strong key={i} className="font-semibold text-[var(--nc-fg)]">
               {part.slice(2, -2)}
             </strong>
           );
@@ -55,17 +224,23 @@ function Inline({ text }: { text: string }) {
 }
 
 // ---------------------------------------------------------------------------
-// Highlighted code lines (shared by examples and mistake cards)
+// Syntax-highlighted code block
 // ---------------------------------------------------------------------------
-function CodeLines({ code }: { code: string }) {
+function CodeLines({ code, compact = false }: { code: string; compact?: boolean }) {
   return (
-    <pre className="overflow-x-auto py-2.5 font-mono text-[13px] leading-6 min-w-0" style={{ tabSize: 4 }}>
+    <pre
+      className={cn(
+        "min-w-0 overflow-x-auto font-mono",
+        compact ? "py-2 text-[12px] leading-5" : "py-2.5 text-[12.5px] leading-6"
+      )}
+      style={{ tabSize: 4 }}
+    >
       {code.split("\n").map((line, i) => (
         <div key={i} className="flex">
-          <span className="select-none w-9 shrink-0 pr-3 text-right text-[11px] text-[#cbd5e1] dark:text-neutral-700">
-            {i + 1}
+          <span className="w-9 shrink-0 select-none pr-3 text-right text-[11px] tabular-nums text-[var(--nc-fg-muted)]/55">
+            {String(i + 1).padStart(2, "0")}
           </span>
-          <span className="whitespace-pre pr-5">
+          <span className="whitespace-pre pr-4">
             {line.length === 0
               ? " "
               : tokenizeLine(line).map((tok, j) => {
@@ -73,7 +248,11 @@ function CodeLines({ code }: { code: string }) {
                   return (
                     <span
                       key={j}
-                      style={{ color: st.color, fontWeight: st.fontWeight, fontStyle: st.fontStyle }}
+                      style={{
+                        color: st.color,
+                        fontWeight: st.fontWeight,
+                        fontStyle: st.fontStyle,
+                      }}
                     >
                       {tok.text}
                     </span>
@@ -86,7 +265,8 @@ function CodeLines({ code }: { code: string }) {
   );
 }
 
-function CopyButton({ text }: { text: string }) {
+function CopyButton({ text, label }: { text: string; label?: string }) {
+  const t = useT();
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
@@ -94,43 +274,43 @@ function CopyButton({ text }: { text: string }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch {
-      // clipboard not available
+      // clipboard unavailable
     }
   };
   return (
     <button
       type="button"
       onClick={copy}
-      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono text-[#475569] hover:bg-[#edeef0] hover:text-[#0f172a] dark:text-neutral-400 dark:hover:bg-emerald-600 dark:hover:text-white transition-colors cursor-pointer"
+      className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 py-0.5 font-mono text-[11px] text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
     >
       {copied ? (
         <>
-          <Check className="w-3 h-3 text-[#16a34a] dark:text-emerald-400" />
-          <span className="text-[#16a34a] dark:text-emerald-400">Disalin</span>
+          <Check className="h-3 w-3 text-[var(--nc-emerald)]" />
+          <span className="text-[var(--nc-emerald-bright)]">{t.common.copied}</span>
         </>
       ) : (
         <>
-          <Copy className="w-3 h-3" />
-          <span>Salin</span>
+          <Copy className="h-3 w-3" />
+          <span>{label ?? t.common.copy}</span>
         </>
       )}
     </button>
   );
 }
 
-const PANE_LABEL = "text-[10px] font-semibold tracking-wider text-[#64748b] dark:text-neutral-500 mb-1";
-
-// ---------------------------------------------------------------------------
-// Code example: sized to its code (never stretched across the page), with the
-// input/output beside it on wide screens.
-// ---------------------------------------------------------------------------
-function CodeExample({ example }: { example: DocExample }) {
+function CodeExample({ example, isEn }: { example: DocExample; isEn: boolean }) {
   const hasOutput = example.output !== undefined;
   return (
-    <div className="w-fit max-w-full min-w-[min(100%,360px)] rounded-xl border border-[#e4e4df] bg-white overflow-hidden shadow-xs dark:border-neutral-800 dark:bg-[#0d0f12]">
-      <div className="flex items-center justify-between gap-6 px-3 py-1.5 border-b border-[#e5e5df] bg-[#fbfbfa] dark:border-neutral-800 dark:bg-[#12151b]">
-        <span className="text-[10px] font-mono font-semibold tracking-wider text-[#64748b] dark:text-neutral-500">
-          {hasOutput ? "PROGRAM LENGKAP" : "POTONGAN KODE"}
+    <div className="w-fit max-w-full min-w-[min(100%,340px)] overflow-hidden rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)] shadow-xs">
+      <div className="flex items-center justify-between gap-6 border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-3 py-1.5">
+        <span className="font-mono text-[10px] font-semibold tracking-wider text-[var(--nc-fg-muted)]">
+          {hasOutput
+            ? isEn
+              ? "COMPLETE PROGRAM"
+              : "PROGRAM LENGKAP"
+            : isEn
+              ? "CODE SNIPPET"
+              : "POTONGAN KODE"}
         </span>
         <CopyButton text={example.code} />
       </div>
@@ -138,97 +318,96 @@ function CodeExample({ example }: { example: DocExample }) {
       <div className={cn(hasOutput && "md:flex")}>
         <CodeLines code={example.code} />
 
-        {hasOutput && (
-          <div className="flex flex-col border-t md:border-t-0 md:border-l border-[#e5e5df] dark:border-neutral-800 font-mono text-xs bg-[#fafaf8] dark:bg-neutral-900/40 md:min-w-[200px]">
-            {example.input !== undefined && (
-              <div className="px-3 py-2 border-b border-[#e5e5df] dark:border-neutral-800">
-                <div className={PANE_LABEL}>INPUT</div>
-                <pre className="whitespace-pre-wrap text-[#4f46e5] dark:text-cyan-300">{example.input}</pre>
+        {hasOutput ? (
+          <div className="flex flex-col border-t border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)]/70 font-mono text-xs md:min-w-[190px] md:border-l md:border-t-0">
+            {example.input !== undefined ? (
+              <div className="border-b border-[var(--nc-border-subtle)] px-3 py-2">
+                <div className="mb-1 text-[10px] font-semibold tracking-wider text-[var(--nc-fg-muted)]">
+                  INPUT
+                </div>
+                <pre className="whitespace-pre-wrap text-[var(--nc-brand)] dark:text-sky-300">
+                  {example.input}
+                </pre>
               </div>
-            )}
-            <div className="px-3 py-2 flex-1">
-              <div className={PANE_LABEL}>OUTPUT</div>
-              <pre className="whitespace-pre text-[#0f172a] dark:text-neutral-100">{example.output}</pre>
+            ) : null}
+            <div className="flex-1 px-3 py-2">
+              <div className="mb-1 text-[10px] font-semibold tracking-wider text-[var(--nc-fg-muted)]">
+                OUTPUT
+              </div>
+              <pre className="whitespace-pre text-[var(--nc-emerald-bright)]">{example.output}</pre>
             </div>
           </div>
-        )}
+        ) : null}
       </div>
     </div>
   );
 }
 
-// ---------------------------------------------------------------------------
-// Common mistake: wrong code + the editor's error  |  corrected code
-// ---------------------------------------------------------------------------
-function MistakeCard({ mistake }: { mistake: DocMistake }) {
+function MistakeCard({ mistake, isEn }: { mistake: DocMistake; isEn: boolean }) {
   return (
-    <div className="w-fit max-w-full rounded-xl border border-[#e4e4df] bg-white overflow-hidden shadow-xs dark:border-neutral-800 dark:bg-[#0d0f12]">
-      <div className="flex items-center gap-2 px-3 py-2 border-b border-[#e5e5df] bg-[#fbfbfa] dark:border-neutral-800 dark:bg-[#12151b]">
-        <Lightbulb className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-        <span className="text-[10px] font-mono font-semibold tracking-wider text-[#64748b] dark:text-neutral-500">
-          KESALAHAN UMUM
+    <div className="w-fit max-w-full overflow-hidden rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)] shadow-xs">
+      <div className="flex items-center gap-2 border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-3 py-2">
+        <Lightbulb className="h-3.5 w-3.5 shrink-0 text-[var(--nc-medium)]" />
+        <span className="font-mono text-[10px] font-semibold tracking-wider text-[var(--nc-fg-muted)]">
+          {isEn ? "COMMON MISTAKE" : "KESALAHAN UMUM"}
         </span>
-        <span className="text-sm font-semibold text-[#0f172a] dark:text-neutral-100">{mistake.title}</span>
+        <span className="text-sm font-semibold text-[var(--nc-fg)]">{mistake.title}</span>
       </div>
 
       <div className="md:flex">
-        {/* Wrong */}
-        <div className="min-w-0 md:border-r border-[#e5e5df] dark:border-neutral-800">
-          <div className="flex items-center gap-1.5 px-3 pt-2 text-[11px] font-semibold text-rose-600 dark:text-rose-400">
-            <CircleX className="w-3.5 h-3.5" strokeWidth={2.5} /> Salah
+        <div className="min-w-0 border-[var(--nc-border-subtle)] md:border-r">
+          <div className="flex items-center gap-1.5 px-3 pt-2 text-[11px] font-semibold text-[var(--nc-hard)]">
+            <CircleX className="h-3.5 w-3.5" strokeWidth={2.5} /> {isEn ? "Wrong" : "Salah"}
           </div>
           <CodeLines code={mistake.wrong} />
-          {mistake.input !== undefined && (
-            <div className="px-3 pb-2 font-mono text-xs text-[#64748b] dark:text-neutral-400">
-              dengan input: <span className="text-[#4f46e5] dark:text-cyan-300">{mistake.input}</span>
+          {mistake.input !== undefined ? (
+            <div className="px-3 pb-2 font-mono text-xs text-[var(--nc-fg-muted)]">
+              {isEn ? "with input:" : "dengan input:"}{" "}
+              <span className="text-[var(--nc-brand)] dark:text-sky-300">{mistake.input}</span>
             </div>
-          )}
-          <div className="mx-3 mb-3 flex items-start gap-1.5 rounded-md bg-rose-500/15 px-2.5 py-1.5 font-mono text-xs text-rose-800 dark:text-rose-200 md:max-w-[440px]">
-            <CircleX className="w-3.5 h-3.5 mt-px shrink-0 text-rose-600 dark:text-rose-400" strokeWidth={2.5} />
+          ) : null}
+          <div className="mx-3 mb-3 flex items-start gap-1.5 rounded-lg border border-[var(--nc-hard)]/30 bg-[var(--nc-hard-bg)] px-2.5 py-1.5 font-mono text-xs text-[var(--nc-hard)] md:max-w-[440px]">
+            <CircleX className="mt-px h-3.5 w-3.5 shrink-0" strokeWidth={2.5} />
             <span>{mistake.error}</span>
           </div>
         </div>
 
-        {/* Right */}
-        <div className="min-w-0 border-t md:border-t-0 border-[#e5e5df] dark:border-neutral-800">
-          <div className="flex items-center gap-1.5 px-3 pt-2 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
-            <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={2.5} /> Benar
+        <div className="min-w-0 border-t border-[var(--nc-border-subtle)] md:border-t-0">
+          <div className="flex items-center gap-1.5 px-3 pt-2 text-[11px] font-semibold text-[var(--nc-emerald-bright)]">
+            <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2.5} /> {isEn ? "Correct" : "Benar"}
           </div>
           <CodeLines code={mistake.right} />
         </div>
       </div>
 
-      <div className="px-3.5 py-2.5 border-t border-[#e5e5df] dark:border-neutral-800 text-sm leading-6 text-[#334155] dark:text-neutral-300 bg-[#fafaf8] dark:bg-neutral-900/40">
+      <div className="border-t border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-3.5 py-2.5 text-sm leading-6 text-[var(--nc-fg-secondary)]">
         <Inline text={mistake.explain} />
       </div>
     </div>
   );
 }
 
-const TEXT = "text-[15px] leading-7 text-[#334155] dark:text-neutral-300";
-
-function Block({ block }: { block: DocBlock }) {
+function Block({ block, isEn }: { block: DocBlock; isEn: boolean }) {
+  const bodyText = "text-[14.5px] leading-7 text-[var(--nc-fg-secondary)]";
   switch (block.kind) {
     case "p":
       return (
-        <p className={TEXT}>
+        <p className={bodyText}>
           <Inline text={block.text} />
         </p>
       );
     case "h3":
-      return (
-        <h3 className="pt-3 text-base font-semibold text-[#0f172a] dark:text-neutral-100">{block.text}</h3>
-      );
+      return <h3 className="pt-2 text-base font-semibold text-[var(--nc-fg)]">{block.text}</h3>;
     case "code":
-      return <CodeExample example={block.example} />;
+      return <CodeExample example={block.example} isEn={isEn} />;
     case "mistake":
-      return <MistakeCard mistake={block.mistake} />;
+      return <MistakeCard mistake={block.mistake} isEn={isEn} />;
     case "list":
       return (
-        <ul className={cn("space-y-1.5", TEXT)}>
+        <ul className={cn("space-y-1.5", bodyText)}>
           {block.items.map((item, i) => (
             <li key={i} className="flex gap-2.5">
-              <span className="mt-[11px] w-1.5 h-1.5 rounded-full bg-[#a5b4fc] dark:bg-sky-500/60 shrink-0" />
+              <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--nc-brand)]" />
               <span>
                 <Inline text={item} />
               </span>
@@ -238,10 +417,10 @@ function Block({ block }: { block: DocBlock }) {
       );
     case "steps":
       return (
-        <ol className={cn("space-y-2", TEXT)}>
+        <ol className={cn("space-y-2", bodyText)}>
           {block.items.map((item, i) => (
             <li key={i} className="flex gap-3">
-              <span className="mt-0.5 flex items-center justify-center w-6 h-6 shrink-0 rounded-full bg-[#ede9fe] text-[#4f46e5] text-xs font-bold font-mono dark:bg-sky-500/15 dark:text-sky-300">
+              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--nc-brand-tint)] font-mono text-xs font-bold text-[var(--nc-brand)] dark:text-[#5eead4]">
                 {i + 1}
               </span>
               <span>
@@ -254,19 +433,19 @@ function Block({ block }: { block: DocBlock }) {
     case "table":
       return (
         <div className="space-y-1.5">
-          {block.caption && (
-            <p className="text-sm text-[#64748b] dark:text-neutral-400">
+          {block.caption ? (
+            <p className="text-xs text-[var(--nc-fg-muted)]">
               <Inline text={block.caption} />
             </p>
-          )}
-          <div className="overflow-x-auto rounded-xl border border-[#e4e4df] bg-white dark:border-neutral-800 dark:bg-[#0d0f12]">
-            <table className="w-full text-sm border-collapse">
-              <thead className="bg-[#fbfbfa] dark:bg-[#12151b]">
+          ) : null}
+          <div className="overflow-x-auto rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)]">
+            <table className="w-full border-collapse text-sm">
+              <thead className="bg-[var(--nc-bg-panel)]">
                 <tr>
                   {block.head.map((h, i) => (
                     <th
                       key={i}
-                      className="text-left px-3 py-2 text-[11px] uppercase tracking-wider font-semibold text-[#64748b] dark:text-neutral-500 border-b border-[#e5e5df] dark:border-neutral-800"
+                      className="border-b border-[var(--nc-border-subtle)] px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wider text-[var(--nc-fg-muted)]"
                     >
                       {h}
                     </th>
@@ -275,9 +454,15 @@ function Block({ block }: { block: DocBlock }) {
               </thead>
               <tbody>
                 {block.rows.map((row, i) => (
-                  <tr key={i} className="border-b last:border-b-0 border-[#efefea] dark:border-neutral-800/70">
+                  <tr
+                    key={i}
+                    className="border-b border-[var(--nc-border-subtle)]/70 last:border-b-0"
+                  >
                     {row.map((cell, j) => (
-                      <td key={j} className="px-3 py-2 align-top leading-6 text-[#334155] dark:text-neutral-300">
+                      <td
+                        key={j}
+                        className="px-3 py-2 align-top leading-6 text-[var(--nc-fg-secondary)]"
+                      >
                         <Inline text={cell} />
                       </td>
                     ))}
@@ -292,26 +477,26 @@ function Block({ block }: { block: DocBlock }) {
       const tone = {
         warning: {
           Icon: TriangleAlert,
-          label: "Perhatian",
-          box: "bg-amber-500/15 text-amber-950 dark:text-amber-100",
-          icon: "text-amber-600 dark:text-amber-400",
+          label: isEn ? "Warning" : "Perhatian",
+          box: "border border-[var(--nc-medium)]/35 bg-[var(--nc-medium-bg)] text-[var(--nc-fg)]",
+          icon: "text-[var(--nc-medium)]",
         },
         info: {
           Icon: Info,
-          label: "Catatan",
-          box: "bg-[#5b45ff]/10 text-[#1e1b4b] dark:bg-sky-500/10 dark:text-sky-100",
-          icon: "text-[#5b45ff] dark:text-sky-400",
+          label: isEn ? "Note" : "Catatan",
+          box: "border border-[var(--nc-brand)]/30 bg-[var(--nc-brand-tint)] text-[var(--nc-fg)]",
+          icon: "text-[var(--nc-brand)] dark:text-[#5eead4]",
         },
         tip: {
           Icon: Lightbulb,
-          label: "Tips",
-          box: "bg-emerald-500/15 text-emerald-950 dark:text-emerald-100",
-          icon: "text-emerald-600 dark:text-emerald-400",
+          label: isEn ? "Tip" : "Tips",
+          box: "border border-[var(--nc-emerald)]/35 bg-[var(--nc-emerald-tint)] text-[var(--nc-fg)]",
+          icon: "text-[var(--nc-emerald-bright)]",
         },
       }[block.tone];
       return (
         <div className={cn("flex gap-2.5 rounded-xl px-3.5 py-2.5 text-sm leading-6", tone.box)}>
-          <tone.Icon className={cn("w-4 h-4 mt-1 shrink-0", tone.icon)} />
+          <tone.Icon className={cn("mt-1 h-4 w-4 shrink-0", tone.icon)} />
           <span>
             <strong className="font-semibold">{tone.label}: </strong>
             <Inline text={block.text} />
@@ -334,194 +519,1006 @@ function sectionText(section: DocSection): string {
   return parts.join(" ").toLowerCase();
 }
 
-// ---------------------------------------------------------------------------
-// Page
-// ---------------------------------------------------------------------------
 export function DocsView() {
-  const [query, setQuery] = useState("");
-  const [activeId, setActiveId] = useState<string>(DOC_SECTIONS[0].id);
+  const locale = useLocale();
+  const isEn = locale === "en";
+  const t = useT();
+  const progress = useProgress();
 
-  const visible = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return DOC_SECTIONS;
-    return DOC_SECTIONS.filter((s) => sectionText(s).includes(q));
-  }, [query]);
+  const [mode, setMode] = useState<DocsMode>("cheatsheet");
+  const [activeChapterId, setActiveChapterId] = useState<string>(SPEC_CHAPTERS[0].id);
+  const [showAllChapters, setShowAllChapters] = useState(false);
+  const [chapterQuery, setChapterQuery] = useState("");
 
-  const groups = useMemo(() => {
-    const map = new Map<string, DocSection[]>();
-    for (const s of visible) {
-      const list = map.get(s.group) ?? [];
-      list.push(s);
-      map.set(s.group, list);
+  // Flash Quiz state (15 questions)
+  const [quizIndex, setQuizIndex] = useState(0);
+  const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
+  const [quizFinished, setQuizFinished] = useState(false);
+
+  const docSections = useMemo(() => getDocSections(locale), [locale]);
+  const flashQuizQuestions = useMemo(() => getLocalizedFlashQuiz(locale), [locale]);
+
+  const sectionById = useMemo(
+    () => new Map(docSections.map((s) => [s.id, s])),
+    [docSections]
+  );
+
+  const activeChapter = useMemo(
+    () => SPEC_CHAPTERS.find((c) => c.id === activeChapterId) ?? SPEC_CHAPTERS[0],
+    [activeChapterId]
+  );
+
+  const displayedDocSections = useMemo(() => {
+    const q = chapterQuery.trim().toLowerCase();
+    if (q) {
+      return docSections.filter((s) => sectionText(s).includes(q));
     }
-    return Array.from(map.entries());
-  }, [visible]);
-
-  // Scroll-spy: highlight the section currently being read.
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const top = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (top) setActiveId(top.target.id);
-      },
-      { rootMargin: "-80px 0px -65% 0px" }
-    );
-    for (const s of visible) {
-      const el = document.getElementById(s.id);
-      if (el) observer.observe(el);
+    if (showAllChapters) {
+      return docSections;
     }
-    return () => observer.disconnect();
-  }, [visible]);
+    return activeChapter.sectionIds
+      .map((id) => sectionById.get(id))
+      .filter((s): s is DocSection => Boolean(s));
+  }, [chapterQuery, showAllChapters, activeChapter, sectionById, docSections]);
 
-  const nav = (
-    <nav className="space-y-5">
-      {groups.map(([group, sections]) => (
-        <div key={group}>
-          <div className="px-2 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#94a3b8] dark:text-neutral-500">
-            {group}
-          </div>
-          <ul className="space-y-0.5">
-            {sections.map((s) => (
-              <li key={s.id}>
-                <a
-                  href={`#${s.id}`}
-                  onClick={() => setActiveId(s.id)}
-                  className={cn(
-                    "block px-2 py-1 rounded-md text-[13px] transition-colors",
-                    activeId === s.id
-                      ? "bg-[#ede9fe] text-[#4f46e5] font-medium dark:bg-sky-500/10 dark:text-sky-300"
-                      : "text-[#475569] hover:bg-[#f1f1ee] hover:text-[#0f172a] dark:text-neutral-400 dark:hover:bg-emerald-600 dark:hover:text-white"
-                  )}
-                >
-                  {s.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-      {groups.length === 0 && (
-        <p className="px-2 text-xs text-[#94a3b8] dark:text-neutral-500">Tidak ada hasil.</p>
-      )}
-    </nav>
+  const handleOpenQuiz = () => {
+    setMode("quiz");
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleSelectChapter = (chapterId: string) => {
+    setMode("cheatsheet");
+    setActiveChapterId(chapterId);
+    setShowAllChapters(false);
+    setChapterQuery("");
+    setTimeout(() => {
+      document.getElementById("chapter-reference")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 40);
+  };
+
+  // Quiz handlers
+  const currentQuestion = flashQuizQuestions[quizIndex];
+  const selectedOption = currentQuestion ? quizAnswers[currentQuestion.id] : undefined;
+  const totalQuestions = flashQuizQuestions.length;
+
+  const currentQuizScore = useMemo(
+    () =>
+      flashQuizQuestions.reduce((acc, q) => {
+        return acc + (quizAnswers[q.id] === q.correctIndex ? 1 : 0);
+      }, 0),
+    [quizAnswers, flashQuizQuestions]
+  );
+
+  const handleChooseOption = (optionIndex: number) => {
+    if (!currentQuestion || selectedOption !== undefined) return;
+    setQuizAnswers((prev) => ({
+      ...prev,
+      [currentQuestion.id]: optionIndex,
+    }));
+  };
+
+  const handleNextOrFinishQuiz = () => {
+    if (quizIndex < totalQuestions - 1) {
+      setQuizIndex((idx) => idx + 1);
+      return;
+    }
+    setQuizFinished(true);
+    saveFlashQuizScore(currentQuizScore, totalQuestions);
+  };
+
+  const handleRetakeQuiz = () => {
+    setQuizIndex(0);
+    setQuizAnswers({});
+    setQuizFinished(false);
+  };
+
+  const ctaButton = (
+    <button
+      type="button"
+      onClick={handleOpenQuiz}
+      className="nc-press inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--nc-brand)] px-3.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[var(--nc-brand-hover)]"
+    >
+      <Zap className="h-3.5 w-3.5" />
+      <span>{locale === "en" ? "Start Quiz" : "Mulai Kuis"}</span>
+    </button>
   );
 
   return (
-    <div className="min-h-dvh bg-[#eef0f4] dark:bg-neutral-950">
-      {/* Top bar */}
-      <header className="sticky top-0 z-40 border-b border-[#e5e5df] bg-[#fbfbfa]/95 backdrop-blur-md dark:border-neutral-800 dark:bg-[#0d0f12]/95">
-        <div className="flex items-center gap-3 px-4 lg:px-6 py-2.5">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono font-medium text-[#475569] hover:bg-[#edeef0] hover:text-[#0f172a] dark:text-neutral-300 dark:hover:bg-emerald-600 dark:hover:text-white transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Editor</span>
-          </Link>
-          <div className="flex items-center gap-2 min-w-0">
-            <div className="flex items-center justify-center w-7 h-7 rounded-lg bg-[#ede9fe] border border-[#ddd6fe] text-[#5b45ff] dark:bg-purple-500/10 dark:border-purple-500/30 dark:text-purple-400 shrink-0">
-              <BookOpen className="w-4 h-4" />
+    <AppShell activeNav="docs" ctaSlot={ctaButton}>
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col lg:flex-row">
+        {/* Left Reference Sidebar (Desktop lg+) */}
+        <aside className="hidden w-[264px] shrink-0 border-r border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] lg:block">
+          <div className="sticky top-14 flex h-[calc(100dvh-56px)] flex-col justify-between overflow-y-auto p-4">
+            <div className="space-y-4">
+              <div>
+                <h2 className="text-base font-bold tracking-tight text-[var(--nc-fg)]">
+                  {locale === "en" ? "Alpro 1 Reference" : "Referensi Alpro 1"}
+                </h2>
+                <p className="mt-0.5 text-xs text-[var(--nc-fg-muted)]">
+                  Telkom Univ · CAK1BAB3 (W1–W15)
+                </p>
+              </div>
+
+              {/* 3 Primary Mode Tabs */}
+              <div className="space-y-1.5">
+                <button
+                  type="button"
+                  onClick={() => setMode("cheatsheet")}
+                  className={cn(
+                    "nc-press flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors",
+                    mode === "cheatsheet"
+                      ? "bg-[var(--nc-brand)] text-white shadow-xs"
+                      : "border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
+                  )}
+                >
+                  <BookOpen className="h-4 w-4 shrink-0" />
+                  <span>{locale === "en" ? "Syntax Cheatsheet" : "Cheatsheet Sintaks"}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setMode("quiz")}
+                  className={cn(
+                    "nc-press flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors",
+                    mode === "quiz"
+                      ? "bg-[var(--nc-brand)] text-white shadow-xs"
+                      : "border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
+                  )}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Zap className="h-4 w-4 shrink-0" />
+                    <span>{t.docs.tabs.flashQuiz}</span>
+                  </span>
+                  <span
+                    className={cn(
+                      "rounded-full px-2 py-0.5 font-mono text-[10px] font-bold",
+                      mode === "quiz"
+                        ? "bg-white/20 text-white"
+                        : "border border-[var(--nc-emerald)]/35 bg-[var(--nc-emerald-tint)] text-[var(--nc-emerald-bright)]"
+                    )}
+                  >
+                    15 {locale === "en" ? "Qs" : "Soal"}
+                  </span>
+                </button>
+              </div>
+
+              {/* BAB SPESIFIKASI (1-7) */}
+              <div className="border-t border-[var(--nc-border-subtle)] pt-4">
+                <div className="mb-2 px-1 text-[10px] font-bold uppercase tracking-wider text-[var(--nc-fg-muted)]">
+                  {locale === "en" ? "SPEC CHAPTERS (1–7)" : "BAB SPESIFIKASI (1–7)"}
+                </div>
+                <ul className="space-y-1">
+                  {SPEC_CHAPTERS.map((ch) => {
+                    const isActive =
+                      mode === "cheatsheet" && !showAllChapters && activeChapterId === ch.id;
+                    return (
+                      <li key={ch.id}>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectChapter(ch.id)}
+                          className={cn(
+                            "flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium transition-colors",
+                            isActive
+                              ? "border border-[var(--nc-brand)]/45 bg-[var(--nc-brand-tint)] font-semibold text-[var(--nc-fg)]"
+                              : "border border-transparent text-[var(--nc-fg-muted)] hover:bg-[var(--nc-bg-interactive)] hover:text-[var(--nc-fg)]"
+                          )}
+                        >
+                          <span className="truncate">
+                            {locale === "en" ? ch.titleEn : ch.titleId}
+                          </span>
+                          <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-60" />
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
             </div>
-            <span className="font-bold text-sm tracking-tight font-mono text-[#0f172a] dark:text-white truncate">
-              Dokumentasi Pseudocode
-            </span>
           </div>
-
-          <div className="ml-auto flex items-center gap-2">
-            <label className="relative hidden sm:block">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#94a3b8] dark:text-neutral-500" />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Cari: input, for, mod…"
-                className="w-56 lg:w-72 pl-8 pr-3 py-1.5 rounded-lg border border-[#e2e2dc] bg-white text-xs font-mono text-[#0f172a] outline-none placeholder:text-[#94a3b8] focus:border-[#a5b4fc] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:placeholder:text-neutral-600 dark:focus:border-sky-500/60"
-              />
-            </label>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
-
-      <div className="px-4 lg:px-6 lg:grid lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-8">
-        {/* Sidebar */}
-        <aside className="hidden lg:block">
-          <div className="sticky top-[57px] max-h-[calc(100dvh-57px)] overflow-y-auto py-6 pr-2">{nav}</div>
         </aside>
 
-        <main className="py-6 lg:py-8 min-w-0">
-          {/* Mobile: search + table of contents */}
-          <div className="lg:hidden mb-6 space-y-3">
-            <label className="relative block sm:hidden">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#94a3b8]" />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Cari: input, for, mod…"
-                className="w-full pl-8 pr-3 py-2 rounded-lg border border-[#e2e2dc] bg-white text-sm font-mono outline-none dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
-              />
-            </label>
-            <details className="rounded-xl border border-[#e4e4df] bg-white px-3 py-2 dark:border-neutral-800 dark:bg-[#0d0f12]">
-              <summary className="cursor-pointer text-sm font-medium text-[#0f172a] dark:text-neutral-200">
-                Daftar isi
-              </summary>
-              <div className="pt-3">{nav}</div>
-            </details>
+        {/* Main Content Viewport */}
+        <div className="min-w-0 flex-1 px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
+          {/* Mobile Top Mode Switcher (< lg) */}
+          <div className="mb-5 space-y-2.5 lg:hidden">
+            <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] p-1 text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => setMode("cheatsheet")}
+                className={cn(
+                  "cursor-pointer rounded-lg py-2 transition-colors",
+                  mode === "cheatsheet"
+                    ? "bg-[var(--nc-brand)] text-white"
+                    : "text-[var(--nc-fg-muted)]"
+                )}
+              >
+                {t.docs.tabs.cheatsheet}
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("quiz")}
+                className={cn(
+                  "cursor-pointer rounded-lg py-2 transition-colors",
+                  mode === "quiz"
+                    ? "bg-[var(--nc-brand)] text-white"
+                    : "text-[var(--nc-fg-muted)]"
+                )}
+              >
+                {t.docs.tabs.flashQuiz} (15)
+              </button>
+            </div>
           </div>
 
-          {/* Intro */}
-          {!query && (
-            <div className="mb-10">
-              <h1 className="text-3xl font-bold tracking-tight text-[#0f172a] dark:text-white">
-                Bahasa Pseudocode Alpro 1
-              </h1>
-              <p className="mt-3 text-[15px] leading-7 text-[#475569] dark:text-neutral-400">
-                Panduan menulis program dari nol, cocok untuk yang baru pertama kali belajar pemrograman.
-                Mulai dari bagian <strong>Mulai di Sini</strong>, lalu baca berurutan. Setiap program lengkap
-                disertai input dan output yang benar-benar dihasilkan compiler ini, dan setiap bagian
-                dilengkapi contoh kesalahan umum beserta cara memperbaikinya.
-              </p>
-              <Link
-                href="/"
-                className="mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#5b45ff] hover:bg-[#4f46e5] text-white text-xs font-mono font-semibold dark:bg-emerald-600 dark:hover:bg-emerald-500 transition-colors"
-              >
-                <Code2 className="w-3.5 h-3.5" />
-                Buka Editor
-              </Link>
-            </div>
-          )}
-
-          {visible.length === 0 && (
-            <p className="text-sm text-[#64748b] dark:text-neutral-400">
-              Tidak ada bagian yang cocok dengan &quot;{query}&quot;.
-            </p>
-          )}
-
-          <div className="space-y-14">
-            {visible.map((s) => (
-              <section key={s.id} id={s.id} className="scroll-mt-20">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#5b45ff] dark:text-sky-400">
-                  {s.group}
+          {/* =============================================================== */}
+          {/* MODE 1: CHEATSHEET SINTAKS + 7-CHAPTER SPECIFICATION REFERENCE  */}
+          {/* =============================================================== */}
+          <div key={mode} className="nc-tab-panel-enter">
+          {mode === "cheatsheet" ? (
+            <div className="space-y-6">
+              {/* Header */}
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h1 className="text-2xl font-bold tracking-tight text-[var(--nc-fg)] sm:text-[26px]">
+                    {locale === "en"
+                      ? "Kamus, Operator & Alpro 1 Specification Cheatsheet"
+                      : "Cheatsheet Kamus, Operator & Spesifikasi Alpro 1"}
+                  </h1>
+                  <p className="mt-1 text-sm text-[var(--nc-fg-muted)]">
+                    {locale === "en"
+                      ? "Compact CAK1BAB3 syntax overview, UNINITIALIZED runtime rules, 9-level operator precedence, and Go parity."
+                      : "Ringkasan padat sintaks CAK1BAB3, aturan runtime UNINITIALIZED, 9 tingkat presedensi, dan paritas Go."}
+                  </p>
                 </div>
-                <h2 className="mt-1 text-2xl font-bold tracking-tight text-[#0f172a] dark:text-white">
-                  <a href={`#${s.id}`} className="hover:underline underline-offset-4 decoration-[#cbd5e1]">
-                    {s.title}
-                  </a>
-                </h2>
-                <p className="mt-1 text-sm text-[#64748b] dark:text-neutral-400">{s.summary}</p>
-                <div className="mt-5 space-y-4">
-                  {s.blocks.map((b, i) => (
-                    <Block key={i} block={b} />
+
+                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-semibold">
+                  <span className="rounded-lg border border-[var(--nc-brand)]/40 bg-[var(--nc-brand-tint)] px-2.5 py-1 text-[var(--nc-brand)] dark:text-[#5eead4]">
+                    SPEC.md · W1-W15
+                  </span>
+                  <span className="rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-cyan-700 dark:text-[#5eead4]">
+                    Go 100% Parity
+                  </span>
+                </div>
+              </div>
+
+              {/* 2x2 NeetCode Bento Grid (matches nc-08-cheatsheets-spec.png) */}
+              <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+                {/* Card 1: Kerangka Wajib & Aturan Kamus */}
+                <section className="nc-page-enter nc-stagger-1 nc-card-lift flex flex-col justify-between rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-4 shadow-xs">
+                  <div>
+                    <div className="mb-3 flex items-center justify-between gap-2">
+                      <h2 className="text-sm font-bold text-[var(--nc-fg)]">
+                        {locale === "en"
+                          ? "1. Mandatory Skeleton & Kamus Rules"
+                          : "1. Kerangka Wajib & Aturan Kamus"}
+                      </h2>
+                      <span className="rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--nc-brand)] dark:text-sky-300">
+                        {locale === "en" ? "Lowercase Required" : "Wajib Lowercase"}
+                      </span>
+                    </div>
+
+                    <div className="overflow-hidden rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)]">
+                      <CodeLines code={isEn ? SKELETON_SNIPPET_EN : SKELETON_SNIPPET_ID} compact />
+                    </div>
+                  </div>
+
+                  <div className="mt-3 space-y-2 text-xs">
+                    <div className="flex items-center gap-2.5 rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-3 py-2">
+                      <span className="shrink-0 rounded-md border border-[var(--nc-medium)]/40 bg-[var(--nc-medium-bg)] px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--nc-medium)]">
+                        UNINITIALIZED
+                      </span>
+                      <span className="text-[var(--nc-fg-secondary)]">
+                        {locale === "en"
+                          ? "Reading an unassigned variable triggers RuntimeError."
+                          : "Membaca variabel belum diisi memicu RuntimeError."}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-2.5 rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-3 py-2">
+                      <span className="shrink-0 rounded-md border border-sky-500/35 bg-sky-500/10 px-2 py-0.5 font-mono text-[11px] font-bold text-sky-700 dark:text-sky-300">
+                        constant
+                      </span>
+                      <span className="text-[var(--nc-fg-secondary)]">
+                        {locale === "en"
+                          ? "Fixed value (= or <-); immutable inside algoritma."
+                          : "Nilai tetap (= atau <-), tidak boleh diubah di algoritma."}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-2.5 rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-3 py-2">
+                      <span className="shrink-0 rounded-md border border-[var(--nc-emerald)]/35 bg-[var(--nc-emerald-tint)] px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--nc-emerald-bright)]">
+                        {locale === "en" ? "Any Order" : "Urutan Bebas"}
+                      </span>
+                      <span className="text-[var(--nc-fg-secondary)]">
+                        {locale === "en"
+                          ? "Variables, constants, aliases, and structs may appear in any order in kamus."
+                          : "Variabel, constant, alias, dan struct bebas urut di kamus."}
+                      </span>
+                    </div>
+                  </div>
+                </section>
+
+                {/* Card 2: Operator Aritmetika, Pembagian & Logika */}
+                <section className="nc-page-enter nc-stagger-2 nc-card-lift flex flex-col rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-4 shadow-xs">
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <h2 className="text-sm font-bold text-[var(--nc-fg)]">
+                      {locale === "en"
+                        ? "2. Arithmetic, Division & Logical Operators"
+                        : "2. Operator Aritmetika, Pembagian & Logika"}
+                    </h2>
+                    <span className="rounded-md border border-cyan-500/35 bg-cyan-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-cyan-700 dark:text-cyan-300">
+                      {locale === "en" ? "Go int64 Semantics" : "Semantik Go int64"}
+                    </span>
+                  </div>
+
+                  <div className="grid flex-1 grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    {[
+                      {
+                        op: "<-  =",
+                        badge: "Assignment",
+                        pillClass:
+                          "border-[var(--nc-brand)]/40 bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-sky-300",
+                        descId: "Isi variabel / field struct. Wajib tipe kompatibel.",
+                        descEn: "Assign variable / struct field. Types must match.",
+                      },
+                      {
+                        op: "div / mod",
+                        badge: locale === "en" ? "int64 Division" : "Bagi Bulat int64",
+                        pillClass:
+                          "border-[var(--nc-emerald)]/40 bg-[var(--nc-emerald-tint)] text-[var(--nc-emerald-bright)]",
+                        descId: "Truncate menuju nol (-7 div 2 = -3), identik Go.",
+                        descEn: "Truncates toward zero (-7 div 2 = -3), matching Go.",
+                      },
+                      {
+                        op: "/",
+                        badge: locale === "en" ? "IEEE-754 Real" : "Bagi Real IEEE-754",
+                        pillClass:
+                          "border-sky-500/40 bg-sky-500/10 text-sky-700 dark:text-sky-300",
+                        descId: "Selalu menghasilkan real (5 / 2 = 2.5).",
+                        descEn: "Always produces real (5 / 2 = 2.5).",
+                      },
+                      {
+                        op: "<>  !=",
+                        badge: locale === "en" ? "Not Equal" : "Tidak Sama",
+                        pillClass:
+                          "border-[var(--nc-medium)]/40 bg-[var(--nc-medium-bg)] text-[var(--nc-medium)]",
+                        descId: "Operator perbandingan non-asosiatif -> boolean.",
+                        descEn: "Non-associative comparison returning boolean.",
+                      },
+                      {
+                        op: "and  or  not",
+                        badge: locale === "en" ? "Boolean Logic" : "Logika Boolean",
+                        pillClass:
+                          "border-purple-500/40 bg-purple-500/15 text-purple-700 dark:text-purple-300",
+                        descId: "Short-circuit evaluation; kondisi if/while wajib boolean.",
+                        descEn: "Short-circuit evaluation; if/while conditions require boolean.",
+                      },
+                      {
+                        op: "^  len(s)",
+                        badge: locale === "en" ? "Power & String" : "Pangkat & String",
+                        pillClass:
+                          "border-cyan-500/40 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
+                        descId: "Pangkat kanan-ke-kiri: 2 ^ 3 ^ 2 = 512.",
+                        descEn: "Right-associative power: 2 ^ 3 ^ 2 = 512.",
+                      },
+                    ].map((card) => (
+                      <div
+                        key={card.op}
+                        className="flex flex-col justify-between rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] p-3"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <code
+                            className={cn(
+                              "rounded-md border px-2 py-0.5 font-mono text-[11px] font-bold",
+                              card.pillClass
+                            )}
+                          >
+                            {card.op}
+                          </code>
+                          <span className="text-[11px] font-semibold text-[var(--nc-fg)]">
+                            {card.badge}
+                          </span>
+                        </div>
+                        <p className="mt-2.5 text-xs leading-relaxed text-[var(--nc-fg-muted)]">
+                          {locale === "en" ? card.descEn : card.descId}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
+                {/* Card 3: Presedensi Operator 9 Tingkat */}
+                <section className="nc-page-enter nc-stagger-3 nc-card-lift rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-4 shadow-xs">
+                  <div className="mb-3 flex items-center justify-between gap-2">
+                    <h2 className="text-sm font-bold text-[var(--nc-fg)]">
+                      {locale === "en"
+                        ? "3. 9-Level Operator Precedence"
+                        : "3. Presedensi Operator 9 Tingkat"}
+                    </h2>
+                    <span className="rounded-md border border-purple-500/35 bg-purple-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-purple-700 dark:text-purple-300">
+                      {locale === "en" ? "1 Highest -> 9 Lowest" : "1 Tertinggi -> 9 Terendah"}
+                    </span>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    {PRECEDENCE_LEVELS.map((row) => (
+                      <div
+                        key={row.level}
+                        className={cn(
+                          "flex flex-wrap items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-xs",
+                          row.level === 1
+                            ? "border-[var(--nc-brand)]/45 bg-[var(--nc-brand-tint)]"
+                            : "border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)]"
+                        )}
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <span
+                            className={cn(
+                              "flex h-5 w-5 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-bold",
+                              row.level === 1
+                                ? "bg-[var(--nc-brand)] text-white"
+                                : "bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)]"
+                            )}
+                          >
+                            {row.level}
+                          </span>
+                          <code className="font-mono text-[11.5px] font-semibold text-[var(--nc-fg)]">
+                            {row.ops}
+                          </code>
+                        </div>
+                        <span className="text-[11px] text-[var(--nc-fg-muted)]">
+                          {locale === "en" ? row.descEn : row.descId}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
+                {/* Card 4: Pola Perulangan & Tipe Bentukan Struct */}
+                <section className="nc-page-enter nc-stagger-4 nc-card-lift flex flex-col justify-between rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-4 shadow-xs">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <h2 className="text-sm font-bold text-[var(--nc-fg)]">
+                        {locale === "en"
+                          ? "4. Loop Patterns & Record Structs"
+                          : "4. Pola Perulangan & Tipe Bentukan Struct"}
+                      </h2>
+                      <span className="rounded-md border border-[var(--nc-emerald)]/35 bg-[var(--nc-emerald-tint)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--nc-emerald-bright)]">
+                        Deep-Copy &amp; Go Parity
+                      </span>
+                    </div>
+
+                    {/* 3 Loop Mini-Cards */}
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                      {[
+                        {
+                          name: "for",
+                          tag: locale === "en" ? "Counted" : "Cacah",
+                          code: "for i <- 1 to n do\n  total <- total + i\nendfor",
+                        },
+                        {
+                          name: "while",
+                          tag: "0..N",
+                          code: "while x mod 2 == 0 do\n  input(x)\nendwhile",
+                        },
+                        {
+                          name: "repeat",
+                          tag: "1..N",
+                          code: "repeat\n  k <- k + 1\nuntil k == n",
+                        },
+                      ].map((lp) => (
+                        <div
+                          key={lp.name}
+                          className="rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] p-2.5"
+                        >
+                          <div className="mb-1.5 flex items-center justify-between font-mono text-[11px]">
+                            <strong className="text-[var(--nc-fg)]">{lp.name}</strong>
+                            <span className="font-semibold text-[var(--nc-brand)] dark:text-sky-300">
+                              {lp.tag}
+                            </span>
+                          </div>
+                          <pre className="overflow-x-auto font-mono text-[11px] leading-5 text-[var(--nc-fg-secondary)]">
+                            {lp.code}
+                          </pre>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Side-by-side Struct Deep-Copy vs Go Struct */}
+                    <div>
+                      <div className="mb-2 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--nc-fg-muted)]">
+                        {locale === "en"
+                          ? "RECORD / STRUCT TYPE (WEEKS 4 & 12–15)"
+                          : "TIPE BENTUKAN RECORD / STRUCT (MINGGU 4 & 12–15)"}
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                        <div className="rounded-xl border border-[var(--nc-brand)]/35 bg-[var(--nc-bg-elevated-0)] p-3">
+                          <span className="inline-block rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--nc-brand)] dark:text-sky-300">
+                            Pseudocode Struct (Deep-Copy)
+                          </span>
+                          <pre className="mt-2 overflow-x-auto font-mono text-[11.5px] leading-5 text-[var(--nc-fg-secondary)]">
+{isEn
+  ? `type Titik <
+    x, y : real
+>
+p1, p2 : Titik
+p2 <- p1 // value copy`
+  : `type Titik <
+    x, y : real
+>
+p1, p2 : Titik
+p2 <- p1 // salin nilai`}
+                          </pre>
+                        </div>
+
+                        <div className="rounded-xl border border-cyan-500/35 bg-[var(--nc-bg-elevated-0)] p-3">
+                          <span className="inline-block rounded-md border border-cyan-500/35 bg-cyan-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-cyan-700 dark:text-cyan-300">
+                            {locale === "en" ? "Go Struct Transpilation" : "Transpilasi Go Struct"}
+                          </span>
+                          <pre className="mt-2 overflow-x-auto font-mono text-[11.5px] leading-5 text-[var(--nc-fg-secondary)]">
+{`type Titik struct {
+    x float64
+    y float64
+}
+p2 = p1 // value copy Go`}
+                          </pre>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="mt-3 text-[11px] text-[var(--nc-fg-muted)]">
+                    {locale === "en"
+                      ? "Note: Struct assignment deep-copies every field, including nested structs."
+                      : "Catatan: Assignment struct menyalin seluruh field (deep-copy), termasuk struct bersarang."}
+                  </p>
+                </section>
+              </div>
+
+              {/* Emerald CTA Banner to Flash Quiz (matches nc-08-cheatsheets-spec.png) */}
+              <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[var(--nc-emerald)]/40 bg-[var(--nc-emerald-tint)] p-4 sm:flex-row sm:items-center sm:px-5">
+                <div className="flex items-start gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--nc-emerald)]/40 bg-[var(--nc-bg-elevated-0)]/80 text-[var(--nc-emerald-bright)]">
+                    <Zap className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <h3 className="text-sm font-bold text-[var(--nc-fg)]">
+                      {locale === "en"
+                        ? "Ready to Test Your Alpro 1 Kamus, Operators & Loop Skills?"
+                        : "Siap Uji Pemahaman Kamus, Operator & Kalang Alpro 1?"}
+                    </h3>
+                    <p className="mt-0.5 text-xs text-[var(--nc-fg-secondary)]">
+                      {progress.flashQuizScore
+                        ? locale === "en"
+                          ? `15 interactive rapid-fire questions · Last saved score: ${progress.flashQuizScore.score}/${progress.flashQuizScore.total} (localStorage).`
+                          : `15 soal kilat interaktif lengkap dengan evaluasi tipe & transpilasi Go · Skor terakhir: ${progress.flashQuizScore.score}/${progress.flashQuizScore.total}.`
+                        : locale === "en"
+                          ? "15 interactive rapid-fire questions covering typing & Go parity · Saved locally in localStorage."
+                          : "15 soal kilat interaktif lengkap dengan evaluasi tipe & transpilasi Go · Progres tersimpan di localStorage."}
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleOpenQuiz}
+                  className="nc-press inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--nc-emerald)] px-4 py-2.5 text-xs font-bold text-[#041718] shadow-xs transition-opacity hover:opacity-90"
+                >
+                  <span>
+                    {locale === "en"
+                      ? "Start 15-Question Alpro 1 Flash Quiz"
+                      : "Mulai Kuis Kilat 15 Soal Alpro 1"}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+
+              {/* Detailed Curriculum Reference Chapters (all 22 v1 DOC_SECTIONS accessible!) */}
+              <section
+                id="chapter-reference"
+                className="scroll-mt-20 space-y-5 border-t border-[var(--nc-border-subtle)] pt-6"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--nc-brand)] dark:text-[#5eead4]">
+                      {locale === "en" ? "DETAILED CURRICULUM GUIDE" : "PANDUAN LENGKAP BAB SPESIFIKASI"}
+                    </span>
+                    <h2 className="mt-0.5 text-lg font-bold text-[var(--nc-fg)]">
+                      {chapterQuery.trim()
+                        ? `${locale === "en" ? "Search results for" : "Hasil pencarian"} "${chapterQuery}"`
+                        : showAllChapters
+                          ? locale === "en"
+                            ? "All 7 Chapters (Complete Reference)"
+                            : "Semua 7 Bab (Referensi Lengkap)"
+                          : locale === "en"
+                            ? activeChapter.titleEn
+                            : activeChapter.titleId}
+                    </h2>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label className="relative">
+                      <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--nc-fg-muted)]" />
+                      <input
+                        type="search"
+                        value={chapterQuery}
+                        onChange={(e) => setChapterQuery(e.target.value)}
+                        placeholder={t.docs.searchPlaceholder}
+                        className="h-8 w-52 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-card)] pl-8 pr-2.5 font-mono text-xs text-[var(--nc-fg)] outline-none placeholder:text-[var(--nc-fg-muted)] focus:border-[var(--nc-brand)] sm:w-64"
+                      />
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setChapterQuery("");
+                        setShowAllChapters((prev) => !prev);
+                      }}
+                      className={cn(
+                        "h-8 cursor-pointer rounded-lg border px-2.5 text-xs font-semibold transition-colors",
+                        showAllChapters
+                          ? "border-[var(--nc-brand)] bg-[var(--nc-brand)] text-white"
+                          : "border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)] hover:text-[var(--nc-fg)]"
+                      )}
+                    >
+                      {showAllChapters
+                        ? locale === "en"
+                          ? "Single Chapter"
+                          : "Per Bab"
+                        : locale === "en"
+                          ? "Show All 7 Chapters"
+                          : "Tampilkan Semua Bab"}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Mobile / Compact Chapter Selector Pills */}
+                <div className="flex flex-wrap gap-1.5 lg:hidden">
+                  {SPEC_CHAPTERS.map((ch) => (
+                    <button
+                      key={ch.id}
+                      type="button"
+                      onClick={() => handleSelectChapter(ch.id)}
+                      className={cn(
+                        "cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors",
+                        !showAllChapters && activeChapterId === ch.id
+                          ? "bg-[var(--nc-brand)] text-white"
+                          : "border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-muted)]"
+                      )}
+                    >
+                      {locale === "en" ? ch.titleEn : ch.titleId}
+                    </button>
                   ))}
                 </div>
+
+                {displayedDocSections.length === 0 ? (
+                  <div className="rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-6 text-center text-sm text-[var(--nc-fg-muted)]">
+                    {locale === "en"
+                      ? `No reference sections matched "${chapterQuery}".`
+                      : `Tidak ada bagian referensi yang cocok dengan "${chapterQuery}".`}
+                  </div>
+                ) : (
+                  <div className="space-y-8">
+                    {displayedDocSections.map((sec) => (
+                      <article
+                        key={sec.id}
+                        id={sec.id}
+                        className="scroll-mt-20 rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-5 shadow-xs"
+                      >
+                        <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--nc-brand)] dark:text-[#5eead4]">
+                          {sec.group}
+                        </div>
+                        <h3 className="mt-1 text-xl font-bold tracking-tight text-[var(--nc-fg)]">
+                          {sec.title}
+                        </h3>
+                        <p className="mt-1 text-xs text-[var(--nc-fg-muted)]">{sec.summary}</p>
+                        <div className="mt-4 space-y-4">
+                          {sec.blocks.map((block, idx) => (
+                            <Block key={idx} block={block} isEn={isEn} />
+                          ))}
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
+
+                {/* Prev / Next Chapter Navigation */}
+                {!showAllChapters && !chapterQuery.trim() ? (
+                  <div className="flex items-center justify-between gap-2 pt-2">
+                    {activeChapter.number > 1 ? (
+                      <button
+                        type="button"
+                        onClick={() => handleSelectChapter(`ch-${activeChapter.number - 1}`)}
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] px-3.5 py-2 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-brand)]"
+                      >
+                        <span>&lt;-</span>
+                        <span>
+                          {locale === "en"
+                            ? SPEC_CHAPTERS[activeChapter.number - 2].titleEn
+                            : SPEC_CHAPTERS[activeChapter.number - 2].titleId}
+                        </span>
+                      </button>
+                    ) : (
+                      <div />
+                    )}
+
+                    {activeChapter.number < SPEC_CHAPTERS.length ? (
+                      <button
+                        type="button"
+                        onClick={() => handleSelectChapter(`ch-${activeChapter.number + 1}`)}
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] px-3.5 py-2 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-brand)]"
+                      >
+                        <span>
+                          {locale === "en"
+                            ? SPEC_CHAPTERS[activeChapter.number].titleEn
+                            : SPEC_CHAPTERS[activeChapter.number].titleId}
+                        </span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </button>
+                    ) : null}
+                  </div>
+                ) : null}
               </section>
-            ))}
+            </div>
+          ) : null}
+
+          {/* =============================================================== */}
+          {/* MODE 2: KUIS KILAT — 15 SOAL INTERAKTIF                         */}
+          {/* =============================================================== */}
+          {mode === "quiz" ? (
+            <div className="mx-auto max-w-3xl space-y-5">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h1 className="text-2xl font-bold tracking-tight text-[var(--nc-fg)]">
+                    {t.docs.flashQuiz.title}
+                  </h1>
+                  <p className="mt-1 text-sm text-[var(--nc-fg-muted)]">
+                    {t.docs.flashQuiz.subtitle}
+                  </p>
+                </div>
+
+                {progress.flashQuizScore ? (
+                  <div className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--nc-emerald)]/35 bg-[var(--nc-emerald-tint)] px-3 py-1.5 font-mono text-xs font-semibold text-[var(--nc-emerald-bright)]">
+                    <Award className="h-4 w-4" />
+                    <span>
+                      {t.docs.flashQuiz.bestScoreLabel}: {progress.flashQuizScore.score}/
+                      {progress.flashQuizScore.total}
+                    </span>
+                  </div>
+                ) : null}
+              </div>
+
+              {!quizFinished && currentQuestion ? (
+                <div className="space-y-4 rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-5 shadow-xs">
+                  {/* Progress Bar & Meta */}
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="font-mono font-semibold text-[var(--nc-fg)]">
+                        {t.docs.flashQuiz.questionProgress} {quizIndex + 1} / {totalQuestions}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--nc-brand)] dark:text-sky-300">
+                          {currentQuestion.category}
+                        </span>
+                        <span className="rounded-md border border-[var(--nc-emerald)]/35 bg-[var(--nc-emerald-tint)] px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--nc-emerald-bright)]">
+                          {t.docs.flashQuiz.scoreLabel}: {currentQuizScore}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--nc-bg-interactive)]">
+                      <div
+                        className="h-full rounded-full bg-[var(--nc-brand)] transition-[width] duration-500 ease-out"
+                        data-nc-bar style={{ width: `${Math.round(((quizIndex + 1) / totalQuestions) * 100)}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Question Prompt */}
+                  <h2 className="text-base font-bold leading-relaxed text-[var(--nc-fg)]">
+                    <Inline text={currentQuestion.prompt} />
+                  </h2>
+
+                  {/* Optional Syntax-Highlighted Code Snippet */}
+                  {currentQuestion.codeSnippet ? (
+                    <div className="overflow-hidden rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)]">
+                      <CodeLines code={currentQuestion.codeSnippet} compact />
+                    </div>
+                  ) : null}
+
+                  {/* 4 Clickable Options */}
+                  <div className="space-y-2">
+                    {currentQuestion.options.map((opt, idx) => {
+                      const letter = String.fromCharCode(65 + idx);
+                      const isAnswered = selectedOption !== undefined;
+                      const isSelected = selectedOption === idx;
+                      const isCorrect = idx === currentQuestion.correctIndex;
+
+                      return (
+                        <button
+                          key={idx}
+                          type="button"
+                          disabled={isAnswered}
+                          onClick={() => handleChooseOption(idx)}
+                          className={cn(
+                            "nc-press flex w-full items-start gap-3 rounded-xl border px-3.5 py-3 text-left text-sm transition-all",
+                            !isAnswered &&
+                              "cursor-pointer border-[var(--nc-border)] bg-[var(--nc-bg-panel)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-brand)] hover:text-[var(--nc-fg)]",
+                            isAnswered &&
+                              isCorrect &&
+                              "border-[var(--nc-emerald)] bg-[var(--nc-emerald-tint)] text-[var(--nc-fg)]",
+                            isAnswered &&
+                              isSelected &&
+                              !isCorrect &&
+                              "border-[var(--nc-hard)] bg-[var(--nc-hard-bg)] text-[var(--nc-fg)]",
+                            isAnswered &&
+                              !isCorrect &&
+                              !isSelected &&
+                              "border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)]/50 text-[var(--nc-fg-muted)] opacity-70"
+                          )}
+                        >
+                          <span
+                            className={cn(
+                              "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold",
+                              isAnswered && isCorrect
+                                ? "bg-[var(--nc-emerald)] text-[#041718]"
+                                : isAnswered && isSelected && !isCorrect
+                                  ? "bg-[var(--nc-hard)] text-white"
+                                  : "bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)]"
+                            )}
+                          >
+                            {letter}
+                          </span>
+                          <span className="flex-1 leading-relaxed">
+                            <Inline text={opt} />
+                          </span>
+                          {isAnswered && isCorrect ? (
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--nc-emerald-bright)]" />
+                          ) : null}
+                          {isAnswered && isSelected && !isCorrect ? (
+                            <CircleX className="mt-0.5 h-4 w-4 shrink-0 text-[var(--nc-hard)]" />
+                          ) : null}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Instant Explanation Card */}
+                  {selectedOption !== undefined ? (
+                    <div
+                      key={`${currentQuestion.id}-${selectedOption}`}
+                      className={cn(
+                        "rounded-xl border p-3.5 text-sm leading-relaxed",
+                        selectedOption === currentQuestion.correctIndex
+                          ? "nc-verdict-accepted border-[var(--nc-emerald)]/40 bg-[var(--nc-emerald-tint)]"
+                          : "nc-verdict-shake border-[var(--nc-medium)]/40 bg-[var(--nc-medium-bg)]"
+                      )}
+                    >
+                      <div className="mb-1 flex items-center gap-1.5 text-xs font-bold text-[var(--nc-fg)]">
+                        <Lightbulb className="h-4 w-4 text-[var(--nc-emerald-bright)]" />
+                        <span>{t.docs.flashQuiz.explanationLabel}</span>
+                      </div>
+                      <p className="text-[var(--nc-fg-secondary)]">
+                        <Inline text={currentQuestion.explanation} />
+                      </p>
+                    </div>
+                  ) : null}
+
+                  {/* Footer Next/Finish Action */}
+                  <div className="flex items-center justify-between pt-2">
+                    <button
+                      type="button"
+                      onClick={handleRetakeQuiz}
+                      className="nc-press inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-3 py-1.5 text-xs font-semibold text-[var(--nc-fg-muted)] transition-colors hover:text-[var(--nc-fg)]"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                      <span>{t.common.reset}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={selectedOption === undefined}
+                      onClick={handleNextOrFinishQuiz}
+                      className="nc-press inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--nc-brand)] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[var(--nc-brand-hover)] disabled:cursor-not-allowed disabled:opacity-45"
+                    >
+                      <span>
+                        {quizIndex < totalQuestions - 1
+                          ? t.docs.flashQuiz.nextQuestion
+                          : t.docs.flashQuiz.finishQuiz}
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                /* Final Score Summary */
+                <div className="space-y-5 rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-6 shadow-xs">
+                  <div className="flex flex-col items-center text-center">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--nc-emerald)]/40 bg-[var(--nc-emerald-tint)] text-[var(--nc-emerald-bright)]">
+                      <Award className="h-6 w-6" />
+                    </span>
+                    <h2 className="mt-3 text-xl font-bold text-[var(--nc-fg)]">
+                      {locale === "en" ? "Flash Quiz Complete!" : "Kuis Kilat Selesai!"}
+                    </h2>
+                    <div className="mt-2 font-mono text-3xl font-extrabold text-[var(--nc-emerald-bright)]">
+                      {currentQuizScore} / {totalQuestions}
+                    </div>
+                    <p className="mt-1 text-sm text-[var(--nc-fg-muted)]">
+                      {currentQuizScore >= 13
+                        ? locale === "en"
+                          ? "Excellent mastery of Alpro 1 syntax, typing, and Go parity."
+                          : "Penguasaan sangat kuat terhadap sintaks Alpro 1, aturan tipe, dan paritas Go."
+                        : currentQuizScore >= 9
+                          ? locale === "en"
+                            ? "Solid foundation! Review the missed rules below to hit 15/15."
+                            : "Fondasi sudah baik! Ulas kembali soal yang keliru di bawah untuk mencapai 15/15."
+                          : locale === "en"
+                            ? "Keep practicing! Revisit the Cheatsheet bento cards and retake the quiz."
+                            : "Terus berlatih! Baca kembali kartu Cheatsheet lalu ulangi kuis."}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                      <button
+                        type="button"
+                        onClick={handleRetakeQuiz}
+                        className="nc-press inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--nc-brand)] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[var(--nc-brand-hover)]"
+                      >
+                        <RotateCcw className="h-3.5 w-3.5" />
+                        <span>{t.docs.flashQuiz.retakeQuiz}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setMode("cheatsheet")}
+                        className="nc-press inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-4 py-2 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-brand)]"
+                      >
+                        <BookOpen className="h-3.5 w-3.5" />
+                        <span>{t.docs.tabs.cheatsheet}</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Per-question recap */}
+                  <div className="space-y-2 border-t border-[var(--nc-border-subtle)] pt-4">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[var(--nc-fg-muted)]">
+                      {locale === "en" ? "Answer Breakdown" : "Ringkasan Jawaban"}
+                    </div>
+                    {flashQuizQuestions.map((q, idx) => {
+                      const picked = quizAnswers[q.id];
+                      const ok = picked === q.correctIndex;
+                      return (
+                        <div
+                          key={q.id}
+                          className="flex items-start gap-2.5 rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] p-3 text-xs"
+                        >
+                          {ok ? (
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--nc-emerald-bright)]" />
+                          ) : (
+                            <CircleX className="mt-0.5 h-4 w-4 shrink-0 text-[var(--nc-hard)]" />
+                          )}
+                          <div className="min-w-0 flex-1 space-y-1">
+                            <div className="font-semibold text-[var(--nc-fg)]">
+                              #{idx + 1} [{q.category}] <Inline text={q.prompt} />
+                            </div>
+                            <div className="text-[var(--nc-fg-muted)]">
+                              <Inline text={q.explanation} />
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : null}
+
           </div>
-        </main>
+        </div>
       </div>
-    </div>
+    </AppShell>
   );
 }
