@@ -637,11 +637,8 @@ export function DocsView() {
             <div className="space-y-4">
               <div>
                 <h2 className="text-base font-bold tracking-tight text-[var(--nc-fg)]">
-                  {locale === "en" ? "Alpro 1 Reference" : "Referensi Alpro 1"}
+                  {locale === "en" ? "Documents" : "Dokumen"}
                 </h2>
-                <p className="mt-0.5 text-xs text-[var(--nc-fg-muted)]">
-                  Telkom Univ · CAK1BAB3 (W1–W15)
-                </p>
               </div>
 
               {/* 3 Primary Mode Tabs */}

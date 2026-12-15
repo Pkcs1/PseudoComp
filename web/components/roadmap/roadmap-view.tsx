@@ -8,11 +8,8 @@ import {
   BookOpen,
   CalendarDays,
   CheckCircle2,
-  Database,
-  Download,
   GitFork,
   GraduationCap,
-  RotateCcw,
 } from "lucide-react";
 import { AppShell } from "@/components/shell";
 import {
@@ -26,8 +23,6 @@ import {
 } from "@/lib/curriculum";
 import { useLocale, useT } from "@/lib/locale";
 import {
-  exportProgressJson,
-  resetProgress,
   useProgress,
 } from "@/lib/progress-store";
 import { DagCanvas, type DagNodeStat } from "./dag-canvas";
@@ -51,7 +46,6 @@ export function RoadmapView() {
   const progress = useProgress();
 
   const [mode, setMode] = useState<RoadmapMode>("dag");
-  const [confirmReset, setConfirmReset] = useState(false);
   const [closingNodeId, setClosingNodeId] = useState<DagNodeId | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -206,24 +200,6 @@ export function RoadmapView() {
     : null;
   const drawerStage: "enter" | "exit" = selectedNodeId ? "enter" : "exit";
   const recommendedStat = nodeStats[recommendedNode.id];
-
-  const handleExportJson = () => {
-    const json = exportProgressJson();
-    const blob = new Blob([json], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = "pseudocomp-progress.json";
-    document.body.appendChild(anchor);
-    anchor.click();
-    anchor.remove();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleConfirmReset = () => {
-    resetProgress();
-    setConfirmReset(false);
-  };
 
   const difficultyRows = [
     {
@@ -610,64 +586,6 @@ export function RoadmapView() {
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
               </button>
             </div>
-
-            {/* Local Progress Storage Notice Card */}
-            <div className="flex items-start gap-2.5 rounded-2xl border border-[var(--nc-emerald)]/30 bg-[var(--nc-emerald-tint)] p-3.5">
-              <Database className="mt-0.5 h-4 w-4 shrink-0 text-[var(--nc-emerald-bright)]" />
-              <div className="min-w-0">
-                <p className="text-xs font-bold text-[var(--nc-emerald-bright)]">
-                  {t.roadmap.sidebar.localProgressTitle}
-                </p>
-                <p className="mt-0.5 text-[11px] leading-snug text-[var(--nc-fg-secondary)]">
-                  {t.roadmap.sidebar.localProgressDesc}
-                </p>
-              </div>
-            </div>
-
-            {/* Bottom Utility Buttons: 2-Step Reset + Export JSON */}
-            {confirmReset ? (
-              <div className="nc-tab-panel-enter rounded-xl border border-[var(--nc-hard)]/40 bg-[var(--nc-hard-bg)] p-3">
-                <p className="text-xs font-bold text-[var(--nc-hard)]">
-                  {t.settings.storage.resetConfirmTitle}
-                </p>
-                <div className="mt-2.5 grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setConfirmReset(false)}
-                    className="nc-press h-8 cursor-pointer rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] px-2.5 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:bg-[var(--nc-bg-interactive)]"
-                  >
-                    {t.common.cancel}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleConfirmReset}
-                    className="nc-press h-8 cursor-pointer rounded-lg bg-[var(--nc-hard)] px-2.5 text-xs font-bold text-white transition-opacity hover:opacity-90"
-                  >
-                    {t.common.confirm}
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setConfirmReset(true)}
-                  className="nc-press inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--nc-hard)]/30 bg-[var(--nc-hard-bg)] px-3 text-xs font-semibold text-[var(--nc-hard)] transition-opacity hover:opacity-90"
-                >
-                  <RotateCcw className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">{t.roadmap.sidebar.resetProgress}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleExportJson}
-                  className="nc-press inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-3 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)] hover:bg-[var(--nc-bg-raised)]"
-                >
-                  <Download className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">{t.roadmap.sidebar.exportJson}</span>
-                </button>
-              </div>
-            )}
 
             {/* Quick Practice Summary Link */}
             <Link

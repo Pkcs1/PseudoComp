@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowRight,
-  Award,
   Check,
   ChevronDown,
   ChevronRight,
@@ -14,7 +13,6 @@ import {
   Circle,
   Code2,
   Filter,
-  Layers,
   RotateCcw,
   Search,
   Shuffle,
@@ -25,11 +23,9 @@ import {
 import { AppShell } from "@/components/shell/app-shell";
 import {
   TOPIC_GROUPS,
-  TRACK_DEFS,
   getLocalizedProblems,
   type Difficulty,
   type ProblemItem,
-  type ProblemTrackId,
   type TopicCode,
 } from "@/lib/curriculum";
 import { useLocale, useT } from "@/lib/locale";
@@ -42,21 +38,7 @@ import {
 type DifficultyFilter = "all" | Difficulty;
 type StatusFilter = "all" | "solved" | "unsolved";
 
-const VALID_TRACKS = new Set<ProblemTrackId>([
-  "inti-15",
-  "essential-50",
-  "alpro-143",
-  "uts-uas",
-]);
-
 const VALID_TOPICS = new Set<TopicCode>(TOPIC_GROUPS.map((g) => g.code));
-
-function parseTrackParam(value: string | null): ProblemTrackId {
-  if (value && VALID_TRACKS.has(value as ProblemTrackId)) {
-    return value as ProblemTrackId;
-  }
-  return "alpro-143";
-}
 
 function parseDifficultyParam(value: string | null): DifficultyFilter {
   if (value === "easy" || value === "medium" || value === "hard") {
@@ -76,25 +58,6 @@ function parseTopicParam(value: string | null): TopicCode | null {
   if (!value) return null;
   const upper = value.toUpperCase() as TopicCode;
   return VALID_TOPICS.has(upper) ? upper : null;
-}
-
-function TrackIcon({
-  trackId,
-  className,
-}: {
-  trackId: ProblemTrackId;
-  className?: string;
-}) {
-  switch (trackId) {
-    case "inti-15":
-      return <Code2 className={className} />;
-    case "essential-50":
-      return <Star className={className} />;
-    case "alpro-143":
-      return <Layers className={className} />;
-    case "uts-uas":
-      return <Award className={className} />;
-  }
 }
 
 function DifficultyBadge({
@@ -129,9 +92,7 @@ export function PracticeView() {
 
   const initialTopic = parseTopicParam(searchParams.get("topic"));
 
-  const [activeTrack, setActiveTrack] = useState<ProblemTrackId>(() =>
-    parseTrackParam(searchParams.get("track"))
-  );
+  // Single unified problem set (all 143 problems).
   const [searchQuery, setSearchQuery] = useState<string>(
     () => searchParams.get("q") ?? ""
   );
@@ -171,29 +132,7 @@ export function PracticeView() {
     [locale]
   );
 
-  const trackCounts = useMemo(() => {
-    const map: Record<ProblemTrackId, number> = {
-      "inti-15": 0,
-      "essential-50": 0,
-      "alpro-143": localizedProblems.length,
-      "uts-uas": 0,
-    };
-    for (const p of localizedProblems) {
-      if (p.tracks.includes("inti-15")) map["inti-15"] += 1;
-      if (p.tracks.includes("essential-50")) map["essential-50"] += 1;
-      if (p.tracks.includes("uts-uas")) map["uts-uas"] += 1;
-    }
-    return map;
-  }, [localizedProblems]);
-
-  const trackProblems = useMemo(() => {
-    if (activeTrack === "alpro-143") {
-      return localizedProblems;
-    }
-    return localizedProblems.filter((problem) =>
-      problem.tracks.includes(activeTrack)
-    );
-  }, [activeTrack, localizedProblems]);
+  const trackProblems = localizedProblems;
 
   const trackStats = useMemo(() => {
     let solved = 0;
@@ -330,42 +269,6 @@ export function PracticeView() {
     return t.common.hard;
   };
 
-  const trackTitle = (id: ProblemTrackId): string => {
-    if (locale === "en") {
-      switch (id) {
-        case "inti-15":
-          return "Core 15";
-        case "essential-50":
-          return "Alpro Essential 50";
-        case "alpro-143":
-          return "Full Alpro 143";
-        case "uts-uas":
-          return "Midterm & Final Exam";
-      }
-    }
-    const def = TRACK_DEFS.find((d) => d.id === id);
-    return def ? def.titleId : id;
-  };
-
-  const trackShortTabLabel = (id: ProblemTrackId): string => {
-    if (locale === "en") {
-      switch (id) {
-        case "inti-15":
-          return "Core 15";
-        case "essential-50":
-          return "Essential 50";
-        case "alpro-143":
-          return "Alpro 143";
-        case "uts-uas":
-          return "Midterm & Final";
-      }
-    }
-    if (id === "uts-uas") {
-      return "UTS & UAS";
-    }
-    return trackTitle(id);
-  };
-
   return (
     <AppShell activeNav="practice">
       <div className="flex min-h-[calc(100dvh-3.5rem)] w-full">
@@ -375,62 +278,6 @@ export function PracticeView() {
           className="hidden w-[272px] shrink-0 flex-col justify-between border-r border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)] p-4 lg:flex"
         >
           <div className="space-y-6">
-            {/* JALUR LATIHAN */}
-            <div>
-              <h2 className="mb-2.5 px-2 text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--nc-fg-muted)]">
-                {locale === "en" ? "Practice Tracks" : "Jalur Latihan"}
-              </h2>
-              <div className="space-y-1.5">
-                {TRACK_DEFS.map((track) => {
-                  const active = activeTrack === track.id;
-                  const count = trackCounts[track.id];
-                  const label = trackTitle(track.id);
-                  const badgeText =
-                    locale === "en" ? track.badgeEn : track.badge;
-                  return (
-                      <button
-                        key={track.id}
-                        type="button"
-                        onClick={() => setActiveTrack(track.id)}
-                        className={`nc-press group flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-colors ${
-                          active
-                            ? "border-[var(--nc-brand)] bg-[var(--nc-brand-tint)]/65 text-[var(--nc-fg)] shadow-sm"
-                            : "border-transparent bg-transparent text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-subtle)] hover:bg-[var(--nc-bg-interactive)]"
-                        }`}
-                      >
-                        <div className="flex min-w-0 items-center gap-2.5">
-                          <TrackIcon
-                            trackId={track.id}
-                            className={`h-4 w-4 shrink-0 ${
-                              active
-                                ? "text-[var(--nc-brand)] dark:text-[#5eead4]"
-                                : "text-[var(--nc-fg-muted)] group-hover:text-[var(--nc-fg)]"
-                            }`}
-                          />
-                          <div className="min-w-0">
-                            <div className="truncate text-[13px] font-semibold">
-                              {label}
-                            </div>
-                            <div className="truncate text-[11px] text-[var(--nc-fg-muted)]">
-                              {badgeText}
-                            </div>
-                          </div>
-                        </div>
-                        <span
-                          className={`shrink-0 rounded-md px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums ${
-                            active
-                              ? "bg-[var(--nc-brand)] text-white"
-                              : "bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-muted)]"
-                          }`}
-                        >
-                          {count}
-                        </span>
-                      </button>
-                  );
-                })}
-              </div>
-            </div>
-
             {/* FILTER CEPAT */}
             <div>
               <h2 className="mb-2.5 px-2 text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--nc-fg-muted)]">
@@ -517,35 +364,6 @@ export function PracticeView() {
         {/* Main Practice Column */}
         <div className="min-w-0 flex-1 px-4 py-4 sm:px-6 sm:py-5 lg:px-7">
           <div className="mx-auto max-w-5xl space-y-4">
-            {/* Top Track Pill Tabs + Curriculum Badge */}
-            <div className="nc-page-enter flex flex-wrap items-center justify-between gap-3">
-              <div
-                role="tablist"
-                aria-label={locale === "en" ? "Study tracks" : "Jalur belajar"}
-                className="no-visible-scrollbar flex max-w-full items-center gap-1.5 overflow-x-auto pb-0.5"
-              >
-                {TRACK_DEFS.map((track) => {
-                  const active = activeTrack === track.id;
-                  return (
-                    <button
-                      key={track.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setActiveTrack(track.id)}
-                      className={`nc-press shrink-0 cursor-pointer rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                        active
-                          ? "border-[var(--nc-brand)] bg-[var(--nc-brand)] text-white shadow-sm"
-                          : "border-[var(--nc-border)] bg-[var(--nc-bg-card)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
-                      }`}
-                    >
-                      {trackShortTabLabel(track.id)}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
             {/* Track Progress Banner */}
             <section className="nc-page-enter nc-stagger-1 rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] px-4 py-3.5 sm:px-5">
               <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
