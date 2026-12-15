@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { ScrollReveal } from "@/components/shell/scroll-reveal";
 import "./globals.css";
 
 const inter = Inter({
@@ -38,6 +39,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-[var(--nc-bg-canvas)] text-[var(--nc-fg)] font-sans selection:bg-[var(--nc-brand)]/25 transition-colors">
         {children}
+        <ScrollReveal />
       </body>
     </html>
   );

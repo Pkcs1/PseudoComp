@@ -45,7 +45,7 @@ const ACCENT_STYLES: Record<CourseTrack["accent"], AccentStyle> = {
   cobalt: {
     topBar: "bg-[var(--nc-brand)]",
     headerTint:
-      "bg-gradient-to-b from-indigo-500/14 to-transparent dark:from-[#2F578A]/35",
+      "bg-gradient-to-b from-indigo-500/14 to-transparent dark:from-[#535C91]/35",
     iconBox:
       "border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-[#5eead4]",
     progressText: "text-[var(--nc-brand)] dark:text-[#5eead4]",
@@ -287,7 +287,7 @@ export function CoursesCatalogView() {
             <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
               <div
                 className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
-                style={{ width: `${overallStats.pct}%` }}
+                data-nc-bar style={{ width: `${overallStats.pct}%` }}
               />
             </div>
 
@@ -329,6 +329,7 @@ export function CoursesCatalogView() {
         {/* 2x2 Grid of Course Track Cards */}
         <section
           aria-label={locale === "en" ? "Course tracks" : "Jalur kursus"}
+          data-reveal-group
           className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2"
         >
           {visibleTracks.map((track, idx) => {
@@ -435,7 +436,7 @@ export function CoursesCatalogView() {
                       <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
                         <div
                           className={`h-full rounded-full transition-all duration-500 ${style.progressFill}`}
-                          style={{ width: `${pct}%` }}
+                          data-nc-bar style={{ width: `${pct}%` }}
                         />
                       </div>
                     </div>
@@ -559,7 +560,7 @@ export function CoursesCatalogView() {
             </Link>
           </div>
 
-          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <div data-reveal-group className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
             {quickGuides.map((guide, idx) => (
               <Link
                 key={guide.id}

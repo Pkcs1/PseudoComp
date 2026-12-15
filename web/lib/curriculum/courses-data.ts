@@ -101,7 +101,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
           {
             heading: "Aturan UNINITIALIZED & Pola Swap",
             bodyMd:
-              "Berbeda dari Go yang otomatis memberi *zero-value* (`0`, `false`, `\"\"`), variabel yang dideklarasikan di `kamus` Alpro 1 berstatus **UNINITIALIZED** sampai diisi lewat `input(...)` atau assignment (`<-` / `=`). Membaca variabel sebelum diisi memicu galat runtime. Untuk menukar isi `a` dan `b`, wajib memakai variabel sementara `temp` karena assignment paralel (`a, b = b, a`) dilarang.",
+              "Berbeda dari Go yang otomatis memberi *zero-value* (`0`, `false`, `\"\"`), variabel yang dideklarasikan di `kamus` Alpro 1 berstatus **UNINITIALIZED** sampai diisi lewat `input(...)` atau assignment (`<-` / `=`). Membaca variabel sebelum diisi memicu error runtime. Untuk menukar isi `a` dan `b`, wajib memakai variabel sementara `temp` karena assignment paralel (`a, b = b, a`) dilarang.",
           },
         ],
         visualCards: [
@@ -114,7 +114,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
           },
           {
             badge: "real -> integer",
-            warningBadge: "Galat Tipe",
+            warningBadge: "Error Tipe",
             tone: "amber",
             expression: "n <- 3.5",
             result: "CompileError",
@@ -155,13 +155,13 @@ export const COURSE_TRACKS: CourseTrack[] = [
             "Apa yang terjadi jika variabel `x : integer` dideklarasikan di `kamus` lalu langsung dicetak `output(x)` tanpa pernah diisi nilai?",
           options: [
             "Mencetak angka 0 secara otomatis seperti di bahasa Go",
-            "Memicu galat runtime UNINITIALIZED karena variabel belum diinisialisasi",
+            "Memicu error runtime UNINITIALIZED karena variabel belum diinisialisasi",
             "Mencetak teks 'null'",
-            "Program berhenti tanpa keluaran dan tanpa galat",
+            "Program berhenti tanpa keluaran dan tanpa error",
           ],
           correctIndex: 1,
           explanation:
-            "Sesuai docs/SPEC.md dan prinsip Alpro 1, setiap variabel wajib diisi sebelum dibaca; membaca variabel kosong memicu galat UNINITIALIZED.",
+            "Sesuai docs/SPEC.md dan prinsip Alpro 1, setiap variabel wajib diisi sebelum dibaca; membaca variabel kosong memicu error UNINITIALIZED.",
         },
       },
       {
@@ -287,7 +287,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
         exampleOutput: "3 -3 3.5",
         goNote: "Go: `int64(-7) / int64(2) == -3` dan `float64(7) / float64(2) == 3.5`.",
         kamusNote:
-          "Variabel hasil operator `/` wajib bertipe `real`. Jika hasil `7 / 2` disimpan ke `integer`, compiler menolak dengan galat tipe Kamus.",
+          "Variabel hasil operator `/` wajib bertipe `real`. Jika hasil `7 / 2` disimpan ke `integer`, compiler menolak dengan error tipe Kamus.",
         quiz: {
           id: "q-dasar-2-1",
           prompt:
@@ -296,7 +296,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
             "-3 (integer, pembulatan floor ke bawah)",
             "-2 (integer, truncate menuju nol)",
             "-2.25 (real, hasil pembagian pecahan)",
-            "Galat kompilasi (div hanya untuk bilangan positif)",
+            "Error kompilasi (div hanya untuk bilangan positif)",
           ],
           correctIndex: 1,
           explanation:
@@ -385,7 +385,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
           options: [
             "4 dan false",
             "-4 dan true",
-            "-4 dan galat tipe",
+            "-4 dan error tipe",
             "4 dan true",
           ],
           correctIndex: 1,
@@ -940,7 +940,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
             "42 42",
             "5 42",
             "5 5",
-            "Galat kompilasi karena struct tidak bisa di-assign",
+            "Error kompilasi karena struct tidak bisa di-assign",
           ],
           correctIndex: 1,
           explanation:
@@ -1095,7 +1095,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
             "2.5 (float64)",
             "2 (int, pembagian bulat setara `5 div 2` di pseudocode)",
             "3 (pembulatan ke atas)",
-            "Galat kompilasi di Go",
+            "Error kompilasi di Go",
           ],
           correctIndex: 1,
           explanation:
@@ -1189,7 +1189,7 @@ export const FLASH_QUIZ_QUESTIONS: FlashQuizQuestion[] = [
     codeSnippet: "program Cek\nkamus\n    x : integer\nalgoritma\n    output(x + 1)\nendprogram",
     options: [
       "Mencetak 1 karena x default 0",
-      "Memicu galat runtime UNINITIALIZED karena x dibaca sebelum diisi",
+      "Memicu error runtime UNINITIALIZED karena x dibaca sebelum diisi",
       "Mencetak 0",
       "Diterima jika memakai operator `=` bukan `<-`",
     ],
@@ -1253,7 +1253,7 @@ export const FLASH_QUIZ_QUESTIONS: FlashQuizQuestion[] = [
     prompt: "Bagaimana compiler memparsing ekspresi `not 3 == 4`?",
     codeSnippet: "output(not 3 == 4)",
     options: [
-      "Galat tipe karena `(not 3) == 4`",
+      "Error tipe karena `(not 3) == 4`",
       "`not (3 == 4)` yang bernilai `true`",
       "`not (3 == 4)` yang bernilai `false`",
       "Operator `not` tidak boleh dipakai bersama `==`",
@@ -1368,7 +1368,7 @@ export const FLASH_QUIZ_QUESTIONS: FlashQuizQuestion[] = [
     options: [
       "7, dan komentar memakai `//` atau `{ ... }` (tanpa `/* ... */`)",
       "6, dan komentar memakai `/* ... */` saja",
-      "Galat karena `+` tidak bisa dipakai pada string",
+      "Error karena `+` tidak bisa dipakai pada string",
       "7, dan spasi di dalam tanda kutip tidak dihitung oleh `len`",
     ],
     correctIndex: 0,

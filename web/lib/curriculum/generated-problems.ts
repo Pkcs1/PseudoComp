@@ -43,7 +43,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i : integer`; `berat, total : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i : integer`; `berat, total : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -110,7 +110,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `posisi, posisi0 : integer`; `kecepatan, waktu : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `posisi, posisi0 : integer`; `kecepatan, waktu : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -176,7 +176,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `p, l, keliling, luas : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `p, l, keliling, luas : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -235,7 +235,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, c, d, e, hasil : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, c, d, e, hasil : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -300,7 +300,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `sisi, volume : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `sisi, volume : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -365,7 +365,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `alas, tinggi : integer`; `luas : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `alas, tinggi : integer`; `luas : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -431,7 +431,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `rupiah, dolar : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `rupiah, dolar : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -496,7 +496,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `f : integer`; `c : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `f : integer`; `c : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -568,7 +568,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `constant PI : real = 3.14159265`; `r, luas : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `constant PI : real = 3.14159265`; `r, luas : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -629,7 +629,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x : integer`; `fx : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x : integer`; `fx : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -700,7 +700,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `constant PI : real = 3.14`; `r : integer`; `luas, keliling : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `constant PI : real = 3.14`; `r : integer`; `luas, keliling : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -762,7 +762,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `satu, dua, tiga, temp : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `satu, dua, tiga, temp : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -818,7 +818,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `nama, nim, kelas : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `nama, nim, kelas : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -881,7 +881,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `celcius, reamur, fahrenheit, kelvin : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `celcius, reamur, fahrenheit, kelvin : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -948,7 +948,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, d1, d2, d3 : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, d1, d2, d3 : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -1018,7 +1018,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, c : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, c : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -1083,7 +1083,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `belanja, persen : integer`; `akhir : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `belanja, persen : integer`; `akhir : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -1152,7 +1152,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `bmi, tinggi, berat : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `bmi, tinggi, berat : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -1220,7 +1220,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `total, jam, menit, detik : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `total, jam, menit, detik : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -1287,7 +1287,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `qirat, sisa, dinar, dirham, fals : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `qirat, sisa, dinar, dirham, fals : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -1347,7 +1347,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `p, l, t, volume, permukaan : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `p, l, t, volume, permukaan : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -1400,7 +1400,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -1464,7 +1464,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x1, y1, z1, x2, y2, z2, x3, y3, z3 : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x1, y1, z1, x2, y2, z2, x3, y3, z3 : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -1520,7 +1520,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `constant PI : real = 3.1415926535`; `r : integer`; `volume, luas : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `constant PI : real = 3.1415926535`; `r : integer`; `volume, luas : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -1574,7 +1574,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `k1, k2, k3, k4, k5 : integer`; `c1, c2, c3, c4, c5, d1, d2, d3, e1, e2, e3 : char`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `k1, k2, k3, k4, k5 : integer`; `c1, c2, c3, c4, c5, d1, d2, d3, e1, e2, e3 : char`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -1638,7 +1638,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `ax, ay, bx, by, cx, cy : real`; `ab, bc, ca, terpanjang : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `ax, ay, bx, by, cx, cy : real`; `ab, bc, ca, terpanjang : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -1693,7 +1693,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x1, x2, x3, x4, x5 : integer`; `y1, y2, y3, y4 : char`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x1, x2, x3, x4, x5 : integer`; `y1, y2, y3, y4 : char`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -1759,7 +1759,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `bilangan : integer`; `status : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `bilangan : integer`; `status : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -1818,7 +1818,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -1889,7 +1889,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -1957,7 +1957,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `semester, eprt : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `semester, eprt : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -2022,7 +2022,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, c : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, c : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -2096,7 +2096,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `tahun : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `tahun : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -2163,7 +2163,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, d1, d2, d3 : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, d1, d2, d3 : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -2234,7 +2234,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, d1, d2, d3 : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, d1, d2, d3 : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -2299,7 +2299,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, y : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, y : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -2372,7 +2372,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, d1, d2, d3 : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, d1, d2, d3 : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -2433,7 +2433,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, gabung : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, gabung : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -2488,7 +2488,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `type PersegiPanjang < panjang, lebar, luas, keliling : real >`; `pp : PersegiPanjang`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `type PersegiPanjang < panjang, lebar, luas, keliling : real >`; `pp : PersegiPanjang`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -2542,7 +2542,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `type Transaksi < nama : string; jumlah : integer; harga, total : real >`; `t : Transaksi`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `type Transaksi < nama : string; jumlah : integer; harga, total : real >`; `t : Transaksi`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -2596,7 +2596,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `type Karyawan < nama : string; pokok, tunjangan, potongan, total : real >`; `k : Karyawan`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `type Karyawan < nama : string; pokok, tunjangan, potongan, total : real >`; `k : Karyawan`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -2652,7 +2652,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `type tahunT : integer`; `type date < tanggal : integer; bulan : string; tahun : tahunT >`; `tgl : date`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `type tahunT : integer`; `type date < tanggal : integer; bulan : string; tahun : tahunT >`; `tgl : date`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -2709,7 +2709,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `type Orang < nama : string; berat, tinggi, bmi : real >`; `o : Orang`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `type Orang < nama : string; berat, tinggi, bmi : real >`; `o : Orang`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -2776,7 +2776,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `constant PI : real = 3.14159265`; `type Tabung < tinggi, jari2 : integer; selimut, volume : real >`; `t : Tabung`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `constant PI : real = 3.14159265`; `type Tabung < tinggi, jari2 : integer; selimut, volume : real >`; `t : Tabung`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -2838,7 +2838,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `type Investasi < beli, jual, jumlah : real; investasi, penjualan, kotor : real; biaya, pajak, bersih : real >`; `s : Investasi`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `type Investasi < beli, jual, jumlah : real; investasi, penjualan, kotor : real; biaya, pajak, bersih : real >`; `s : Investasi`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -2905,7 +2905,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, m, i : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, m, i : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -2965,7 +2965,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i : integer`; `teks : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i : integer`; `teks : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -3026,7 +3026,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -3093,7 +3093,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i, jumlah : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i, jumlah : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -3154,7 +3154,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, y, i, jumlah : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, y, i, jumlah : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -3215,7 +3215,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -3268,7 +3268,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i, x : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i, x : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -3321,7 +3321,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, j, x, totalJarak : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, j, x, totalJarak : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -3374,7 +3374,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i, x : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i, x : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -3428,7 +3428,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, j, alas, tinggi : integer`; `luas : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, j, alas, tinggi : integer`; `luas : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -3487,7 +3487,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, j, sisi : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, j, sisi : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -3550,7 +3550,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `constant PI : real = 3.141592653589793`; `n, j, r, t : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `constant PI : real = 3.141592653589793`; `n, j, r, t : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -3605,7 +3605,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i, jam, total : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i, jam, total : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -3665,7 +3665,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, j, hasil : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, j, hasil : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -3730,7 +3730,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, j, hasil : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, j, hasil : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -3803,7 +3803,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i, hasil : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i, hasil : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -3856,7 +3856,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, d : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, d : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -3911,7 +3911,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, orang, hari, langkah, total : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, orang, hari, langkah, total : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -3972,7 +3972,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i, x, total : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i, x, total : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -4042,7 +4042,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `k, i : integer`; `hasil : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `k, i : integer`; `hasil : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -4115,7 +4115,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `bilangan : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `bilangan : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -4180,7 +4180,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `bilangan : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `bilangan : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -4251,7 +4251,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -4316,7 +4316,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `kar : char`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `kar : char`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -4381,7 +4381,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `c : char`; `huruf, vokal : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `c : char`; `huruf, vokal : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -4452,7 +4452,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -4524,7 +4524,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `orang, motor : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `orang, motor : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -4596,7 +4596,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, mobil : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, mobil : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -4668,7 +4668,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -4734,7 +4734,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, c, d, terbanyak, tersedikit : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, c, d, terbanyak, tersedikit : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -4799,7 +4799,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, c, mx, mn : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, c, mx, mn : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -4864,7 +4864,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `usia : integer`; `punyaKK : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `usia : integer`; `punyaKK : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -4933,7 +4933,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `belanja : real`; `asesmen : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `belanja : real`; `asesmen : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -5004,7 +5004,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `c : char`; `huruf, vokal : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `c : char`; `huruf, vokal : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -5084,7 +5084,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `ikk : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `ikk : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -5150,7 +5150,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, c : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, c : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -5218,7 +5218,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `lalu, kini : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `lalu, kini : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -5298,7 +5298,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `jam24, jam12 : integer`; `label : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `jam24, jam12 : integer`; `label : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -5377,7 +5377,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `nam : real`; `nmk : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `nam : real`; `nmk : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -5443,7 +5443,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `ph : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `ph : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -5510,7 +5510,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `nama : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `nama : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -5582,7 +5582,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `jenis : string`; `durasi, tarif : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `jenis : string`; `durasi, tarif : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -5654,7 +5654,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `jenis : string`; `durasi, tarif : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `jenis : string`; `durasi, tarif : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -5726,7 +5726,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `s, minggu : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `s, minggu : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -5798,7 +5798,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `p, r, hari : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `p, r, hari : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -5863,7 +5863,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, y, z : integer`; `diskon : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, y, z : integer`; `diskon : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -5934,7 +5934,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `kamar, main, kebun : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `kamar, main, kebun : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -6007,7 +6007,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `member : string`; `durasi : integer`; `tarif, diskon : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `member : string`; `durasi : integer`; `tarif, diskon : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -6078,7 +6078,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b : char`; `hurufA, hurufB : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b : char`; `hurufA, hurufB : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -6143,7 +6143,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `t1, t2, t3, t4, t5 : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `t1, t2, t3, t4, t5 : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -6209,7 +6209,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `jam, menit, durasi, selesai : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `jam, menit, durasi, selesai : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -6276,7 +6276,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `h1, m1, h2, m2, selisih : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `h1, m1, h2, m2, selisih : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -6343,7 +6343,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `belanja, bayar : real`; `bersedia, kartu, diskon, cashback : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `belanja, bayar : real`; `bersedia, kartu, diskon, cashback : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -6415,7 +6415,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `berat, kg, sisa, biayaKg, biayaSisa : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `berat, kg, sisa, biayaKg, biayaSisa : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -6500,7 +6500,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, c, t : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `a, b, c, t : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -6562,7 +6562,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `xi, total : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `xi, total : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -6622,7 +6622,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, iterasi : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, iterasi : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -6683,7 +6683,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `token : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `token : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -6743,7 +6743,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `kata : string`; `n, hitung : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `kata : string`; `n, hitung : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -6804,7 +6804,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -6869,7 +6869,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, j : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, j : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -6923,7 +6923,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, saldo : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, saldo : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -6995,7 +6995,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, cacah : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, cacah : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -7060,7 +7060,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, d, jumlah : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, d, jumlah : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -7126,7 +7126,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, xi, y, i : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, xi, y, i : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -7192,7 +7192,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, y : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, y : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -7259,7 +7259,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `user, pass : string`; `gagal : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `user, pass : string`; `gagal : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -7324,7 +7324,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, m, x, y, cangkir : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, m, x, y, cangkir : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -7383,7 +7383,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `t, v, total : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `t, v, total : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -7449,7 +7449,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, s1, s2, temp, j : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, s1, s2, temp, j : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -7508,7 +7508,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `target, donasi, total, donatur : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `target, donasi, total, donatur : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -7580,7 +7580,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, sebelum, sekarang, selisih : integer`; `ok : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, sebelum, sekarang, selisih : integer`; `ok : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -7650,7 +7650,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `e, x, y, y1 : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `e, x, y, y1 : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -7712,7 +7712,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i : integer`; `tanda, jumlah : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i : integer`; `tanda, jumlah : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -7777,7 +7777,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, j : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, j : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -7842,7 +7842,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, j, k : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, j, k : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -7908,7 +7908,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, j : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, j : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -7980,7 +7980,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, d, terbesar : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, d, terbesar : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -8051,7 +8051,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, n : integer`; `ketemu : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, n : integer`; `ketemu : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -8122,7 +8122,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `num, d, counter : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `num, d, counter : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -8200,7 +8200,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, j, faktor : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, j, faktor : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -8259,7 +8259,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, j, k : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, j, k : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -8318,7 +8318,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, baris, kolom : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, baris, kolom : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -8378,7 +8378,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, bil, i, cacahX, cacahNol : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, bil, i, cacahX, cacahNol : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -8444,7 +8444,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `y, bil, i, total : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `y, bil, i, total : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -8504,7 +8504,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, baris, kolom : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, baris, kolom : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -8564,7 +8564,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, baris, kolom : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, baris, kolom : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -8635,7 +8635,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, p : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, p : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -8695,7 +8695,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i : integer`; `nama, pita : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i : integer`; `nama, pita : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -8767,7 +8767,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i, lebar, terlebar : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i, lebar, terlebar : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -8836,7 +8836,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, total : real`; `cacah : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, total : real`; `cacah : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -8895,7 +8895,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `c : char`; `a, b, d : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `c : char`; `a, b, d : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -8958,7 +8958,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, sebelum, cacah, total, tertinggi, terendah : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, sebelum, cacah, total, tertinggi, terendah : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -9025,7 +9025,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, maks : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, maks : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -9090,7 +9090,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `c : char`; `lihatG : boolean`; `cacah : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `c : char`; `lihatG : boolean`; `cacah : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -9163,7 +9163,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i, x, sebelum, selisih, total : integer`; `sama : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `n, i, x, sebelum, selisih, total : integer`; `sama : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -9229,7 +9229,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, s : string`; `n, i, posisi, cacah : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `x, s : string`; `n, i, posisi, cacah : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -9289,7 +9289,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `nama, pita : string`; `cacah : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `nama, pita : string`; `cacah : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,

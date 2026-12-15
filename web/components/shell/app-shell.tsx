@@ -68,32 +68,14 @@ function isEditableTarget(target: EventTarget | null): boolean {
 function BrandMark() {
   return (
     <span
-      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#2F578A] bg-[#121358] shadow-sm sm:h-8 sm:w-8"
+      className="flex h-7 shrink-0 items-center justify-center rounded-lg border border-[#535C91] bg-[#0B132B] px-1.5 shadow-sm sm:h-8 sm:px-2"
       aria-hidden="true"
     >
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M4.5 18V6.2H9.3C11.4 6.2 12.7 7.3 12.7 9.3C12.7 11.3 11.4 12.4 9.3 12.4H6.8V18H4.5ZM6.8 10.5H9C10 10.5 10.5 10 10.5 9.3C10.5 8.5 10 8.1 9 8.1H6.8V10.5Z"
-          fill="#F8FAFC"
-        />
-        <path
-          d="M18.6 15.8C17.8 16.9 16.5 17.6 14.9 17.6C12.3 17.6 10.7 15.8 10.7 13.3C10.7 10.8 12.3 9 14.9 9C16.4 9 17.6 9.6 18.4 10.6L16.8 11.9C16.3 11.3 15.7 10.9 14.9 10.9C13.6 10.9 12.8 11.9 12.8 13.3C12.8 14.7 13.6 15.7 14.9 15.7C15.8 15.7 16.4 15.3 16.9 14.6L18.6 15.8Z"
-          fill="#5eead4"
-        />
-        <path
-          d="M15.4 5.2L19.6 8.3L15.4 11.4"
-          stroke="#36ADA3"
-          strokeWidth="2.1"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <span className="font-mono text-[10px] font-bold leading-none tracking-tighter text-[#8E96C7] sm:text-[11px]">
+        {"{"}
+        <span className="text-[#5eead4]">P</span>/<span className="text-[#9290C3] brightness-125">C</span>
+        {"]"}
+      </span>
     </span>
   );
 }

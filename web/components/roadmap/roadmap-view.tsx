@@ -285,7 +285,7 @@ export function RoadmapView() {
             : "text-[var(--nc-fg-muted)] hover:text-[var(--nc-fg)]"
         }`}
       >
-        {locale === "en" ? "Course Weeks 1-15" : t.roadmap.viewWeeks}
+        {t.roadmap.viewWeeks}
       </button>
     </div>
   );

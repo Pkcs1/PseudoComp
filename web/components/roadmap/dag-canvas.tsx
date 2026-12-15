@@ -535,12 +535,12 @@ export function DagCanvas({
                 width: `${nodeW}px`,
                 height: `${nodeH}px`,
               }}
-              className={`group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-xl border bg-[#3b5bdb] text-left text-white transition-all duration-200 hover:scale-[1.02] hover:bg-[#4666e5] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-emerald)] dark:bg-[#232F72] dark:hover:bg-[#2F578A] ${
+              className={`group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-xl border bg-[#3b5bdb] text-left text-white transition-all duration-200 hover:scale-[1.02] hover:bg-[#4666e5] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-emerald)] dark:bg-[#1B1A55] dark:hover:bg-[#535C91] ${
                 isCompact ? "px-2.5 py-2" : "px-4 py-3"
               } ${
                 isHighlighted
                   ? "nc-emerald-pulse z-10 border-[var(--nc-emerald-bright)] ring-2 ring-[var(--nc-emerald)] shadow-[0_0_26px_rgba(34,197,94,0.42)] dark:shadow-[0_0_26px_rgba(54,173,163,0.45)]"
-                  : "border-[#5c7cfa]/80 shadow-md shadow-black/15 dark:border-[#2F578A] dark:shadow-black/35"
+                  : "border-[#5c7cfa]/80 shadow-md shadow-black/15 dark:border-[#535C91] dark:shadow-black/35"
               } ${isDimmed ? "opacity-35 hover:opacity-85" : "opacity-100"}`}
             >
               {/* Active Emerald Floating Badge */}
@@ -569,13 +569,13 @@ export function DagCanvas({
 
               {/* Internal Emerald Progress Bar */}
               <div
-                className={`w-full overflow-hidden rounded-full bg-[#152259]/75 dark:bg-[#121358]/85 ${
+                className={`w-full overflow-hidden rounded-full bg-[#152259]/75 dark:bg-[#0B132B]/85 ${
                   isCompact ? "mt-2 h-1.5" : "mt-3 h-2"
                 }`}
               >
                 <div
                   className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
-                  style={{ width: `${pct}%` }}
+                  data-nc-bar style={{ width: `${pct}%` }}
                 />
               </div>
             </button>

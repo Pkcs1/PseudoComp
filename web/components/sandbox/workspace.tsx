@@ -3,21 +3,13 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
-  Check,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   CircleX,
   Code2,
   Download,
-  FileCode2,
   FlaskConical,
-  FolderOpen,
   Play,
-  Plus,
-  Search,
   Settings,
-  Sparkles,
   Square,
   Table2,
   Terminal as TerminalIcon,
@@ -27,15 +19,12 @@ import { PseudocodeEditor, JumpRequest } from "./pseudocode-editor";
 import { ResultsPane, TerminalEntry } from "./results-pane";
 import { TestCasesPanel } from "./test-cases-panel";
 import { EditorTabs, EditorTab, tabLabel } from "./editor-tabs";
-import { GoView } from "./go-view";
 import { SettingsModal } from "./settings-modal";
 import { SoundVolumeControl } from "./sound-volume-control";
 import {
   SANDBOX_EXAMPLES,
   getLocalizedProblemById,
-  getLocalizedSandboxExamples,
 } from "@/lib/curriculum";
-import type { SandboxExampleItem } from "@/lib/curriculum";
 import { downloadTextFile, extractProgramName } from "@/lib/download";
 import { useLocale, useT } from "@/lib/locale";
 import { useSoundVolume, setSoundVolume } from "@/lib/sound-volume";
@@ -89,8 +78,7 @@ const INITIAL_TABS: EditorTab[] = [FIRST_TAB];
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
-type MobilePane = "examples" | "code" | "results" | "tests";
-type ExampleFilterTag = "ALL" | SandboxExampleItem["tag"];
+type MobilePane = "code" | "results" | "tests";
 
 interface SandboxHandoffPayload {
   code?: string;
@@ -98,107 +86,6 @@ interface SandboxHandoffPayload {
   input?: string;
   expected?: string;
   tab?: string;
-}
-
-/**
- * Clean 4-space formatter for Alpro 1 pseudocode.
- * Respects program/kamus/algoritma/endprogram, struct `< ... >`, and control blocks.
- */
-function formatPseudocode(source: string): string {
-  const lines = source.replace(/\r\n?/g, "\n").split("\n");
-  const out: string[] = [];
-  let section: "top" | "kamus" | "algoritma" = "top";
-  let inStruct = false;
-  let blockDepth = 0;
-
-  for (const rawLine of lines) {
-    const trimmed = rawLine.trim();
-    if (!trimmed) {
-      out.push("");
-      continue;
-    }
-
-    const noComment = trimmed
-      .replace(/\/\/.*$/, "")
-      .replace(/\{[^}]*\}/g, "")
-      .trim();
-    const lower = noComment.toLowerCase();
-
-    if (/^program\b/.test(lower)) {
-      section = "top";
-      inStruct = false;
-      blockDepth = 0;
-      out.push(trimmed);
-      continue;
-    }
-    if (lower === "kamus") {
-      section = "kamus";
-      inStruct = false;
-      blockDepth = 0;
-      out.push("kamus");
-      continue;
-    }
-    if (lower === "algoritma") {
-      section = "algoritma";
-      inStruct = false;
-      blockDepth = 0;
-      out.push("algoritma");
-      continue;
-    }
-    if (lower === "endprogram") {
-      section = "top";
-      inStruct = false;
-      blockDepth = 0;
-      out.push("endprogram");
-      continue;
-    }
-
-    if (section === "kamus") {
-      if (inStruct && lower.startsWith(">")) {
-        inStruct = false;
-        out.push(`    ${trimmed}`);
-        continue;
-      }
-      const level = inStruct ? 2 : 1;
-      out.push(`${"    ".repeat(level)}${trimmed}`);
-      if (/^type\b/.test(lower) && lower.endsWith("<") && !lower.includes(">")) {
-        inStruct = true;
-      }
-      continue;
-    }
-
-    if (section === "algoritma") {
-      const isCloser =
-        /^endif\b/.test(lower) ||
-        /^endfor\b/.test(lower) ||
-        /^endwhile\b/.test(lower) ||
-        /^until\b/.test(lower);
-      const isElseBranch = /^else\b/.test(lower);
-
-      if (isCloser || isElseBranch) {
-        blockDepth = Math.max(0, blockDepth - 1);
-      }
-
-      out.push(`${"    ".repeat(1 + blockDepth)}${trimmed}`);
-
-      const isOpener =
-        (/^if\b/.test(lower) && /\bthen$/.test(lower)) ||
-        (/^else\s+if\b/.test(lower) && /\bthen$/.test(lower)) ||
-        lower === "else" ||
-        (/^for\b/.test(lower) && /\bdo$/.test(lower)) ||
-        (/^while\b/.test(lower) && /\bdo$/.test(lower)) ||
-        lower === "repeat";
-
-      if (isOpener) {
-        blockDepth += 1;
-      }
-      continue;
-    }
-
-    out.push(trimmed);
-  }
-
-  return out.join("\n").replace(/\n{3,}/g, "\n\n");
 }
 
 function readDraftFromProgress(problemId: string): string | null {
@@ -294,7 +181,6 @@ export function Workspace() {
     localeRef.current = locale;
   }, [locale]);
 
-  const sandboxExamples = useMemo(() => getLocalizedSandboxExamples(locale), [locale]);
   const resizeHandleTitle = isEn
     ? "Drag to resize (double-click to reset)"
     : "Geser untuk mengubah ukuran (klik dua kali untuk reset)";
@@ -311,14 +197,6 @@ export function Workspace() {
     [activeTabId]
   );
 
-  // Explorer sidebar state
-  const [explorerOpen, setExplorerOpen] = useState(true);
-  const [exampleQuery, setExampleQuery] = useState("");
-  const [exampleTag, setExampleTag] = useState<ExampleFilterTag>("ALL");
-
-  // Right pane mode: live Go split view (matches nc-06-sandbox-go-ide.png) vs standard Test Cases bottom
-  const [showGoTopPane, setShowGoTopPane] = useState(false);
-
   // Runtime state
   const [entries, setEntries] = useState<TerminalEntry[]>([]);
   const [isRunning, setIsRunning] = useState<boolean>(false);
@@ -333,7 +211,6 @@ export function Workspace() {
   const [jumpTo, setJumpTo] = useState<JumpRequest | null>(null);
   const [mobilePane, setMobilePane] = useState<MobilePane>("code");
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [formatFlash, setFormatFlash] = useState(false);
   const [goExportNotice, setGoExportNotice] = useState<string | null>(null);
   const closeSettings = useCallback(() => setSettingsOpen(false), []);
 
@@ -359,22 +236,6 @@ export function Workspace() {
     soundVolume > 0,
     soundVolume
   );
-
-  // Filtered 36 examples
-  const filteredExamples = useMemo(() => {
-    const q = exampleQuery.trim().toLowerCase();
-    return sandboxExamples.filter((ex) => {
-      if (exampleTag !== "ALL" && ex.tag !== exampleTag) return false;
-      if (!q) return true;
-      return (
-        ex.filename.toLowerCase().includes(q) ||
-        ex.title.toLowerCase().includes(q) ||
-        ex.category.toLowerCase().includes(q) ||
-        ex.weekBadge.toLowerCase().includes(q) ||
-        ex.description.toLowerCase().includes(q)
-      );
-    });
-  }, [sandboxExamples, exampleQuery, exampleTag]);
 
   // Ctrl/Cmd + , opens editor settings modal
   useEffect(() => {
@@ -433,31 +294,14 @@ export function Workspace() {
 
       // 2. Check incoming handoff (URL query params or sessionStorage)
       const params = new URLSearchParams(queryKey);
-      const exampleParam = params.get("example");
       const problemParam = params.get("problem");
       const codeParam = params.get("code");
-      const tabParam = params.get("tab");
 
       let handoffCode: string | null = null;
       let handoffName: string | null = null;
       let handoffCases: TestCase[] | null = null;
-      let focusGo = tabParam === "go";
 
-      if (exampleParam) {
-        const normalized = exampleParam.replace(/\.pseudo$/i, "").toLowerCase();
-        const found = getLocalizedSandboxExamples(localeRef.current).find(
-          (ex) =>
-            ex.id.toLowerCase() === normalized ||
-            ex.filename.toLowerCase() === exampleParam.toLowerCase()
-        );
-        if (found) {
-          handoffCode = found.code;
-          handoffName = found.filename;
-          if (found.defaultInput !== undefined || found.expectedOutput !== undefined) {
-            handoffCases = [newTestCase(found.defaultInput ?? "", found.expectedOutput ?? "")];
-          }
-        }
-      } else if (problemParam) {
+      if (problemParam) {
         const prob = getLocalizedProblemById(problemParam, localeRef.current);
         if (prob) {
           handoffCode = readDraftFromProgress(prob.id) ?? prob.starterCode;
@@ -484,7 +328,6 @@ export function Workspace() {
                 if (parsed.input !== undefined || parsed.expected !== undefined) {
                   handoffCases = [newTestCase(parsed.input ?? "", parsed.expected ?? "")];
                 }
-                if (parsed.tab === "go") focusGo = true;
               }
             } catch {
               if (rawHandoff.trim()) {
@@ -530,9 +373,6 @@ export function Workspace() {
       if (handoffCases && handoffCases.length > 0) {
         setTestCases(handoffCases);
         setTestResults({});
-      }
-      if (focusGo) {
-        setShowGoTopPane(true);
       }
     });
 
@@ -580,53 +420,6 @@ export function Workspace() {
     setMobilePane("code");
     setEditorMode((m) => (m === "minimized" ? "normal" : m));
   }, [tabs, soundDown]);
-
-  const openExample = useCallback(
-    (example: SandboxExampleItem) => {
-      soundDown("Enter");
-      const existing = tabs.find(
-        (tab) =>
-          tab.code.trim() === example.code.trim() ||
-          tabLabel(tab).toLowerCase() === example.filename.toLowerCase()
-      );
-      if (existing) {
-        setActiveTabId(existing.id);
-        try {
-          setInspectData(existing.code.trim() ? inspectSource(existing.code) : null);
-        } catch {
-          setInspectData(null);
-        }
-      } else {
-        const fresh: EditorTab = {
-          id: newTabId(),
-          untitledName: example.filename,
-          code: example.code,
-        };
-        setTabs((prev) => {
-          if (prev.length === 1 && !prev[0].code.trim()) {
-            return [fresh];
-          }
-          return [...prev, fresh];
-        });
-        setActiveTabId(fresh.id);
-        try {
-          setInspectData(inspectSource(example.code));
-        } catch {
-          setInspectData(null);
-        }
-      }
-
-      if (example.defaultInput !== undefined || example.expectedOutput !== undefined) {
-        setTestCases([newTestCase(example.defaultInput ?? "", example.expectedOutput ?? "")]);
-        setTestResults({});
-      }
-      setRuntimeError(null);
-      setJumpTo({ line: 1, col: 1, nonce: Date.now() });
-      setMobilePane("code");
-      setEditorMode((m) => (m === "minimized" ? "normal" : m));
-    },
-    [tabs, soundDown]
-  );
 
   const closeTab = useCallback(
     (id: string) => {
@@ -714,20 +507,6 @@ export function Workspace() {
     () => diagnostics.filter((d) => d.severity === "error").length,
     [diagnostics]
   );
-  const warningCount = diagnostics.length - errorCount;
-
-  const kamusStats = useMemo(() => {
-    const k = inspectData?.kamus;
-    if (!k) return { consts: 0, structs: 0, vars: 0, structNames: [] as string[] };
-    const structNames = Object.keys(k.structs);
-    return {
-      consts: k.constants.length,
-      structs: structNames.length,
-      vars: Object.keys(k.variables).length,
-      structNames,
-    };
-  }, [inspectData]);
-
   const handleJumpToDiagnostic = useCallback((line: number, col: number) => {
     setJumpTo({ line, col, nonce: Date.now() });
     setMobilePane("code");
@@ -744,15 +523,6 @@ export function Workspace() {
     setEditorMode((m) => (m === "maximized" ? "normal" : "maximized"));
   }, [soundDown]);
 
-  const handleFormatCode = useCallback(() => {
-    if (!code.trim()) return;
-    soundDown("Enter");
-    const formatted = formatPseudocode(code);
-    setCode(formatted);
-    setFormatFlash(true);
-    setTimeout(() => setFormatFlash(false), 1200);
-  }, [code, setCode, soundDown]);
-
   const handleDownloadPseudo = useCallback(() => {
     if (!code.trim()) return;
     soundDown("Enter");
@@ -768,8 +538,7 @@ export function Workspace() {
     }
     const res = transpileToGo(code);
     if (!res.ok) {
-      setShowGoTopPane(true);
-      setGoExportNotice(isEn ? "Fix errors first" : "Perbaiki galat dulu");
+      setGoExportNotice(isEn ? "Fix errors first" : "Perbaiki error dulu");
       setTimeout(() => setGoExportNotice(null), 2400);
       return;
     }
@@ -988,22 +757,6 @@ export function Workspace() {
     }
   };
 
-  const tagOptions: Array<{ id: ExampleFilterTag; label: string }> = [
-    { id: "ALL", label: `${t.sandbox.tags.all} ${sandboxExamples.length}` },
-    { id: "Dasar", label: t.sandbox.tags.basics },
-    { id: "If", label: t.sandbox.tags.ifBranch },
-    { id: "Loop", label: isEn ? "Loops" : "Kalang" },
-    { id: "Struct", label: t.sandbox.tags.struct },
-    { id: "Kamus", label: t.sandbox.tags.kamus },
-  ];
-
-  const activeExampleId = useMemo(() => {
-    const trimmed = code.trim();
-    if (!trimmed) return null;
-    const match = sandboxExamples.find((ex) => ex.code.trim() === trimmed);
-    return match?.id ?? null;
-  }, [code, sandboxExamples]);
-
   const exportGoCta = (
     <button
       type="button"
@@ -1016,158 +769,16 @@ export function Workspace() {
     </button>
   );
 
-  const explorerBody = (
-    <div className="flex h-full min-h-0 flex-col bg-[var(--nc-bg-panel)]">
-      {/* Explorer Header */}
-      <div className="flex items-center justify-between gap-2 border-b border-[var(--nc-border-subtle)] px-3 py-2.5">
-        <div className="flex min-w-0 items-center gap-2">
-          <FolderOpen className="h-4 w-4 shrink-0 text-[var(--nc-brand)] dark:text-[#5eead4]" />
-          <span className="truncate font-mono text-xs font-bold text-[var(--nc-fg)]">
-            examples/ ({sandboxExamples.length})
-          </span>
-        </div>
-        <button
-          type="button"
-          onClick={() => setExplorerOpen(false)}
-          aria-label={isEn ? "Collapse examples explorer" : "Sembunyikan daftar contoh"}
-          title={isEn ? "Collapse explorer" : "Sembunyikan penjelajah contoh"}
-          className="hidden h-6 w-6 cursor-pointer items-center justify-center rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-muted)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)] lg:flex"
-        >
-          <ChevronLeft className="h-3.5 w-3.5" />
-        </button>
-      </div>
-
-      {/* Search + Category Filter Pills */}
-      <div className="space-y-2 border-b border-[var(--nc-border-subtle)] p-2.5">
-        <label className="relative block">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--nc-fg-muted)]" />
-          <input
-            type="search"
-            value={exampleQuery}
-            onChange={(e) => setExampleQuery(e.target.value)}
-            placeholder={
-              isEn
-                ? `Search ${sandboxExamples.length} .pseudo files...`
-                : `Cari ${sandboxExamples.length} berkas .pseudo...`
-            }
-            className="w-full rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-card)] py-1.5 pl-8 pr-2.5 font-mono text-[11px] text-[var(--nc-fg)] outline-none placeholder:text-[var(--nc-fg-muted)] focus:border-[var(--nc-brand)]"
-          />
-        </label>
-
-        <div className="flex flex-wrap gap-1">
-          {tagOptions.map((opt) => {
-            const active = exampleTag === opt.id;
-            return (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => setExampleTag(opt.id)}
-                className={cn(
-                  "nc-press cursor-pointer rounded-full px-2 py-0.5 text-[10px] font-semibold transition-colors",
-                  active
-                    ? "bg-[var(--nc-brand)] text-white"
-                    : "border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-muted)] hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
-                )}
-              >
-                {opt.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Example File List */}
-      <div className="min-h-0 flex-1 overflow-y-auto p-1.5">
-        {filteredExamples.length === 0 ? (
-          <p className="px-2.5 py-6 text-center text-xs text-[var(--nc-fg-muted)]">
-            {locale === "en" ? "No matching examples." : "Tidak ada contoh yang cocok."}
-          </p>
-        ) : (
-          <ul key={exampleTag} className="nc-tab-panel-enter space-y-0.5">
-            {filteredExamples.map((ex) => {
-              const isSelected = activeExampleId === ex.id;
-              const hasIn = ex.defaultInput !== undefined && ex.defaultInput.length > 0;
-              const hasOut = ex.expectedOutput !== undefined && ex.expectedOutput.length > 0;
-              return (
-                <li key={ex.id}>
-                  <button
-                    type="button"
-                    onClick={() => openExample(ex)}
-                    title={`${ex.title} — ${ex.description}`}
-                    className={cn(
-                      "flex w-full cursor-pointer items-center justify-between gap-1.5 rounded-lg px-2.5 py-1.5 text-left font-mono text-[11px] transition-colors",
-                      isSelected
-                        ? "border border-[var(--nc-brand)]/50 bg-[var(--nc-brand-tint)] text-[var(--nc-fg)]"
-                        : "border border-transparent text-[var(--nc-fg-secondary)] hover:bg-[var(--nc-bg-interactive)] hover:text-[var(--nc-fg)]"
-                    )}
-                  >
-                    <span className="flex min-w-0 items-center gap-1.5">
-                      <FileCode2
-                        className={cn(
-                          "h-3.5 w-3.5 shrink-0",
-                          isSelected
-                            ? "text-[var(--nc-brand)] dark:text-[#5eead4]"
-                            : "text-[var(--nc-fg-muted)]"
-                        )}
-                      />
-                      <span className="truncate font-medium">{ex.filename}</span>
-                    </span>
-                    <span className="flex shrink-0 items-center gap-1">
-                      {hasIn ? (
-                        <span className="rounded bg-[var(--nc-brand-tint)] px-1 py-0.5 text-[9px] font-bold text-[var(--nc-brand)] dark:text-[#5eead4]">
-                          .in
-                        </span>
-                      ) : null}
-                      {hasOut ? (
-                        <span className="rounded bg-[var(--nc-emerald-tint)] px-1 py-0.5 text-[9px] font-bold text-[var(--nc-emerald-bright)]">
-                          .out
-                        </span>
-                      ) : null}
-                      <span className="text-[10px] font-semibold text-[var(--nc-fg-muted)]">
-                        {ex.weekBadge}
-                      </span>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
-
-      {/* Sidebar Footer */}
-      <div className="flex items-center justify-between gap-2 border-t border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)] px-3 py-2 text-[11px] text-[var(--nc-fg-muted)]">
-        <span className="truncate font-mono">
-          localStorage · {tabs.length} {isEn ? (tabs.length === 1 ? "file" : "files") : "berkas"}
-        </span>
-        <button
-          type="button"
-          onClick={newTab}
-          className="nc-press inline-flex cursor-pointer items-center gap-1 rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 py-1 font-mono text-[11px] font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)]"
-        >
-          <Plus className="h-3 w-3" />
-          <span>{isEn ? "New" : "Baru"}</span>
-        </button>
-      </div>
-    </div>
-  );
-
   return (
     <AppShell activeNav="sandbox" fullHeight ctaSlot={exportGoCta}>
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-[var(--nc-bg-canvas)] p-2 select-text">
         {/* Mobile Pane Switcher (< lg) */}
         <nav
           aria-label={locale === "en" ? "Select panel" : "Pilih panel"}
-          className="mb-2 grid grid-cols-4 gap-1 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] p-1 font-mono text-[11px] lg:hidden"
+          className="mb-2 grid grid-cols-3 gap-1 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] p-1 font-mono text-[11px] lg:hidden"
         >
           {(
             [
-              {
-                id: "examples",
-                label: isEn ? "Examples" : "Contoh",
-                icon: <FolderOpen className="h-3.5 w-3.5" />,
-                badge: sandboxExamples.length,
-              },
               { id: "code", label: locale === "en" ? "Code" : "Kode", icon: <Code2 className="h-3.5 w-3.5" /> },
               {
                 id: "results",
@@ -1215,32 +826,12 @@ export function Workspace() {
 
         {/* Main 3-column NeetCode Sandbox Layout: [Explorer] | [Editor + Toolbar] | [Go / Results + TestCases] */}
         <div className="flex min-h-0 flex-1 gap-2 overflow-hidden">
-          {/* Desktop Collapsible Left Explorer */}
-          <aside
-            aria-hidden={!explorerOpen}
-            className={cn(
-              "hidden shrink-0 flex-col overflow-hidden rounded-xl bg-[var(--nc-bg-panel)] transition-[width,opacity,margin] duration-200 ease-out lg:flex",
-              explorerOpen
-                ? "w-[252px] border border-[var(--nc-border-subtle)] opacity-100"
-                : "pointer-events-none -mr-2 w-0 border-0 opacity-0"
-            )}
-          >
-            <div className="flex h-full min-h-0 w-[252px] flex-col">{explorerBody}</div>
-          </aside>
-
-          {/* Mobile Explorer View */}
-          {mobilePane === "examples" ? (
-            <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] lg:hidden">
-              {explorerBody}
-            </section>
-          ) : null}
-
           {/* Center + Right Resizable Split */}
           <div
             ref={mainRef}
             className={cn(
               "min-h-0 min-w-0 flex-1 flex-col",
-              mobilePane === "examples" ? "hidden lg:flex" : "flex",
+              "flex",
               editorMode === "minimized" ? "gap-2" : "lg:flex-row"
             )}
             style={{ "--left": `${leftPct}%`, "--top": `${topPct}%` } as React.CSSProperties}
@@ -1262,18 +853,6 @@ export function Workspace() {
               {/* Sandbox Action Strip (matches nc-06-sandbox-go-ide.png) */}
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-2.5 py-1.5">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  {!explorerOpen ? (
-                    <button
-                      type="button"
-                      onClick={() => setExplorerOpen(true)}
-                      title={locale === "en" ? "Show examples explorer" : "Tampilkan daftar contoh"}
-                      className="nc-press hidden h-7 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 font-mono text-[11px] font-semibold text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)] lg:inline-flex"
-                    >
-                      <ChevronRight className="h-3.5 w-3.5" />
-                      <span>examples/ ({SANDBOX_EXAMPLES.length})</span>
-                    </button>
-                  ) : null}
-
                   <button
                     type="button"
                     onClick={runCode}
@@ -1313,24 +892,6 @@ export function Workspace() {
 
                   <button
                     type="button"
-                    onClick={handleFormatCode}
-                    title={
-                      locale === "en"
-                        ? "Auto-format indentation (4 spaces)"
-                        : "Rapikan indentasi 4 spasi otomatis"
-                    }
-                    className="nc-press inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2.5 text-xs font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
-                  >
-                    {formatFlash ? (
-                      <Check className="h-3.5 w-3.5 text-[var(--nc-emerald)]" />
-                    ) : (
-                      <Sparkles className="h-3.5 w-3.5 text-[var(--nc-brand)] dark:text-[#5eead4]" />
-                    )}
-                    <span>{formatFlash ? (locale === "en" ? "Formatted" : "Rapi") : "Format"}</span>
-                  </button>
-
-                  <button
-                    type="button"
                     onClick={handleDownloadPseudo}
                     title={locale === "en" ? "Download .pseudo file" : "Unduh berkas .pseudo"}
                     className="nc-press hidden h-7 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 font-mono text-[11px] font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)] sm:inline-flex"
@@ -1342,30 +903,11 @@ export function Workspace() {
 
                 {/* Right status cluster */}
                 <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setShowGoTopPane((prev) => !prev)}
-                    title={
-                      locale === "en"
-                        ? "Toggle side-by-side Go Transpiler panel"
-                        : "Tampilkan/sembunyikan panel Transpilasi Go berdampingan"
-                    }
-                    className={cn(
-                      "nc-press hidden h-7 cursor-pointer items-center gap-1 rounded-lg border px-2 font-mono text-[11px] font-semibold transition-colors lg:inline-flex",
-                      showGoTopPane
-                        ? "border-cyan-500/50 bg-cyan-500/15 text-cyan-700 dark:text-cyan-300"
-                        : "border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-muted)] hover:text-[var(--nc-fg)]"
-                    )}
-                  >
-                    <FileCode2 className="h-3.5 w-3.5" />
-                    <span>{isEn ? "Go Split" : "Panel Go"}</span>
-                  </button>
-
                   {errorCount === 0 ? (
                     <span className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[var(--nc-emerald)]/35 bg-[var(--nc-emerald-tint)] px-2.5 font-mono text-[11px] font-semibold text-[var(--nc-emerald-bright)]">
                       <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                       <span>
-                        Kamus Valid · 0 {isEn ? "Errors" : "Galat"}
+                        Kamus Valid · 0 {isEn ? "Errors" : "Error"}
                       </span>
                     </span>
                   ) : (
@@ -1379,7 +921,7 @@ export function Workspace() {
                     >
                       <CircleX className="h-3.5 w-3.5 shrink-0" />
                       <span>
-                        {errorCount} {isEn ? (errorCount === 1 ? "Error" : "Errors") : "Galat"}
+                        {errorCount} {isEn ? (errorCount === 1 ? "Error" : "Errors") : "Error"}
                       </span>
                     </button>
                   )}
@@ -1435,31 +977,6 @@ export function Workspace() {
                   onToggleMaximize={toggleEditorMaximize}
                 />
               </div>
-
-              {/* Editor Status Bar Footer */}
-              <div className="hidden items-center justify-between gap-2 rounded-lg border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-3 py-1 font-mono text-[11px] text-[var(--nc-fg-muted)] sm:flex">
-                <div className="flex min-w-0 items-center gap-2.5 truncate">
-                  <span
-                    className={cn(
-                      "rounded px-1.5 py-0.5 text-[10px] font-semibold",
-                      errorCount === 0
-                        ? "bg-[var(--nc-emerald-tint)] text-[var(--nc-emerald-bright)]"
-                        : "bg-[var(--nc-hard-bg)] text-[var(--nc-hard)]"
-                    )}
-                  >
-                    Error Lens: {errorCount}
-                    {warningCount > 0 ? ` · ${warningCount} ${isEn ? "warn" : "peringatan"}` : ""}
-                  </span>
-                  <span className="truncate">
-                    Kamus: {kamusStats.consts} const · {kamusStats.structs} struct
-                    {kamusStats.structNames.length > 0
-                      ? ` (${kamusStats.structNames.slice(0, 2).join(", ")})`
-                      : ""}{" "}
-                    · {kamusStats.vars} var
-                  </span>
-                </div>
-                <span className="shrink-0 text-[10px]">UTF-8 · Alpro 1</span>
-              </div>
             </section>
 
             {editorMode === "normal" && (
@@ -1485,79 +1002,7 @@ export function Workspace() {
                     : cn("lg:flex", mobilePane === "code" ? "hidden" : "flex")
               )}
             >
-              {showGoTopPane ? (
-                <>
-                  {/* Dedicated Live Go Transpiler Top Card (matches nc-06-sandbox-go-ide.png) */}
-                  <section
-                    key="go-split-top"
-                    className={cn(
-                      "nc-tab-panel-enter min-h-0 flex-1 lg:h-[var(--top)] lg:flex-none",
-                      mobilePane === "results" ? "flex flex-col" : "hidden lg:flex lg:flex-col"
-                    )}
-                  >
-                    <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] shadow-sm">
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-3 py-2">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-[var(--nc-fg)]">
-                            {locale === "en" ? "Go Transpiler" : "Transpilasi Go"}
-                          </span>
-                          <span className="rounded-md border border-cyan-500/30 bg-cyan-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-cyan-700 dark:text-cyan-300">
-                            package main
-                          </span>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-1 font-mono text-[10px]">
-                          <span className="rounded-md border border-[var(--nc-emerald)]/30 bg-[var(--nc-emerald-tint)] px-1.5 py-0.5 text-[var(--nc-emerald-bright)]">
-                            integer -&gt; int64
-                          </span>
-                          <span className="rounded-md border border-[var(--nc-emerald)]/30 bg-[var(--nc-emerald-tint)] px-1.5 py-0.5 text-[var(--nc-emerald-bright)]">
-                            real -&gt; float64
-                          </span>
-                          <span className="hidden rounded-md border border-[var(--nc-brand)]/30 bg-[var(--nc-brand-tint)] px-1.5 py-0.5 text-[var(--nc-brand)] dark:text-[#5eead4] xl:inline">
-                            type &lt;...&gt; -&gt; struct
-                          </span>
-                        </div>
-                      </div>
-                      <div className="min-h-0 flex-1 font-mono">
-                        <GoView code={code} />
-                      </div>
-                    </div>
-                  </section>
-
-                  <ResizeHandle
-                    axis="y"
-                    containerRef={rightRef}
-                    onResize={setTopPct}
-                    onReset={() => setTopPct(DEFAULT_TOP)}
-                    title={resizeHandleTitle}
-                    className="hidden lg:flex"
-                  />
-
-                  {/* Bottom: Interactive Terminal & Kamus Live */}
-                  <section
-                    className={cn(
-                      "min-h-0 flex-1 lg:block",
-                      mobilePane === "tests" ? "block" : "hidden"
-                    )}
-                  >
-                    <ResultsPane
-                      entries={entries}
-                      isRunning={isRunning}
-                      isWaitingInput={isWaitingInput}
-                      onSendInput={handleSendInput}
-                      onClear={() => setEntries([])}
-                      inspectData={inspectData}
-                      variableSnapshot={variableSnapshot}
-                      trace={trace}
-                      lastExecutionMs={lastExecutionMs}
-                      onKeyDownSound={soundDown}
-                      onKeyUpSound={soundUp}
-                      diagnostics={diagnostics}
-                      onJumpTo={handleJumpToDiagnostic}
-                      code={code}
-                    />
-                  </section>
-                </>
-              ) : (
+              {(
                 <>
                   <section
                     key="standard-results-top"

@@ -6,7 +6,6 @@ import {
   BookOpen,
   CheckCircle2,
   Code2,
-  FileCode2,
   GitFork,
   Globe,
   Moon,
@@ -22,11 +21,9 @@ import {
   DAG_NODES,
   getLocalizedCourseTracks,
   getLocalizedProblems,
-  getLocalizedSandboxExamples,
   type DagNodeId,
   type Difficulty,
   type ProblemItem,
-  type SandboxExampleItem,
 } from "@/lib/curriculum";
 import { toggleLocale, useLocale, useT } from "@/lib/locale";
 import { useProgress } from "@/lib/progress-store";
@@ -42,7 +39,7 @@ export interface CommandPaletteProps {
   onOpenSettings?: () => void;
 }
 
-type PaletteCategory = "dag" | "problems" | "courses" | "examples" | "actions";
+type PaletteCategory = "dag" | "problems" | "courses" | "actions";
 
 interface PaletteItem {
   id: string;
@@ -165,10 +162,6 @@ function CommandPaletteInner({
 
   const localizedProblems = useMemo(() => getLocalizedProblems(locale), [locale]);
   const localizedTracks = useMemo(() => getLocalizedCourseTracks(locale), [locale]);
-  const localizedExamples = useMemo(
-    () => getLocalizedSandboxExamples(locale),
-    [locale]
-  );
 
   const problemsByDagNode = useMemo(() => {
     const map = new Map<DagNodeId, ProblemItem[]>();
@@ -193,14 +186,6 @@ function CommandPaletteInner({
     const navigate = (href: string) => {
       onClose();
       router.push(href);
-    };
-
-    const localizeExampleTag = (tag: SandboxExampleItem["tag"]): string => {
-      if (tag === "Dasar") return t.sandbox.tags.basics;
-      if (tag === "If") return t.sandbox.tags.ifBranch;
-      if (tag === "Loop") return t.sandbox.tags.loop;
-      if (tag === "Struct") return t.sandbox.tags.struct;
-      return t.sandbox.tags.kamus;
     };
 
     // 1. 11 DAG Roadmap Topics
@@ -257,21 +242,6 @@ function CommandPaletteInner({
         };
       })
     );
-
-    // 4. 36 Sandbox Examples
-    const exampleItems: PaletteItem[] = localizedExamples.map((ex) => {
-      const localizedTag = localizeExampleTag(ex.tag);
-      return {
-        id: `example:${ex.id}`,
-        category: "examples",
-        title: ex.filename,
-        subtitle: `${ex.title} · ${ex.category} · ${ex.weekBadge}`,
-        searchText: `${ex.filename} ${ex.title} ${ex.category} ${ex.tag} ${localizedTag} ${ex.description} pseudo fixture`,
-        badgeText: localizedTag,
-        onSelect: () =>
-          navigate(`/sandbox?example=${encodeURIComponent(ex.filename)}`),
-      };
-    });
 
     // 5. Quick Actions
     const actionItems: PaletteItem[] = [
@@ -381,14 +351,6 @@ function CommandPaletteInner({
           items: problemItems.slice(0, 4),
         },
         {
-          category: "examples" as const,
-          label:
-            locale === "en"
-              ? `SANDBOX FIXTURES (${localizedExamples.length} .pseudo)`
-              : `FIXTURE SANDBOX (${localizedExamples.length} .pseudo)`,
-          items: exampleItems.slice(0, 3),
-        },
-        {
           category: "courses" as const,
           label:
             locale === "en" ? "COURSE LESSONS" : "MATERI KURSUS",
@@ -441,11 +403,6 @@ function CommandPaletteInner({
         items: filterAndSort(courseItems, 6),
       },
       {
-        category: "examples",
-        label: t.commandPalette.groups.examples.toUpperCase(),
-        items: filterAndSort(exampleItems, 6),
-      },
-      {
         category: "actions",
         label: t.commandPalette.groups.actions.toUpperCase(),
         items: filterAndSort(actionItems, 6),
@@ -457,7 +414,6 @@ function CommandPaletteInner({
     completedLessonsSet,
     isDark,
     locale,
-    localizedExamples,
     localizedProblems,
     localizedTracks,
     onClose,
@@ -528,9 +484,6 @@ function CommandPaletteInner({
     }
     if (item.category === "courses") {
       return <BookOpen className="h-4 w-4 text-[var(--nc-brand)] dark:text-[#5eead4]" />;
-    }
-    if (item.category === "examples") {
-      return <FileCode2 className="h-4 w-4 text-[var(--nc-emerald)]" />;
     }
     if (item.id === "action:sandbox") {
       return <Terminal className="h-4 w-4 text-[var(--nc-brand)] dark:text-[#5eead4]" />;
@@ -659,11 +612,7 @@ function CommandPaletteInner({
                             {renderIcon(item)}
                           </span>
                           <div className="min-w-0">
-                            <p
-                              className={`truncate text-sm font-semibold text-[var(--nc-fg)] ${
-                                item.category === "examples" ? "font-mono text-[13px]" : ""
-                              }`}
-                            >
+                            <p className="truncate text-sm font-semibold text-[var(--nc-fg)]">
                               {item.title}
                             </p>
                             <p className="truncate text-xs text-[var(--nc-fg-muted)]">
@@ -721,8 +670,8 @@ function CommandPaletteInner({
           </div>
           <span className="font-mono text-[11px] font-medium text-[var(--nc-fg-secondary)]">
             {locale === "en"
-              ? `${localizedProblems.length} Problems · ${localizedExamples.length} Fixtures Indexed Locally`
-              : `${localizedProblems.length} Soal · ${localizedExamples.length} Fixture Terindeks Lokal`}
+              ? `${localizedProblems.length} Problems Indexed Locally`
+              : `${localizedProblems.length} Soal Terindeks Lokal`}
           </span>
         </div>
       </div>

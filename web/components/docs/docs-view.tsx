@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Link from "next/link";
 import {
   ArrowRight,
   Award,
@@ -10,26 +9,23 @@ import {
   CheckCircle2,
   ChevronRight,
   CircleX,
-  Code2,
   Copy,
-  FileCode2,
   Info,
   Lightbulb,
   RotateCcw,
   Search,
-  Terminal,
   TriangleAlert,
   Zap,
 } from "lucide-react";
 import { AppShell } from "@/components/shell";
-import { SANDBOX_EXAMPLES, getLocalizedFlashQuiz } from "@/lib/curriculum";
+import { getLocalizedFlashQuiz } from "@/lib/curriculum";
 import { getDocSections, DocBlock, DocExample, DocMistake, DocSection } from "@/lib/docs-content";
 import { useLocale, useT } from "@/lib/locale";
 import { saveFlashQuizScore, useProgress } from "@/lib/progress-store";
 import { TOKEN_STYLE, tokenizeLine } from "@/lib/syntax-highlighter";
 import { cn } from "@/lib/utils";
 
-type DocsMode = "cheatsheet" | "quiz" | "ebnf";
+type DocsMode = "cheatsheet" | "quiz";
 
 interface SpecChapter {
   id: string;
@@ -190,182 +186,6 @@ const PRECEDENCE_LEVELS = [
     assocEn: "Left -> right",
     descId: "ATAU logika (short-circuit)",
     descEn: "Logical OR (short-circuit)",
-  },
-];
-
-const EBNF_GRAMMAR = `program        = "program" IDENTIFIER
-                 "kamus" { declaration }
-                 "algoritma" { statement }
-                 "endprogram" EOF ;
-
-declaration    = const_decl | type_decl | var_decl ;
-const_decl     = "constant" IDENTIFIER ":" type_name ( "=" | "<-" ) expr ;
-type_decl      = "type" IDENTIFIER ( ":" type_name | "<" var_decl { var_decl } ">" ) ;
-var_decl       = id_list ":" type_name ;
-id_list        = IDENTIFIER { "," IDENTIFIER } ;
-type_name      = "integer" | "real" | "string" | "boolean" | "char" | IDENTIFIER ;
-
-statement      = assign_stmt | input_stmt | output_stmt
-               | for_stmt | if_stmt | while_stmt | repeat_stmt ;
-assign_stmt    = lvalue ( "=" | "<-" ) expr ;
-input_stmt     = "input" "(" lvalue { "," lvalue } ")" ;
-output_stmt    = "output" "(" expr { "," expr } ")" ;
-for_stmt       = "for" IDENTIFIER ( "=" | "<-" ) expr ( "to" | "downto" ) expr
-                 [ "step" expr ] "do" { statement } "endfor" ;
-if_stmt        = "if" expr "then" { statement }
-                 { "else" "if" expr "then" { statement } }
-                 [ "else" { statement } ] "endif" ;
-while_stmt     = "while" expr "do" { statement } "endwhile" ;
-repeat_stmt    = "repeat" { statement } "until" expr ;
-lvalue         = IDENTIFIER { "." IDENTIFIER } ;`;
-
-interface EbnfCardItem {
-  id: string;
-  badgeId: string;
-  badgeEn: string;
-  titleId: string;
-  titleEn: string;
-  searchKeywords: string;
-  items: Array<{
-    labelId: string;
-    labelEn: string;
-    detailId: string;
-    detailEn: string;
-  }>;
-}
-
-const EBNF_SECTIONS: EbnfCardItem[] = [
-  {
-    id: "lexical",
-    badgeId: "SPEC.md · Bab 2 & DECISIONS #8–9",
-    badgeEn: "SPEC.md · Ch. 2 & DECISIONS #8–9",
-    titleId: "Aturan Leksikal, Literal & Komentar",
-    titleEn: "Lexical Rules, Literals & Comments",
-    searchKeywords: "lexical literal integer real string char boolean comment smart quotes arrow",
-    items: [
-      {
-        labelId: "integer (int64 wrap-around)",
-        labelEn: "integer (int64 wrap-around)",
-        detailId:
-          "Bilangan bulat 64-bit signed (-9223372036854775808 s.d. 9223372036854775807) dengan perilaku wrap-around identik `int64` di Go.",
-        detailEn:
-          "64-bit signed integers (-9223372036854775808 to 9223372036854775807) with two's-complement wrap-around matching Go's `int64`.",
-      },
-      {
-        labelId: "real (IEEE-754 float64)",
-        labelEn: "real (IEEE-754 float64)",
-        detailId:
-          "Bilangan desimal memakai titik (`3.14`, `-0.5`). Format output mengikuti `fmt.Println` Go (bilangan bulat seperti `314.0` dicetak `314`).",
-        detailEn:
-          "Decimal floating-point values using dot notation (`3.14`, `-0.5`). Output formatting matches Go's `fmt.Println` (whole floats like `314.0` print as `314`).",
-      },
-      {
-        labelId: "char & string",
-        labelEn: "char & string",
-        detailId:
-          "`char` diapit petik tunggal (`'A'`, disimpan sebagai kode integer ASCII/Unicode). `string` diapit petik ganda (`\"Alpro\"`).",
-        detailEn:
-          "`char` uses single quotes (`'A'`, stored internally as an ASCII/Unicode integer code). `string` uses double quotes (`\"Alpro\"`).",
-      },
-      {
-        labelId: "Komentar & Normalisasi",
-        labelEn: "Comments & Normalization",
-        detailId:
-          "Mendukung `// ...` satu baris dan `{ ... }` blok multi-baris. Kutip pintar PowerPoint (`“”`, `‘’`) dan panah Unicode (`←`) otomatis dinormalisasi.",
-        detailEn:
-          "Supports single-line `// ...` and multi-line `{ ... }` block comments. Smart quotes (`“”`, `‘’`) and Unicode arrows (`←`) from slides are automatically normalized.",
-      },
-    ],
-  },
-  {
-    id: "semantic",
-    badgeId: "DECISIONS.md · Checker & Runtime",
-    badgeEn: "DECISIONS.md · Checker & Runtime",
-    titleId: "Invarian Semantic Checker & Runtime",
-    titleEn: "Semantic Checker & Runtime Invariants",
-    searchKeywords: "semantic checker kamus uninitialized constant else if boolean max_steps disambiguasi disambiguation",
-    items: [
-      {
-        labelId: "Urutan Bebas di Kamus",
-        labelEn: "Free Declaration Order in Kamus",
-        detailId:
-          "Tahap 1 memindai `type` (alias & struct) lebih dulu, sehingga variabel `t : date` sah meski ditulis sebelum `type date < ... >`.",
-        detailEn:
-          "Pass 1 scans all `type` declarations (aliases & structs) first, so `t : date` is valid even when written before `type date < ... >`.",
-      },
-      {
-        labelId: "Konversi Numerik Satu Arah",
-        labelEn: "One-Way Numeric Widening",
-        detailId:
-          "`integer -> real` otomatis/implisit. Menyimpan `real` ke `integer` ditolak secara statis oleh checker sebelum eksekusi.",
-        detailEn:
-          "`integer -> real` widens implicitly. Assigning a `real` expression into an `integer` variable is rejected statically by the checker.",
-      },
-      {
-        labelId: "Kondisi Boolean Ketat & Short-Circuit",
-        labelEn: "Strict Boolean Conditions & Short-Circuit",
-        detailId:
-          "Kondisi `if`, `else if`, `while`, dan `repeat-until` wajib bertipe `boolean` (tanpa truthiness implisit). `and`/`or` bersifat short-circuit.",
-        detailEn:
-          "`if`, `else if`, `while`, and `repeat-until` conditions must be strictly `boolean` (no implicit truthiness). `and`/`or` evaluate short-circuit.",
-      },
-      {
-        labelId: "Disambiguasi `else if` & `x<-5`",
-        labelEn: "`else if` & `x<-5` Disambiguation",
-        detailId:
-          "`else if` pada baris sama berbagi satu `endif`; `else` diikuti `if` baris baru dianggap `if` bersarang (dua `endif`). Di ekspresi, `x<-5` dipecah menjadi `x < -5`.",
-        detailEn:
-          "Same-line `else if` chains share one `endif`; `else` followed by a newline `if` forms a nested `if` (two `endif`s). Inside expressions, `x<-5` splits into `x < -5`.",
-      },
-      {
-        labelId: "Sentinel UNINITIALIZED & Batas Langkah",
-        labelEn: "UNINITIALIZED Sentinel & Step Limit",
-        detailId:
-          "Membaca variabel/field sebelum di-assign atau dibaca `input()` memicu RuntimeError. Eksekusi web dibatasi `max_steps` untuk mencegah infinite loop.",
-        detailEn:
-          "Reading any variable or struct field before assignment or `input()` raises a RuntimeError. Web execution enforces `max_steps` to guard against infinite loops.",
-      },
-    ],
-  },
-  {
-    id: "go-parity",
-    badgeId: "Go 100% Parity · package main",
-    badgeEn: "Go 100% Parity · package main",
-    titleId: "Pemetaan Paritas Pseudocode -> Go",
-    titleEn: "Pseudocode -> Go Parity Mapping",
-    searchKeywords: "go parity int64 float64 fmt.Scan fmt.Println struct deep copy div mod",
-    items: [
-      {
-        labelId: "integer / real / boolean / char",
-        labelEn: "integer / real / boolean / char",
-        detailId: "`integer -> int64`, `real -> float64`, `boolean -> bool`, `char -> rune`, `string -> string`.",
-        detailEn: "`integer -> int64`, `real -> float64`, `boolean -> bool`, `char -> rune`, `string -> string`.",
-      },
-      {
-        labelId: "Pembagian `/` vs `div` / `mod`",
-        labelEn: "Division `/` vs `div` / `mod`",
-        detailId:
-          "`a / b` ditranspilasi ke `float64(a) / float64(b)`. `a div b` -> `a / b` (truncate toward zero), `a mod b` -> `a % b` (tanda mengikuti dividen).",
-        detailEn:
-          "`a / b` transpiles to `float64(a) / float64(b)`. `a div b` -> `a / b` (truncates toward zero), `a mod b` -> `a % b` (sign follows dividend).",
-      },
-      {
-        labelId: "Input & Output",
-        labelEn: "Input & Output",
-        detailId:
-          "`input(a, b)` -> `fmt.Scan(&a, &b)` (pemisah spasi/newline). `output(a, b)` -> `fmt.Println(a, b)` (pemisah satu spasi + newline).",
-        detailEn:
-          "`input(a, b)` -> `fmt.Scan(&a, &b)` (whitespace-separated tokens). `output(a, b)` -> `fmt.Println(a, b)` (single-space separated + newline).",
-      },
-      {
-        labelId: "Tipe Bentukan Struct (Value Copy)",
-        labelEn: "Struct Record Types (Value Copy)",
-        detailId:
-          "`type Titik < x, y : real >` -> `type Titik struct { x float64; y float64 }`. Assignment `p2 <- p1` melakukan salinan mendalam (*value semantics*).",
-        detailEn:
-          "`type Titik < x, y : real >` -> `type Titik struct { x float64; y float64 }`. Assignment `p2 <- p1` performs a deep copy (*value semantics*).",
-      },
-    ],
   },
 ];
 
@@ -709,7 +529,6 @@ export function DocsView() {
   const [activeChapterId, setActiveChapterId] = useState<string>(SPEC_CHAPTERS[0].id);
   const [showAllChapters, setShowAllChapters] = useState(false);
   const [chapterQuery, setChapterQuery] = useState("");
-  const [ebnfQuery, setEbnfQuery] = useState("");
 
   // Flash Quiz state (15 questions)
   const [quizIndex, setQuizIndex] = useState(0);
@@ -741,23 +560,6 @@ export function DocsView() {
       .map((id) => sectionById.get(id))
       .filter((s): s is DocSection => Boolean(s));
   }, [chapterQuery, showAllChapters, activeChapter, sectionById, docSections]);
-
-  const filteredEbnfSections = useMemo(() => {
-    const q = ebnfQuery.trim().toLowerCase();
-    if (!q) return EBNF_SECTIONS;
-    return EBNF_SECTIONS.filter((s) => {
-      const title = isEn ? s.titleEn : s.titleId;
-      return (
-        title.toLowerCase().includes(q) ||
-        s.searchKeywords.toLowerCase().includes(q) ||
-        s.items.some((item) => {
-          const label = isEn ? item.labelEn : item.labelId;
-          const detail = isEn ? item.detailEn : item.detailId;
-          return label.toLowerCase().includes(q) || detail.toLowerCase().includes(q);
-        })
-      );
-    });
-  }, [ebnfQuery, isEn]);
 
   const handleOpenQuiz = () => {
     setMode("quiz");
@@ -883,20 +685,6 @@ export function DocsView() {
                     15 {locale === "en" ? "Qs" : "Soal"}
                   </span>
                 </button>
-
-                <button
-                  type="button"
-                  onClick={() => setMode("ebnf")}
-                  className={cn(
-                    "nc-press flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors",
-                    mode === "ebnf"
-                      ? "bg-[var(--nc-brand)] text-white shadow-xs"
-                      : "border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
-                  )}
-                >
-                  <Code2 className="h-4 w-4 shrink-0" />
-                  <span>{locale === "en" ? "EBNF Specification" : "Spesifikasi EBNF"}</span>
-                </button>
               </div>
 
               {/* BAB SPESIFIKASI (1-7) */}
@@ -931,18 +719,6 @@ export function DocsView() {
                 </ul>
               </div>
             </div>
-
-            {/* Bottom Official Source Card */}
-            <div className="mt-5 rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-3 text-[11px]">
-              <div className="font-semibold text-[var(--nc-fg)]">
-                {locale === "en" ? "Official Source: docs/SPEC.md" : "Sumber Resmi: docs/SPEC.md"}
-              </div>
-              <p className="mt-1 leading-relaxed text-[var(--nc-fg-muted)]">
-                {locale === "en"
-                  ? `Python & TS Engine Parity · ${SANDBOX_EXAMPLES.length} fixture examples/`
-                  : `Selaras Python & TS Engine · ${SANDBOX_EXAMPLES.length} fixture examples/`}
-              </p>
-            </div>
           </div>
         </aside>
 
@@ -950,7 +726,7 @@ export function DocsView() {
         <div className="min-w-0 flex-1 px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
           {/* Mobile Top Mode Switcher (< lg) */}
           <div className="mb-5 space-y-2.5 lg:hidden">
-            <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] p-1 text-xs font-semibold">
+            <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] p-1 text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => setMode("cheatsheet")}
@@ -974,18 +750,6 @@ export function DocsView() {
                 )}
               >
                 {t.docs.tabs.flashQuiz} (15)
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode("ebnf")}
-                className={cn(
-                  "cursor-pointer rounded-lg py-2 transition-colors",
-                  mode === "ebnf"
-                    ? "bg-[var(--nc-brand)] text-white"
-                    : "text-[var(--nc-fg-muted)]"
-                )}
-              >
-                EBNF
               </button>
             </div>
           </div>
@@ -1549,7 +1313,7 @@ p2 = p1 // value copy Go`}
                     <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--nc-bg-interactive)]">
                       <div
                         className="h-full rounded-full bg-[var(--nc-brand)] transition-[width] duration-500 ease-out"
-                        style={{ width: `${Math.round(((quizIndex + 1) / totalQuestions) * 100)}%` }}
+                        data-nc-bar style={{ width: `${Math.round(((quizIndex + 1) / totalQuestions) * 100)}%` }}
                       />
                     </div>
                   </div>
@@ -1752,155 +1516,6 @@ p2 = p1 // value copy Go`}
             </div>
           ) : null}
 
-          {/* =============================================================== */}
-          {/* MODE 3: SPESIFIKASI FORMAL EBNF & DECISIONS                     */}
-          {/* =============================================================== */}
-          {mode === "ebnf" ? (
-            <div className="space-y-5">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <h1 className="text-2xl font-bold tracking-tight text-[var(--nc-fg)]">
-                    {locale === "en"
-                      ? "Formal EBNF Grammar & Semantic Specification"
-                      : "Spesifikasi Formal EBNF & Semantik Alpro 1"}
-                  </h1>
-                  <p className="mt-1 text-sm text-[var(--nc-fg-muted)]">
-                    {locale === "en"
-                      ? "Authoritative grammar rules from docs/SPEC.md and docs/DECISIONS.md shared by the Python compiler and TypeScript engine."
-                      : "Aturan tata bahasa formal dari docs/SPEC.md dan docs/DECISIONS.md yang diterapkan identik di compiler Python dan engine TypeScript."}
-                  </p>
-                </div>
-
-                <label className="relative">
-                  <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--nc-fg-muted)]" />
-                  <input
-                    type="search"
-                    value={ebnfQuery}
-                    onChange={(e) => setEbnfQuery(e.target.value)}
-                    placeholder={
-                      locale === "en"
-                        ? "Filter EBNF rules, Go parity..."
-                        : "Cari aturan EBNF, paritas Go..."
-                    }
-                    className="h-9 w-60 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] pl-8 pr-3 font-mono text-xs text-[var(--nc-fg)] outline-none placeholder:text-[var(--nc-fg-muted)] focus:border-[var(--nc-brand)]"
-                  />
-                </label>
-              </div>
-
-              {/* Formal EBNF Grammar Card */}
-              <section className="overflow-hidden rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] shadow-xs">
-                <div className="flex items-center justify-between gap-2 border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-4 py-2.5">
-                  <div className="flex items-center gap-2">
-                    <FileCode2 className="h-4 w-4 text-[var(--nc-brand)] dark:text-[#5eead4]" />
-                    <span className="font-mono text-xs font-bold text-[var(--nc-fg)]">
-                      {isEn
-                        ? "docs/SPEC.md · Formal Grammar (EBNF)"
-                        : "docs/SPEC.md · Tata Bahasa Formal (EBNF)"}
-                    </span>
-                  </div>
-                  <CopyButton text={EBNF_GRAMMAR} />
-                </div>
-                <pre className="overflow-x-auto bg-[var(--nc-bg-elevated-0)] p-4 font-mono text-[12.5px] leading-6 text-[var(--nc-fg-secondary)]">
-                  {EBNF_GRAMMAR}
-                </pre>
-              </section>
-
-              {/* Precedence & Associativity Full Table */}
-              <section className="overflow-hidden rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] shadow-xs">
-                <div className="border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-4 py-2.5">
-                  <h2 className="text-xs font-bold text-[var(--nc-fg)]">
-                    {locale === "en"
-                      ? "Operator Precedence & Associativity (Levels 1–9)"
-                      : "Tabel Prioritas & Asosiativitas Operator (Tingkat 1–9)"}
-                  </h2>
-                </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full border-collapse text-left text-xs">
-                    <thead className="border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)]/70 font-mono text-[11px] text-[var(--nc-fg-muted)]">
-                      <tr>
-                        <th className="px-4 py-2">Level</th>
-                        <th className="px-4 py-2">Operator</th>
-                        <th className="px-4 py-2">
-                          {locale === "en" ? "Associativity" : "Asosiativitas"}
-                        </th>
-                        <th className="px-4 py-2">
-                          {locale === "en" ? "Description" : "Keterangan"}
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[var(--nc-border-subtle)]/70">
-                      {PRECEDENCE_LEVELS.map((row) => (
-                        <tr key={row.level} className="hover:bg-[var(--nc-bg-interactive)]/40">
-                          <td className="px-4 py-2 font-mono font-bold text-[var(--nc-brand)] dark:text-[#5eead4]">
-                            {row.level}
-                          </td>
-                          <td className="px-4 py-2 font-mono font-semibold text-[var(--nc-fg)]">
-                            {row.ops}
-                          </td>
-                          <td className="px-4 py-2 font-mono text-[var(--nc-fg-muted)]">
-                            {locale === "en" ? row.assocEn : row.assocId}
-                          </td>
-                          <td className="px-4 py-2 text-[var(--nc-fg-secondary)]">
-                            {locale === "en" ? row.descEn : row.descId}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-
-              {/* Filtered Semantic, Lexical & Go Parity Spec Cards */}
-              <div className="grid grid-cols-1 gap-4">
-                {filteredEbnfSections.map((sec) => (
-                  <section
-                    key={sec.id}
-                    className="rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-4 shadow-xs"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h2 className="text-sm font-bold text-[var(--nc-fg)]">
-                        {isEn ? sec.titleEn : sec.titleId}
-                      </h2>
-                      <span className="rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--nc-fg-muted)]">
-                        {isEn ? sec.badgeEn : sec.badgeId}
-                      </span>
-                    </div>
-                    <div className="mt-3 grid grid-cols-1 gap-2.5 md:grid-cols-2">
-                      {sec.items.map((item) => (
-                        <div
-                          key={item.labelId}
-                          className="rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] p-3"
-                        >
-                          <div className="font-mono text-xs font-bold text-[var(--nc-fg)]">
-                            {isEn ? item.labelEn : item.labelId}
-                          </div>
-                          <p className="mt-1 text-xs leading-relaxed text-[var(--nc-fg-secondary)]">
-                            <Inline text={isEn ? item.detailEn : item.detailId} />
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </section>
-                ))}
-              </div>
-
-              {/* Quick Link to Sandbox */}
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-4 py-3 text-xs">
-                <span className="text-[var(--nc-fg-secondary)]">
-                  {locale === "en"
-                    ? "Want to test any EBNF construct live with Error Lens and Go transpilation?"
-                    : "Ingin menguji aturan EBNF di atas secara langsung dengan Error Lens dan transpilasi Go?"}
-                </span>
-                <Link
-                  href="/sandbox"
-                  className="nc-press inline-flex items-center gap-1.5 rounded-lg bg-[var(--nc-brand)] px-3 py-1.5 font-semibold text-white transition-colors hover:bg-[var(--nc-brand-hover)]"
-                >
-                  <Terminal className="h-3.5 w-3.5" />
-                  <span>{t.nav.openSandbox}</span>
-                </Link>
-              </div>
-            </div>
-          ) : null}
           </div>
         </div>
       </div>

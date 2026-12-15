@@ -554,7 +554,7 @@ def _build_hints(
     tier1_content = (
         "Deklarasikan elemen berikut di blok `kamus`: "
         + "; ".join(f"`{p}`" for p in kamus_parts)
-        + ". Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas galat UNINITIALIZED."
+        + ". Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
     )
 
     # Tier 2: Strategy & Control Structures

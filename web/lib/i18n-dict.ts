@@ -51,12 +51,10 @@ export interface I18nDictionary {
     localOnlyBadge: string;
   };
   hero: {
-    curriculumBadge: string;
     headline: string;
     subheadline: string;
     primaryCta: string;
     secondaryCta: string;
-    localStorageNote: string;
     stats: {
       weeksTitle: string;
       weeksSubtitle: string;
@@ -512,13 +510,11 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
       localOnlyBadge: "Tersimpan lokal di browser",
     },
     hero: {
-      curriculumBadge: "KURIKULUM ALPRO 1 · CAK1BAB3 TELKOM UNIVERSITY",
       headline: "Cara Lebih Terstruktur Menguasai Algoritma & Pseudocode",
       subheadline:
         "Pelajari pola algoritma secara bertahap mulai dari deklarasi program & kamus, operator div/mod, percabangan if-else, perulangan for/while/repeat, hingga struct <...> lengkap dengan Tabel Trace visual dan transpilasi Go.",
       primaryCta: "Buka Peta Roadmap",
       secondaryCta: "Latihan 143 Soal",
-      localStorageNote: "Progres tersimpan lokal di browser (localStorage) · Tanpa akun cloud",
       stats: {
         weeksTitle: "15 Minggu Kuliah",
         weeksSubtitle: "Silabus CAK1BAB3 lengkap",
@@ -554,8 +550,8 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
     roadmap: {
       title: "Peta Belajar Algoritma Alpro 1",
       subtitleBadge: "11 Topik · 6 Tingkat",
-      viewAlgorithms: "Algoritma (Alpro 1)",
-      viewWeeks: "Minggu Kuliah 1-15",
+      viewAlgorithms: "Algoritma",
+      viewWeeks: "Materi",
       legendCompleted: "Selesai",
       legendInProgress: "Sedang Dipelajari",
       legendUpcoming: "Belum Dimulai",
@@ -981,13 +977,11 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
       localOnlyBadge: "Saved locally in browser",
     },
     hero: {
-      curriculumBadge: "ALPRO 1 CURRICULUM · CAK1BAB3 TELKOM UNIVERSITY",
       headline: "A Better Way to Master Algorithms & Pseudocode",
       subheadline:
         "Learn algorithmic patterns step by step—from program & kamus declarations, div/mod operators, if-else branching, and for/while/repeat loops to custom struct <...> records—complete with a visual Trace Table and Go transpilation.",
       primaryCta: "Open Roadmap",
       secondaryCta: "Practice 143 Problems",
-      localStorageNote: "Progress saved locally in your browser (localStorage) · No cloud account",
       stats: {
         weeksTitle: "15 Course Weeks",
         weeksSubtitle: "Complete CAK1BAB3 syllabus",
@@ -1023,8 +1017,8 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
     roadmap: {
       title: "Alpro 1 Algorithm Roadmap",
       subtitleBadge: "11 Topics · 6 Tiers",
-      viewAlgorithms: "Algorithms (Alpro 1)",
-      viewWeeks: "Weeks 1-15",
+      viewAlgorithms: "Algorithm",
+      viewWeeks: "Materials",
       legendCompleted: "Completed",
       legendInProgress: "In Progress",
       legendUpcoming: "Upcoming",

@@ -348,7 +348,7 @@ export function CourseLessonView({
               <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
                 <div
                   className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
-                  style={{ width: `${trackPct}%` }}
+                  data-nc-bar style={{ width: `${trackPct}%` }}
                 />
               </div>
             </div>

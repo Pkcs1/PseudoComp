@@ -2,13 +2,13 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
+import { TypewriterText } from "./typewriter-text";
 import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
   Code2,
   Cpu,
-  Database,
   GitFork,
   ListChecks,
   Table2,
@@ -18,7 +18,6 @@ import {
   DAG_EDGES,
   DAG_NODES,
   getLocalizedProblems,
-  getLocalizedSandboxExamples,
   type DagNodeId,
   type DagNodeSpec,
 } from "@/lib/curriculum";
@@ -57,10 +56,6 @@ export function LandingView() {
 
   const localizedProblems = useMemo(
     () => getLocalizedProblems(locale),
-    [locale]
-  );
-  const localizedExamples = useMemo(
-    () => getLocalizedSandboxExamples(locale),
     [locale]
   );
 
@@ -163,12 +158,12 @@ export function LandingView() {
       iconBg: "bg-[var(--nc-emerald-tint)] border-[var(--nc-emerald)]/30",
       title:
         locale === "en"
-          ? `${totalProblems} Problems & ${localizedExamples.length} Fixtures`
-          : `${totalProblems} Soal & ${localizedExamples.length} Fixture`,
+          ? `${totalProblems} Problems`
+          : `${totalProblems} Soal`,
       subtitle:
         locale === "en"
-          ? "Shared examples/ & judge"
-          : "Contoh examples/ & judge",
+          ? "With auto-judge"
+          : "Dengan auto-judge",
     },
     {
       icon: <Table2 className="h-4 w-4 text-[var(--nc-medium)]" />,
@@ -189,18 +184,10 @@ export function LandingView() {
       <div className="mx-auto w-full max-w-[1320px] px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
         {/* Hero 2-Column Section */}
         <section className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column: Curriculum Pill, Headline, Subtitle, CTAs, Privacy Note, 2x2 Stats */}
+          {/* Left Column: Headline, Subtitle, CTAs, 2x2 Stats */}
           <div className="nc-page-enter nc-stagger-1 flex flex-col lg:col-span-6">
-            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--nc-emerald)]/30 bg-[var(--nc-emerald-tint)] px-3 py-1 font-mono text-[11px] font-semibold tracking-wide text-[var(--nc-emerald-bright)]">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 shrink-0 rounded-full bg-[var(--nc-emerald)]"
-              />
-              <span>{t.hero.curriculumBadge}</span>
-            </div>
-
-            <h1 className="mt-5 text-[30px] font-extrabold leading-[1.12] tracking-tight text-[var(--nc-fg)] sm:text-[42px] lg:text-[46px]">
-              {t.hero.headline}
+            <h1 className="text-[30px] font-extrabold leading-[1.12] tracking-tight text-[var(--nc-fg)] sm:text-[42px] lg:text-[46px]">
+              <TypewriterText text={t.hero.headline} />
             </h1>
 
             <p className="mt-4 max-w-[560px] text-[15px] leading-relaxed text-[var(--nc-fg-muted)]">
@@ -225,12 +212,6 @@ export function LandingView() {
                 <ListChecks className="h-4 w-4 shrink-0 text-[var(--nc-fg-secondary)]" />
                 <span>{t.hero.secondaryCta}</span>
               </Link>
-            </div>
-
-            {/* Local Storage Privacy Note */}
-            <div className="mt-4 flex items-center gap-2 text-xs text-[var(--nc-fg-muted)]">
-              <Database className="h-3.5 w-3.5 shrink-0 text-[var(--nc-emerald-bright)]" />
-              <span>{t.hero.localStorageNote}</span>
             </div>
 
             {/* 2x2 Stat Cards */}
@@ -407,10 +388,10 @@ export function LandingView() {
                           top: `${(node.y / DESKTOP_H) * 100}%`,
                           width: `${widthPct}%`,
                         }}
-                        className={`group absolute -translate-x-1/2 -translate-y-1/2 rounded-xl border bg-[#3b5bdb] px-2.5 py-2 text-white shadow-sm transition-all hover:-translate-y-[53%] hover:bg-[#4666e5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-emerald)] dark:bg-[#232F72] dark:hover:bg-[#2F578A] ${
+                        className={`nc-float group absolute -translate-x-1/2 -translate-y-1/2 rounded-xl border bg-[#3b5bdb] px-2.5 py-2 text-white shadow-sm transition-all hover:-translate-y-[53%] hover:bg-[#4666e5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-emerald)] dark:bg-[#1B1A55] dark:hover:bg-[#535C91] ${
                           isRecommended
                             ? "border-[var(--nc-emerald-bright)] ring-2 ring-[var(--nc-emerald)] shadow-[0_0_20px_rgba(34,197,94,0.3)] dark:shadow-[0_0_26px_rgba(54,173,163,0.45)]"
-                            : "border-[#5c7cfa]/70 dark:border-[#2F578A]"
+                            : "border-[#5c7cfa]/70 dark:border-[#535C91]"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-1.5">
@@ -421,10 +402,10 @@ export function LandingView() {
                             {stat.solved}/{stat.total}
                           </span>
                         </div>
-                        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#152259]/75 dark:bg-[#121358]/85">
+                        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#152259]/75 dark:bg-[#0B132B]/85">
                           <div
                             className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
-                            style={{ width: `${pct}%` }}
+                            data-nc-bar style={{ width: `${pct}%` }}
                           />
                         </div>
                       </Link>
@@ -510,10 +491,10 @@ export function LandingView() {
                           top: `${(node.mobileY / MOBILE_H) * 100}%`,
                           width: `${widthPct}%`,
                         }}
-                        className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-[#3b5bdb] px-2 py-1.5 text-white shadow-sm dark:bg-[#232F72] dark:hover:bg-[#2F578A] ${
+                        className={`nc-float absolute -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-[#3b5bdb] px-2 py-1.5 text-white shadow-sm dark:bg-[#1B1A55] dark:hover:bg-[#535C91] ${
                           isRecommended
                             ? "border-[var(--nc-emerald-bright)] ring-2 ring-[var(--nc-emerald)] dark:shadow-[0_0_20px_rgba(54,173,163,0.4)]"
-                            : "border-[#5c7cfa]/70 dark:border-[#2F578A]"
+                            : "border-[#5c7cfa]/70 dark:border-[#535C91]"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-1">
@@ -524,10 +505,10 @@ export function LandingView() {
                             {stat.solved}/{stat.total}
                           </span>
                         </div>
-                        <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-[#152259]/75 dark:bg-[#121358]/85">
+                        <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-[#152259]/75 dark:bg-[#0B132B]/85">
                           <div
                             className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
-                            style={{ width: `${pct}%` }}
+                            data-nc-bar style={{ width: `${pct}%` }}
                           />
                         </div>
                       </Link>
@@ -558,7 +539,8 @@ export function LandingView() {
         {/* Bottom 3-Column Bento Feature Row */}
         <section
           aria-label={locale === "en" ? "Platform modules" : "Modul platform"}
-          className="nc-page-enter nc-stagger-3 mt-10 grid grid-cols-1 gap-4 md:grid-cols-3"
+          data-reveal-group
+          className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3"
         >
           {/* Card 1: Courses */}
           <Link

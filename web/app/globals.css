@@ -54,19 +54,19 @@
 }
 
 .dark {
-  /* Deep Indigo-Ocean-Teal Dark Surface, Border, Brand & Semantic Tokens */
-  --nc-bg-canvas: #121358;
-  --nc-bg-elevated-0: #0e0f48;
-  --nc-bg-panel: #192165;
-  --nc-bg-card: #232F72;
-  --nc-bg-interactive: #29437e;
-  --nc-bg-raised: #2F578A;
-  --nc-border-subtle: #26387b;
-  --nc-border: #2F578A;
-  --nc-border-strong: #4373ad;
-  --nc-brand: #2F578A;
-  --nc-brand-hover: #3b6ba5;
-  --nc-brand-tint: #1a2869;
+  /* Deep Navy-Indigo-Lavender Dark Surface, Border, Brand & Semantic Tokens */
+  --nc-bg-canvas: #0B132B;
+  --nc-bg-elevated-0: #080E20;
+  --nc-bg-panel: #11123D;
+  --nc-bg-card: #1B1A55;
+  --nc-bg-interactive: #2B2F72;
+  --nc-bg-raised: #535C91;
+  --nc-border-subtle: #25286A;
+  --nc-border: #535C91;
+  --nc-border-strong: #9290C3;
+  --nc-brand: #535C91;
+  --nc-brand-hover: #6670A6;
+  --nc-brand-tint: #14164A;
   --nc-emerald: #36ADA3;
   --nc-emerald-bright: #5eead4;
   --nc-emerald-tint: #153b68;
@@ -78,9 +78,9 @@
   --nc-hard-bg: #35235c;
   --nc-fg: #f8fafc;
   --nc-fg-secondary: #e2e8f0;
-  --nc-fg-muted: #b8c7e0;
+  --nc-fg-muted: #bcc0e0;
 
-  /* Dark mode syntax palette (tuned for crisp legibility on #192165 / #232F72) */
+  /* Dark mode syntax palette (tuned for crisp legibility on #11123D / #1B1A55) */
   --syn-keyword: #f0abfc;
   --syn-type: #5eead4;
   --syn-func: #fde68a;
@@ -101,7 +101,7 @@
 }
 
 .dark .nc-dot-grid {
-  background-image: radial-gradient(circle, #2F578A 1px, transparent 1px);
+  background-image: radial-gradient(circle, #535C91 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -127,7 +127,7 @@ textarea.code-input::selection {
 }
 .dark textarea.code-input::selection {
   color: transparent;
-  background-color: rgb(54 173 163 / 0.28);
+  background-color: rgb(146 144 195 / 0.35);
 }
 
 /* Code editor caret: VS Code-style blink (the element remounts on every move, restarting it). */
@@ -448,4 +448,79 @@ textarea.code-input::selection {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Landing headline typewriter caret: blinks once typing finishes. */
+@keyframes nc-typewriter-caret {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+.nc-typewriter-caret-idle {
+  animation: nc-typewriter-caret 1.06s step-end infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nc-typewriter-caret-idle {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Whole-app motion additions
+   ========================================================================== */
+
+/* Scroll reveal: single element (data-reveal) or staggered children (data-reveal-group). */
+@keyframes nc-reveal-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+[data-reveal]:not(.is-revealed),
+[data-reveal-group]:not(.is-revealed) > * {
+  opacity: 0;
+}
+[data-reveal].is-revealed {
+  animation: nc-reveal-up 560ms var(--nc-ease-out) backwards;
+}
+[data-reveal-group].is-revealed > * {
+  animation: nc-reveal-up 560ms var(--nc-ease-out) backwards;
+}
+[data-reveal-group].is-revealed > :nth-child(2) { animation-delay: 70ms; }
+[data-reveal-group].is-revealed > :nth-child(3) { animation-delay: 140ms; }
+[data-reveal-group].is-revealed > :nth-child(4) { animation-delay: 210ms; }
+[data-reveal-group].is-revealed > :nth-child(5) { animation-delay: 280ms; }
+[data-reveal-group].is-revealed > :nth-child(6) { animation-delay: 350ms; }
+[data-reveal-group].is-revealed > :nth-child(n+7) { animation-delay: 420ms; }
+
+/* Progress bars grow from the left on first paint. */
+@keyframes nc-bar-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+[data-nc-bar] {
+  transform-origin: left center;
+  animation: nc-bar-grow 900ms var(--nc-ease-out) 200ms backwards;
+}
+
+/* Roadmap preview nodes drift gently so the DAG feels alive. */
+@keyframes nc-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+.nc-float {
+  animation: nc-float 4.5s ease-in-out infinite;
+}
+.nc-float:nth-child(3n)   { animation-delay: -1.5s; }
+.nc-float:nth-child(3n+1) { animation-delay: -3s; }
+.nc-float:hover { animation-play-state: paused; }
+
+/* Buttons and links with .nc-press also lift slightly on hover. */
+.nc-press:hover:not(:disabled):not(:active) {
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal]:not(.is-revealed),
+  [data-reveal-group]:not(.is-revealed) > * {
+    opacity: 1;
+  }
+  .nc-float { animation: none; }
 }

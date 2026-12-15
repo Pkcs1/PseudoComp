@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import {
-  Check,
-  Download,
   Minus,
   Monitor,
   Moon,
@@ -11,13 +9,10 @@ import {
   RotateCcw,
   SlidersHorizontal,
   Sun,
-  Trash2,
-  Upload,
   Volume2,
   VolumeX,
   X,
 } from "lucide-react";
-import { PROBLEMS } from "@/lib/curriculum";
 import {
   FONT_SIZE_MAX,
   FONT_SIZE_MIN,
@@ -27,13 +22,6 @@ import {
   useEditorSettings,
 } from "@/lib/editor-settings";
 import { setLocale, useLocale, useT } from "@/lib/locale";
-import {
-  exportProgressJson,
-  getProgressStorageBytes,
-  importProgressJson,
-  resetProgress,
-  useProgress,
-} from "@/lib/progress-store";
 import { setSoundVolume, useSoundVolume } from "@/lib/sound-volume";
 import {
   setThemePreference,
@@ -78,7 +66,7 @@ function ToggleSwitch({
         className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-brand)] ${
           checked
             ? "border-transparent bg-[var(--nc-brand)] dark:bg-[var(--nc-emerald)]"
-            : "border-transparent bg-[var(--nc-bg-raised)] dark:border-[var(--nc-border)] dark:bg-[#121358]"
+            : "border-transparent bg-[var(--nc-bg-raised)] dark:border-[var(--nc-border)] dark:bg-[#0B132B]"
         }`}
       >
         <span
@@ -103,14 +91,6 @@ function QuickSettingsModalInner({
   const themePref = useThemePreference();
   const editor = useEditorSettings();
   const soundVolume = useSoundVolume();
-  const progress = useProgress();
-
-  const [confirmReset, setConfirmReset] = useState(false);
-  const [importFeedback, setImportFeedback] = useState<{
-    ok: boolean;
-    message: string;
-  } | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -122,53 +102,6 @@ function QuickSettingsModalInner({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [onClose]);
-
-  const solvedCount = progress.solvedIds.length;
-  const totalProblems = PROBLEMS.length;
-  const storageBytes = getProgressStorageBytes();
-  const storageKb = (storageBytes / 1024).toFixed(1);
-
-  const handleExport = () => {
-    const json = exportProgressJson();
-    const blob = new Blob([json], { type: "application/json;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "pseudocomp-progress.json";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-  };
-
-  const handleImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = "";
-    if (!file) return;
-    try {
-      const text = await file.text();
-      const result = importProgressJson(text);
-      if (result.ok) {
-        setImportFeedback({ ok: true, message: t.settings.storage.importSuccess });
-      } else {
-        setImportFeedback({
-          ok: false,
-          message:
-            locale === "en"
-              ? t.settings.storage.importInvalid
-              : result.error || t.settings.storage.importInvalid,
-        });
-      }
-    } catch {
-      setImportFeedback({ ok: false, message: t.settings.storage.importInvalid });
-    }
-  };
-
-  const handleConfirmReset = () => {
-    resetProgress();
-    setConfirmReset(false);
-    setImportFeedback(null);
-  };
 
   const themeOptions: Array<{
     value: ThemePreference;
@@ -479,108 +412,10 @@ function QuickSettingsModalInner({
               </div>
             </div>
           </section>
-
-          {/* 4. Local Progress Storage */}
-          <section className="rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-sm font-bold text-[var(--nc-fg)]">
-                {locale === "en"
-                  ? "Local Progress (localStorage)"
-                  : "Progres Lokal (localStorage)"}
-              </span>
-              <span className="font-mono text-xs font-semibold text-[var(--nc-emerald-bright)]">
-                {solvedCount}/{totalProblems}{" "}
-                {locale === "en" ? "Solved" : "Soal"} · {storageKb} KB
-              </span>
-            </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-[var(--nc-fg-muted)]">
-              {t.settings.storage.localNotice}
-            </p>
-
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".json,application/json"
-              onChange={handleImportFile}
-              className="hidden"
-            />
-
-            <div className="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
-              <button
-                type="button"
-                onClick={handleExport}
-                className="nc-press inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] px-3 py-2 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)] hover:bg-[var(--nc-bg-interactive)]"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span>{locale === "en" ? "Export" : "Ekspor"}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="nc-press inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] px-3 py-2 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)] hover:bg-[var(--nc-bg-interactive)]"
-              >
-                <Upload className="h-3.5 w-3.5" />
-                <span>{locale === "en" ? "Import" : "Impor"}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirmReset((prev) => !prev)}
-                className="nc-press inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[var(--nc-hard)]/30 bg-[var(--nc-hard-bg)] px-3 py-2 text-xs font-semibold text-[var(--nc-hard)] transition-opacity hover:opacity-90"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-                <span>{locale === "en" ? "Reset" : "Atur Ulang"}</span>
-              </button>
-            </div>
-
-            {importFeedback ? (
-              <div
-                className={`nc-tab-panel-enter mt-3 flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium ${
-                  importFeedback.ok
-                    ? "border-[var(--nc-emerald)]/30 bg-[var(--nc-emerald-tint)] text-[var(--nc-emerald-bright)]"
-                    : "border-[var(--nc-hard)]/30 bg-[var(--nc-hard-bg)] text-[var(--nc-hard)]"
-                }`}
-              >
-                {importFeedback.ok ? <Check className="h-3.5 w-3.5 shrink-0" /> : null}
-                <span>{importFeedback.message}</span>
-              </div>
-            ) : null}
-
-            {confirmReset ? (
-              <div className="nc-tab-panel-enter mt-3 rounded-xl border border-[var(--nc-hard)]/40 bg-[var(--nc-hard-bg)] p-3">
-                <p className="text-xs font-bold text-[var(--nc-hard)]">
-                  {t.settings.storage.resetConfirmTitle}
-                </p>
-                <p className="mt-1 text-xs text-[var(--nc-fg-secondary)]">
-                  {t.settings.storage.resetConfirmDesc}
-                </p>
-                <div className="mt-2.5 flex items-center justify-end gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setConfirmReset(false)}
-                    className="nc-press cursor-pointer rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] px-3 py-1.5 text-xs font-semibold text-[var(--nc-fg-secondary)] hover:text-[var(--nc-fg)]"
-                  >
-                    {t.common.cancel}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleConfirmReset}
-                    className="nc-press cursor-pointer rounded-lg bg-[var(--nc-hard)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
-                  >
-                    {t.settings.storage.resetConfirmAction}
-                  </button>
-                </div>
-              </div>
-            ) : null}
-          </section>
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between border-t border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)] px-5 py-3">
-          <span className="text-xs text-[var(--nc-fg-muted)]">
-            {locale === "en"
-              ? "Changes applied instantly"
-              : "Perubahan diterapkan instan"}
-          </span>
+        <div className="flex items-center justify-end border-t border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)] px-5 py-3">
           <button
             type="button"
             onClick={onClose}

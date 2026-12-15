@@ -186,11 +186,6 @@ export function PracticeView() {
     return map;
   }, [localizedProblems]);
 
-  const activeTrackDef = useMemo(
-    () => TRACK_DEFS.find((item) => item.id === activeTrack) ?? TRACK_DEFS[2],
-    [activeTrack]
-  );
-
   const trackProblems = useMemo(() => {
     if (activeTrack === "alpro-143") {
       return localizedProblems;
@@ -569,7 +564,7 @@ export function PracticeView() {
             <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
               <div
                 className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
-                style={{ width: `${globalStats.pct}%` }}
+                data-nc-bar style={{ width: `${globalStats.pct}%` }}
               />
             </div>
 
@@ -623,16 +618,6 @@ export function PracticeView() {
                   );
                 })}
               </div>
-
-              <span className="hidden items-center gap-1.5 rounded-lg border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] px-3 py-1.5 font-mono text-[11px] font-medium text-[var(--nc-fg-muted)] md:inline-flex">
-                <span>CAK1BAB3</span>
-                <span aria-hidden="true">·</span>
-                <span>
-                  {locale === "en"
-                    ? `${localizedProblems.length} Alpro 1 Problems`
-                    : `${localizedProblems.length} Soal Alpro 1`}
-                </span>
-              </span>
             </div>
 
             {/* Track Progress Banner */}
@@ -640,13 +625,8 @@ export function PracticeView() {
               <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
                   <h1 className="text-sm font-bold text-[var(--nc-fg)] sm:text-[15px]">
-                    {trackTitle(activeTrackDef.id)}
+                    {locale === "en" ? "Progress" : "Progres"}
                   </h1>
-                  <p className="text-xs text-[var(--nc-fg-muted)]">
-                    {locale === "en"
-                      ? activeTrackDef.subtitleEn
-                      : activeTrackDef.subtitleId}
-                  </p>
                 </div>
 
                 <div className="flex shrink-0 items-center gap-2 font-mono text-xs tabular-nums">
@@ -663,7 +643,7 @@ export function PracticeView() {
               <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
                 <div
                   className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
-                  style={{ width: `${trackStats.pct}%` }}
+                  data-nc-bar style={{ width: `${trackStats.pct}%` }}
                 />
               </div>
             </section>
@@ -861,7 +841,7 @@ export function PracticeView() {
                 </button>
               </div>
             ) : (
-              <div className="space-y-3">
+              <div data-reveal-group className="space-y-3">
                 {groupedSections.map(({ index, group, items, solved, total }) => {
                   const isExpanded =
                     hasActiveFilters || expandedTopics.has(group.code);
@@ -912,7 +892,7 @@ export function PracticeView() {
                           <div className="hidden h-1.5 w-24 overflow-hidden rounded-full bg-[var(--nc-bg-raised)] sm:block">
                             <div
                               className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
-                              style={{ width: `${groupPct}%` }}
+                              data-nc-bar style={{ width: `${groupPct}%` }}
                             />
                           </div>
                         </div>
@@ -922,7 +902,7 @@ export function PracticeView() {
                       <div className="h-[3px] w-full bg-[var(--nc-bg-raised)] sm:hidden">
                         <div
                           className="h-full bg-[var(--nc-emerald)] transition-all duration-500"
-                          style={{ width: `${groupPct}%` }}
+                          data-nc-bar style={{ width: `${groupPct}%` }}
                         />
                       </div>
 

@@ -15,7 +15,6 @@ import {
   Clock,
   Code2,
   Copy,
-  Database,
   Eye,
   EyeOff,
   FileCode2,
@@ -221,9 +220,9 @@ function verdictShortCode(verdict: JudgeVerdictType, isEn: boolean): string {
     case "WRONG_ANSWER":
       return isEn ? "WRONG ANSWER" : "JAWABAN SALAH";
     case "COMPILE_ERROR":
-      return isEn ? "COMPILE ERROR" : "GALAT KOMPILASI";
+      return isEn ? "COMPILE ERROR" : "ERROR KOMPILASI";
     case "RUNTIME_ERROR":
-      return isEn ? "RUNTIME ERROR" : "GALAT RUNTIME";
+      return isEn ? "RUNTIME ERROR" : "ERROR RUNTIME";
     case "TIME_LIMIT_EXCEEDED":
       return isEn ? "TIME LIMIT EXCEEDED" : "BATAS WAKTU (TLE)";
   }
@@ -294,7 +293,6 @@ export function ProblemJudgeView({
   const code = effectiveLocalCode ?? effectiveDraft ?? localizedProblem.starterCode;
 
   const [debouncedCode, setDebouncedCode] = useState<string | null>(null);
-  const [isSavingDraft, setIsSavingDraft] = useState(false);
 
   const pendingDraftRef = useRef<string | null>(null);
   const draftTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -408,7 +406,6 @@ export function ProblemJudgeView({
       }
 
       pendingDraftRef.current = nextCode;
-      setIsSavingDraft(true);
       if (draftTimerRef.current) {
         clearTimeout(draftTimerRef.current);
       }
@@ -417,7 +414,6 @@ export function ProblemJudgeView({
           saveDraft(problem.id, pendingDraftRef.current);
           pendingDraftRef.current = null;
         }
-        setIsSavingDraft(false);
       }, 300);
     },
     [problem.id]
@@ -435,7 +431,6 @@ export function ProblemJudgeView({
       clearTimeout(draftTimerRef.current);
     }
     pendingDraftRef.current = null;
-    setIsSavingDraft(false);
     clearDraft(problem.id);
     setLocalCode(null);
     setDebouncedCode(null);
@@ -1432,7 +1427,7 @@ export function ProblemJudgeView({
               }`}
             />
             <span>
-              {isEn ? "Error" : "Galat"}: {errorDiagnostics.length}
+              {isEn ? "Error" : "Error"}: {errorDiagnostics.length}
             </span>
           </button>
 
@@ -1951,7 +1946,7 @@ export function ProblemJudgeView({
                             : `Uji Kustom Selesai (${singleRun.result.durationMs} ms)`
                           : singleRun.result.passed
                             ? `${singleRun.result.label} — ${isEn ? "Passed" : "Lulus"} (${singleRun.result.durationMs} ms)`
-                            : `${singleRun.result.label} — ${isEn ? "Mismatch / Error" : "Belum Cocok / Galat"} (${singleRun.result.durationMs} ms)`}
+                            : `${singleRun.result.label} — ${isEn ? "Mismatch / Error" : "Belum Cocok / Error"} (${singleRun.result.durationMs} ms)`}
                       </span>
                     </div>
                     <span className="rounded-full border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--nc-fg-muted)]">
@@ -2240,19 +2235,6 @@ export function ProblemJudgeView({
           )}
           <span>{isEn ? "Console" : "Konsol"}</span>
         </button>
-
-        <span className="hidden items-center gap-1.5 text-[11px] text-[var(--nc-fg-muted)] sm:inline-flex">
-          <Database className="h-3.5 w-3.5 text-[var(--nc-emerald-bright)]" />
-          <span>
-            {isSavingDraft
-              ? isEn
-                ? "Saving draft..."
-                : "Menyimpan draf..."
-              : isEn
-                ? "Auto-saved in localStorage"
-                : "Tersimpan otomatis di localStorage"}
-          </span>
-        </span>
       </div>
 
       <div className="flex items-center gap-2">

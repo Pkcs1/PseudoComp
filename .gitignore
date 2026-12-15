@@ -51,3 +51,10 @@ web/out/
 
 # Claude Code local config
 .claude/
+
+# AI agent instructions & project docs (keep local only)
+/AGENTS.md
+/CLAUDE.md
+/docs/
+/web/AGENTS.md
+/web/CLAUDE.md
