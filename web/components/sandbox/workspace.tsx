@@ -30,7 +30,11 @@ import { EditorTabs, EditorTab, tabLabel } from "./editor-tabs";
 import { GoView } from "./go-view";
 import { SettingsModal } from "./settings-modal";
 import { SoundVolumeControl } from "./sound-volume-control";
-import { SANDBOX_EXAMPLES, getProblemById } from "@/lib/curriculum";
+import {
+  SANDBOX_EXAMPLES,
+  getLocalizedProblemById,
+  getLocalizedSandboxExamples,
+} from "@/lib/curriculum";
 import type { SandboxExampleItem } from "@/lib/curriculum";
 import { downloadTextFile, extractProgramName } from "@/lib/download";
 import { useLocale, useT } from "@/lib/locale";
@@ -215,12 +219,14 @@ function ResizeHandle({
   containerRef,
   onResize,
   onReset,
+  title,
   className,
 }: {
   axis: "x" | "y";
   containerRef: React.RefObject<HTMLDivElement | null>;
   onResize: (pct: number) => void;
   onReset: () => void;
+  title: string;
   className?: string;
 }) {
   const [dragging, setDragging] = useState(false);
@@ -255,7 +261,7 @@ function ResizeHandle({
     <div
       role="separator"
       aria-orientation={axis === "x" ? "vertical" : "horizontal"}
-      title="Geser untuk mengubah ukuran (klik dua kali untuk reset)"
+      title={title}
       onPointerDown={onPointerDown}
       onDoubleClick={onReset}
       className={cn(
@@ -281,7 +287,17 @@ export function Workspace() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const locale = useLocale();
+  const isEn = locale === "en";
   const t = useT();
+  const localeRef = useRef(locale);
+  useEffect(() => {
+    localeRef.current = locale;
+  }, [locale]);
+
+  const sandboxExamples = useMemo(() => getLocalizedSandboxExamples(locale), [locale]);
+  const resizeHandleTitle = isEn
+    ? "Drag to resize (double-click to reset)"
+    : "Geser untuk mengubah ukuran (klik dua kali untuk reset)";
 
   // Editor tabs: each tab holds its own program; `code` is the active tab's text.
   const [tabs, setTabs] = useState<EditorTab[]>(INITIAL_TABS);
@@ -347,7 +363,7 @@ export function Workspace() {
   // Filtered 36 examples
   const filteredExamples = useMemo(() => {
     const q = exampleQuery.trim().toLowerCase();
-    return SANDBOX_EXAMPLES.filter((ex) => {
+    return sandboxExamples.filter((ex) => {
       if (exampleTag !== "ALL" && ex.tag !== exampleTag) return false;
       if (!q) return true;
       return (
@@ -358,7 +374,7 @@ export function Workspace() {
         ex.description.toLowerCase().includes(q)
       );
     });
-  }, [exampleQuery, exampleTag]);
+  }, [sandboxExamples, exampleQuery, exampleTag]);
 
   // Ctrl/Cmd + , opens editor settings modal
   useEffect(() => {
@@ -429,7 +445,7 @@ export function Workspace() {
 
       if (exampleParam) {
         const normalized = exampleParam.replace(/\.pseudo$/i, "").toLowerCase();
-        const found = SANDBOX_EXAMPLES.find(
+        const found = getLocalizedSandboxExamples(localeRef.current).find(
           (ex) =>
             ex.id.toLowerCase() === normalized ||
             ex.filename.toLowerCase() === exampleParam.toLowerCase()
@@ -442,7 +458,7 @@ export function Workspace() {
           }
         }
       } else if (problemParam) {
-        const prob = getProblemById(problemParam);
+        const prob = getLocalizedProblemById(problemParam, localeRef.current);
         if (prob) {
           handoffCode = readDraftFromProgress(prob.id) ?? prob.starterCode;
           handoffName = `${prob.id}.pseudo`;
@@ -746,22 +762,22 @@ export function Workspace() {
 
   const handleExportGo = useCallback(() => {
     if (!code.trim()) {
-      setGoExportNotice(locale === "en" ? "Editor is empty" : "Editor kosong");
+      setGoExportNotice(isEn ? "Editor is empty" : "Editor kosong");
       setTimeout(() => setGoExportNotice(null), 2000);
       return;
     }
     const res = transpileToGo(code);
     if (!res.ok) {
       setShowGoTopPane(true);
-      setGoExportNotice(locale === "en" ? "Fix errors first" : "Perbaiki error dulu");
+      setGoExportNotice(isEn ? "Fix errors first" : "Perbaiki galat dulu");
       setTimeout(() => setGoExportNotice(null), 2400);
       return;
     }
     const progName = (extractProgramName(code) ?? "main").toLowerCase();
     downloadTextFile(res.code, `${progName}.go`);
-    setGoExportNotice(locale === "en" ? "Exported .go" : "Diekspor .go");
+    setGoExportNotice(isEn ? "Exported .go" : "Diekspor .go");
     setTimeout(() => setGoExportNotice(null), 1600);
-  }, [code, locale]);
+  }, [code, isEn]);
 
   const handleOpenTrace = useCallback(() => {
     soundDown("Enter");
@@ -832,10 +848,12 @@ export function Workspace() {
       {
         id: crypto.randomUUID(),
         type: "system",
-        text: "[Eksekusi program dihentikan pengguna]",
+        text: isEn
+          ? "[Program execution stopped by user]"
+          : "[Eksekusi program dihentikan pengguna]",
       },
     ]);
-  }, []);
+  }, [isEn]);
 
   const runCode = () => {
     if (isRunning) {
@@ -939,11 +957,13 @@ export function Workspace() {
           id: crypto.randomUUID(),
           type: "error",
           error: {
-            category: "kesalahan eksekusi",
+            category: isEn ? "execution error" : "kesalahan eksekusi",
             message: msg,
             line: 1,
             col: 1,
-            formatted: `Gagal menjalankan program: ${msg}`,
+            formatted: isEn
+              ? `Failed to run program: ${msg}`
+              : `Gagal menjalankan program: ${msg}`,
           },
         },
       ]);
@@ -969,10 +989,10 @@ export function Workspace() {
   };
 
   const tagOptions: Array<{ id: ExampleFilterTag; label: string }> = [
-    { id: "ALL", label: `${t.sandbox.tags.all} ${SANDBOX_EXAMPLES.length}` },
+    { id: "ALL", label: `${t.sandbox.tags.all} ${sandboxExamples.length}` },
     { id: "Dasar", label: t.sandbox.tags.basics },
     { id: "If", label: t.sandbox.tags.ifBranch },
-    { id: "Loop", label: t.sandbox.tags.loop },
+    { id: "Loop", label: isEn ? "Loops" : "Kalang" },
     { id: "Struct", label: t.sandbox.tags.struct },
     { id: "Kamus", label: t.sandbox.tags.kamus },
   ];
@@ -980,9 +1000,9 @@ export function Workspace() {
   const activeExampleId = useMemo(() => {
     const trimmed = code.trim();
     if (!trimmed) return null;
-    const match = SANDBOX_EXAMPLES.find((ex) => ex.code.trim() === trimmed);
+    const match = sandboxExamples.find((ex) => ex.code.trim() === trimmed);
     return match?.id ?? null;
-  }, [code]);
+  }, [code, sandboxExamples]);
 
   const exportGoCta = (
     <button
@@ -1001,16 +1021,16 @@ export function Workspace() {
       {/* Explorer Header */}
       <div className="flex items-center justify-between gap-2 border-b border-[var(--nc-border-subtle)] px-3 py-2.5">
         <div className="flex min-w-0 items-center gap-2">
-          <FolderOpen className="h-4 w-4 shrink-0 text-[var(--nc-brand)]" />
+          <FolderOpen className="h-4 w-4 shrink-0 text-[var(--nc-brand)] dark:text-[#5eead4]" />
           <span className="truncate font-mono text-xs font-bold text-[var(--nc-fg)]">
-            examples/ ({SANDBOX_EXAMPLES.length})
+            examples/ ({sandboxExamples.length})
           </span>
         </div>
         <button
           type="button"
           onClick={() => setExplorerOpen(false)}
-          aria-label={locale === "en" ? "Collapse examples explorer" : "Sembunyikan daftar contoh"}
-          title={locale === "en" ? "Collapse explorer" : "Sembunyikan explorer"}
+          aria-label={isEn ? "Collapse examples explorer" : "Sembunyikan daftar contoh"}
+          title={isEn ? "Collapse explorer" : "Sembunyikan penjelajah contoh"}
           className="hidden h-6 w-6 cursor-pointer items-center justify-center rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-muted)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)] lg:flex"
         >
           <ChevronLeft className="h-3.5 w-3.5" />
@@ -1026,9 +1046,9 @@ export function Workspace() {
             value={exampleQuery}
             onChange={(e) => setExampleQuery(e.target.value)}
             placeholder={
-              locale === "en"
-                ? `Search ${SANDBOX_EXAMPLES.length} .pseudo files...`
-                : `Cari ${SANDBOX_EXAMPLES.length} file .pseudo...`
+              isEn
+                ? `Search ${sandboxExamples.length} .pseudo files...`
+                : `Cari ${sandboxExamples.length} berkas .pseudo...`
             }
             className="w-full rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-card)] py-1.5 pl-8 pr-2.5 font-mono text-[11px] text-[var(--nc-fg)] outline-none placeholder:text-[var(--nc-fg-muted)] focus:border-[var(--nc-brand)]"
           />
@@ -1085,14 +1105,16 @@ export function Workspace() {
                       <FileCode2
                         className={cn(
                           "h-3.5 w-3.5 shrink-0",
-                          isSelected ? "text-[var(--nc-brand)]" : "text-[var(--nc-fg-muted)]"
+                          isSelected
+                            ? "text-[var(--nc-brand)] dark:text-[#5eead4]"
+                            : "text-[var(--nc-fg-muted)]"
                         )}
                       />
                       <span className="truncate font-medium">{ex.filename}</span>
                     </span>
                     <span className="flex shrink-0 items-center gap-1">
                       {hasIn ? (
-                        <span className="rounded bg-[var(--nc-brand-tint)] px-1 py-0.5 text-[9px] font-bold text-[var(--nc-brand)] dark:text-sky-300">
+                        <span className="rounded bg-[var(--nc-brand-tint)] px-1 py-0.5 text-[9px] font-bold text-[var(--nc-brand)] dark:text-[#5eead4]">
                           .in
                         </span>
                       ) : null}
@@ -1116,7 +1138,7 @@ export function Workspace() {
       {/* Sidebar Footer */}
       <div className="flex items-center justify-between gap-2 border-t border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)] px-3 py-2 text-[11px] text-[var(--nc-fg-muted)]">
         <span className="truncate font-mono">
-          localStorage · {tabs.length} file
+          localStorage · {tabs.length} {isEn ? (tabs.length === 1 ? "file" : "files") : "berkas"}
         </span>
         <button
           type="button"
@@ -1124,7 +1146,7 @@ export function Workspace() {
           className="nc-press inline-flex cursor-pointer items-center gap-1 rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 py-1 font-mono text-[11px] font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)]"
         >
           <Plus className="h-3 w-3" />
-          <span>{locale === "en" ? "New" : "Baru"}</span>
+          <span>{isEn ? "New" : "Baru"}</span>
         </button>
       </div>
     </div>
@@ -1142,9 +1164,9 @@ export function Workspace() {
             [
               {
                 id: "examples",
-                label: locale === "en" ? "Files" : "Contoh",
+                label: isEn ? "Examples" : "Contoh",
                 icon: <FolderOpen className="h-3.5 w-3.5" />,
-                badge: SANDBOX_EXAMPLES.length,
+                badge: sandboxExamples.length,
               },
               { id: "code", label: locale === "en" ? "Code" : "Kode", icon: <Code2 className="h-3.5 w-3.5" /> },
               {
@@ -1259,7 +1281,7 @@ export function Workspace() {
                       "nc-press inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-colors",
                       isRunning
                         ? "bg-rose-600 text-white hover:bg-rose-500"
-                        : "bg-[var(--nc-emerald)] text-[#041309] hover:opacity-90"
+                        : "bg-[var(--nc-emerald)] text-[#041718] hover:opacity-90"
                     )}
                   >
                     {isRunning ? (
@@ -1285,7 +1307,7 @@ export function Workspace() {
                     }
                     className="nc-press inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2.5 text-xs font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-brand)] hover:text-[var(--nc-fg)]"
                   >
-                    <Table2 className="h-3.5 w-3.5 text-sky-500 dark:text-sky-400" />
+                    <Table2 className="h-3.5 w-3.5 text-sky-500 dark:text-[#5eead4]" />
                     <span>{t.sandbox.panels.trace}</span>
                   </button>
 
@@ -1302,7 +1324,7 @@ export function Workspace() {
                     {formatFlash ? (
                       <Check className="h-3.5 w-3.5 text-[var(--nc-emerald)]" />
                     ) : (
-                      <Sparkles className="h-3.5 w-3.5 text-[var(--nc-brand)]" />
+                      <Sparkles className="h-3.5 w-3.5 text-[var(--nc-brand)] dark:text-[#5eead4]" />
                     )}
                     <span>{formatFlash ? (locale === "en" ? "Formatted" : "Rapi") : "Format"}</span>
                   </button>
@@ -1336,14 +1358,14 @@ export function Workspace() {
                     )}
                   >
                     <FileCode2 className="h-3.5 w-3.5" />
-                    <span>Go Split</span>
+                    <span>{isEn ? "Go Split" : "Panel Go"}</span>
                   </button>
 
                   {errorCount === 0 ? (
                     <span className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[var(--nc-emerald)]/35 bg-[var(--nc-emerald-tint)] px-2.5 font-mono text-[11px] font-semibold text-[var(--nc-emerald-bright)]">
                       <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                       <span>
-                        Kamus Valid · 0 {locale === "en" ? "Errors" : "Error"}
+                        Kamus Valid · 0 {isEn ? "Errors" : "Galat"}
                       </span>
                     </span>
                   ) : (
@@ -1353,11 +1375,11 @@ export function Workspace() {
                         const firstErr = diagnostics.find((d) => d.severity === "error");
                         if (firstErr) handleJumpToDiagnostic(firstErr.line, firstErr.col);
                       }}
-                      className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-hard)]/40 bg-[var(--nc-hard-bg)] px-2.5 font-mono text-[11px] font-semibold text-[var(--nc-hard)]"
+                      className="nc-press inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-hard)]/40 bg-[var(--nc-hard-bg)] px-2.5 font-mono text-[11px] font-semibold text-[var(--nc-hard)]"
                     >
                       <CircleX className="h-3.5 w-3.5 shrink-0" />
                       <span>
-                        {errorCount} {locale === "en" ? "Errors" : "Error"}
+                        {errorCount} {isEn ? (errorCount === 1 ? "Error" : "Errors") : "Galat"}
                       </span>
                     </button>
                   )}
@@ -1426,7 +1448,7 @@ export function Workspace() {
                     )}
                   >
                     Error Lens: {errorCount}
-                    {warningCount > 0 ? ` · ${warningCount} warn` : ""}
+                    {warningCount > 0 ? ` · ${warningCount} ${isEn ? "warn" : "peringatan"}` : ""}
                   </span>
                   <span className="truncate">
                     Kamus: {kamusStats.consts} const · {kamusStats.structs} struct
@@ -1446,6 +1468,7 @@ export function Workspace() {
                 containerRef={mainRef}
                 onResize={setLeftPct}
                 onReset={() => setLeftPct(DEFAULT_LEFT)}
+                title={resizeHandleTitle}
                 className="hidden lg:flex"
               />
             )}
@@ -1489,7 +1512,7 @@ export function Workspace() {
                           <span className="rounded-md border border-[var(--nc-emerald)]/30 bg-[var(--nc-emerald-tint)] px-1.5 py-0.5 text-[var(--nc-emerald-bright)]">
                             real -&gt; float64
                           </span>
-                          <span className="hidden rounded-md border border-[var(--nc-brand)]/30 bg-[var(--nc-brand-tint)] px-1.5 py-0.5 text-[var(--nc-brand)] dark:text-sky-300 xl:inline">
+                          <span className="hidden rounded-md border border-[var(--nc-brand)]/30 bg-[var(--nc-brand-tint)] px-1.5 py-0.5 text-[var(--nc-brand)] dark:text-[#5eead4] xl:inline">
                             type &lt;...&gt; -&gt; struct
                           </span>
                         </div>
@@ -1505,6 +1528,7 @@ export function Workspace() {
                     containerRef={rightRef}
                     onResize={setTopPct}
                     onReset={() => setTopPct(DEFAULT_TOP)}
+                    title={resizeHandleTitle}
                     className="hidden lg:flex"
                   />
 
@@ -1565,6 +1589,7 @@ export function Workspace() {
                     containerRef={rightRef}
                     onResize={setTopPct}
                     onReset={() => setTopPct(DEFAULT_TOP)}
+                    title={resizeHandleTitle}
                     className="hidden lg:flex"
                   />
 

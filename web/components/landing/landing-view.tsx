@@ -17,8 +17,8 @@ import { AppShell } from "@/components/shell";
 import {
   DAG_EDGES,
   DAG_NODES,
-  PROBLEMS,
-  SANDBOX_EXAMPLES,
+  getLocalizedProblems,
+  getLocalizedSandboxExamples,
   type DagNodeId,
   type DagNodeSpec,
 } from "@/lib/curriculum";
@@ -55,6 +55,15 @@ export function LandingView() {
   const t = useT();
   const progress = useProgress();
 
+  const localizedProblems = useMemo(
+    () => getLocalizedProblems(locale),
+    [locale]
+  );
+  const localizedExamples = useMemo(
+    () => getLocalizedSandboxExamples(locale),
+    [locale]
+  );
+
   const {
     totalProblems,
     solvedCount,
@@ -63,7 +72,7 @@ export function LandingView() {
     recommendedNode,
   } = useMemo(() => {
     const solvedSet = new Set(progress.solvedIds);
-    const total = PROBLEMS.length;
+    const total = localizedProblems.length;
     let solved = 0;
 
     const counts: Record<DagNodeId, { solved: number; total: number }> = {
@@ -80,7 +89,7 @@ export function LandingView() {
       "alias-struct": { solved: 0, total: 0 },
     };
 
-    for (const problem of PROBLEMS) {
+    for (const problem of localizedProblems) {
       const bucket = counts[problem.dagNodeId];
       if (bucket) {
         bucket.total += 1;
@@ -121,7 +130,7 @@ export function LandingView() {
       nodeStats: stats,
       recommendedNode: recommended,
     };
-  }, [progress.solvedIds]);
+  }, [localizedProblems, progress.solvedIds]);
 
   const nodeMap = useMemo(() => {
     const map = new Map<DagNodeId, DagNodeSpec>();
@@ -144,7 +153,7 @@ export function LandingView() {
 
   const statCards = [
     {
-      icon: <BookOpen className="h-4 w-4 text-[var(--nc-brand-hover)] dark:text-[#748ffc]" />,
+      icon: <BookOpen className="h-4 w-4 text-[var(--nc-brand-hover)] dark:text-[#5eead4]" />,
       iconBg: "bg-[var(--nc-brand-tint)] border-[var(--nc-brand)]/30",
       title: locale === "en" ? "16 Course Weeks" : "16 Minggu Kuliah",
       subtitle: t.hero.stats.weeksSubtitle,
@@ -154,12 +163,12 @@ export function LandingView() {
       iconBg: "bg-[var(--nc-emerald-tint)] border-[var(--nc-emerald)]/30",
       title:
         locale === "en"
-          ? `${totalProblems} Problems & ${SANDBOX_EXAMPLES.length} Fixtures`
-          : `${totalProblems} Soal & ${SANDBOX_EXAMPLES.length} Fixture`,
+          ? `${totalProblems} Problems & ${localizedExamples.length} Fixtures`
+          : `${totalProblems} Soal & ${localizedExamples.length} Fixture`,
       subtitle:
         locale === "en"
           ? "Shared examples/ & judge"
-          : "Shared examples/ & judge",
+          : "Contoh examples/ & judge",
     },
     {
       icon: <Table2 className="h-4 w-4 text-[var(--nc-medium)]" />,
@@ -202,7 +211,7 @@ export function LandingView() {
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
                 href="/roadmap"
-                className="nc-press group inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--nc-emerald)] px-5 text-sm font-bold text-[#041309] shadow-sm transition-opacity hover:opacity-90 sm:w-auto"
+                className="nc-press group inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--nc-emerald)] px-5 text-sm font-bold text-[#041718] shadow-sm transition-opacity hover:opacity-90 sm:w-auto"
               >
                 <GitFork className="h-4 w-4 shrink-0" />
                 <span>{t.hero.primaryCta}</span>
@@ -275,7 +284,7 @@ export function LandingView() {
                       {solvedCount}/{totalProblems} · {overallPercent}%
                     </span>
                   </span>
-                  <span className="hidden items-center rounded-lg border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--nc-brand)] dark:text-[#91a7ff] sm:inline-flex">
+                  <span className="hidden items-center rounded-lg border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--nc-brand)] dark:text-[#5eead4] sm:inline-flex">
                     {t.hero.previewTopicsCount}
                   </span>
                 </div>
@@ -398,10 +407,10 @@ export function LandingView() {
                           top: `${(node.y / DESKTOP_H) * 100}%`,
                           width: `${widthPct}%`,
                         }}
-                        className={`group absolute -translate-x-1/2 -translate-y-1/2 rounded-xl border bg-[#3b5bdb] px-2.5 py-2 text-white shadow-sm transition-all hover:-translate-y-[53%] hover:bg-[#4666e5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-emerald)] ${
+                        className={`group absolute -translate-x-1/2 -translate-y-1/2 rounded-xl border bg-[#3b5bdb] px-2.5 py-2 text-white shadow-sm transition-all hover:-translate-y-[53%] hover:bg-[#4666e5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-emerald)] dark:bg-[#232F72] dark:hover:bg-[#2F578A] ${
                           isRecommended
-                            ? "border-[#4ade80] ring-2 ring-[#22c55e]/60 shadow-[0_0_20px_rgba(34,197,94,0.3)]"
-                            : "border-[#5c7cfa]/70"
+                            ? "border-[var(--nc-emerald-bright)] ring-2 ring-[var(--nc-emerald)] shadow-[0_0_20px_rgba(34,197,94,0.3)] dark:shadow-[0_0_26px_rgba(54,173,163,0.45)]"
+                            : "border-[#5c7cfa]/70 dark:border-[#2F578A]"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-1.5">
@@ -412,9 +421,9 @@ export function LandingView() {
                             {stat.solved}/{stat.total}
                           </span>
                         </div>
-                        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#152259]/75">
+                        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#152259]/75 dark:bg-[#121358]/85">
                           <div
-                            className="h-full rounded-full bg-[#22c55e] transition-all duration-500"
+                            className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -501,10 +510,10 @@ export function LandingView() {
                           top: `${(node.mobileY / MOBILE_H) * 100}%`,
                           width: `${widthPct}%`,
                         }}
-                        className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-[#3b5bdb] px-2 py-1.5 text-white shadow-sm ${
+                        className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-[#3b5bdb] px-2 py-1.5 text-white shadow-sm dark:bg-[#232F72] dark:hover:bg-[#2F578A] ${
                           isRecommended
-                            ? "border-[#4ade80] ring-2 ring-[#22c55e]/60"
-                            : "border-[#5c7cfa]/70"
+                            ? "border-[var(--nc-emerald-bright)] ring-2 ring-[var(--nc-emerald)] dark:shadow-[0_0_20px_rgba(54,173,163,0.4)]"
+                            : "border-[#5c7cfa]/70 dark:border-[#2F578A]"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-1">
@@ -515,9 +524,9 @@ export function LandingView() {
                             {stat.solved}/{stat.total}
                           </span>
                         </div>
-                        <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-[#152259]/75">
+                        <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-[#152259]/75 dark:bg-[#121358]/85">
                           <div
-                            className="h-full rounded-full bg-[#22c55e] transition-all duration-500"
+                            className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -558,10 +567,10 @@ export function LandingView() {
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--nc-brand)]/30 bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-[#748ffc]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--nc-brand)]/30 bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-[#5eead4]">
                   <BookOpen className="h-4.5 w-4.5" />
                 </span>
-                <span className="rounded-md border border-[var(--nc-brand)]/30 bg-[var(--nc-brand-tint)] px-2.5 py-1 font-mono text-[10px] font-bold tracking-wide text-[var(--nc-brand)] dark:text-[#91a7ff]">
+                <span className="rounded-md border border-[var(--nc-brand)]/30 bg-[var(--nc-brand-tint)] px-2.5 py-1 font-mono text-[10px] font-bold tracking-wide text-[var(--nc-brand)] dark:text-[#5eead4]">
                   {t.hero.cards.coursesBadge}
                 </span>
               </div>
@@ -578,7 +587,7 @@ export function LandingView() {
               <div className="flex flex-wrap gap-1.5">
                 {[
                   locale === "en" ? "Weeks 1-16" : "Minggu 1-16",
-                  locale === "en" ? "Concept Quiz" : "Kuis Konsep",
+                  locale === "en" ? "Concept Quizzes" : "Kuis Konsep",
                   locale === "en" ? "Runnable Examples" : "Slide & Contoh",
                 ].map((tag) => (
                   <span
@@ -589,7 +598,7 @@ export function LandingView() {
                   </span>
                 ))}
               </div>
-              <div className="mt-4 flex items-center justify-between border-t border-[var(--nc-border-subtle)] pt-3.5 text-xs font-bold text-[var(--nc-brand)] dark:text-[#748ffc]">
+              <div className="mt-4 flex items-center justify-between border-t border-[var(--nc-border-subtle)] pt-3.5 text-xs font-bold text-[var(--nc-brand)] dark:text-[#5eead4]">
                 <span>{t.hero.cards.coursesCta}</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </div>
@@ -669,7 +678,7 @@ export function LandingView() {
                 {[
                   locale === "en" ? "Trace Table" : "Tabel Trace",
                   "Go int64/float64",
-                  "Zero Cloud",
+                  locale === "en" ? "Zero Cloud" : "Tanpa Cloud",
                 ].map((tag) => (
                   <span
                     key={tag}

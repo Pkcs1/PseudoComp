@@ -15,7 +15,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/app-shell";
-import { COURSE_TRACKS, type CourseTrack } from "@/lib/curriculum";
+import { getLocalizedCourseTracks, type CourseTrack } from "@/lib/curriculum";
 import { useLocale, useT } from "@/lib/locale";
 import { useProgress } from "@/lib/progress-store";
 
@@ -34,9 +34,9 @@ const ACCENT_STYLES: Record<CourseTrack["accent"], AccentStyle> = {
   emerald: {
     topBar: "bg-[var(--nc-emerald)]",
     headerTint:
-      "bg-gradient-to-b from-emerald-500/12 to-transparent dark:from-emerald-500/14",
+      "bg-gradient-to-b from-emerald-500/12 to-transparent dark:from-[#36ADA3]/20",
     iconBox:
-      "border-emerald-500/30 bg-emerald-500/10 text-[var(--nc-emerald-bright)]",
+      "border-emerald-500/30 bg-emerald-500/10 text-[var(--nc-emerald-bright)] dark:border-[#36ADA3]/40 dark:bg-[#36ADA3]/15",
     progressText: "text-[var(--nc-emerald-bright)]",
     progressFill: "bg-[var(--nc-emerald)]",
     primaryBtn:
@@ -45,10 +45,10 @@ const ACCENT_STYLES: Record<CourseTrack["accent"], AccentStyle> = {
   cobalt: {
     topBar: "bg-[var(--nc-brand)]",
     headerTint:
-      "bg-gradient-to-b from-indigo-500/14 to-transparent dark:from-[#3b5bdb]/20",
+      "bg-gradient-to-b from-indigo-500/14 to-transparent dark:from-[#2F578A]/35",
     iconBox:
-      "border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-[#748ffc]",
-    progressText: "text-[var(--nc-brand)] dark:text-[#748ffc]",
+      "border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-[#5eead4]",
+    progressText: "text-[var(--nc-brand)] dark:text-[#5eead4]",
     progressFill: "bg-[var(--nc-brand)]",
     primaryBtn:
       "bg-[var(--nc-brand)] text-white hover:bg-[var(--nc-brand-hover)]",
@@ -66,7 +66,7 @@ const ACCENT_STYLES: Record<CourseTrack["accent"], AccentStyle> = {
   cyan: {
     topBar: "bg-sky-500",
     headerTint:
-      "bg-gradient-to-b from-sky-500/12 to-transparent dark:from-sky-500/14",
+      "bg-gradient-to-b from-sky-500/12 to-transparent dark:from-[#36ADA3]/20",
     iconBox:
       "border-sky-500/30 bg-sky-500/10 text-sky-600 dark:text-sky-400",
     progressText: "text-sky-600 dark:text-sky-400",
@@ -121,10 +121,15 @@ export function CoursesCatalogView() {
     [progress.completedLessons]
   );
 
+  const courseTracks = useMemo(
+    () => getLocalizedCourseTracks(locale),
+    [locale]
+  );
+
   const overallStats = useMemo(() => {
     let totalLessons = 0;
     let completedLessons = 0;
-    for (const track of COURSE_TRACKS) {
+    for (const track of courseTracks) {
       for (const lesson of track.lessons) {
         totalLessons += 1;
         if (completedSet.has(`${track.slug}/${lesson.slug}`)) {
@@ -137,7 +142,7 @@ export function CoursesCatalogView() {
         ? Math.round((completedLessons / totalLessons) * 100)
         : 0;
     return { totalLessons, completedLessons, pct };
-  }, [completedSet]);
+  }, [courseTracks, completedSet]);
 
   const filterPills: Array<{ id: TrackFilter; label: string }> = [
     {
@@ -154,7 +159,7 @@ export function CoursesCatalogView() {
     },
     {
       id: "struct-tipe-data",
-      label: locale === "en" ? "Struct & Types" : "Struct & Tipe Data",
+      label: locale === "en" ? "Structs & Types" : "Struct & Tipe Data",
     },
     {
       id: "transpilasi-go",
@@ -163,9 +168,9 @@ export function CoursesCatalogView() {
   ];
 
   const visibleTracks = useMemo(() => {
-    if (activeFilter === "all") return COURSE_TRACKS;
-    return COURSE_TRACKS.filter((track) => track.slug === activeFilter);
-  }, [activeFilter]);
+    if (activeFilter === "all") return courseTracks;
+    return courseTracks.filter((track) => track.slug === activeFilter);
+  }, [activeFilter, courseTracks]);
 
   const toggleSyllabus = (slug: string) => {
     setExpandedSyllabus((prev) => {
@@ -177,9 +182,10 @@ export function CoursesCatalogView() {
   };
 
   const localizedLevel = (level: CourseTrack["level"]): string => {
-    if (level === "Pemula") return t.courses.levels.beginner;
-    if (level === "Menengah") return t.courses.levels.intermediate;
-    return t.courses.levels.advanced;
+    if (level === "Pemula") return locale === "en" ? "Beginner" : "Pemula";
+    if (level === "Menengah")
+      return locale === "en" ? "Intermediate" : "Menengah";
+    return locale === "en" ? "Advanced" : "Lanjutan";
   };
 
   const quickGuides = [
@@ -195,14 +201,16 @@ export function CoursesCatalogView() {
           : "Urutan evaluasi tanda kurung, not, div/mod, aritmetika, relasional, hingga and/or sesuai docs/SPEC.md.",
       readTime: locale === "en" ? "5 Min Read" : "5 Menit Baca",
       href: "/courses/dasar-alpro-1/presedensi-operator-boolean",
-      icon: <Layers className="h-4 w-4 text-[var(--nc-brand)] dark:text-[#748ffc]" />,
+      icon: (
+        <Layers className="h-4 w-4 text-[var(--nc-brand)] dark:text-[#5eead4]" />
+      ),
       iconBg: "border-[var(--nc-brand)]/25 bg-[var(--nc-brand-tint)]",
     },
     {
       id: "div-mod",
       title:
         locale === "en"
-          ? "div/mod vs / Division Rules"
+          ? "Division Rules: div/mod vs /"
           : "Aturan Pembagian div/mod vs /",
       desc:
         locale === "en"
@@ -217,7 +225,7 @@ export function CoursesCatalogView() {
       id: "kamus-linter",
       title:
         locale === "en"
-          ? "Reading Errors & Kamus Linter"
+          ? "Reading Compiler Errors & Kamus Linter"
           : "Membaca Pesan Error & Linter Kamus",
       desc:
         locale === "en"
@@ -285,8 +293,8 @@ export function CoursesCatalogView() {
 
             <p className="mt-2.5 text-[11px] text-[var(--nc-fg-muted)]">
               {locale === "en"
-                ? `${COURSE_TRACKS.length} Structured Tracks · Saved in localStorage`
-                : `${COURSE_TRACKS.length} Jalur Terstruktur · Tersimpan di localStorage`}
+                ? `${courseTracks.length} Structured Tracks · Saved in localStorage`
+                : `${courseTracks.length} Jalur Terstruktur · Tersimpan di localStorage`}
             </p>
           </div>
         </header>
@@ -513,7 +521,8 @@ export function CoursesCatalogView() {
                                     </span>
                                   </span>
                                   <span className="shrink-0 font-mono text-[10px] text-[var(--nc-fg-muted)]">
-                                    {lesson.durationMin} mnt
+                                    {lesson.durationMin}{" "}
+                                    {locale === "en" ? "min" : "mnt"}
                                   </span>
                                 </Link>
                               </li>
@@ -539,7 +548,7 @@ export function CoursesCatalogView() {
             </h2>
             <Link
               href="/docs"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--nc-brand)] transition-colors hover:underline dark:text-[#748ffc]"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--nc-brand)] transition-colors hover:underline dark:text-[#5eead4]"
             >
               <span>
                 {locale === "en"
@@ -574,7 +583,7 @@ export function CoursesCatalogView() {
                       {guide.readTime}
                     </span>
                   </div>
-                  <h3 className="mt-3.5 text-sm font-bold text-[var(--nc-fg)] transition-colors group-hover:text-[var(--nc-brand)] dark:group-hover:text-[#748ffc]">
+                  <h3 className="mt-3.5 text-sm font-bold text-[var(--nc-fg)] transition-colors group-hover:text-[var(--nc-brand)] dark:group-hover:text-[#5eead4]">
                     {guide.title}
                   </h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-[var(--nc-fg-muted)]">

@@ -26,7 +26,12 @@ import {
   Zap,
 } from "lucide-react";
 import { AppShell } from "@/components/shell";
-import { PROBLEMS, SANDBOX_EXAMPLES, getProblemById } from "@/lib/curriculum";
+import {
+  SANDBOX_EXAMPLES,
+  getLocalizedProblemById,
+  getLocalizedProblems,
+  getLocalizedSandboxExamples,
+} from "@/lib/curriculum";
 import { downloadTextFile, extractProgramName } from "@/lib/download";
 import { runSingleCaseWithTrace } from "@/lib/judge";
 import { useLocale, useT } from "@/lib/locale";
@@ -138,11 +143,97 @@ function numericDelta(before: string | null | undefined, after: string | null | 
   return diff > 0 ? `+${fmt}` : fmt;
 }
 
+function localizeTraceNote(note: string | undefined, isEn: boolean): string | undefined {
+  if (!note || !isEn) return note;
+
+  if (note === "Kondisi BENAR, jadi isi blok ini dijalankan.") {
+    return "Condition is TRUE, so this block runs.";
+  }
+  if (note === "Kondisi SALAH, jadi isi blok ini dilewati.") {
+    return "Condition is FALSE, so this block is skipped.";
+  }
+  if (note === "Semua kondisi di atas SALAH, jadi isi blok else dijalankan.") {
+    return "All conditions above are FALSE, so the else block runs.";
+  }
+  if (note === "Kondisi masih BENAR, jadi isi loop dijalankan.") {
+    return "Condition is still TRUE, so the loop body runs.";
+  }
+  if (note === "Kondisi sudah SALAH dari awal, jadi isi loop tidak dijalankan sama sekali.") {
+    return "Condition is already FALSE at the start, so the loop body does not run at all.";
+  }
+  if (note === "Isi repeat langsung dijalankan (repeat selalu jalan minimal sekali).") {
+    return "The repeat body runs immediately (always executes at least once).";
+  }
+  if (note === "Isi repeat dijalankan lagi.") {
+    return "The repeat body runs again.";
+  }
+  if (note === "Kondisi until masih SALAH, jadi loop diulang lagi.") {
+    return "The until condition is still FALSE, so the loop repeats.";
+  }
+  if (/^perulangan selesai$/i.test(note)) {
+    return "Loop finished.";
+  }
+  if (/^masuk cabang if$/i.test(note)) {
+    return "Entered if branch.";
+  }
+  if (/^masuk cabang else$/i.test(note)) {
+    return "Entered else branch.";
+  }
+
+  let m = note.match(/^(.+?) = (.+?)\. Karena (.+?) ([≤≥]) (.+?), isi loop dijalankan\.$/);
+  if (m) {
+    return `${m[1]} = ${m[2]}. Since ${m[3]} ${m[4]} ${m[5]}, the loop body runs.`;
+  }
+
+  m = note.match(/^(.+?) ([><]) (.+?), jadi isi loop tidak dijalankan sama sekali\.$/);
+  if (m) {
+    return `${m[1]} ${m[2]} ${m[3]}, so the loop body does not run at all.`;
+  }
+
+  m = note.match(
+    /^Nilai (.+?) berikutnya adalah (.+?), dan (.+?) ([><]) (.+?), jadi loop berhenti setelah (\d+) putaran\.$/
+  );
+  if (m) {
+    const count = Number(m[6]);
+    return `Next ${m[1]} is ${m[2]}, and ${m[3]} ${m[4]} ${m[5]}, so the loop stops after ${count} ${count === 1 ? "iteration" : "iterations"}.`;
+  }
+
+  m = note.match(/^Kondisi sekarang SALAH, jadi loop berhenti setelah (\d+) putaran\.$/);
+  if (m) {
+    const count = Number(m[1]);
+    return `Condition is now FALSE, so the loop stops after ${count} ${count === 1 ? "iteration" : "iterations"}.`;
+  }
+
+  m = note.match(/^Kondisi until sudah BENAR, jadi loop berhenti setelah (\d+) putaran\.$/);
+  if (m) {
+    const count = Number(m[1]);
+    return `The until condition is now TRUE, so the loop stops after ${count} ${count === 1 ? "iteration" : "iterations"}.`;
+  }
+
+  return note;
+}
+
+function parseForEndBound(
+  headerLine: string,
+  state: Record<string, string | null>
+): string | null {
+  const m = headerLine.match(/\b(?:to|downto)\s+(.+?)(?:\s+step\b|\s+do\b|$)/i);
+  if (!m) return null;
+  const rawExpr = m[1].trim();
+  if (!rawExpr) return null;
+  if (rawExpr in state && state[rawExpr] !== null) {
+    return `${rawExpr} (${state[rawExpr]})`;
+  }
+  return substituteVars(rawExpr, state);
+}
+
 function formatStepEvaluation(
   step: TraceStep,
   prevState: Record<string, string | null>,
-  sourceLine: string
+  sourceLine: string,
+  isEn: boolean
 ): string {
+  const localizedNote = localizeTraceNote(step.note, isEn);
   if (step.kind === "input") {
     if (step.changes.length === 0) return stripComment(sourceLine) || "input(...)";
     return step.changes.map((c) => `input(${c.name}) <- ${c.after ?? ""}`).join(", ");
@@ -158,7 +249,7 @@ function formatStepEvaluation(
       }
       return `${parsed.target} <- ${after ?? parsed.expr}`;
     }
-    return step.note ?? "assign";
+    return localizedNote ?? "assign";
   }
   if (step.kind === "output") {
     return `${stripComment(sourceLine) || "output(...)"} -> ${step.output ?? ""}`;
@@ -170,30 +261,32 @@ function formatStepEvaluation(
       const sub = substituteVars(cond, prevState);
       return sub !== cond ? `${cond} (${sub} : ${res})` : `${cond} (${res})`;
     }
-    return step.note ?? (res ? `kondisi : ${res}` : "if");
+    return localizedNote ?? (res ? `${isEn ? "condition" : "kondisi"} : ${res}` : "if");
   }
   if (step.kind === "loop") {
     const frame = step.loops[step.loops.length - 1];
+    const iterWord = isEn ? "iteration" : "iterasi";
     if (frame?.kind === "for") {
       const counterVar = frame.label.replace(/^for\s+/i, "").trim();
       const val = counterVar ? step.state[counterVar] : undefined;
       return val !== undefined && val !== null
-        ? `${counterVar} <- ${val} (iterasi #${frame.iteration})`
-        : `${frame.label} (iterasi #${frame.iteration})`;
+        ? `${counterVar} <- ${val} (${iterWord} #${frame.iteration})`
+        : `${frame.label} (${iterWord} #${frame.iteration})`;
     }
-    if (step.note) return step.note;
-    return frame ? `${frame.label} · iterasi #${frame.iteration}` : "loop";
+    if (localizedNote) return localizedNote;
+    return frame ? `${frame.label} · ${iterWord} #${frame.iteration}` : "loop";
   }
   if (step.kind === "loop-end") {
-    return step.note ?? "Kalang selesai";
+    return localizedNote ?? (isEn ? "Loop finished" : "Kalang selesai");
   }
-  return step.note ?? (stripComment(sourceLine) || step.kind);
+  return localizedNote ?? (stripComment(sourceLine) || step.kind);
 }
 
 function formatInlineCallout(
   step: TraceStep,
   prevState: Record<string, string | null>,
-  sourceLine: string
+  sourceLine: string,
+  isEn: boolean
 ): string {
   if (step.changes.length > 0) {
     const ch = step.changes[0];
@@ -209,7 +302,8 @@ function formatInlineCallout(
     const sub = cond ? substituteVars(cond, prevState) : "";
     return sub ? `${sub} : ${step.condition}` : String(step.condition);
   }
-  return step.note ? step.note.slice(0, 34) : `#${step.index + 1}`;
+  const localizedNote = localizeTraceNote(step.note, isEn);
+  return localizedNote ? localizedNote.slice(0, 34) : `#${step.index + 1}`;
 }
 
 function highlightPseudocode(line: string): React.ReactNode {
@@ -315,11 +409,14 @@ function resolveTypeForColumn(
   return "var";
 }
 
-function resolveSourceFromParams(params: URLSearchParams): TraceSourceState | null {
+function resolveSourceFromParams(
+  params: URLSearchParams,
+  locale: "id" | "en"
+): TraceSourceState | null {
   const exampleParam = params.get("example");
   if (exampleParam) {
     const normalized = exampleParam.replace(/\.pseudo$/i, "").toLowerCase();
-    const found = SANDBOX_EXAMPLES.find(
+    const found = getLocalizedSandboxExamples(locale).find(
       (ex) =>
         ex.id.toLowerCase() === normalized ||
         ex.filename.toLowerCase() === exampleParam.toLowerCase()
@@ -336,7 +433,7 @@ function resolveSourceFromParams(params: URLSearchParams): TraceSourceState | nu
 
   const problemParam = params.get("problem");
   if (problemParam) {
-    const prob = getProblemById(problemParam);
+    const prob = getLocalizedProblemById(problemParam, locale);
     if (prob) {
       return {
         key: `problem:${prob.id}`,
@@ -352,7 +449,15 @@ function resolveSourceFromParams(params: URLSearchParams): TraceSourceState | nu
 export function TraceDebuggerView() {
   const searchParams = useSearchParams();
   const locale = useLocale();
+  const isEn = locale === "en";
   const t = useT();
+  const localeRef = useRef(locale);
+  useEffect(() => {
+    localeRef.current = locale;
+  }, [locale]);
+
+  const localizedExamples = useMemo(() => getLocalizedSandboxExamples(locale), [locale]);
+  const localizedProblems = useMemo(() => getLocalizedProblems(locale), [locale]);
 
   const [source, setSource] = useState<TraceSourceState>({
     key: `example:${DEFAULT_EXAMPLE.id}`,
@@ -380,7 +485,7 @@ export function TraceDebuggerView() {
     let cancelled = false;
     queueMicrotask(() => {
       if (cancelled) return;
-      const fromUrl = resolveSourceFromParams(new URLSearchParams(queryKey));
+      const fromUrl = resolveSourceFromParams(new URLSearchParams(queryKey), localeRef.current);
       if (fromUrl) {
         setSource(fromUrl);
         setStdinDraft(fromUrl.stdin);
@@ -634,7 +739,7 @@ export function TraceDebuggerView() {
     }
     if (value.startsWith("example:")) {
       const id = value.slice("example:".length);
-      const ex = SANDBOX_EXAMPLES.find((item) => item.id === id);
+      const ex = localizedExamples.find((item) => item.id === id);
       if (ex) {
         const nextStdin = ex.defaultInput ?? (ex.id === "faktor" ? "4" : "");
         setSource({
@@ -649,7 +754,7 @@ export function TraceDebuggerView() {
     }
     if (value.startsWith("problem:")) {
       const id = value.slice("problem:".length);
-      const prob = getProblemById(id);
+      const prob = getLocalizedProblemById(id, locale);
       if (prob) {
         const nextStdin = prob.testCases[0]?.input ?? "";
         setSource({
@@ -681,7 +786,7 @@ export function TraceDebuggerView() {
     const rows = steps.map((step, idx) => {
       const prev = idx > 0 ? steps[idx - 1].state : {};
       const srcLine = sourceLines[step.line - 1] ?? "";
-      const evalText = formatStepEvaluation(step, prev, srcLine);
+      const evalText = formatStepEvaluation(step, prev, srcLine, isEn);
       const kindLbl = kindBadgeInfo(step).label;
       return [
         String(step.index + 1),
@@ -700,7 +805,7 @@ export function TraceDebuggerView() {
     const csv = [header.map(csvCell).join(","), ...rows].join("\n");
     const progName = (extractProgramName(source.code) ?? "trace").toLowerCase();
     downloadTextFile(csv, `trace-${progName}.csv`);
-  }, [steps, columns, sourceLines, source.code, locale]);
+  }, [steps, columns, sourceLines, source.code, locale, isEn]);
 
   const activeLoops = useMemo(() => currentStep?.loops ?? [], [currentStep]);
   const innermostLoop = activeLoops[activeLoops.length - 1] ?? null;
@@ -764,7 +869,7 @@ export function TraceDebuggerView() {
     <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] shadow-xs">
       <div className="flex items-center justify-between gap-2 border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-3.5 py-2.5">
         <div className="flex items-center gap-2">
-          <Code2 className="h-4 w-4 text-[var(--nc-brand)]" />
+          <Code2 className="h-4 w-4 text-[var(--nc-brand)] dark:text-[#5eead4]" />
           <h2 className="text-xs font-bold text-[var(--nc-fg)]">
             {locale === "en" ? "Source Code & Execution Pointer" : "Kode Sumber & Pointer Eksekusi"}
           </h2>
@@ -788,7 +893,7 @@ export function TraceDebuggerView() {
             !isCurrent && innermostLoop !== null && innermostLoop.line === lineNum;
           const callout =
             isCurrent && currentStep
-              ? formatInlineCallout(currentStep, activeStepPrevState, lineText)
+              ? formatInlineCallout(currentStep, activeStepPrevState, lineText, isEn)
               : null;
 
           return (
@@ -841,13 +946,13 @@ export function TraceDebuggerView() {
     <section className="shrink-0 overflow-hidden rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] shadow-xs">
       <div className="flex items-center justify-between gap-2 border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-3.5 py-2.5">
         <div className="flex items-center gap-2">
-          <Layers className="h-4 w-4 text-[var(--nc-brand)]" />
+          <Layers className="h-4 w-4 text-[var(--nc-brand)] dark:text-[#5eead4]" />
           <h2 className="text-xs font-bold text-[var(--nc-fg)]">
             TraceLoopFrame · {locale === "en" ? "Active Loop" : "Kalang Aktif"}
           </h2>
         </div>
         {innermostLoop ? (
-          <span className="rounded-md border border-[var(--nc-brand)]/40 bg-[var(--nc-brand-tint)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--nc-brand)] dark:text-sky-300">
+          <span className="rounded-md border border-[var(--nc-brand)]/40 bg-[var(--nc-brand-tint)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--nc-brand)] dark:text-[#5eead4]">
             {t.trace.badges.loopIter} #{innermostLoop.iteration}
             {maxIterByLoopId.get(innermostLoop.id)
               ? ` / ${maxIterByLoopId.get(innermostLoop.id)}`
@@ -876,6 +981,10 @@ export function TraceDebuggerView() {
               frame.kind === "for" ? frame.label.replace(/^for\s+/i, "").trim() : null;
             const counterVal =
               counterVar && currentStep ? currentStep.state[counterVar] : undefined;
+            const endBound =
+              frame.kind === "for" && currentStep
+                ? parseForEndBound(headerLine, currentStep.state)
+                : null;
 
             return (
               <div
@@ -893,10 +1002,10 @@ export function TraceDebuggerView() {
                   <div className="rounded-lg border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] px-2.5 py-1.5">
                     <div className="text-[10px] text-[var(--nc-fg-muted)]">
                       {counterVar
-                        ? locale === "en"
+                        ? isEn
                           ? `Counter ${counterVar}`
                           : `Pencacah ${counterVar}`
-                        : locale === "en"
+                        : isEn
                           ? "Loop Kind"
                           : "Jenis Kalang"}
                     </div>
@@ -906,18 +1015,26 @@ export function TraceDebuggerView() {
                   </div>
                   <div className="rounded-lg border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] px-2.5 py-1.5">
                     <div className="text-[10px] text-[var(--nc-fg-muted)]">
-                      {t.trace.badges.loopIter}
+                      {endBound
+                        ? isEn
+                          ? "End Bound"
+                          : "Batas Akhir"
+                        : t.trace.badges.loopIter}
                     </div>
-                    <div className="mt-0.5 text-sm font-bold text-[var(--nc-fg)]">
-                      #{frame.iteration} / {totalIters}
+                    <div className="mt-0.5 truncate text-sm font-bold text-[var(--nc-fg)]">
+                      {endBound ?? `#${frame.iteration} / ${totalIters}`}
                     </div>
                   </div>
                   <div className="rounded-lg border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] px-2.5 py-1.5">
                     <div className="text-[10px] text-[var(--nc-fg-muted)]">
-                      {locale === "en" ? "Depth" : "Kedalaman"}
+                      {endBound
+                        ? t.trace.badges.loopIter
+                        : isEn
+                          ? "Depth"
+                          : "Kedalaman"}
                     </div>
                     <div className="mt-0.5 text-sm font-bold text-[var(--nc-emerald-bright)]">
-                      L{idx + 1} · {pct}%
+                      {endBound ? `#${frame.iteration} / ${totalIters}` : `L${idx + 1} · ${pct}%`}
                     </div>
                   </div>
                 </div>
@@ -940,7 +1057,7 @@ export function TraceDebuggerView() {
     <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] shadow-xs">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-3.5 py-2">
         <div className="flex items-center gap-2">
-          <Table2 className="h-4 w-4 text-[var(--nc-brand)]" />
+          <Table2 className="h-4 w-4 text-[var(--nc-brand)] dark:text-[#5eead4]" />
           <h2 className="text-xs font-bold text-[var(--nc-fg)]">{t.trace.title}</h2>
           {runData && !runData.error ? (
             <span className="hidden rounded-md bg-[var(--nc-bg-interactive)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--nc-fg-muted)] sm:inline">
@@ -989,7 +1106,7 @@ export function TraceDebuggerView() {
           <div className="flex items-center gap-2 font-bold">
             <AlertTriangle className="h-4 w-4 shrink-0" />
             <span>
-              {runData.errorLine ? `Baris ${runData.errorLine}: ` : ""}
+              {runData.errorLine ? `${isEn ? "Line" : "Baris"} ${runData.errorLine}: ` : ""}
               {runData.error}
             </span>
           </div>
@@ -1038,7 +1155,7 @@ export function TraceDebuggerView() {
                 const isSelected = step.index === selectedIndex;
                 const prev = step.index > 0 ? steps[step.index - 1]?.state ?? {} : {};
                 const srcLine = sourceLines[step.line - 1] ?? "";
-                const evalText = formatStepEvaluation(step, prev, srcLine);
+                const evalText = formatStepEvaluation(step, prev, srcLine, isEn);
                 const badge = kindBadgeInfo(step);
                 const stepChanged = new Map(step.changes.map((c) => [c.name, c]));
 
@@ -1099,7 +1216,7 @@ export function TraceDebuggerView() {
                               className={cn(
                                 "inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-bold",
                                 isSelected
-                                  ? "nc-trace-mutate-flash bg-[var(--nc-emerald)] text-[#041309]"
+                                  ? "nc-trace-mutate-flash bg-[var(--nc-emerald)] text-[#041718]"
                                   : "border border-[var(--nc-emerald)]/40 bg-[var(--nc-emerald-tint)] text-[var(--nc-emerald-bright)]"
                               )}
                             >
@@ -1133,7 +1250,7 @@ export function TraceDebuggerView() {
     <section className="shrink-0 overflow-hidden rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] shadow-xs">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-3.5 py-2.5">
         <div className="flex items-center gap-2">
-          <Database className="h-4 w-4 text-sky-500 dark:text-sky-400" />
+          <Database className="h-4 w-4 text-sky-500 dark:text-[#5eead4]" />
           <h2 className="text-xs font-bold text-[var(--nc-fg)]">
             {locale === "en"
               ? `Kamus Memory Slot Snapshot (Step #${currentStep ? currentStep.index + 1 : 0})`
@@ -1145,7 +1262,12 @@ export function TraceDebuggerView() {
           <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--nc-medium)]/40 bg-[var(--nc-medium-bg)] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--nc-medium)]">
             <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
             <span>
-              {uninitializedCount} {locale === "en" ? "Slot UNINITIALIZED" : "Slot UNINITIALIZED"}
+              {uninitializedCount}{" "}
+              {isEn
+                ? uninitializedCount === 1
+                  ? "UNINITIALIZED Slot"
+                  : "UNINITIALIZED Slots"
+                : "Slot UNINITIALIZED"}
             </span>
           </span>
         ) : (
@@ -1268,7 +1390,7 @@ export function TraceDebuggerView() {
           {/* Left: Program Selector + Stdin Input */}
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative flex items-center">
-              <FileCode2 className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[var(--nc-brand)]" />
+              <FileCode2 className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[var(--nc-brand)] dark:text-[#5eead4]" />
               <select
                 aria-label={locale === "en" ? "Select program to trace" : "Pilih program untuk trace"}
                 value={source.key}
@@ -1282,25 +1404,25 @@ export function TraceDebuggerView() {
                 ) : null}
                 <optgroup
                   label={
-                    locale === "en"
-                      ? `Sandbox Examples (${SANDBOX_EXAMPLES.length})`
-                      : `Contoh Sandbox (${SANDBOX_EXAMPLES.length})`
+                    isEn
+                      ? `Sandbox Examples (${localizedExamples.length})`
+                      : `Contoh Sandbox (${localizedExamples.length})`
                   }
                 >
-                  {SANDBOX_EXAMPLES.map((ex) => (
+                  {localizedExamples.map((ex) => (
                     <option key={ex.id} value={`example:${ex.id}`}>
-                      {ex.filename} ({ex.weekBadge})
+                      {ex.filename} · {ex.title} ({ex.weekBadge})
                     </option>
                   ))}
                 </optgroup>
                 <optgroup
                   label={
-                    locale === "en"
-                      ? `Practice Problems (${PROBLEMS.length})`
-                      : `Soal Latihan (${PROBLEMS.length})`
+                    isEn
+                      ? `Practice Problems (${localizedProblems.length})`
+                      : `Soal Latihan (${localizedProblems.length})`
                   }
                 >
-                  {PROBLEMS.map((p) => (
+                  {localizedProblems.map((p) => (
                     <option key={p.id} value={`problem:${p.id}`}>
                       {p.id} · {p.title}
                     </option>
@@ -1325,9 +1447,9 @@ export function TraceDebuggerView() {
                 className="nc-press inline-flex h-8 cursor-pointer items-center gap-1 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2.5 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-brand)]"
               >
                 {isExecuting ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--nc-brand)]" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[var(--nc-brand)] dark:text-[#5eead4]" />
                 ) : (
-                  <RefreshCw className="h-3.5 w-3.5 text-[var(--nc-brand)]" />
+                  <RefreshCw className="h-3.5 w-3.5 text-[var(--nc-brand)] dark:text-[#5eead4]" />
                 )}
                 <span className="hidden sm:inline">
                   {locale === "en" ? "Re-run" : "Jalankan Ulang"}
@@ -1397,7 +1519,7 @@ export function TraceDebuggerView() {
               <span className="hidden xl:inline">{locale === "en" ? "Last" : "Akhir"}</span>
             </button>
 
-            <span className="inline-flex h-8 items-center rounded-lg border border-[var(--nc-brand)]/40 bg-[var(--nc-brand-tint)] px-2.5 font-mono text-xs font-semibold tabular-nums text-[var(--nc-brand)] dark:text-sky-300">
+            <span className="inline-flex h-8 items-center rounded-lg border border-[var(--nc-brand)]/40 bg-[var(--nc-brand-tint)] px-2.5 font-mono text-xs font-semibold tabular-nums text-[var(--nc-brand)] dark:text-[#5eead4]">
               {t.trace.badges.step} {steps.length > 0 ? selectedIndex + 1 : 0} / {steps.length}
               {innermostLoop ? (
                 <span className="hidden sm:inline">
@@ -1497,7 +1619,8 @@ export function TraceDebuggerView() {
                 {formatStepEvaluation(
                   currentStep,
                   activeStepPrevState,
-                  sourceLines[currentStep.line - 1] ?? ""
+                  sourceLines[currentStep.line - 1] ?? "",
+                  isEn
                 )}
               </div>
             </div>
@@ -1555,7 +1678,7 @@ export function TraceDebuggerView() {
                   : "Variabel Kamus bertanda UNINITIALIZED wajib diisi via <- atau input() sebelum dibaca agar bebas RuntimeError."}
               </p>
             </div>
-            <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-[var(--nc-brand)]" />
+            <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-[var(--nc-brand)] dark:text-[#5eead4]" />
           </Link>
         </div>
       </div>

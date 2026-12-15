@@ -18,8 +18,8 @@ import { AppShell } from "@/components/shell";
 import {
   DAG_EDGES,
   DAG_NODES,
-  PROBLEMS,
   WEEK_GROUPS,
+  getLocalizedProblems,
   type DagNodeId,
   type DagNodeSpec,
   type ProblemItem,
@@ -104,6 +104,11 @@ export function RoadmapView() {
     router.replace("/roadmap", { scroll: false });
   }, [rawNodeParam, router, selectedNodeId]);
 
+  const localizedProblems = useMemo(
+    () => getLocalizedProblems(locale),
+    [locale]
+  );
+
   const {
     solvedSet,
     starredSet,
@@ -140,7 +145,7 @@ export function RoadmapView() {
 
     let solvedCount = 0;
 
-    for (const problem of PROBLEMS) {
+    for (const problem of localizedProblems) {
       const isSolved = solved.has(problem.id);
       if (isSolved) solvedCount += 1;
 
@@ -181,7 +186,7 @@ export function RoadmapView() {
       DAG_NODES.find((n) => !stats[n.id].completed) ??
       DAG_NODES[0];
 
-    const total = PROBLEMS.length;
+    const total = localizedProblems.length;
     return {
       solvedSet: solved,
       starredSet: starred,
@@ -193,7 +198,7 @@ export function RoadmapView() {
       nodeMap: map,
       recommendedNode: recommended,
     };
-  }, [progress.solvedIds, progress.starredIds]);
+  }, [localizedProblems, progress.solvedIds, progress.starredIds]);
 
   const displayedNodeId = selectedNodeId ?? closingNodeId;
   const displayedNode = displayedNodeId
@@ -267,7 +272,7 @@ export function RoadmapView() {
             : "text-[var(--nc-fg-muted)] hover:text-[var(--nc-fg)]"
         }`}
       >
-        {locale === "en" ? "Algorithms (Alpro 1)" : "Algorithms (Alpro 1)"}
+        {t.roadmap.viewAlgorithms}
       </button>
       <button
         type="button"
@@ -280,13 +285,13 @@ export function RoadmapView() {
             : "text-[var(--nc-fg-muted)] hover:text-[var(--nc-fg)]"
         }`}
       >
-        {t.roadmap.viewWeeks}
+        {locale === "en" ? "Course Weeks 1-15" : t.roadmap.viewWeeks}
       </button>
     </div>
   );
 
   return (
-    <AppShell activeNav="roadmap" showLeftRail fullHeight>
+    <AppShell activeNav="roadmap" fullHeight>
       <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
         {/* Mobile Compact Header Bar (< lg) */}
         <div className="shrink-0 space-y-2.5 border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-3.5 py-2.5 lg:hidden">
@@ -304,7 +309,7 @@ export function RoadmapView() {
             </div>
             <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
               <div
-                className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-300"
+                className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
                 style={{ width: `${overallPercent}%` }}
               />
             </div>
@@ -332,7 +337,7 @@ export function RoadmapView() {
                 <div className="mx-auto max-w-[1040px]">
                   <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--nc-brand)]/30 bg-[var(--nc-brand-tint)] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--nc-brand)] dark:text-[#91a7ff]">
+                      <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--nc-brand)]/30 bg-[var(--nc-brand-tint)] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--nc-brand)] dark:text-[#5eead4]">
                         <CalendarDays className="h-3 w-3" />
                         <span>CAK1BAB3 · 16 {locale === "en" ? "Weeks" : "Minggu"}</span>
                       </div>
@@ -348,7 +353,7 @@ export function RoadmapView() {
                       onClick={() => setMode("dag")}
                       className="nc-press inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] px-3 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-border-strong)]"
                     >
-                      <GitFork className="h-3.5 w-3.5 text-[var(--nc-brand)] dark:text-[#748ffc]" />
+                      <GitFork className="h-3.5 w-3.5 text-[var(--nc-brand)] dark:text-[#5eead4]" />
                       <span>
                         {locale === "en" ? "Back to DAG View" : "Kembali ke Peta DAG"}
                       </span>
@@ -362,7 +367,7 @@ export function RoadmapView() {
                         .filter((n): n is DagNodeSpec => Boolean(n));
 
                       const weekProblemsMap = new Map<string, ProblemItem>();
-                      for (const p of PROBLEMS) {
+                      for (const p of localizedProblems) {
                         if (week.topicCodes.includes(p.code)) {
                           weekProblemsMap.set(p.id, p);
                         }
@@ -391,21 +396,29 @@ export function RoadmapView() {
                             <div className="flex items-center justify-between gap-2">
                               <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 py-0.5 font-mono text-[11px] font-bold text-[var(--nc-fg)]">
                                 {locale === "en"
-                                  ? `Week ${week.weekNumber}`
+                                  ? week.weekLabelEn
                                   : week.weekLabel}
                               </span>
 
                               {week.isExam ? (
                                 <span className="inline-flex items-center gap-1 rounded-md border border-[var(--nc-medium)]/35 bg-[var(--nc-medium-bg)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--nc-medium)]">
-                                  <GraduationCap className="h-3 w-3" />
-                                  <span>{week.weekNumber === 8 ? "UTS" : "UAS"}</span>
+                                  <GraduationCap className="h-3 w-3 shrink-0" />
+                                  <span>
+                                    {week.weekNumber === 8
+                                      ? locale === "en"
+                                        ? "Midterm Exam"
+                                        : "Ujian Tengah Semester"
+                                      : locale === "en"
+                                        ? "Final Exam"
+                                        : "Ujian Akhir Semester"}
+                                  </span>
                                 </span>
                               ) : (
                                 <div className="flex items-center gap-1">
                                   {week.topicCodes.map((code) => (
                                     <span
                                       key={code}
-                                      className="rounded border border-[var(--nc-brand)]/25 bg-[var(--nc-brand-tint)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--nc-brand)] dark:text-[#91a7ff]"
+                                      className="rounded border border-[var(--nc-brand)]/25 bg-[var(--nc-brand-tint)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--nc-brand)] dark:text-[#5eead4]"
                                     >
                                       {code}
                                     </span>
@@ -460,7 +473,7 @@ export function RoadmapView() {
                             </div>
                             <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
                               <div
-                                className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-300"
+                                className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
                                 style={{ width: `${weekPct}%` }}
                               />
                             </div>
@@ -484,7 +497,7 @@ export function RoadmapView() {
                                     ? "/practice?track=uts-uas"
                                     : `/practice?topic=${week.topicCodes[0] ?? "ALL"}`
                                 }
-                                className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--nc-brand)] transition-opacity hover:opacity-80 dark:text-[#748ffc]"
+                                className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--nc-brand)] transition-opacity hover:opacity-80 dark:text-[#5eead4]"
                               >
                                 <span>
                                   {locale === "en"
@@ -584,8 +597,8 @@ export function RoadmapView() {
               </h2>
 
               <p className="mt-1 text-xs text-[var(--nc-fg-muted)]">
-                {recommendedNode.weeks} · {recommendedStat.total}{" "}
-                {t.roadmap.sidebar.practiceCountSuffix}
+                {locale === "en" ? recommendedNode.weeksEn : recommendedNode.weeks} ·{" "}
+                {recommendedStat.total} {t.roadmap.sidebar.practiceCountSuffix}
               </p>
 
               <button
@@ -665,8 +678,8 @@ export function RoadmapView() {
                 <CheckCircle2 className="h-3.5 w-3.5 text-[var(--nc-emerald-bright)]" />
                 <span>
                   {locale === "en"
-                    ? "View all 143 problems"
-                    : "Lihat semua 143 soal"}
+                    ? `View all ${totalProblems} problems`
+                    : `Lihat semua ${totalProblems} soal`}
                 </span>
               </span>
               <ArrowRight className="h-3.5 w-3.5" />

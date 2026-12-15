@@ -17,6 +17,7 @@ export const DAG_NODES: DagNodeSpec[] = [
     shortId: "Program & Kamus",
     shortEn: "Program & Kamus",
     weeks: "Minggu 1–2",
+    weeksEn: "Weeks 1–2",
     prereqIds: [],
     x: 480,
     y: 60,
@@ -34,6 +35,7 @@ export const DAG_NODES: DagNodeSpec[] = [
     shortId: "Tipe & Konstanta",
     shortEn: "Types & Constants",
     weeks: "Minggu 2–4",
+    weeksEn: "Weeks 2–4",
     prereqIds: ["program-kamus"],
     x: 300,
     y: 184,
@@ -51,6 +53,7 @@ export const DAG_NODES: DagNodeSpec[] = [
     shortId: "div & mod",
     shortEn: "div & mod",
     weeks: "Minggu 2 & 7",
+    weeksEn: "Weeks 2 & 7",
     prereqIds: ["program-kamus"],
     x: 660,
     y: 184,
@@ -68,6 +71,7 @@ export const DAG_NODES: DagNodeSpec[] = [
     shortId: "I/O & String",
     shortEn: "I/O & Strings",
     weeks: "Minggu 2–3",
+    weeksEn: "Weeks 2–3",
     prereqIds: ["tipe-konstanta"],
     x: 300,
     y: 308,
@@ -85,6 +89,7 @@ export const DAG_NODES: DagNodeSpec[] = [
     shortId: "Boolean & Logika",
     shortEn: "Relational & Bool",
     weeks: "Minggu 3",
+    weeksEn: "Week 3",
     prereqIds: ["aritmetika-div-mod"],
     x: 660,
     y: 308,
@@ -102,6 +107,7 @@ export const DAG_NODES: DagNodeSpec[] = [
     shortId: "if / else if",
     shortEn: "if / else if",
     weeks: "Minggu 9–10",
+    weeksEn: "Weeks 9–10",
     prereqIds: ["io-format", "relasional-boolean"],
     x: 300,
     y: 432,
@@ -119,6 +125,7 @@ export const DAG_NODES: DagNodeSpec[] = [
     shortId: "Validasi Rentang",
     shortEn: "Range Validation",
     weeks: "Minggu 10–11 & 15",
+    weeksEn: "Weeks 10–11 & 15",
     prereqIds: ["relasional-boolean"],
     x: 660,
     y: 432,
@@ -136,6 +143,7 @@ export const DAG_NODES: DagNodeSpec[] = [
     shortId: "For Loop",
     shortEn: "For Loop",
     weeks: "Minggu 5–6 & 13–14",
+    weeksEn: "Weeks 5–6 & 13–14",
     prereqIds: ["percabangan-if"],
     x: 180,
     y: 556,
@@ -153,6 +161,7 @@ export const DAG_NODES: DagNodeSpec[] = [
     shortId: "While Sentinel",
     shortEn: "While Sentinel",
     weeks: "Minggu 11–12 & 16",
+    weeksEn: "Weeks 11–12 & 16",
     prereqIds: ["percabangan-if", "nested-if-validasi"],
     x: 480,
     y: 556,
@@ -170,6 +179,7 @@ export const DAG_NODES: DagNodeSpec[] = [
     shortId: "Repeat-Until",
     shortEn: "Repeat-Until",
     weeks: "Minggu 11–13",
+    weeksEn: "Weeks 11–13",
     prereqIds: ["nested-if-validasi"],
     x: 780,
     y: 556,
@@ -187,6 +197,7 @@ export const DAG_NODES: DagNodeSpec[] = [
     shortId: "Alias & Struct",
     shortEn: "Alias & Struct",
     weeks: "Minggu 4 & 12–15",
+    weeksEn: "Weeks 4 & 12–15",
     prereqIds: ["for-loop", "while-sentinel", "repeat-until"],
     x: 480,
     y: 680,
@@ -223,6 +234,7 @@ export const WEEK_GROUPS: WeekGroup[] = [
   {
     weekNumber: 1,
     weekLabel: "Minggu 1",
+    weekLabelEn: "Week 1",
     titleId: "Komputer, Algoritma, Notasi Pseudocode & I/O",
     titleEn: "Computers, Algorithms, Pseudocode Notation & I/O",
     topicCodes: ["ALG", "NUM"],
@@ -231,6 +243,7 @@ export const WEEK_GROUPS: WeekGroup[] = [
   {
     weekNumber: 2,
     weekLabel: "Minggu 2",
+    weekLabelEn: "Week 2",
     titleId: "Tipe Data Numerik (integer, real), Character, div & mod",
     titleEn: "Numeric Types (integer, real), Character, div & mod",
     topicCodes: ["NUM"],
@@ -239,6 +252,7 @@ export const WEEK_GROUPS: WeekGroup[] = [
   {
     weekNumber: 3,
     weekLabel: "Minggu 3",
+    weekLabelEn: "Week 3",
     titleId: "Boolean, Presedensi 9 Tingkat & String",
     titleEn: "Boolean Logic, 9-Level Precedence & Strings",
     topicCodes: ["BOOL"],
@@ -247,6 +261,7 @@ export const WEEK_GROUPS: WeekGroup[] = [
   {
     weekNumber: 4,
     weekLabel: "Minggu 4",
+    weekLabelEn: "Week 4",
     titleId: "Tipe Bentukan Record/Struct, Alias & Konstanta",
     titleEn: "Record/Struct Types, Aliases & Constants",
     topicCodes: ["REC"],
@@ -255,6 +270,7 @@ export const WEEK_GROUPS: WeekGroup[] = [
   {
     weekNumber: 5,
     weekLabel: "Minggu 5",
+    weekLabelEn: "Week 5",
     titleId: "Perulangan Terhitung (For-Loop Dasar & Akumulator)",
     titleEn: "Counted Loops (Basic For-Loop & Accumulators)",
     topicCodes: ["FOR"],
@@ -263,6 +279,7 @@ export const WEEK_GROUPS: WeekGroup[] = [
   {
     weekNumber: 6,
     weekLabel: "Minggu 6",
+    weekLabelEn: "Week 6",
     titleId: "For-Loop Lanjut (downto, step & Loop Bersarang)",
     titleEn: "Advanced For-Loop (downto, step & Nested Loops)",
     topicCodes: ["FOR"],
@@ -271,6 +288,7 @@ export const WEEK_GROUPS: WeekGroup[] = [
   {
     weekNumber: 7,
     weekLabel: "Minggu 7",
+    weekLabelEn: "Week 7",
     titleId: "Latihan Sub-CLO-03-2-1 & Asesmen Praktikum 1",
     titleEn: "Sub-CLO-03-2-1 Review & Lab Assessment 1",
     topicCodes: ["NUM", "FOR"],
@@ -279,6 +297,7 @@ export const WEEK_GROUPS: WeekGroup[] = [
   {
     weekNumber: 8,
     weekLabel: "Minggu 8",
+    weekLabelEn: "Week 8",
     titleId: "Ujian Tulis 1 (UTS — Cakupan Minggu 1–7)",
     titleEn: "Midterm Exam (UTS — Weeks 1–7 Coverage)",
     topicCodes: ["ALG", "NUM", "BOOL", "REC", "FOR"],
@@ -295,6 +314,7 @@ export const WEEK_GROUPS: WeekGroup[] = [
   {
     weekNumber: 9,
     weekLabel: "Minggu 9",
+    weekLabelEn: "Week 9",
     titleId: "Percabangan If-Then & If-Else",
     titleEn: "If-Then & If-Else Branching",
     topicCodes: ["IF"],
@@ -303,6 +323,7 @@ export const WEEK_GROUPS: WeekGroup[] = [
   {
     weekNumber: 10,
     weekLabel: "Minggu 10",
+    weekLabelEn: "Week 10",
     titleId: "Percabangan Bertingkat (Else-If) & Validasi Rentang",
     titleEn: "Chained Else-If & Range Validation",
     topicCodes: ["IF"],
@@ -311,6 +332,7 @@ export const WEEK_GROUPS: WeekGroup[] = [
   {
     weekNumber: 11,
     weekLabel: "Minggu 11",
+    weekLabelEn: "Week 11",
     titleId: "Perulangan While-Do & Analisis Kasus Switch/Else-If",
     titleEn: "While-Do Loops & Multi-Case Branching",
     topicCodes: ["IF", "LOOP"],
@@ -319,6 +341,7 @@ export const WEEK_GROUPS: WeekGroup[] = [
   {
     weekNumber: 12,
     weekLabel: "Minggu 12",
+    weekLabelEn: "Week 12",
     titleId: "Repeat-Until & Perbandingan Kondisi Ulang vs Berhenti",
     titleEn: "Repeat-Until & Repeat vs Stop Conditions",
     topicCodes: ["LOOP"],
@@ -327,6 +350,7 @@ export const WEEK_GROUPS: WeekGroup[] = [
   {
     weekNumber: 13,
     weekLabel: "Minggu 13",
+    weekLabelEn: "Week 13",
     titleId: "Komposisi Struktur Kontrol (If di Dalam Loop & Digit Loop)",
     titleEn: "Control Composition (If inside Loop & Digit Loops)",
     topicCodes: ["COMP"],
@@ -335,6 +359,7 @@ export const WEEK_GROUPS: WeekGroup[] = [
   {
     weekNumber: 14,
     weekLabel: "Minggu 14",
+    weekLabelEn: "Week 14",
     titleId: "Komposisi Loop Bersarang (Pola Bentuk & Pencarian)",
     titleEn: "Nested Loop Composition (Grid Patterns & Search)",
     topicCodes: ["COMP", "SEQ"],
@@ -343,6 +368,7 @@ export const WEEK_GROUPS: WeekGroup[] = [
   {
     weekNumber: 15,
     weekLabel: "Minggu 15",
+    weekLabelEn: "Week 15",
     titleId: "Latihan Sub-CLO-03-4-2 & Asesmen Praktikum 2",
     titleEn: "Sub-CLO-03-4-2 Review & Lab Assessment 2",
     topicCodes: ["IF", "COMP", "SEQ"],
@@ -351,6 +377,7 @@ export const WEEK_GROUPS: WeekGroup[] = [
   {
     weekNumber: 16,
     weekLabel: "Minggu 16",
+    weekLabelEn: "Week 16",
     titleId: "Skema Pemrosesan Sekuensial (Marker) & Ujian Tulis 2 (UAS)",
     titleEn: "Sequential Processing Schemes (Markers) & Final Exam (UAS)",
     topicCodes: ["SEQ", "IF", "LOOP", "COMP"],

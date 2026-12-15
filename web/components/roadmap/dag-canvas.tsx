@@ -335,11 +335,11 @@ export function DagCanvas({
         className="absolute left-4 top-3.5 z-20 hidden max-w-[calc(100%-2rem)] flex-wrap items-center gap-2.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)]/95 px-3.5 py-2 shadow-sm backdrop-blur-md sm:flex"
       >
         <div className="flex items-center gap-2">
-          <GitFork className="h-4 w-4 text-[var(--nc-brand)] dark:text-[#748ffc]" />
+          <GitFork className="h-4 w-4 text-[var(--nc-brand)] dark:text-[#5eead4]" />
           <span className="text-xs font-bold text-[var(--nc-fg)]">
             {locale === "en" ? "Alpro 1 Algorithm Roadmap" : "Peta Belajar Alpro 1"}
           </span>
-          <span className="rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--nc-brand)] dark:text-[#91a7ff]">
+          <span className="rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--nc-brand)] dark:text-[#5eead4]">
             {t.roadmap.subtitleBadge}
           </span>
         </div>
@@ -528,24 +528,24 @@ export function DagCanvas({
               type="button"
               onClick={() => handleNodeClick(node.id)}
               aria-pressed={isSelected}
-              aria-label={`${locale === "en" ? node.titleEn : node.titleId}: ${stat?.solved ?? 0} / ${stat?.total ?? 0}`}
+              aria-label={`${locale === "en" ? node.titleEn : node.titleId}: ${stat?.solved ?? 0} / ${stat?.total ?? 0} ${t.roadmap.sidebar.solvedSuffix}`}
               style={{
                 left: `${cx}px`,
                 top: `${cy}px`,
                 width: `${nodeW}px`,
                 height: `${nodeH}px`,
               }}
-              className={`group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-xl border bg-[#3b5bdb] text-left text-white transition-all duration-200 hover:scale-[1.02] hover:bg-[#4666e5] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-emerald)] ${
+              className={`group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-xl border bg-[#3b5bdb] text-left text-white transition-all duration-200 hover:scale-[1.02] hover:bg-[#4666e5] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-emerald)] dark:bg-[#232F72] dark:hover:bg-[#2F578A] ${
                 isCompact ? "px-2.5 py-2" : "px-4 py-3"
               } ${
                 isHighlighted
-                  ? "nc-emerald-pulse z-10 border-[#4ade80] ring-2 ring-[#22c55e] shadow-[0_0_26px_rgba(34,197,94,0.42)]"
-                  : "border-[#5c7cfa]/80 shadow-md shadow-black/15 dark:shadow-black/35"
+                  ? "nc-emerald-pulse z-10 border-[var(--nc-emerald-bright)] ring-2 ring-[var(--nc-emerald)] shadow-[0_0_26px_rgba(34,197,94,0.42)] dark:shadow-[0_0_26px_rgba(54,173,163,0.45)]"
+                  : "border-[#5c7cfa]/80 shadow-md shadow-black/15 dark:border-[#2F578A] dark:shadow-black/35"
               } ${isDimmed ? "opacity-35 hover:opacity-85" : "opacity-100"}`}
             >
               {/* Active Emerald Floating Badge */}
               {isHighlighted ? (
-                <span className="pointer-events-none absolute -top-7 left-0 inline-flex items-center rounded-full bg-[#22c55e] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#041309] shadow-sm whitespace-nowrap">
+                <span className="pointer-events-none absolute -top-7 left-0 inline-flex items-center rounded-full bg-[var(--nc-emerald)] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#041718] shadow-sm whitespace-nowrap">
                   {activeBadgeText}
                 </span>
               ) : null}
@@ -569,12 +569,12 @@ export function DagCanvas({
 
               {/* Internal Emerald Progress Bar */}
               <div
-                className={`w-full overflow-hidden rounded-full bg-[#152259]/75 ${
+                className={`w-full overflow-hidden rounded-full bg-[#152259]/75 dark:bg-[#121358]/85 ${
                   isCompact ? "mt-2 h-1.5" : "mt-3 h-2"
                 }`}
               >
                 <div
-                  className="h-full rounded-full bg-[#22c55e] transition-all duration-500"
+                  className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
                   style={{ width: `${pct}%` }}
                 />
               </div>

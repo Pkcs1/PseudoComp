@@ -18,7 +18,10 @@ Pseudocode Compiler/
 │   ├── cli.py                                   # CLI entry point (run_source, main)
 │   └── interactive_runner.py                    # JSON streaming runner & `--inspect` AST/Kamus dump
 ├── scripts/
-│   └── build_curriculum.py                      # Build-time generator: docs/curriculum/ + examples/ -> web/lib/curriculum/generated-*.ts
+│   ├── build_curriculum.py                      # Build-time generator: docs/curriculum/ + i18n/ + examples/ -> web/lib/curriculum/generated-*.ts
+│   └── i18n/                                    # English translation source JSONs consumed by build_curriculum.py
+│       ├── problems_en_part1.json               # EN translations for problem bank (part 1)
+│       └── problems_en_part2.json               # EN translations for problem bank (part 2)
 ├── pseudo.py                                    # Thin backward-compatible root CLI shim -> compiler.cli
 ├── pyproject.toml                               # Python package metadata & `pseudo` CLI script
 ├── examples/                                    # Shared curriculum fixtures (36 .pseudo + .in/.out = 52 files)
@@ -56,7 +59,7 @@ Pseudocode Compiler/
 ├── web/                                         # Next.js 16 + React 19 + Tailwind v4 Web Platform & IDE
 │   ├── app/                                     # App Router pages (9 page files / 8 v2 surfaces) & server API routes
 │   │   ├── layout.tsx                           # Root HTML layout, Inter/JetBrains Mono fonts, dark-default & locale boot script
-│   │   ├── globals.css                          # Tailwind v4 theme, --nc-* tokens, .nc-dot-grid, syntax & caret styles
+│   │   ├── globals.css                          # Tailwind v4 theme, --nc-* tokens (#121358/#232F72/#2F578A/#36ADA3 dark palette), .nc-dot-grid, motion & syntax styles
 │   │   ├── page.tsx                             # Surface 1: Landing Hero & Mini-DAG preview (LandingView)
 │   │   ├── roadmap/page.tsx                     # Surface 2: Interactive 11-node DAG Roadmap & 16-week view (RoadmapView)
 │   │   ├── practice/page.tsx                    # Surface 3: 143-problem Practice Accordions & tracks (PracticeView)
@@ -75,7 +78,7 @@ Pseudocode Compiler/
 │   │           ├── input/route.ts               # POST /api/session/input
 │   │           └── kill/route.ts                # POST /api/session/kill
 │   ├── components/                              # React UI components grouped by surface
-│   │   ├── shell/                               # Shared v2 chrome: AppShell, CommandPalette (Ctrl+K), QuickSettingsModal
+│   │   ├── shell/                               # Shared v2 chrome: AppShell (56px desktop navbar + 5-tab mobile bar; no hamburger/left rail), CommandPalette (Ctrl+K), QuickSettingsModal
 │   │   │   ├── app-shell.tsx
 │   │   │   ├── command-palette.tsx
 │   │   │   ├── quick-settings-modal.tsx
@@ -120,13 +123,16 @@ Pseudocode Compiler/
 │   │   │   ├── go-transpiler.ts                 # AST -> idiomatic Go `package main` converter
 │   │   │   ├── inspect.ts                       # inspectSource(): tokens + AST + kamus + diagnostics
 │   │   │   └── runner.ts                        # executePseudocode(): callbacks, snapshots, trace, stop
-│   │   ├── curriculum/                          # Static v2.0 curriculum datasets & query helpers
+│   │   ├── curriculum/                          # Static bilingual (ID/EN) v2.0 curriculum datasets & localized lookup helpers
 │   │   │   ├── types.ts                         # Shared TS interfaces (ProblemItem, DagNodeSpec, CourseTrack, etc.)
-│   │   │   ├── generated-problems.ts            # Auto-generated 143 runnable problems (395 io cases)
-│   │   │   ├── generated-examples.ts            # Auto-generated 36 bundled examples/*.pseudo
-│   │   │   ├── dag-roadmap.ts                   # 11 DAG_NODES (6 tiers), 14 DAG_EDGES, 16 WEEK_GROUPS
-│   │   │   ├── courses-data.ts                  # 4 COURSE_TRACKS (16 lessons) & 15 FLASH_QUIZ_QUESTIONS
-│   │   │   └── index.ts                         # Barrel exports + lookup helpers (getProblemById, TOPIC_GROUPS, TRACK_DEFS)
+│   │   │   ├── generated-problems.ts            # Auto-generated 143 runnable problems (ID, 395 io cases)
+│   │   │   ├── generated-problems-en.ts         # Auto-generated 143 runnable problems (EN)
+│   │   │   ├── generated-examples.ts            # Auto-generated 36 bundled examples/*.pseudo (ID)
+│   │   │   ├── generated-examples-en.ts         # Auto-generated 36 bundled examples/*.pseudo (EN)
+│   │   │   ├── dag-roadmap.ts                   # 11 DAG_NODES (6 tiers, ID/EN), 14 DAG_EDGES, 16 WEEK_GROUPS
+│   │   │   ├── courses-data.ts                  # 4 COURSE_TRACKS (16 lessons, ID) & 15 FLASH_QUIZ_QUESTIONS (ID)
+│   │   │   ├── courses-data-en.ts               # 4 COURSE_TRACKS_EN (16 lessons, EN) & 15 FLASH_QUIZ_QUESTIONS_EN (EN)
+│   │   │   └── index.ts                         # Barrel exports + locale-aware helpers (getLocalizedProblems, getProblemById, TOPIC_GROUPS, TRACK_DEFS)
 │   │   ├── judge.ts                             # Client Token + Float-Tolerance Judge (judgeSubmission, runSingleCaseWithTrace)
 │   │   ├── progress-store.ts                    # Learner progress external store (`pseudo-v2-progress`)
 │   │   ├── locale.ts                            # UI locale external store (`pseudo-locale`, useLocale, useT)
@@ -134,13 +140,15 @@ Pseudocode Compiler/
 │   │   ├── runner.ts                            # Server-only facade: getProjectRoot(), SSE session Map
 │   │   ├── test-runner.ts                       # Sandbox batch test-case executor with timeout guard
 │   │   ├── editor-settings.ts                   # EditorSettings external store (`pseudo-editor-settings`)
-│   │   ├── theme.ts                             # ThemePreference external store (`pseudo-theme`, dark default)
+│   │   ├── theme.ts                             # ThemePreference external store (`pseudo-theme`, dark default: #121358/#232F72/#2F578A/#36ADA3)
 │   │   ├── sound-volume.ts                      # Keyboard volume external store (`pseudo-sound-volume`)
 │   │   ├── syntax-highlighter.ts                # Pseudocode tokenizer/highlighter for editor & code cards
 │   │   ├── intellisense.ts                      # Keyword, type, kamus & struct-field autocomplete
 │   │   ├── auto-close.ts                        # Block (`endif`/`endfor`/...) & bracket auto-closing
 │   │   ├── download.ts                          # Safe `.pseudo` / `.go` / `.csv` filename helpers & browser download
-│   │   ├── docs-content.ts                      # Structured 7-chapter / 22-section spec content for /docs
+│   │   ├── docs-content.ts                      # Structured 7-chapter / 23-section spec content (ID) + getDocSections(locale)
+│   │   ├── docs-content-en.ts                   # Full English translation of all 23 docs sections (`DOC_SECTIONS_EN`)
+│   │   ├── use-animated-presence.ts             # Zero-dependency React 19 enter/exit mount-stage hook for modals & drawers
 │   │   ├── use-audio.ts                         # Web Audio mechanical key-sound sprite hook
 │   │   └── utils.ts                             # Tailwind `cn()` helper
 │   ├── public/                                  # Static assets & keyboard sound sprite (`sounds/sound.ogg`)
@@ -213,7 +221,7 @@ flowchart TD
 | App Pages | `web/app/**/page.tsx` | `web/components/**`, `web/lib/curriculum/` (for static params/metadata) | `web/lib/runner.ts`, `web/app/api/` |
 | Server API Routes | `web/app/api/**/route.ts` | `web/lib/runner.ts`, `web/lib/engine/` | `web/components/` |
 | Shell & Surface UI Components | `web/components/**` | `web/lib/*` (client stores/helpers), `web/lib/judge.ts`, `web/lib/curriculum/`, `web/lib/engine/` | `web/lib/runner.ts` (Node-only `fs`/session map), `web/app/api/` |
-| Client Stores, i18n & Helpers | `web/lib/{progress-store,locale,i18n-dict,theme,editor-settings,sound-volume,test-runner,syntax-highlighter,intellisense,auto-close,download,docs-content,use-audio,utils}.ts` | `web/lib/engine/`, `web/lib/judge.ts` (types only in `progress-store.ts`), browser APIs | `web/components/`, `web/lib/runner.ts`, `web/lib/curriculum/` |
+| Client Stores, i18n & Helpers | `web/lib/{progress-store,locale,i18n-dict,theme,editor-settings,sound-volume,test-runner,syntax-highlighter,intellisense,auto-close,download,docs-content,docs-content-en,use-animated-presence,use-audio,utils}.ts` | `web/lib/engine/`, `web/lib/judge.ts` (types only in `progress-store.ts`), browser APIs | `web/components/`, `web/lib/runner.ts`, `web/lib/curriculum/` |
 | Client Token Judge | `web/lib/judge.ts` | `web/lib/engine/` only | React, `next/*`, `window`/`localStorage`, `web/components/`, `web/lib/runner.ts` |
 | Static Curriculum Data | `web/lib/curriculum/**` | Internal `./types` and sibling curriculum data files only | `web/components/`, `web/lib/engine/`, `web/lib/runner.ts`, browser/Node APIs |
 | Server Runner Facade | `web/lib/runner.ts` | `web/lib/engine/`, Node stdlib (`node:fs`, `node:path`) | `web/components/`, React |
@@ -229,7 +237,7 @@ Inside `web/lib/engine/`, the internal dependency order mirrors `compiler/`:
 ## Rules for tidy code
 
 - **One job per file.** Lexing, parsing, semantic checking, interpretation, linting, Go transpilation, token judging, progress persistence, and localization each live in their own module.
-- **Never hand-edit generated curriculum bundles.** Edit `docs/curriculum/SOAL-LATIHAN.md` or `examples/*.pseudo` and re-run `py scripts/build_curriculum.py` to update `web/lib/curriculum/generated-problems.ts` and `generated-examples.ts`.
+- **Never hand-edit generated curriculum bundles.** Edit `docs/curriculum/SOAL-LATIHAN.md`, `scripts/i18n/problems_en_part{1,2}.json`, or `examples/*.pseudo` and re-run `py scripts/build_curriculum.py` to update `web/lib/curriculum/generated-problems*.ts` and `generated-examples*.ts`.
 - **Keep `pseudo.py` thin.** All CLI logic belongs in `compiler/cli.py`; root `pseudo.py` exists only for backward compatibility.
 - **No client-to-server-helper imports.** Client components must import `InspectResult` and engine types from `@/lib/engine`, never `@/lib/runner`.
 - **Keep `tools/strukdat/` decoupled.** Nothing in `compiler/`, `scripts/`, or `web/` may import from `tools/strukdat/`.

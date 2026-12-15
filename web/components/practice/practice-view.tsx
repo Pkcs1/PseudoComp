@@ -24,10 +24,9 @@ import {
 } from "lucide-react";
 import { AppShell } from "@/components/shell/app-shell";
 import {
-  PROBLEMS,
   TOPIC_GROUPS,
   TRACK_DEFS,
-  getProblemsForTrack,
+  getLocalizedProblems,
   type Difficulty,
   type ProblemItem,
   type ProblemTrackId,
@@ -167,25 +166,39 @@ export function PracticeView() {
     [progress.starredIds]
   );
 
+  const localizedProblems = useMemo(
+    () => getLocalizedProblems(locale),
+    [locale]
+  );
+
   const trackCounts = useMemo(() => {
     const map: Record<ProblemTrackId, number> = {
-      "inti-15": getProblemsForTrack("inti-15").length,
-      "essential-50": getProblemsForTrack("essential-50").length,
-      "alpro-143": PROBLEMS.length,
-      "uts-uas": getProblemsForTrack("uts-uas").length,
+      "inti-15": 0,
+      "essential-50": 0,
+      "alpro-143": localizedProblems.length,
+      "uts-uas": 0,
     };
+    for (const p of localizedProblems) {
+      if (p.tracks.includes("inti-15")) map["inti-15"] += 1;
+      if (p.tracks.includes("essential-50")) map["essential-50"] += 1;
+      if (p.tracks.includes("uts-uas")) map["uts-uas"] += 1;
+    }
     return map;
-  }, []);
+  }, [localizedProblems]);
 
   const activeTrackDef = useMemo(
     () => TRACK_DEFS.find((item) => item.id === activeTrack) ?? TRACK_DEFS[2],
     [activeTrack]
   );
 
-  const trackProblems = useMemo(
-    () => getProblemsForTrack(activeTrack),
-    [activeTrack]
-  );
+  const trackProblems = useMemo(() => {
+    if (activeTrack === "alpro-143") {
+      return localizedProblems;
+    }
+    return localizedProblems.filter((problem) =>
+      problem.tracks.includes(activeTrack)
+    );
+  }, [activeTrack, localizedProblems]);
 
   const trackStats = useMemo(() => {
     let solved = 0;
@@ -209,7 +222,7 @@ export function PracticeView() {
     let easySolved = 0;
     let mediumSolved = 0;
     let hardSolved = 0;
-    for (const p of PROBLEMS) {
+    for (const p of localizedProblems) {
       if (!solvedSet.has(p.id)) continue;
       if (p.difficulty === "easy") easySolved += 1;
       else if (p.difficulty === "medium") mediumSolved += 1;
@@ -217,18 +230,18 @@ export function PracticeView() {
     }
     const solvedTotal = easySolved + mediumSolved + hardSolved;
     const pct =
-      PROBLEMS.length > 0
-        ? Math.round((solvedTotal / PROBLEMS.length) * 100)
+      localizedProblems.length > 0
+        ? Math.round((solvedTotal / localizedProblems.length) * 100)
         : 0;
     return {
       solvedTotal,
-      total: PROBLEMS.length,
+      total: localizedProblems.length,
       pct,
       easySolved,
       mediumSolved,
       hardSolved,
     };
-  }, [solvedSet]);
+  }, [localizedProblems, solvedSet]);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
@@ -348,14 +361,37 @@ export function PracticeView() {
   };
 
   const trackTitle = (id: ProblemTrackId): string => {
+    if (locale === "en") {
+      switch (id) {
+        case "inti-15":
+          return "Core 15";
+        case "essential-50":
+          return "Alpro Essential 50";
+        case "alpro-143":
+          return "Full Alpro 143";
+        case "uts-uas":
+          return "Midterm & Final Exam";
+      }
+    }
     const def = TRACK_DEFS.find((d) => d.id === id);
-    if (!def) return id;
-    return locale === "en" ? def.titleEn : def.titleId;
+    return def ? def.titleId : id;
   };
 
   const trackShortTabLabel = (id: ProblemTrackId): string => {
+    if (locale === "en") {
+      switch (id) {
+        case "inti-15":
+          return "Core 15";
+        case "essential-50":
+          return "Essential 50";
+        case "alpro-143":
+          return "Alpro 143";
+        case "uts-uas":
+          return "Midterm & Final";
+      }
+    }
     if (id === "uts-uas") {
-      return locale === "en" ? "UTS & UAS" : "UTS & UAS";
+      return "UTS & UAS";
     }
     return trackTitle(id);
   };
@@ -378,7 +414,9 @@ export function PracticeView() {
                 {TRACK_DEFS.map((track) => {
                   const active = activeTrack === track.id;
                   const count = trackCounts[track.id];
-                  const label = locale === "en" ? track.titleEn : track.titleId;
+                  const label = trackTitle(track.id);
+                  const badgeText =
+                    locale === "en" ? track.badgeEn : track.badge;
                   return (
                       <button
                         key={track.id}
@@ -390,34 +428,34 @@ export function PracticeView() {
                             : "border-transparent bg-transparent text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-subtle)] hover:bg-[var(--nc-bg-interactive)]"
                         }`}
                       >
-                      <div className="flex min-w-0 items-center gap-2.5">
-                        <TrackIcon
-                          trackId={track.id}
-                          className={`h-4 w-4 shrink-0 ${
-                            active
-                              ? "text-[var(--nc-brand)] dark:text-[#748ffc]"
-                              : "text-[var(--nc-fg-muted)] group-hover:text-[var(--nc-fg)]"
-                          }`}
-                        />
-                        <div className="min-w-0">
-                          <div className="truncate text-[13px] font-semibold">
-                            {label}
-                          </div>
-                          <div className="truncate text-[11px] text-[var(--nc-fg-muted)]">
-                            {track.badge}
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <TrackIcon
+                            trackId={track.id}
+                            className={`h-4 w-4 shrink-0 ${
+                              active
+                                ? "text-[var(--nc-brand)] dark:text-[#5eead4]"
+                                : "text-[var(--nc-fg-muted)] group-hover:text-[var(--nc-fg)]"
+                            }`}
+                          />
+                          <div className="min-w-0">
+                            <div className="truncate text-[13px] font-semibold">
+                              {label}
+                            </div>
+                            <div className="truncate text-[11px] text-[var(--nc-fg-muted)]">
+                              {badgeText}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                      <span
-                        className={`shrink-0 rounded-md px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums ${
-                          active
-                            ? "bg-[var(--nc-brand)] text-white"
-                            : "bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-muted)]"
-                        }`}
-                      >
-                        {count}
-                      </span>
-                    </button>
+                        <span
+                          className={`shrink-0 rounded-md px-2 py-0.5 font-mono text-[11px] font-bold tabular-nums ${
+                            active
+                              ? "bg-[var(--nc-brand)] text-white"
+                              : "bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-muted)]"
+                          }`}
+                        >
+                          {count}
+                        </span>
+                      </button>
                   );
                 })}
               </div>
@@ -497,7 +535,7 @@ export function PracticeView() {
                     </span>
                   </span>
                   <span className="font-mono text-[11px] tabular-nums text-[var(--nc-fg-muted)]">
-                    {PROBLEMS.length}
+                    {localizedProblems.length}
                   </span>
                 </button>
               </div>
@@ -591,8 +629,8 @@ export function PracticeView() {
                 <span aria-hidden="true">·</span>
                 <span>
                   {locale === "en"
-                    ? `${PROBLEMS.length} Alpro 1 Problems`
-                    : `${PROBLEMS.length} Soal Alpro 1`}
+                    ? `${localizedProblems.length} Alpro 1 Problems`
+                    : `${localizedProblems.length} Soal Alpro 1`}
                 </span>
               </span>
             </div>
@@ -602,9 +640,7 @@ export function PracticeView() {
               <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
                   <h1 className="text-sm font-bold text-[var(--nc-fg)] sm:text-[15px]">
-                    {locale === "en"
-                      ? activeTrackDef.titleEn
-                      : activeTrackDef.titleId}
+                    {trackTitle(activeTrackDef.id)}
                   </h1>
                   <p className="text-xs text-[var(--nc-fg-muted)]">
                     {locale === "en"
@@ -759,7 +795,7 @@ export function PracticeView() {
                   onClick={handleRandomProblem}
                   className="nc-press group inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-3.5 text-xs font-semibold text-[var(--nc-fg)] transition-colors hover:border-[var(--nc-brand)] hover:bg-[var(--nc-brand-tint)]/50"
                 >
-                  <Shuffle className="h-3.5 w-3.5 text-[var(--nc-brand)] transition-transform duration-200 group-hover:rotate-12 dark:text-[#748ffc]" />
+                  <Shuffle className="h-3.5 w-3.5 text-[var(--nc-brand)] transition-transform duration-200 group-hover:rotate-12 dark:text-[#5eead4]" />
                   <span>
                     {locale === "en" ? "Random Problem" : "Acak Soal"}
                   </span>
@@ -777,12 +813,16 @@ export function PracticeView() {
                       : `Menampilkan ${filteredProblems.length} dari ${trackProblems.length} soal`}
                   </span>
                   {topicFilter ? (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-[var(--nc-brand-tint)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--nc-brand)] dark:text-[#748ffc]">
+                    <span className="inline-flex items-center gap-1 rounded-md bg-[var(--nc-brand-tint)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--nc-brand)] dark:text-[#5eead4]">
                       {topicFilter}
                       <button
                         type="button"
                         onClick={() => setTopicFilter(null)}
-                        aria-label="Clear topic filter"
+                        aria-label={
+                          locale === "en"
+                            ? "Clear topic filter"
+                            : "Hapus filter topik"
+                        }
                         className="cursor-pointer hover:opacity-75"
                       >
                         <X className="h-3 w-3" />
@@ -793,7 +833,7 @@ export function PracticeView() {
                 <button
                   type="button"
                   onClick={handleClearFilters}
-                  className="inline-flex cursor-pointer items-center gap-1 font-semibold text-[var(--nc-brand)] hover:underline dark:text-[#748ffc]"
+                  className="inline-flex cursor-pointer items-center gap-1 font-semibold text-[var(--nc-brand)] hover:underline dark:text-[#5eead4]"
                 >
                   <RotateCcw className="h-3 w-3" />
                   <span>{t.practice.filters.clearFilters}</span>
@@ -853,7 +893,7 @@ export function PracticeView() {
                             {index}. {groupTitle}
                           </h2>
                           <span className="hidden shrink-0 rounded bg-[var(--nc-bg-interactive)] px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--nc-fg-muted)] sm:inline-block">
-                            {group.weeks}
+                            {locale === "en" ? group.weeksEn : group.weeks}
                           </span>
                         </div>
 
@@ -935,7 +975,7 @@ export function PracticeView() {
                                         aria-pressed={isSolved}
                                         className={`nc-press flex h-5 w-5 cursor-pointer items-center justify-center rounded-md border transition-colors ${
                                           isSolved
-                                            ? "nc-pop border-[var(--nc-emerald)] bg-[var(--nc-emerald)] text-[#041309]"
+                                            ? "nc-pop border-[var(--nc-emerald)] bg-[var(--nc-emerald)] text-[#041718]"
                                             : "border-[var(--nc-border-strong)] bg-transparent text-transparent hover:border-[var(--nc-emerald)]"
                                         }`}
                                       >
@@ -976,7 +1016,7 @@ export function PracticeView() {
                                         href={`/problems/${problem.id}`}
                                         className="group flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1 focus:outline-none"
                                       >
-                                        <span className="truncate text-[13px] font-semibold text-[var(--nc-fg)] transition-colors group-hover:text-[var(--nc-brand)] dark:group-hover:text-[#748ffc]">
+                                        <span className="truncate text-[13px] font-semibold text-[var(--nc-fg)] transition-colors group-hover:text-[var(--nc-brand)] dark:group-hover:text-[#5eead4]">
                                           {problem.title}
                                         </span>
                                         <span className="shrink-0 rounded-md border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--nc-fg-muted)] group-hover:border-[var(--nc-border)]">
@@ -999,7 +1039,7 @@ export function PracticeView() {
                                     <div className="hidden items-center justify-end gap-1.5 md:flex">
                                       <Link
                                         href={`/trace?problem=${problem.id}`}
-                                        className="nc-press inline-flex h-7 items-center gap-1 rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)]/70 px-2.5 text-[11px] font-semibold text-[var(--nc-brand)] transition-colors hover:bg-[var(--nc-brand)] hover:text-white dark:text-[#91a7ff] dark:hover:text-white"
+                                        className="nc-press inline-flex h-7 items-center gap-1 rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)]/70 px-2.5 text-[11px] font-semibold text-[var(--nc-brand)] transition-colors hover:bg-[var(--nc-brand)] hover:text-white dark:text-[#5eead4] dark:hover:text-white"
                                       >
                                         <Table2 className="h-3 w-3" />
                                         <span>Trace</span>

@@ -54,44 +54,44 @@
 }
 
 .dark {
-  /* NeetCode Dark Surface, Border, Brand & Semantic Tokens */
-  --nc-bg-canvas: #12141c;
-  --nc-bg-elevated-0: #0e1017;
-  --nc-bg-panel: #151822;
-  --nc-bg-card: #171a24;
-  --nc-bg-interactive: #1d212f;
-  --nc-bg-raised: #23293a;
-  --nc-border-subtle: #202534;
-  --nc-border: #282e3f;
-  --nc-border-strong: #333b52;
-  --nc-brand: #3b5bdb;
-  --nc-brand-hover: #5c7cfa;
-  --nc-brand-tint: #1e2a5e;
-  --nc-emerald: #22c55e;
-  --nc-emerald-bright: #4ade80;
-  --nc-emerald-tint: #102a20;
-  --nc-easy: #4ade80;
-  --nc-easy-bg: #102a20;
+  /* Deep Indigo-Ocean-Teal Dark Surface, Border, Brand & Semantic Tokens */
+  --nc-bg-canvas: #121358;
+  --nc-bg-elevated-0: #0e0f48;
+  --nc-bg-panel: #192165;
+  --nc-bg-card: #232F72;
+  --nc-bg-interactive: #29437e;
+  --nc-bg-raised: #2F578A;
+  --nc-border-subtle: #26387b;
+  --nc-border: #2F578A;
+  --nc-border-strong: #4373ad;
+  --nc-brand: #2F578A;
+  --nc-brand-hover: #3b6ba5;
+  --nc-brand-tint: #1a2869;
+  --nc-emerald: #36ADA3;
+  --nc-emerald-bright: #5eead4;
+  --nc-emerald-tint: #153b68;
+  --nc-easy: #5eead4;
+  --nc-easy-bg: #153b68;
   --nc-medium: #fbbf24;
-  --nc-medium-bg: #2b2110;
-  --nc-hard: #f87171;
-  --nc-hard-bg: #2d161b;
+  --nc-medium-bg: #282c64;
+  --nc-hard: #fda4af;
+  --nc-hard-bg: #35235c;
   --nc-fg: #f8fafc;
   --nc-fg-secondary: #e2e8f0;
-  --nc-fg-muted: #94a3b8;
+  --nc-fg-muted: #b8c7e0;
 
-  /* Dark mode syntax palette (VS Code Dark+) */
-  --syn-keyword: #c586c0;
-  --syn-type: #4ec9b0;
-  --syn-func: #dcdcaa;
-  --syn-operator: #569cd6;
-  --syn-bool: #569cd6;
-  --syn-string: #ce9178;
-  --syn-number: #b5cea8;
-  --syn-comment: #6a9955;
-  --syn-ident: #9cdcfe;
-  --syn-punct: #d4d4d4;
-  --syn-plain: #d4d4d4;
+  /* Dark mode syntax palette (tuned for crisp legibility on #192165 / #232F72) */
+  --syn-keyword: #f0abfc;
+  --syn-type: #5eead4;
+  --syn-func: #fde68a;
+  --syn-operator: #7dd3fc;
+  --syn-bool: #7dd3fc;
+  --syn-string: #fdba74;
+  --syn-number: #a7f3d0;
+  --syn-comment: #93c5fd;
+  --syn-ident: #f1f5f9;
+  --syn-punct: #e2e8f0;
+  --syn-plain: #f8fafc;
 }
 
 /* Interactive DAG dot-grid canvas background */
@@ -101,7 +101,7 @@
 }
 
 .dark .nc-dot-grid {
-  background-image: radial-gradient(circle, #282e3f 1px, transparent 1px);
+  background-image: radial-gradient(circle, #2F578A 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -127,7 +127,7 @@ textarea.code-input::selection {
 }
 .dark textarea.code-input::selection {
   color: transparent;
-  background-color: rgb(56 189 248 / 0.25);
+  background-color: rgb(54 173 163 / 0.28);
 }
 
 /* Code editor caret: VS Code-style blink (the element remounts on every move, restarting it). */
@@ -369,10 +369,10 @@ textarea.code-input::selection {
 
 @keyframes nc-emerald-pulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.34);
+    box-shadow: 0 0 0 0 rgba(54, 173, 163, 0.36);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+    box-shadow: 0 0 0 6px rgba(54, 173, 163, 0);
   }
 }
 
@@ -384,17 +384,17 @@ textarea.code-input::selection {
   0% {
     opacity: 0;
     transform: scale(0.96) translateY(4px);
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.42);
+    box-shadow: 0 0 0 0 rgba(54, 173, 163, 0.44);
   }
   60% {
     opacity: 1;
     transform: scale(1.01) translateY(0);
-    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.14);
+    box-shadow: 0 0 0 6px rgba(54, 173, 163, 0.16);
   }
   100% {
     opacity: 1;
     transform: scale(1) translateY(0);
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    box-shadow: 0 0 0 0 rgba(54, 173, 163, 0);
   }
 }
 
@@ -427,11 +427,11 @@ textarea.code-input::selection {
 @keyframes nc-trace-mutate-flash {
   0% {
     transform: scale(0.985);
-    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.38);
+    box-shadow: 0 0 0 3px rgba(54, 173, 163, 0.4);
   }
   100% {
     transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    box-shadow: 0 0 0 0 rgba(54, 173, 163, 0);
   }
 }
 

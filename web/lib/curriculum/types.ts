@@ -72,6 +72,7 @@ export interface DagNodeSpec {
   shortId: string;
   shortEn: string;
   weeks: string;
+  weeksEn: string;
   prereqIds: DagNodeId[];
   x: number;
   y: number;
@@ -89,6 +90,7 @@ export interface DagEdge {
 export interface WeekGroup {
   weekNumber: number;
   weekLabel: string;
+  weekLabelEn: string;
   titleId: string;
   titleEn: string;
   topicCodes: TopicCode[];
@@ -101,6 +103,7 @@ export interface TopicGroupSpec {
   titleId: string;
   titleEn: string;
   weeks: string;
+  weeksEn: string;
   descriptionId: string;
   descriptionEn: string;
 }
@@ -112,6 +115,7 @@ export interface TrackDef {
   subtitleId: string;
   subtitleEn: string;
   badge: string;
+  badgeEn: string;
 }
 
 export interface VisualComparisonCard {

@@ -20,26 +20,35 @@ export type {
 } from "./types";
 
 import { COURSE_TRACKS, FLASH_QUIZ_QUESTIONS } from "./courses-data";
+import { COURSE_TRACKS_EN, FLASH_QUIZ_QUESTIONS_EN } from "./courses-data-en";
 import { DAG_EDGES, DAG_NODES, WEEK_GROUPS } from "./dag-roadmap";
 import { SANDBOX_EXAMPLES } from "./generated-examples";
+import { SANDBOX_EXAMPLES_EN } from "./generated-examples-en";
 import { PROBLEMS } from "./generated-problems";
+import { PROBLEMS_EN } from "./generated-problems-en";
 import type {
   CourseLesson,
   CourseTrack,
   DagNodeId,
+  FlashQuizQuestion,
   ProblemItem,
   ProblemTrackId,
+  SandboxExampleItem,
   TopicGroupSpec,
   TrackDef,
 } from "./types";
 
 export {
   COURSE_TRACKS,
+  COURSE_TRACKS_EN,
   DAG_EDGES,
   DAG_NODES,
   FLASH_QUIZ_QUESTIONS,
+  FLASH_QUIZ_QUESTIONS_EN,
   PROBLEMS,
+  PROBLEMS_EN,
   SANDBOX_EXAMPLES,
+  SANDBOX_EXAMPLES_EN,
   WEEK_GROUPS,
 };
 
@@ -49,6 +58,7 @@ export const TOPIC_GROUPS: TopicGroupSpec[] = [
     titleId: "Dasar Algoritma",
     titleEn: "Algorithm Fundamentals",
     weeks: "Minggu 1",
+    weeksEn: "Week 1",
     descriptionId: "Berpikir algoritmik, struktur program-kamus-algoritma, dan rata-rata koper (ALG-05).",
     descriptionEn: "Algorithmic thinking, program-kamus-algoritma skeleton, and introductory loops (ALG-05).",
   },
@@ -57,6 +67,7 @@ export const TOPIC_GROUPS: TopicGroupSpec[] = [
     titleId: "Numerik, Character & I/O",
     titleEn: "Numeric, Character & I/O",
     weeks: "Minggu 2–4 & 7",
+    weeksEn: "Weeks 2–4 & 7",
     descriptionId: "Tipe integer/real/char, konstanta, div/mod, ekstraksi digit, operator bit, dan input/output.",
     descriptionEn: "Integer/real/char types, constants, div/mod, digit extraction, bitwise ops, and I/O.",
   },
@@ -65,6 +76,7 @@ export const TOPIC_GROUPS: TopicGroupSpec[] = [
     titleId: "Boolean & String",
     titleEn: "Boolean & Strings",
     weeks: "Minggu 3",
+    weeksEn: "Week 3",
     descriptionId: "Ekspresi relasional, presedensi 9 tingkat, logika and/or/not, konkatenasi string, dan len().",
     descriptionEn: "Relational expressions, 9-level precedence, boolean logic, string concat, and len().",
   },
@@ -73,6 +85,7 @@ export const TOPIC_GROUPS: TopicGroupSpec[] = [
     titleId: "Tipe Bentukan (Struct) & Alias",
     titleEn: "Record / Struct & Type Alias",
     weeks: "Minggu 4",
+    weeksEn: "Week 4",
     descriptionId: "Deklarasi type alias, tipe bentukan struct < ... >, akses field titik, dan konstanta.",
     descriptionEn: "Type aliases, record/struct < ... > declarations, dot field access, and constants.",
   },
@@ -81,6 +94,7 @@ export const TOPIC_GROUPS: TopicGroupSpec[] = [
     titleId: "Perulangan Iterasi (For-Loop)",
     titleEn: "Iteration Loops (For-Loop)",
     weeks: "Minggu 5–7",
+    weeksEn: "Weeks 5–7",
     descriptionId: "Perulangan terhitung for to/downto/step, akumulator, faktorial, dan deret.",
     descriptionEn: "Counted for to/downto/step loops, accumulators, factorials, and mathematical series.",
   },
@@ -89,6 +103,7 @@ export const TOPIC_GROUPS: TopicGroupSpec[] = [
     titleId: "Percabangan (If / Else If)",
     titleEn: "Conditionals (If / Else If)",
     weeks: "Minggu 9–11 & 15",
+    weeksEn: "Weeks 9–11 & 15",
     descriptionId: "Percabangan if-then, if-else, rantai else if, validasi rentang, dan analisis kasus.",
     descriptionEn: "If-then, if-else, chained else-if, range validation, and multi-rule case analysis.",
   },
@@ -97,6 +112,7 @@ export const TOPIC_GROUPS: TopicGroupSpec[] = [
     titleId: "Perulangan Kondisi (While & Repeat)",
     titleEn: "Conditional Loops (While & Repeat)",
     weeks: "Minggu 11–13",
+    weeksEn: "Weeks 11–13",
     descriptionId: "Perulangan while-do (0..N), repeat-until (1..N), digit loop, dan iterasi konvergensi.",
     descriptionEn: "While-do (0..N), repeat-until (1..N), digit loops, and iterative convergence.",
   },
@@ -105,6 +121,7 @@ export const TOPIC_GROUPS: TopicGroupSpec[] = [
     titleId: "Komposisi Struktur Kontrol",
     titleEn: "Control Structure Composition",
     weeks: "Minggu 13–15",
+    weeksEn: "Weeks 13–15",
     descriptionId: "If di dalam loop, pencarian faktor/prima, konversi biner, dan pola loop bersarang.",
     descriptionEn: "Conditionals inside loops, factors/primes, binary conversion, and nested-loop patterns.",
   },
@@ -113,6 +130,7 @@ export const TOPIC_GROUPS: TopicGroupSpec[] = [
     titleId: "Pemrosesan Sekuensial (Marker)",
     titleEn: "Sequential Processing (Markers)",
     weeks: "Modul 15–16",
+    weeksEn: "Modules 15–16",
     descriptionId: "Skema pembacaan data dengan marker/sentinel, kasus kosong, pencarian maksimum, dan pencarian string.",
     descriptionEn: "Sentinel/marker stream processing, empty-input guards, max tracking, and linear search.",
   },
@@ -126,6 +144,7 @@ export const TRACK_DEFS: TrackDef[] = [
     subtitleId: "15 soal fondasi wajib lintas semua topik DAG",
     subtitleEn: "15 foundational problems spanning every DAG topic",
     badge: "Core Skills",
+    badgeEn: "Core Skills",
   },
   {
     id: "essential-50",
@@ -134,6 +153,7 @@ export const TRACK_DEFS: TrackDef[] = [
     subtitleId: "50 soal kurasi gaya Blind 75 mencakup seluruh 9 topik",
     subtitleEn: "50 Blind-75-style curated problems across all 9 topics",
     badge: "Blind Style",
+    badgeEn: "Blind Style",
   },
   {
     id: "alpro-143",
@@ -142,6 +162,7 @@ export const TRACK_DEFS: TrackDef[] = [
     subtitleId: "Bank soal lengkap CAK1BAB3 (143 soal · 395+ kasus uji)",
     subtitleEn: "Full CAK1BAB3 problem bank (143 problems · 395+ test cases)",
     badge: "Lengkap",
+    badgeEn: "Complete",
   },
   {
     id: "uts-uas",
@@ -150,6 +171,7 @@ export const TRACK_DEFS: TrackDef[] = [
     subtitleId: "30 soal pilihan Asesmen Praktikum & Ujian Tulis (W7, W8, W15, W16)",
     subtitleEn: "30 curated lab assessment & written exam problems (W7, W8, W15, W16)",
     badge: "Paket Ujian",
+    badgeEn: "Exam Prep",
   },
 ];
 
@@ -161,8 +183,56 @@ const PROBLEMS_BY_LOWER_ID: Record<string, ProblemItem> = Object.fromEntries(
   PROBLEMS.map((problem) => [problem.id.toLowerCase(), problem])
 );
 
+const PROBLEMS_EN_BY_ID: Record<string, ProblemItem> = Object.fromEntries(
+  PROBLEMS_EN.map((problem) => [problem.id, problem])
+);
+
+const PROBLEMS_EN_BY_LOWER_ID: Record<string, ProblemItem> = Object.fromEntries(
+  PROBLEMS_EN.map((problem) => [problem.id.toLowerCase(), problem])
+);
+
 export function getProblemById(id: string): ProblemItem | undefined {
   return PROBLEMS_BY_ID[id] ?? PROBLEMS_BY_LOWER_ID[id.trim().toLowerCase()];
+}
+
+export function getLocalizedProblems(locale: "id" | "en"): ProblemItem[] {
+  return locale === "en" ? PROBLEMS_EN : PROBLEMS;
+}
+
+export function getLocalizedProblemById(
+  id: string,
+  locale: "id" | "en"
+): ProblemItem | undefined {
+  if (locale === "en") {
+    return PROBLEMS_EN_BY_ID[id] ?? PROBLEMS_EN_BY_LOWER_ID[id.trim().toLowerCase()];
+  }
+  return getProblemById(id);
+}
+
+export function localizeProblem(
+  problem: ProblemItem,
+  locale: "id" | "en"
+): ProblemItem {
+  if (locale === "en") {
+    return PROBLEMS_EN_BY_ID[problem.id] ?? problem;
+  }
+  return PROBLEMS_BY_ID[problem.id] ?? problem;
+}
+
+export function getLocalizedSandboxExamples(
+  locale: "id" | "en"
+): SandboxExampleItem[] {
+  return locale === "en" ? SANDBOX_EXAMPLES_EN : SANDBOX_EXAMPLES;
+}
+
+export function getLocalizedCourseTracks(locale: "id" | "en"): CourseTrack[] {
+  return locale === "en" ? COURSE_TRACKS_EN : COURSE_TRACKS;
+}
+
+export function getLocalizedFlashQuiz(
+  locale: "id" | "en"
+): FlashQuizQuestion[] {
+  return locale === "en" ? FLASH_QUIZ_QUESTIONS_EN : FLASH_QUIZ_QUESTIONS;
 }
 
 export function getProblemsForTrack(trackId: ProblemTrackId): ProblemItem[] {
@@ -202,7 +272,22 @@ export function getCourseLesson(
   prevLesson: CourseLesson | null;
   nextLesson: CourseLesson | null;
 } | null {
-  const track = COURSE_TRACKS.find((t) => t.slug === trackSlug);
+  return getLocalizedCourseLesson(trackSlug, lessonSlug, "id");
+}
+
+export function getLocalizedCourseLesson(
+  trackSlug: string,
+  lessonSlug: string,
+  locale: "id" | "en"
+): {
+  track: CourseTrack;
+  lesson: CourseLesson;
+  lessonIndex: number;
+  prevLesson: CourseLesson | null;
+  nextLesson: CourseLesson | null;
+} | null {
+  const tracks = getLocalizedCourseTracks(locale);
+  const track = tracks.find((t) => t.slug === trackSlug);
   if (!track) {
     return null;
   }

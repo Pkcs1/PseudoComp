@@ -44,7 +44,12 @@ import {
   type JumpRequest,
 } from "@/components/sandbox/pseudocode-editor";
 import { TraceView } from "@/components/sandbox/trace-view";
-import type { ProblemItem, TopicGroupSpec } from "@/lib/curriculum";
+import {
+  getLocalizedProblemById,
+  localizeProblem,
+  type ProblemItem,
+  type TopicGroupSpec,
+} from "@/lib/curriculum";
 import { inspectSource, transpileToGo } from "@/lib/engine";
 import type { ExecutionTrace } from "@/lib/engine";
 import {
@@ -209,18 +214,18 @@ function verdictPillStyle(verdict: JudgeVerdictType): string {
   }
 }
 
-function verdictShortCode(verdict: JudgeVerdictType): string {
+function verdictShortCode(verdict: JudgeVerdictType, isEn: boolean): string {
   switch (verdict) {
     case "ACCEPTED":
-      return "ACCEPTED";
+      return isEn ? "ACCEPTED" : "DITERIMA (ACCEPTED)";
     case "WRONG_ANSWER":
-      return "WRONG ANSWER";
+      return isEn ? "WRONG ANSWER" : "JAWABAN SALAH";
     case "COMPILE_ERROR":
-      return "COMPILE ERROR";
+      return isEn ? "COMPILE ERROR" : "GALAT KOMPILASI";
     case "RUNTIME_ERROR":
-      return "RUNTIME ERROR";
+      return isEn ? "RUNTIME ERROR" : "GALAT RUNTIME";
     case "TIME_LIMIT_EXCEEDED":
-      return "TLE";
+      return isEn ? "TIME LIMIT EXCEEDED" : "BATAS WAKTU (TLE)";
   }
 }
 
@@ -235,14 +240,58 @@ export function ProblemJudgeView({
   const progress = useProgress();
 
   const isEn = locale === "en";
+  const localizedProblem = useMemo(
+    () => localizeProblem(problem, locale),
+    [problem, locale]
+  );
+  const localizedIdProblem = useMemo(
+    () => localizeProblem(problem, "id"),
+    [problem]
+  );
+  const localizedEnProblem = useMemo(
+    () => localizeProblem(problem, "en"),
+    [problem]
+  );
+  const localizedPrevTitle = useMemo(
+    () =>
+      prevProblem
+        ? (getLocalizedProblemById(prevProblem.id, locale)?.title ?? prevProblem.title)
+        : null,
+    [prevProblem, locale]
+  );
+  const localizedNextTitle = useMemo(
+    () =>
+      nextProblem
+        ? (getLocalizedProblemById(nextProblem.id, locale)?.title ?? nextProblem.title)
+        : null,
+    [nextProblem, locale]
+  );
+
   const isSolved = progress.solvedIds.includes(problem.id);
   const isStarred = progress.starredIds.includes(problem.id);
   const submissions = progress.submissions[problem.id] ?? [];
   const savedDraft = progress.drafts[problem.id];
 
+  const isUnmodifiedStarter = useCallback(
+    (value: string | null | undefined): boolean =>
+      value === null ||
+      value === undefined ||
+      value === problem.starterCode ||
+      value === localizedIdProblem.starterCode ||
+      value === localizedEnProblem.starterCode,
+    [
+      localizedEnProblem.starterCode,
+      localizedIdProblem.starterCode,
+      problem.starterCode,
+    ]
+  );
+
   // Derived draft state avoids synchronous setState in useEffect while staying 0ms on keystrokes.
+  // When no custom draft exists (or code matches either ID/EN starter), follow active locale's starterCode.
   const [localCode, setLocalCode] = useState<string | null>(null);
-  const code = localCode ?? savedDraft ?? problem.starterCode;
+  const effectiveDraft = isUnmodifiedStarter(savedDraft) ? undefined : savedDraft;
+  const effectiveLocalCode = isUnmodifiedStarter(localCode) ? null : localCode;
+  const code = effectiveLocalCode ?? effectiveDraft ?? localizedProblem.starterCode;
 
   const [debouncedCode, setDebouncedCode] = useState<string | null>(null);
   const [isSavingDraft, setIsSavingDraft] = useState(false);
@@ -273,7 +322,9 @@ export function ProblemJudgeView({
     return () => clearTimeout(timer);
   }, [code]);
 
-  const inspectedCode = debouncedCode ?? savedDraft ?? problem.starterCode;
+  const inspectedCode = isUnmodifiedStarter(debouncedCode)
+    ? (effectiveDraft ?? localizedProblem.starterCode)
+    : (debouncedCode ?? localizedProblem.starterCode);
   const inspection = useMemo(() => inspectSource(inspectedCode), [inspectedCode]);
 
   const errorDiagnostics = useMemo(
@@ -332,7 +383,7 @@ export function ProblemJudgeView({
 
   const [traceData, setTraceData] = useState<ExecutionTrace | null>(null);
   const [traceDeclared, setTraceDeclared] = useState<Record<string, string>>({});
-  const [traceCode, setTraceCode] = useState<string>(problem.starterCode);
+  const [traceCode, setTraceCode] = useState<string | null>(null);
   const [traceCaseLabel, setTraceCaseLabel] = useState<string>("");
 
   const [jumpTo, setJumpTo] = useState<JumpRequest | null>(null);
@@ -386,10 +437,10 @@ export function ProblemJudgeView({
     pendingDraftRef.current = null;
     setIsSavingDraft(false);
     clearDraft(problem.id);
-    setLocalCode(problem.starterCode);
-    setDebouncedCode(problem.starterCode);
+    setLocalCode(null);
+    setDebouncedCode(null);
     setConfirmReset(false);
-  }, [problem.id, problem.starterCode]);
+  }, [problem.id]);
 
   const handleInsertQuickSymbol = useCallback(
     (snippet: string) => {
@@ -444,7 +495,8 @@ export function ProblemJudgeView({
   );
 
   const handleRunSingle = useCallback(async () => {
-    const sampleCase = problem.testCases[selectedCaseIndex] ?? problem.testCases[0];
+    const sampleCase =
+      localizedProblem.testCases[selectedCaseIndex] ?? localizedProblem.testCases[0];
     if (useCustomInput || !sampleCase) {
       const customTarget: JudgeTestCaseInput = {
         id: "custom",
@@ -458,7 +510,7 @@ export function ProblemJudgeView({
 
     const target: JudgeTestCaseInput = {
       id: sampleCase.id,
-      label: `${isEn ? "Case" : "Case"} ${selectedCaseIndex + 1}`,
+      label: `${isEn ? "Case" : "Kasus"} ${selectedCaseIndex + 1}`,
       input: sampleCase.input,
       expected: sampleCase.expected,
       ...(sampleCase.tolerance !== undefined ? { tolerance: sampleCase.tolerance } : {}),
@@ -467,7 +519,7 @@ export function ProblemJudgeView({
   }, [
     customInput,
     isEn,
-    problem.testCases,
+    localizedProblem.testCases,
     runTraceForTarget,
     selectedCaseIndex,
     useCustomInput,
@@ -480,9 +532,9 @@ export function ProblemJudgeView({
     setConsoleTab("result");
     setDebouncedCode(code);
     try {
-      const judgeInput: JudgeTestCaseInput[] = problem.testCases.map((tc, idx) => ({
+      const judgeInput: JudgeTestCaseInput[] = localizedProblem.testCases.map((tc, idx) => ({
         id: tc.id,
-        label: `Case ${idx + 1}`,
+        label: `${isEn ? "Case" : "Kasus"} ${idx + 1}`,
         input: tc.input,
         expected: tc.expected,
         ...(tc.tolerance !== undefined ? { tolerance: tc.tolerance } : {}),
@@ -506,19 +558,19 @@ export function ProblemJudgeView({
     } finally {
       setIsRunning(false);
     }
-  }, [code, isRunning, problem.id, problem.testCases]);
+  }, [code, isEn, isRunning, localizedProblem.testCases, problem.id]);
 
   const handleSelectConsoleTab = useCallback(
     (tab: ConsoleTab) => {
       setConsoleTab(tab);
       setConsoleCollapsed(false);
       if (tab === "trace" && !traceData && !isRunning) {
-        const firstSample = problem.testCases[0];
+        const firstSample = localizedProblem.testCases[0];
         if (firstSample) {
           void runTraceForTarget(
             {
               id: firstSample.id,
-              label: "Case 1",
+              label: isEn ? "Case 1" : "Kasus 1",
               input: firstSample.input,
               expected: firstSample.expected,
               ...(firstSample.tolerance !== undefined
@@ -532,7 +584,7 @@ export function ProblemJudgeView({
         }
       }
     },
-    [isRunning, problem.testCases, runTraceForTarget, traceData]
+    [isEn, isRunning, localizedProblem.testCases, runTraceForTarget, traceData]
   );
 
   // Desktop split divider dragging
@@ -604,12 +656,19 @@ export function ProblemJudgeView({
     }
     if (singleRun) {
       return {
-        label: singleRun.mode === "custom" ? "Custom" : singleRun.result.passed ? "1/1" : "0/1",
+        label:
+          singleRun.mode === "custom"
+            ? isEn
+              ? "Custom"
+              : "Kustom"
+            : singleRun.result.passed
+              ? "1/1"
+              : "0/1",
         passed: singleRun.result.passed,
       };
     }
     return null;
-  }, [singleRun, verdict]);
+  }, [isEn, singleRun, verdict]);
 
   const activeResultCase: CaseJudgeResult | null = useMemo(() => {
     if (verdict && verdict.cases.length > 0) {
@@ -628,7 +687,7 @@ export function ProblemJudgeView({
     <div className="flex min-w-0 items-center gap-2 sm:gap-3">
       {/* Desktop Breadcrumb */}
       <nav
-        aria-label="Problem breadcrumb"
+        aria-label={isEn ? "Problem breadcrumb" : "Navigasi soal"}
         className="hidden min-w-0 items-center gap-2 text-xs md:flex"
       >
         <Link
@@ -641,7 +700,7 @@ export function ProblemJudgeView({
           /
         </span>
         <span className="max-w-[220px] truncate font-semibold text-[var(--nc-fg)] xl:max-w-[340px]">
-          {problem.id}. {problem.title}
+          {localizedProblem.id}. {localizedProblem.title}
         </span>
       </nav>
 
@@ -650,7 +709,7 @@ export function ProblemJudgeView({
         {prevProblem ? (
           <Link
             href={`/problems/${prevProblem.id}`}
-            title={`${t.judge.actions.prevProblem}: ${prevProblem.id}. ${prevProblem.title}`}
+            title={`${t.judge.actions.prevProblem}: ${prevProblem.id}. ${localizedPrevTitle ?? prevProblem.title}`}
             aria-label={t.judge.actions.prevProblem}
             className="nc-press flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
           >
@@ -666,13 +725,13 @@ export function ProblemJudgeView({
         )}
 
         <span className="max-w-[92px] truncate font-mono text-xs font-semibold text-[var(--nc-fg)] md:hidden">
-          {problem.id}
+          {localizedProblem.id}
         </span>
 
         {nextProblem ? (
           <Link
             href={`/problems/${nextProblem.id}`}
-            title={`${t.judge.actions.nextProblem}: ${nextProblem.id}. ${nextProblem.title}`}
+            title={`${t.judge.actions.nextProblem}: ${nextProblem.id}. ${localizedNextTitle ?? nextProblem.title}`}
             aria-label={t.judge.actions.nextProblem}
             className="nc-press flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
           >
@@ -702,7 +761,15 @@ export function ProblemJudgeView({
                 ? "Start study timer"
                 : "Mulai stopwatch belajar"
           }
-          aria-label={timerRunning ? "Pause stopwatch" : "Start stopwatch"}
+          aria-label={
+            timerRunning
+              ? isEn
+                ? "Pause stopwatch"
+                : "Jeda stopwatch"
+              : isEn
+                ? "Start stopwatch"
+                : "Mulai stopwatch"
+          }
           className="inline-flex cursor-pointer items-center gap-1.5 text-[var(--nc-fg)] transition-colors hover:text-[var(--nc-brand-hover)]"
         >
           {timerRunning ? (
@@ -722,7 +789,7 @@ export function ProblemJudgeView({
               setElapsedSeconds(0);
             }}
             title={isEn ? "Reset timer" : "Reset stopwatch"}
-            aria-label="Reset stopwatch"
+            aria-label={isEn ? "Reset stopwatch" : "Reset stopwatch"}
             className="ml-0.5 flex h-5 w-5 cursor-pointer items-center justify-center rounded text-[var(--nc-fg-muted)] transition-colors hover:bg-[var(--nc-bg-interactive)] hover:text-[var(--nc-fg)]"
           >
             <RotateCcw className="h-3 w-3" />
@@ -803,7 +870,7 @@ export function ProblemJudgeView({
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 space-y-2">
                 <h1 className="text-lg font-bold tracking-tight text-[var(--nc-fg)] sm:text-xl">
-                  {problem.id}. {problem.title}
+                  {localizedProblem.id}. {localizedProblem.title}
                 </h1>
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span
@@ -814,8 +881,8 @@ export function ProblemJudgeView({
                   <span className="inline-flex items-center rounded-full border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--nc-fg-secondary)]">
                     {topicLabel}
                   </span>
-                  <span className="inline-flex items-center rounded-full border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--nc-brand)] dark:text-[#93c5fd]">
-                    {problem.weekLabel} · CAK1BAB3
+                  <span className="inline-flex items-center rounded-full border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--nc-brand)] dark:text-[#5eead4]">
+                    {localizedProblem.weekLabel} · CAK1BAB3
                   </span>
                 </div>
               </div>
@@ -858,28 +925,28 @@ export function ProblemJudgeView({
             </div>
 
             {/* Description Prose */}
-            {renderMarkdownParagraphs(problem.descriptionMd)}
+            {renderMarkdownParagraphs(localizedProblem.descriptionMd)}
 
             {/* Input / Output Spec Summary */}
-            {(problem.inputSpec || problem.outputSpec) && (
+            {(localizedProblem.inputSpec || localizedProblem.outputSpec) && (
               <div className="grid gap-2.5 rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-3.5 sm:grid-cols-2">
-                {problem.inputSpec && (
+                {localizedProblem.inputSpec && (
                   <div className="space-y-1">
                     <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--nc-fg-muted)]">
                       {t.judge.sections.inputSpec}
                     </div>
                     <div className="text-xs leading-relaxed text-[var(--nc-fg-secondary)]">
-                      {renderInlineMd(problem.inputSpec)}
+                      {renderInlineMd(localizedProblem.inputSpec)}
                     </div>
                   </div>
                 )}
-                {problem.outputSpec && (
+                {localizedProblem.outputSpec && (
                   <div className="space-y-1">
                     <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--nc-fg-muted)]">
                       {t.judge.sections.outputSpec}
                     </div>
                     <div className="text-xs leading-relaxed text-[var(--nc-fg-secondary)]">
-                      {renderInlineMd(problem.outputSpec)}
+                      {renderInlineMd(localizedProblem.outputSpec)}
                     </div>
                   </div>
                 )}
@@ -888,11 +955,12 @@ export function ProblemJudgeView({
 
             {/* Structured Sample Test Case Cards */}
             <div className="space-y-3">
-              {problem.testCases.map((tc, idx) => {
-                const defaultLabel = `Contoh ${idx + 1}`;
+              {localizedProblem.testCases.map((tc, idx) => {
+                const trimmedLabel = tc.label.trim().toLowerCase();
                 const hasCustomLabel =
-                  tc.label.trim() !== "" &&
-                  tc.label.trim().toLowerCase() !== defaultLabel.toLowerCase();
+                  trimmedLabel !== "" &&
+                  trimmedLabel !== `contoh ${idx + 1}` &&
+                  trimmedLabel !== `example ${idx + 1}`;
                 return (
                   <div
                     key={tc.id}
@@ -909,7 +977,7 @@ export function ProblemJudgeView({
                           </span>
                         )}
                         {tc.tolerance !== undefined && (
-                          <span className="rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--nc-brand)] dark:text-[#93c5fd]">
+                          <span className="rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--nc-brand)] dark:text-[#5eead4]">
                             tol=±{tc.tolerance}
                           </span>
                         )}
@@ -946,13 +1014,13 @@ export function ProblemJudgeView({
             </div>
 
             {/* Batasan Kamus & Ketentuan Card */}
-            {problem.constraints.length > 0 && (
+            {localizedProblem.constraints.length > 0 && (
               <div className="rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-3.5">
                 <h2 className="mb-2 text-xs font-bold text-[var(--nc-fg)]">
                   {isEn ? "Kamus Constraints & Rules" : "Batasan Kamus & Ketentuan"}
                 </h2>
                 <ul className="space-y-1.5 text-xs leading-relaxed text-[var(--nc-fg-secondary)]">
-                  {problem.constraints.map((constraint, idx) => (
+                  {localizedProblem.constraints.map((constraint, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <span
                         aria-hidden="true"
@@ -966,7 +1034,7 @@ export function ProblemJudgeView({
             )}
 
             {/* 3-Tier NeetCode Hint Accordions */}
-            {problem.hints.length > 0 && (
+            {localizedProblem.hints.length > 0 && (
               <div className="space-y-2 pt-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--nc-fg-muted)]">
@@ -975,11 +1043,11 @@ export function ProblemJudgeView({
                       : "PETUNJUK & KOMPLEKSITAS (NEETCODE ACCORDION)"}
                   </span>
                   <span className="font-mono text-[11px] text-[var(--nc-fg-muted)]">
-                    {problem.complexity.time} · {problem.complexity.space}
+                    {localizedProblem.complexity.time} · {localizedProblem.complexity.space}
                   </span>
                 </div>
 
-                {problem.hints.map((hint) => {
+                {localizedProblem.hints.map((hint) => {
                   const isOpen = Boolean(openHints[hint.tier]);
                   return (
                     <div
@@ -1018,7 +1086,7 @@ export function ProblemJudgeView({
                         <span
                           className={`shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold transition-colors ${
                             isOpen
-                              ? "border-[var(--nc-brand)]/40 bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-[#93c5fd]"
+                              ? "border-[var(--nc-brand)]/40 bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-[#5eead4]"
                               : "border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-muted)]"
                           }`}
                         >
@@ -1056,7 +1124,7 @@ export function ProblemJudgeView({
 
             {/* Source Attribution */}
             <div className="pt-1 text-[11px] text-[var(--nc-fg-muted)]">
-              {isEn ? "Curriculum source:" : "Sumber kurikulum:"} {problem.source}
+              {isEn ? "Curriculum source:" : "Sumber kurikulum:"} {localizedProblem.source}
             </div>
           </div>
         )}
@@ -1068,7 +1136,7 @@ export function ProblemJudgeView({
           >
             {!isSolved && !spoilerRevealed ? (
               <div className="flex flex-col items-center justify-center rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] px-6 py-10 text-center">
-                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-[#93c5fd]">
+                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-[#5eead4]">
                   <EyeOff className="h-6 w-6" />
                 </div>
                 <h2 className="text-sm font-bold text-[var(--nc-fg)]">
@@ -1138,13 +1206,13 @@ export function ProblemJudgeView({
                   </div>
                 </div>
 
-                {problem.editorialNotes && (
+                {localizedProblem.editorialNotes && (
                   <div className="rounded-xl border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)]/35 p-3.5 text-xs leading-relaxed text-[var(--nc-fg-secondary)]">
                     <div className="mb-1 flex items-center gap-1.5 font-semibold text-[var(--nc-fg)]">
                       <BookOpen className="h-3.5 w-3.5 text-[var(--nc-brand-hover)]" />
                       <span>{isEn ? "Editorial Notes" : "Catatan Pembahasan"}</span>
                     </div>
-                    <p>{renderInlineMd(problem.editorialNotes)}</p>
+                    <p>{renderInlineMd(localizedProblem.editorialNotes)}</p>
                   </div>
                 )}
 
@@ -1196,7 +1264,11 @@ export function ProblemJudgeView({
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)]/70 px-3 py-2">
                       <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--nc-fg)]">
                         <Code2 className="h-3.5 w-3.5 text-[var(--nc-emerald-bright)]" />
-                        <span>Go (package main) · 1:1 Parity</span>
+                        <span>
+                          {isEn
+                            ? "Go (package main) · 1:1 Parity"
+                            : "Go (package main) · Paritas 1:1"}
+                        </span>
                       </span>
                       {solutionGoResult.ok && (
                         <button
@@ -1260,7 +1332,7 @@ export function ProblemJudgeView({
                           <span
                             className={`inline-flex items-center rounded-md border px-2 py-0.5 font-mono text-[11px] font-bold ${verdictPillStyle(sub.verdict)}`}
                           >
-                            {verdictShortCode(sub.verdict)}
+                            {verdictShortCode(sub.verdict, isEn)}
                           </span>
                           <span className="font-mono text-xs font-semibold text-[var(--nc-fg)]">
                             {sub.passedCases}/{sub.totalCases}{" "}
@@ -1322,7 +1394,7 @@ export function ProblemJudgeView({
       {/* Editor Top Toolbar matching nc-05 */}
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)]/80 px-3 py-2">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--nc-brand)]/40 bg-[var(--nc-brand-tint)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--nc-brand)] dark:text-[#93c5fd]">
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--nc-brand)]/40 bg-[var(--nc-brand-tint)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--nc-brand)] dark:text-[#5eead4]">
             <Code2 className="h-3 w-3" />
             <span>Alpro 1 Pseudocode</span>
           </span>
@@ -1359,7 +1431,9 @@ export function ProblemJudgeView({
                   : "bg-[var(--nc-hard)]"
               }`}
             />
-            <span>Error: {errorDiagnostics.length}</span>
+            <span>
+              {isEn ? "Error" : "Galat"}: {errorDiagnostics.length}
+            </span>
           </button>
 
           {/* Format Button */}
@@ -1445,7 +1519,7 @@ export function ProblemJudgeView({
                 onClick={() => handleInsertQuickSymbol(sym.insert)}
                 className={`nc-press flex h-9 cursor-pointer items-center justify-center rounded-lg border font-mono text-xs font-semibold transition-colors ${
                   sym.accent
-                    ? "border-[var(--nc-brand)]/50 bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-[#93c5fd]"
+                    ? "border-[var(--nc-brand)]/50 bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-[#5eead4]"
                     : "border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg)] hover:border-[var(--nc-border-strong)]"
                 }`}
               >
@@ -1477,7 +1551,7 @@ export function ProblemJudgeView({
                     <XCircle className="h-4 w-4" />
                   )}
                   <span>
-                    {verdictShortCode(verdict.verdict)} — {verdict.passedCases}/
+                    {verdictShortCode(verdict.verdict, isEn)} — {verdict.passedCases}/
                     {verdict.totalCases} {isEn ? "Passed" : "Lulus"}
                   </span>
                 </span>
@@ -1502,7 +1576,9 @@ export function ProblemJudgeView({
                       ) : (
                         <X className="h-3 w-3" />
                       )}
-                      <span>Case {idx + 1}</span>
+                      <span>
+                        {isEn ? "Case" : "Kasus"} {idx + 1}
+                      </span>
                     </span>
                   ))}
                 </div>
@@ -1517,9 +1593,9 @@ export function ProblemJudgeView({
                       : "UNINITIALIZED"}
                   </span>
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2 py-0.5 text-[var(--nc-brand)] dark:text-[#93c5fd]">
+                <span className="inline-flex items-center gap-1 rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2 py-0.5 text-[var(--nc-brand)] dark:text-[#5eead4]">
                   <Zap className="h-3 w-3" />
-                  <span>Go Parity 100%</span>
+                  <span>{isEn ? "Go Parity 100%" : "Paritas Go 100%"}</span>
                 </span>
               </div>
             </button>
@@ -1533,18 +1609,20 @@ export function ProblemJudgeView({
           <span>
             Kamus:{" "}
             <strong className="text-[var(--nc-fg-secondary)]">
-              {kamusVarCount} {isEn ? "vars" : "variabel"}
+              {kamusVarCount} {isEn ? "variables" : "variabel"}
             </strong>{" "}
             · Alpro 1 (CAK1BAB3)
           </span>
           {warningCount > 0 && (
             <span className="rounded bg-[var(--nc-medium-bg)] px-1.5 py-0.2 text-[10px] font-semibold text-[var(--nc-medium)]">
-              {warningCount} {isEn ? "warn" : "peringatan"}
+              {warningCount} {isEn ? "warnings" : "peringatan"}
             </span>
           )}
         </div>
         <span className="font-medium text-[var(--nc-emerald-bright)]">
-          Go Parity: 100% · {isEn ? "localStorage active" : "localStorage aktif"}
+          {isEn
+            ? "Go Parity: 100% · localStorage active"
+            : "Paritas Go: 100% · localStorage aktif"}
         </span>
       </div>
     </div>
@@ -1564,17 +1642,17 @@ export function ProblemJudgeView({
             [
               {
                 id: "testcases" as const,
-                label: isEn ? "Test Case" : "Test Case",
+                label: isEn ? "Test Case" : "Kasus Uji",
                 icon: TerminalSquare,
               },
               {
                 id: "result" as const,
                 label: verdict
-                  ? `${isEn ? "Result" : "Hasil Uji"} (${verdict.passedCases}/${verdict.totalCases})`
+                  ? `${isEn ? "Test Results" : "Hasil Uji"} (${verdict.passedCases}/${verdict.totalCases})`
                   : singleRun
-                    ? `${isEn ? "Result" : "Hasil Uji"} (${singleRun.result.passed ? "1/1" : "0/1"})`
+                    ? `${isEn ? "Test Results" : "Hasil Uji"} (${singleRun.result.passed ? "1/1" : "0/1"})`
                     : isEn
-                      ? "Result"
+                      ? "Test Results"
                       : "Hasil Uji",
                 icon: FlaskConical,
                 dot: consoleBadge,
@@ -1586,7 +1664,7 @@ export function ProblemJudgeView({
               },
               {
                 id: "go" as const,
-                label: isEn ? "Go Transpiler" : "Transpilasi Go",
+                label: isEn ? "Go Transpile" : "Transpilasi Go",
                 icon: Code2,
               },
             ] as const
@@ -1650,7 +1728,7 @@ export function ProblemJudgeView({
         {consoleTab === "testcases" && (
           <div className="h-full space-y-3 overflow-y-auto p-3.5">
             <div className="flex flex-wrap items-center gap-1.5">
-              {problem.testCases.map((tc, idx) => {
+              {localizedProblem.testCases.map((tc, idx) => {
                 const active = !useCustomInput && selectedCaseIndex === idx;
                 return (
                   <button
@@ -1662,11 +1740,11 @@ export function ProblemJudgeView({
                     }}
                     className={`cursor-pointer rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold transition-colors ${
                       active
-                        ? "border-[var(--nc-brand)] bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-[#93c5fd]"
+                        ? "border-[var(--nc-brand)] bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-[#5eead4]"
                         : "border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)]"
                     }`}
                   >
-                    Case {idx + 1}
+                    {isEn ? "Case" : "Kasus"} {idx + 1}
                   </button>
                 );
               })}
@@ -1675,11 +1753,11 @@ export function ProblemJudgeView({
                 onClick={() => setUseCustomInput(true)}
                 className={`cursor-pointer rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold transition-colors ${
                   useCustomInput
-                    ? "border-[var(--nc-brand)] bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-[#93c5fd]"
+                    ? "border-[var(--nc-brand)] bg-[var(--nc-brand-tint)] text-[var(--nc-brand)] dark:text-[#5eead4]"
                     : "border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)]"
                 }`}
               >
-                Custom
+                {isEn ? "Custom" : "Kustom"}
               </button>
             </div>
 
@@ -1695,11 +1773,11 @@ export function ProblemJudgeView({
                   <button
                     type="button"
                     onClick={() =>
-                      setCustomInput(problem.testCases[0]?.input ?? "")
+                      setCustomInput(localizedProblem.testCases[0]?.input ?? "")
                     }
                     className="cursor-pointer text-[11px] text-[var(--nc-brand-hover)] hover:underline"
                   >
-                    {isEn ? "Load Case 1" : "Isi dari Case 1"}
+                    {isEn ? "Load Case 1" : "Isi dari Kasus 1"}
                   </button>
                 </div>
                 <textarea
@@ -1723,7 +1801,8 @@ export function ProblemJudgeView({
             ) : (
               (() => {
                 const sample =
-                  problem.testCases[selectedCaseIndex] ?? problem.testCases[0];
+                  localizedProblem.testCases[selectedCaseIndex] ??
+                  localizedProblem.testCases[0];
                 if (!sample) return null;
                 return (
                   <div className="space-y-3">
@@ -1738,7 +1817,7 @@ export function ProblemJudgeView({
                           }}
                           className="cursor-pointer text-[var(--nc-brand-hover)] hover:underline"
                         >
-                          {isEn ? "Edit as Custom" : "Ubah sebagai Custom"}
+                          {isEn ? "Edit as Custom" : "Ubah sebagai Kustom"}
                         </button>
                       </div>
                       <pre className="m-0 overflow-x-auto rounded-lg border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] px-3 py-2 font-mono text-xs text-[var(--nc-fg)]">
@@ -1814,12 +1893,12 @@ export function ProblemJudgeView({
                               : "text-[var(--nc-hard)]"
                         }`}
                       >
-                        {verdictShortCode(verdict.verdict)}
+                        {verdictShortCode(verdict.verdict, isEn)}
                         {verdict.verdict !== "COMPILE_ERROR" && (
                           <>
                             {" "}
                             — {verdict.passedCases}/{verdict.totalCases}{" "}
-                            {isEn ? "Test Cases Passed" : "Test Case Lulus"} (
+                            {isEn ? "Test Cases Passed" : "Kasus Uji Lulus"} (
                             {verdict.totalDurationMs} ms)
                           </>
                         )}
@@ -1876,7 +1955,7 @@ export function ProblemJudgeView({
                       </span>
                     </div>
                     <span className="rounded-full border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--nc-fg-muted)]">
-                      {isEn ? "Preview Run (Not Submitted)" : "Uji Coba (Belum Submit)"}
+                      {isEn ? "Preview Run (Not Submitted)" : "Uji Coba (Belum Dikirim)"}
                     </span>
                   </div>
                 )}
@@ -1935,7 +2014,9 @@ export function ProblemJudgeView({
                           ) : (
                             <X className="h-3 w-3" />
                           )}
-                          <span>Case {idx + 1}</span>
+                          <span>
+                            {isEn ? "Case" : "Kasus"} {idx + 1}
+                          </span>
                         </button>
                       );
                     })}
@@ -2080,19 +2161,20 @@ export function ProblemJudgeView({
                     ? `${isEn ? "Traced on:" : "Trace dari:"} ${traceCaseLabel}`
                     : isEn
                       ? "Auto-traces Case 1 when opened"
-                      : "Otomatis melacak Case 1 saat dibuka"}
+                      : "Otomatis melacak Kasus 1 saat dibuka"}
                 </span>
                 <button
                   type="button"
                   disabled={isRunning}
                   onClick={() => {
                     const targetSample =
-                      problem.testCases[selectedCaseIndex] ?? problem.testCases[0];
+                      localizedProblem.testCases[selectedCaseIndex] ??
+                      localizedProblem.testCases[0];
                     if (targetSample) {
                       void runTraceForTarget(
                         {
                           id: targetSample.id,
-                          label: `Case ${selectedCaseIndex + 1}`,
+                          label: `${isEn ? "Case" : "Kasus"} ${selectedCaseIndex + 1}`,
                           input: targetSample.input,
                           expected: targetSample.expected,
                           ...(targetSample.tolerance !== undefined
@@ -2123,7 +2205,7 @@ export function ProblemJudgeView({
               <TraceView
                 trace={traceData}
                 declared={traceDeclared}
-                code={traceCode}
+                code={traceCode ?? code}
                 isRunning={isRunning}
                 onJumpTo={handleJumpTo}
               />
@@ -2156,7 +2238,7 @@ export function ProblemJudgeView({
           ) : (
             <ChevronDown className="h-3.5 w-3.5" />
           )}
-          <span>Console</span>
+          <span>{isEn ? "Console" : "Konsol"}</span>
         </button>
 
         <span className="hidden items-center gap-1.5 text-[11px] text-[var(--nc-fg-muted)] sm:inline-flex">
@@ -2167,7 +2249,7 @@ export function ProblemJudgeView({
                 ? "Saving draft..."
                 : "Menyimpan draf..."
               : isEn
-                ? "Auto-saved to localStorage"
+                ? "Auto-saved in localStorage"
                 : "Tersimpan otomatis di localStorage"}
           </span>
         </span>
@@ -2196,7 +2278,7 @@ export function ProblemJudgeView({
           onClick={() => {
             void handleSubmit();
           }}
-          className="nc-press inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--nc-emerald)] px-4 text-xs font-bold text-[#041309] transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="nc-press inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-[var(--nc-emerald)] px-4 text-xs font-bold text-[#041718] transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           {isRunning ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -2376,7 +2458,8 @@ export function ProblemJudgeView({
                 />
               )}
               <span>
-                Console{consoleBadge ? ` (${consoleBadge.label})` : ""}
+                {isEn ? "Console" : "Konsol"}
+                {consoleBadge ? ` (${consoleBadge.label})` : ""}
               </span>
             </button>
           </div>
@@ -2425,7 +2508,7 @@ export function ProblemJudgeView({
                   await handleSubmit();
                   setMobileTab("console");
                 }}
-                className="nc-press flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[var(--nc-emerald)] text-sm font-bold text-[#041309] transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="nc-press flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[var(--nc-emerald)] text-sm font-bold text-[#041718] transition-opacity hover:opacity-90 disabled:opacity-50"
               >
                 {isRunning ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

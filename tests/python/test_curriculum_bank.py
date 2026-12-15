@@ -28,8 +28,12 @@ from compiler.parser import parse  # noqa: E402
 from scripts.build_curriculum import (  # noqa: E402
     ALL_DAG_NODE_IDS,
     OUT_EXAMPLES,
+    OUT_EXAMPLES_EN,
     OUT_PROBLEMS,
+    OUT_PROBLEMS_EN,
+    build_english_problems,
     collect_sandbox_examples,
+    collect_sandbox_examples_en,
     parse_curriculum_problems,
 )
 
@@ -64,7 +68,9 @@ class TestCurriculumBank(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.problems, cls.all_solution_runs = parse_curriculum_problems()
+        cls.problems_en = build_english_problems(cls.problems)
         cls.examples = collect_sandbox_examples()
+        cls.examples_en = collect_sandbox_examples_en(cls.examples)
 
     def test_counts_and_topic_distribution(self) -> None:
         self.assertEqual(len(self.problems), 143)
@@ -154,9 +160,109 @@ class TestCurriculumBank(unittest.TestCase):
         self.assertEqual(total_checks, 399, f"Expected 399 io checks, ran {total_checks}")
         self.assertEqual(failures, [], "\n".join(failures[:10]))
 
+    def test_english_problems_and_examples_parity_and_no_indonesian_leaks(self) -> None:
+        self.assertEqual(len(self.problems_en), 143)
+        self.assertEqual(len(self.examples_en), 36)
+
+        banned_problem_markers = [
+            "**Masukan:**",
+            "**Keluaran:**",
+            "Minggu ",
+            "Deklarasikan variabel",
+            "Contoh #",
+            "Tipe data utama",
+            "Gunakan pola",
+            "Kompleksitas waktu target",
+            "Tulis algoritma",
+            "Modul ",
+            "Latihan #",
+            "Soal ",
+        ]
+
+        for p_id, p_en in zip(self.problems, self.problems_en):
+            self.assertEqual(p_en["id"], p_id["id"])
+            self.assertEqual(p_en["code"], p_id["code"])
+            self.assertEqual(p_en["number"], p_id["number"])
+            self.assertEqual(p_en["difficulty"], p_id["difficulty"])
+            self.assertEqual(p_en["dagNodeId"], p_id["dagNodeId"])
+            self.assertEqual(p_en["tracks"], p_id["tracks"])
+            self.assertEqual(p_en["solutionCode"], p_id["solutionCode"])
+            self.assertEqual(p_en["complexity"], p_id["complexity"])
+            self.assertEqual(len(p_en["testCases"]), len(p_id["testCases"]))
+
+            for tc_id, tc_en in zip(p_id["testCases"], p_en["testCases"]):
+                self.assertEqual(tc_en["id"], tc_id["id"])
+                self.assertEqual(tc_en["input"], tc_id["input"])
+                self.assertEqual(tc_en["expected"], tc_id["expected"])
+                self.assertEqual(tc_en.get("tolerance"), tc_id.get("tolerance"))
+                self.assertTrue(tc_en["label"].startswith("Example "), p_en["id"])
+
+            # Verify EN starterCode parses and checks cleanly
+            norm_starter = normalize_smart_quotes(p_en["starterCode"])
+            prog = parse(tokenize(norm_starter), norm_starter)
+            check(prog, norm_starter)
+
+            # Check for leaked Indonesian markers across prose/metadata/hints/starterCode
+            # Strip inline/fenced code spans so verbatim required program output tokens (e.g. `Minggu ke-` in IF-24) are preserved.
+            def _strip_code(text: str) -> str:
+                text = re.sub(r"```.*?```", "", text, flags=re.S)
+                text = re.sub(r"`[^`]*`", "", text)
+                return text
+
+            prose_blob = "\n".join(
+                [
+                    p_en["title"],
+                    p_en["source"],
+                    p_en["weekLabel"],
+                    _strip_code(p_en["descriptionMd"]),
+                    _strip_code(p_en["inputSpec"]),
+                    _strip_code(p_en["outputSpec"]),
+                    p_en["starterCode"],
+                    *(_strip_code(c) for c in p_en["constraints"]),
+                    *(
+                        h["title"] + " " + h["badge"] + " " + _strip_code(h["content"])
+                        for h in p_en["hints"]
+                    ),
+                    _strip_code(p_en.get("editorialNotes", "")),
+                ]
+            )
+            for marker in banned_problem_markers:
+                self.assertNotIn(
+                    marker,
+                    prose_blob,
+                    f"Leftover Indonesian marker {marker!r} found in EN problem {p_en['id']}",
+                )
+
+        banned_example_markers = [
+            "Latihan ",
+            "Program pseudocode ",
+            "Contoh wajib",
+            "Percabangan",
+            "Perulangan",
+            "Menghitung",
+            "Menampilkan",
+        ]
+        for ex_id, ex_en in zip(self.examples, self.examples_en):
+            self.assertEqual(ex_en["id"], ex_id["id"])
+            self.assertEqual(ex_en["filename"], ex_id["filename"])
+            self.assertEqual(ex_en["tag"], ex_id["tag"])
+            self.assertEqual(ex_en["weekBadge"], ex_id["weekBadge"])
+            self.assertEqual(ex_en["code"], ex_id["code"])
+            self.assertEqual(ex_en.get("defaultInput"), ex_id.get("defaultInput"))
+            self.assertEqual(ex_en.get("expectedOutput"), ex_id.get("expectedOutput"))
+            ex_blob = f"{ex_en['title']}\n{ex_en['category']}\n{ex_en['description']}"
+            for marker in banned_example_markers:
+                self.assertNotIn(
+                    marker,
+                    ex_blob,
+                    f"Leftover Indonesian marker {marker!r} found in EN example {ex_en['id']}",
+                )
+
     def test_generated_ts_files_exist_and_no_any(self) -> None:
         self.assertTrue(OUT_PROBLEMS.exists())
+        self.assertTrue(OUT_PROBLEMS_EN.exists())
         self.assertTrue(OUT_EXAMPLES.exists())
+        self.assertTrue(OUT_EXAMPLES_EN.exists())
 
         curriculum_dir = PROJECT_ROOT / "web" / "lib" / "curriculum"
         for ts_file in curriculum_dir.glob("*.ts"):

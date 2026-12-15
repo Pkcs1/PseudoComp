@@ -898,10 +898,10 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
       },
       language: {
         label: "Bahasa UI",
-        indonesian: "Bahasa Indonesia (ID)",
+        indonesian: "Indonesia (ID)",
         english: "English (EN)",
         contentLanguageNote:
-          "Catatan: Deskripsi soal resmi kurikulum CAK1BAB3 dan materi kuliah dari MATERI.md tetap disajikan dalam Bahasa Indonesia.",
+          "Semua teks antarmuka, soal, kursus, dan referensi mengikuti bahasa pilihan. Kata kunci pseudocode (program, kamus, algoritma) tetap mengikuti standar Alpro 1.",
       },
       editor: {
         fontSize: "Ukuran Huruf Kode",
@@ -1367,10 +1367,10 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
       },
       language: {
         label: "UI Language",
-        indonesian: "Bahasa Indonesia (ID)",
+        indonesian: "Indonesia (ID)",
         english: "English (EN)",
         contentLanguageNote:
-          "Note: Official CAK1BAB3 problem statements and MATERI.md lecture lessons remain in Indonesian to preserve Telkom University curriculum accuracy.",
+          "All UI text, problems, courses, and docs switch to your selected language. Pseudocode keywords (program, kamus, algoritma) follow the Alpro 1 syntax standard.",
       },
       editor: {
         fontSize: "Code Font Size",

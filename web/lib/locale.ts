@@ -39,6 +39,8 @@ function subscribe(listener: () => void): () => void {
     };
   }
 
+  applyLocale(readLocale());
+
   const onStorage = (e: StorageEvent) => {
     if (e.key === STORAGE_KEY || e.key === null) {
       storageUnavailable = false;

@@ -24,6 +24,7 @@ import {
 import { AppShell } from "@/components/shell/app-shell";
 import {
   getCourseLesson,
+  getLocalizedCourseLesson,
   type CourseLesson,
   type VisualComparisonCard,
 } from "@/lib/curriculum";
@@ -178,8 +179,10 @@ export function CourseLessonView({
   const progress = useProgress();
 
   const resolved = useMemo(
-    () => getCourseLesson(trackSlug, lessonSlug),
-    [trackSlug, lessonSlug]
+    () =>
+      getLocalizedCourseLesson(trackSlug, lessonSlug, locale) ??
+      getCourseLesson(trackSlug, lessonSlug),
+    [trackSlug, lessonSlug, locale]
   );
 
   const [collapsedChapters, setCollapsedChapters] = useState<Set<string>>(
@@ -321,7 +324,7 @@ export function CourseLessonView({
             <div className="border-b border-[var(--nc-border-subtle)] p-4">
               <Link
                 href="/courses"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--nc-brand)] transition-colors hover:underline dark:text-[#748ffc]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--nc-brand)] transition-colors hover:underline dark:text-[#5eead4]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>
@@ -419,7 +422,7 @@ export function CourseLessonView({
                               >
                                 <span className="mt-0.5 shrink-0">
                                   {isCurrent ? (
-                                    <Play className="h-3.5 w-3.5 fill-current text-[var(--nc-brand)] dark:text-[#748ffc]" />
+                                    <Play className="h-3.5 w-3.5 fill-current text-[var(--nc-brand)] dark:text-[#5eead4]" />
                                   ) : isDone ? (
                                     <CheckCircle2 className="h-3.5 w-3.5 text-[var(--nc-emerald-bright)]" />
                                   ) : (
@@ -431,9 +434,12 @@ export function CourseLessonView({
                                     {item.code} {item.title}
                                   </span>
                                   <span className="mt-0.5 flex items-center gap-1.5 font-mono text-[10px] text-[var(--nc-fg-muted)]">
-                                    <span>{item.durationMin} mnt</span>
+                                    <span>
+                                      {item.durationMin}{" "}
+                                      {locale === "en" ? "min" : "mnt"}
+                                    </span>
                                     {isCurrent ? (
-                                      <span className="text-[var(--nc-brand)] dark:text-[#91a7ff]">
+                                      <span className="text-[var(--nc-brand)] dark:text-[#5eead4]">
                                         · {locale === "en" ? "Active" : "Aktif"}{" "}
                                         · {locale === "en" ? "Quiz" : "Kuis"}
                                       </span>
@@ -475,14 +481,14 @@ export function CourseLessonView({
             <div className="flex items-center justify-between gap-2">
               <Link
                 href="/courses"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--nc-brand)] dark:text-[#748ffc]"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--nc-brand)] dark:text-[#5eead4]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>
                   {locale === "en" ? "Courses" : "Katalog Kursus"}
                 </span>
               </Link>
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--nc-brand)] dark:text-[#91a7ff]">
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--nc-brand)] dark:text-[#5eead4]">
                 <BookOpen className="h-3 w-3" />
                 <span>
                   {completedInTrack}/{track.lessons.length}
@@ -499,7 +505,8 @@ export function CourseLessonView({
               <span className="flex min-w-0 items-center gap-2">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--nc-brand)]" />
                 <span className="truncate text-xs font-semibold text-[var(--nc-fg)]">
-                  Bab {lesson.code} · {lesson.title}
+                  {locale === "en" ? "Ch." : "Bab"} {lesson.code} ·{" "}
+                  {lesson.title}
                 </span>
               </span>
               <ChevronDown
@@ -549,7 +556,8 @@ export function CourseLessonView({
                                 </span>
                               </span>
                               <span className="shrink-0 font-mono text-[10px] text-[var(--nc-fg-muted)]">
-                                {item.durationMin}m
+                                {item.durationMin}{" "}
+                                {locale === "en" ? "min" : "mnt"}
                               </span>
                             </Link>
                           );
@@ -572,8 +580,9 @@ export function CourseLessonView({
               <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-wider uppercase text-[var(--nc-brand)] dark:text-[#91a7ff]">
-                      BAB {lesson.code} · {lesson.weekLabel}
+                    <span className="rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-wider uppercase text-[var(--nc-brand)] dark:text-[#5eead4]">
+                      {locale === "en" ? "CH." : "BAB"} {lesson.code} ·{" "}
+                      {lesson.weekLabel}
                     </span>
                     <span className="rounded-md border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-sky-600 dark:text-sky-400">
                       {lesson.specBadge}
@@ -689,7 +698,7 @@ export function CourseLessonView({
                     {/* Code Card Header */}
                     <div className="flex items-center justify-between gap-2 border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-4 py-2.5">
                       <div className="flex min-w-0 items-center gap-2">
-                        <FileCode2 className="h-4 w-4 shrink-0 text-[var(--nc-brand)] dark:text-[#748ffc]" />
+                        <FileCode2 className="h-4 w-4 shrink-0 text-[var(--nc-brand)] dark:text-[#5eead4]" />
                         <span className="truncate font-mono text-xs font-semibold text-[var(--nc-fg)]">
                           {lesson.exampleFile}
                         </span>
@@ -777,7 +786,11 @@ export function CourseLessonView({
                       </div>
                       <span className="inline-flex items-center gap-1 text-sky-600 dark:text-sky-400">
                         <Code2 className="h-3.5 w-3.5 shrink-0" />
-                        <span>Go 1:1 Parity</span>
+                        <span>
+                          {locale === "en"
+                            ? "Go 1:1 Parity"
+                            : "Paritas Go 1:1"}
+                        </span>
                       </span>
                     </div>
                   </div>
@@ -817,7 +830,7 @@ export function CourseLessonView({
                     <div>
                       {/* Quiz Header */}
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-wider uppercase text-[var(--nc-brand)] dark:text-[#91a7ff]">
+                        <span className="rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-wider uppercase text-[var(--nc-brand)] dark:text-[#5eead4]">
                           {locale === "en"
                             ? "CONCEPT CHECK QUIZ #1"
                             : "UJI PEMAHAMAN KONSEP #1"}
@@ -829,7 +842,7 @@ export function CourseLessonView({
                               <CheckCircle2 className="h-3.5 w-3.5" />
                               <span>
                                 {locale === "en"
-                                  ? "Correct · Done"
+                                  ? "Correct · Completed"
                                   : "Jawaban Benar · Tuntas"}
                               </span>
                             </span>
@@ -838,7 +851,7 @@ export function CourseLessonView({
                               <XCircle className="h-3.5 w-3.5" />
                               <span>
                                 {locale === "en"
-                                  ? "Try Again"
+                                  ? "Not Quite · Try Again"
                                   : "Belum Tepat · Coba Lagi"}
                               </span>
                             </span>
@@ -877,7 +890,7 @@ export function CourseLessonView({
                             containerStyle =
                               "border-[var(--nc-emerald)] bg-[var(--nc-emerald-tint)]/75 text-[var(--nc-fg)] ring-1 ring-[var(--nc-emerald)]/40";
                             badgeStyle =
-                              "border-[var(--nc-emerald)] bg-[var(--nc-emerald)] text-[#041309]";
+                              "border-[var(--nc-emerald)] bg-[var(--nc-emerald)] text-[#041718]";
                           } else if (isSelectedWrong) {
                             containerStyle =
                               "border-[var(--nc-hard)] bg-[var(--nc-hard-bg)]/80 text-[var(--nc-fg)] ring-1 ring-[var(--nc-hard)]/35";
@@ -986,7 +999,8 @@ export function CourseLessonView({
               )}
 
               <p className="hidden text-center font-mono text-xs text-[var(--nc-fg-muted)] md:block">
-                Bab {lesson.code} ({lessonIndex + 1}/{track.lessons.length}) ·{" "}
+                {locale === "en" ? "Ch." : "Bab"} {lesson.code} (
+                {lessonIndex + 1}/{track.lessons.length}) ·{" "}
                 {quizCorrect
                   ? locale === "en"
                     ? "Concept Quiz 1/1 Done"
@@ -1001,7 +1015,7 @@ export function CourseLessonView({
                 onClick={handleCompleteAndContinue}
                 className={`nc-press group inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-4 text-xs font-semibold transition-colors ${
                   isLessonDone
-                    ? "bg-[var(--nc-emerald)] text-[#041309] hover:opacity-90"
+                    ? "bg-[var(--nc-emerald)] text-[#041718] hover:opacity-90"
                     : "bg-[var(--nc-brand)] text-white hover:bg-[var(--nc-brand-hover)]"
                 }`}
               >

@@ -1,0 +1,448 @@
+{
+  "ALG-05": {
+    "title": "Suitcase Weight",
+    "descriptionMd": "An airport officer calculates the average suitcase weight of `N` passengers using a calculator. Write the algorithm.\n\n**Input:** `N`, followed by `N` suitcase weights. **Output:** average weight.",
+    "inputSpec": "`N`, followed by `N` suitcase weights",
+    "outputSpec": "average weight"
+  },
+  "NUM-01": {
+    "title": "Finding Position",
+    "descriptionMd": "An object moves at a constant velocity. Given the initial position, velocity, and time, calculate the final position (`position = initial position + velocity × time`).\n\n**Input:** three integers: initial position, velocity, time. **Output:** final position.",
+    "inputSpec": "three integers: initial position, velocity, time",
+    "outputSpec": "final position"
+  },
+  "NUM-02": {
+    "title": "Rectangle",
+    "descriptionMd": "**Input:** length and width (integers). **Output:** perimeter followed by area.",
+    "inputSpec": "length and width (integers)",
+    "outputSpec": "perimeter followed by area"
+  },
+  "NUM-03": {
+    "title": "Sum of Five Numbers",
+    "descriptionMd": "**Input:** five integers. **Output:** their sum.",
+    "inputSpec": "five integers",
+    "outputSpec": "their sum"
+  },
+  "NUM-04": {
+    "title": "Volume of a Cube",
+    "descriptionMd": "**Input:** side length (positive integer). **Output:** volume of the cube.",
+    "inputSpec": "side length (positive integer)",
+    "outputSpec": "volume of the cube"
+  },
+  "NUM-05": {
+    "title": "Area of a Triangle",
+    "descriptionMd": "**Input:** base and height (positive integers). **Output:** area of the triangle.",
+    "inputSpec": "base and height (positive integers)",
+    "outputSpec": "area of the triangle"
+  },
+  "NUM-06": {
+    "title": "Rupiah to Dollar",
+    "descriptionMd": "Exchange rate is 15,000 IDR per USD. **Input:** amount in IDR (integer). **Output:** amount in USD (integer division).",
+    "inputSpec": "amount in IDR (integer)",
+    "outputSpec": "amount in USD (integer division)"
+  },
+  "NUM-07": {
+    "title": "Fahrenheit to Celsius",
+    "descriptionMd": "`C = (F − 32) × 5/9`. **Input:** temperature in Fahrenheit (integer). **Output:** temperature in Celsius.",
+    "inputSpec": "temperature in Fahrenheit (integer)",
+    "outputSpec": "temperature in Celsius"
+  },
+  "NUM-08": {
+    "title": "Area of a Circle (Full π)",
+    "descriptionMd": "**Input:** radius (real). **Output:** area of the circle using π ≈ 3.14159265. Source examples are rounded to 1 decimal place.",
+    "inputSpec": "radius (real)",
+    "outputSpec": "area of the circle using π ≈ 3.14159265. Source examples are rounded to 1 decimal place"
+  },
+  "NUM-09": {
+    "title": "Value of Function f(x)",
+    "descriptionMd": "Compute `f(x) = 2 / (x + 5) + 5`. **Input:** integer `x`. **Output:** `f(x)`.",
+    "inputSpec": "integer `x`",
+    "outputSpec": "`f(x)`",
+    "editorialNotes": "Note: `2 / (x + 5)` in this compiler always performs real division, so no type conversion is needed unlike in Go (`2.0/...`)."
+  },
+  "NUM-10": {
+    "title": "Circle: Area and Circumference (π = 3.14)",
+    "descriptionMd": "Use the constant `PI = 3.14`. **Input:** radius (integer). **Output:** area, then circumference.",
+    "inputSpec": "radius (integer)",
+    "outputSpec": "area, then circumference"
+  },
+  "NUM-11": {
+    "title": "Rotate Three Strings",
+    "descriptionMd": "Read three strings `satu dua tiga`. Shift their values: `satu` gets `dua`, `dua` gets `tiga`, and `tiga` gets the original `satu`. Display all three.",
+    "inputSpec": "See problem description and sample inputs below.",
+    "outputSpec": "Print the result matching the sample output format.",
+    "editorialNotes": "Key: you need **one temporary variable** (`temp`) so the original value is not overwritten."
+  },
+  "NUM-12": {
+    "title": "Short Biodata",
+    "descriptionMd": "**Input:** name, student ID (NIM), class (three space-free words). **Output:** one introductory sentence.",
+    "inputSpec": "name, student ID (NIM), class (three space-free words)",
+    "outputSpec": "one introductory sentence"
+  },
+  "NUM-13": {
+    "title": "Four Temperature Scales",
+    "descriptionMd": "Convert Celsius to Reamur (`C × 4/5`), Fahrenheit (`C × 9/5 + 32`), and Kelvin (`C + 273.15`). **Input:** temperature in Celsius (real). **Output:** Reamur, Fahrenheit, Kelvin.",
+    "inputSpec": "temperature in Celsius (real)",
+    "outputSpec": "Reamur, Fahrenheit, Kelvin"
+  },
+  "NUM-14": {
+    "title": "Three Digits",
+    "descriptionMd": "**Input:** positive integer `x ≤ 999`. **Output:** three digits `d1 d2 d3` (leading missing digits are filled with 0).",
+    "inputSpec": "positive integer `x ≤ 999`",
+    "outputSpec": "three digits `d1 d2 d3` (leading missing digits are filled with 0)",
+    "editorialNotes": "Hint: `x mod 10` gives the ones digit, and `x div 10` removes the ones digit."
+  },
+  "NUM-15": {
+    "title": "Selling Price with 5% Profit",
+    "descriptionMd": "**Input:** three purchase prices. **Output:** three selling prices with a 5% profit over cost.",
+    "inputSpec": "three purchase prices",
+    "outputSpec": "three selling prices with a 5% profit over cost"
+  },
+  "NUM-16": {
+    "title": "Total Price After Percentage Discount",
+    "descriptionMd": "**Input:** shopping total (integer), followed by discount percentage. **Output:** total after discount.",
+    "inputSpec": "shopping total (integer), followed by discount percentage",
+    "outputSpec": "total after discount"
+  },
+  "NUM-17": {
+    "title": "Body Weight from BMI",
+    "descriptionMd": "`BMI = weight / height²`. Rearrange the formula. **Input:** BMI and height (m). **Output:** weight (kg). The source rounds the output, so it is compared with tolerance.",
+    "inputSpec": "BMI and height (m)",
+    "outputSpec": "weight (kg). The source rounds the output, so it is compared with tolerance"
+  },
+  "NUM-18": {
+    "title": "Seconds to Hours, Minutes, Seconds",
+    "descriptionMd": "1 hour = 3600 seconds, 1 minute = 60 seconds. **Input:** total seconds. **Output:** `J jam M menit dan D detik`.",
+    "inputSpec": "total seconds",
+    "outputSpec": "`J jam M menit dan D detik`"
+  },
+  "NUM-19": {
+    "title": "Caliphate Currency Exchange",
+    "descriptionMd": "1 dinar = 10 dirham, 1 dirham = 10 fals, 1 fals = 6 qirat. **Input:** amount in qirat. **Output:** equivalent count of dinar, dirham, fals, and remaining qirat, using the largest units first.",
+    "inputSpec": "amount in qirat",
+    "outputSpec": "equivalent count of dinar, dirham, fals, and remaining qirat, using the largest units first"
+  },
+  "NUM-20": {
+    "title": "Rectangular Prism",
+    "descriptionMd": "A rectangular prism (cuboid) with base length, base width, and height. Volume = base area × height. Surface area = sum of the areas of all faces. **Input:** three real numbers. **Output:** volume and surface area.",
+    "inputSpec": "three real numbers",
+    "outputSpec": "volume and surface area"
+  },
+  "NUM-21": {
+    "title": "Bitwise Operations",
+    "descriptionMd": "**Input:** two integers `a` and `b`. **Output:** `a & b`, `a | b`, `a >> 2`, `a << 2`.",
+    "inputSpec": "two integers `a` and `b`",
+    "outputSpec": "`a & b`, `a | b`, `a >> 2`, `a << 2`",
+    "editorialNotes": "Note: the W2 slide shows `71 << 2 = 28` because its example uses 8-bit integers (overflowing bits are truncated). This compiler uses 64-bit integers, so the result is `284`. XOR (`^` in Go, giving `82` for `71 ^ 21`) is not available here because `^` denotes exponentiation in this compiler."
+  },
+  "NUM-22": {
+    "title": "Average of Three Vectors",
+    "descriptionMd": "Three 3D vectors, each `(X, Y, Z)`. Calculate their average vector (average `X`, average `Y`, average `Z`). The source wording is ambiguous, so this is the adopted interpretation. **Input:** nine real numbers: `x1 y1 z1 x2 y2 z2 x3 y3 z3`. **Output:** three averages.",
+    "inputSpec": "nine real numbers: `x1 y1 z1 x2 y2 z2 x3 y3 z3`",
+    "outputSpec": "three averages"
+  },
+  "NUM-23": {
+    "title": "Surface Area and Volume of a Sphere",
+    "descriptionMd": "`V = 4/3 π r³`, `L = 4 π r²`, with π = 3.1415926535. **Input:** radius (integer). **Output:** volume, then surface area.",
+    "inputSpec": "radius (integer)",
+    "outputSpec": "volume, then surface area"
+  },
+  "NUM-24": {
+    "title": "ASCII: Characters from Codes and Next Characters",
+    "descriptionMd": "**Input:** five integers (ASCII codes 32..127), followed by three characters (space-separated). **Output:** the five characters corresponding to those codes, followed by the three characters one position after each input character in the ASCII table.",
+    "inputSpec": "five integers (ASCII codes 32..127), followed by three characters (space-separated)",
+    "outputSpec": "the five characters corresponding to those codes, followed by the three characters one position after each input character in the ASCII table",
+    "editorialNotes": "In this compiler, `char + 1` evaluates to an integer. Assign the result to a `char` variable so it displays as a character (the code is stored as an integer)."
+  },
+  "NUM-25": {
+    "title": "Longest Side of a Triangle from Three Points",
+    "descriptionMd": "Three points A, B, C on the Cartesian plane. Compute the lengths of all three sides and display the longest one. Distance between two points: `√((x₂−x₁)² + (y₂−y₁)²)`. In this compiler, square root is written as `value ^ 0.5`.\n\n**Input:** three lines of `x y` (real). **Output:** length of the longest side.",
+    "inputSpec": "three lines of `x y` (real)",
+    "outputSpec": "length of the longest side",
+    "editorialNotes": "Idea: compute all three distances, then find the maximum with two comparisons (same pattern as `IF-12`)."
+  },
+  "NUM-26": {
+    "title": "Secret Message",
+    "descriptionMd": "Given five integers `x1..x5`. For each adjacent pair `(xi, xi+1)`: compute `((xi + xi+1) mod 4096) >> 6 + 64`, then display it as an ASCII character. **Output:** four characters.\n\nNote operator precedence: `>>` has the same precedence as `*` and `/`, so it executes before `+`. Thus `a >> 6 + 64` means `(a >> 6) + 64`.",
+    "inputSpec": "See problem description and sample inputs below.",
+    "outputSpec": "four characters"
+  },
+  "BOOL-01": {
+    "title": "Positive or Negative Number",
+    "descriptionMd": "**Input:** one integer. **Output:** `true` if positive, `false` if negative. Zero is considered positive.",
+    "inputSpec": "one integer",
+    "outputSpec": "`true` if positive, `false` if negative. Zero is considered positive"
+  },
+  "BOOL-02": {
+    "title": "Odd Number",
+    "descriptionMd": "**Input:** positive integer. **Output:** `true` if odd, `false` if even.",
+    "inputSpec": "positive integer",
+    "outputSpec": "`true` if odd, `false` if even"
+  },
+  "BOOL-03": {
+    "title": "Negative Even Number",
+    "descriptionMd": "**Input:** integer. **Output:** `true` if the number is even **and** negative.",
+    "inputSpec": "integer",
+    "outputSpec": "`true` if the number is even **and** negative",
+    "editorialNotes": "The `true`/`false` value can come directly from a boolean expression; no `if` statement is needed."
+  },
+  "BOOL-04": {
+    "title": "Cumlaude",
+    "descriptionMd": "A student graduates cumlaude if they graduate in at most 8 semesters **and** have an EPrT score of at least 500. **Input:** number of semesters, EPrT score. **Output:** boolean.",
+    "inputSpec": "number of semesters, EPrT score",
+    "outputSpec": "boolean"
+  },
+  "BOOL-05": {
+    "title": "Hypotenuse",
+    "descriptionMd": "**Input:** three integers `a b c`. **Output:** `true` if `c` is the hypotenuse of a right triangle with legs `a`, `b` (that is, `c² = a² + b²`).",
+    "inputSpec": "three integers `a b c`",
+    "outputSpec": "`true` if `c` is the hypotenuse of a right triangle with legs `a`, `b` (that is, `c² = a² + b²`)"
+  },
+  "BOOL-06": {
+    "title": "Leap Year",
+    "descriptionMd": "Leap year: divisible by 400, **or** divisible by 4 and not divisible by 100. **Input:** year. **Output:** boolean.",
+    "inputSpec": "year",
+    "outputSpec": "boolean",
+    "editorialNotes": "Parentheses matter: `and` has higher precedence than `or`, so `a or b and c` is parsed as `a or (b and c)`."
+  },
+  "BOOL-07": {
+    "title": "Strictly Decreasing Digits",
+    "descriptionMd": "A three-digit number has strictly decreasing digits if the first digit > second > third. **Input:** three-digit integer. **Output:** boolean.",
+    "inputSpec": "three-digit integer",
+    "outputSpec": "boolean"
+  },
+  "BOOL-08": {
+    "title": "Non-Decreasing Digits",
+    "descriptionMd": "Different from `BOOL-07`: sorted in ascending order **with ties allowed** (`d1 ≤ d2 ≤ d3`). **Input:** three-digit number. **Output:** boolean.",
+    "inputSpec": "three-digit number",
+    "outputSpec": "boolean"
+  },
+  "BOOL-09": {
+    "title": "Mutual Factors",
+    "descriptionMd": "`a` is a factor of `b` if `a` divides `b` evenly. **Input:** positive integers `x` and `y`. **Output:** two lines of booleans: whether `x` is a factor of `y`, then whether `y` is a factor of `x`.",
+    "inputSpec": "positive integers `x` and `y`",
+    "outputSpec": "two lines of booleans: whether `x` is a factor of `y`, then whether `y` is a factor of `x`"
+  },
+  "BOOL-10": {
+    "title": "Sorted Digits (Ascending or Descending)",
+    "descriptionMd": "Three digits are considered sorted if they are strictly ascending **or** strictly descending. **Input:** three-digit number. **Output:** boolean.",
+    "inputSpec": "three-digit number",
+    "outputSpec": "boolean"
+  },
+  "BOOL-11": {
+    "title": "Concatenate and String Length",
+    "descriptionMd": "**Input:** two space-free strings. **Output:** their concatenation, followed by the combined length.",
+    "inputSpec": "two space-free strings",
+    "outputSpec": "their concatenation, followed by the combined length"
+  },
+  "REC-01": {
+    "title": "Rectangle (Record)",
+    "descriptionMd": "Store length, width, area, and perimeter in a single record. **Input:** length and width (real). **Output:** area, then perimeter.",
+    "inputSpec": "length and width (real)",
+    "outputSpec": "area, then perimeter"
+  },
+  "REC-02": {
+    "title": "Sales Transaction",
+    "descriptionMd": "Record: item name, quantity, unit price, total. **Input:** name (string), quantity (integer), unit price (real). **Output:** total price.",
+    "inputSpec": "name (string), quantity (integer), unit price (real)",
+    "outputSpec": "total price"
+  },
+  "REC-03": {
+    "title": "Employee Salary",
+    "descriptionMd": "Total salary = base salary + allowance − deduction. **Input:** name, base salary, allowance, deduction. **Output:** total salary.",
+    "inputSpec": "name, base salary, allowance, deduction",
+    "outputSpec": "total salary"
+  },
+  "REC-04": {
+    "title": "Date with Type Alias",
+    "descriptionMd": "Use the alias `type tahun : integer` and record `date` with fields `tanggal` (integer), `bulan` (string), `tahun`. **Input:** day, month, year. **Output:** the next year with the same date (`tanggal bulan tahun+1`).",
+    "inputSpec": "day, month, year",
+    "outputSpec": "the next year with the same date (`tanggal bulan tahun+1`)"
+  },
+  "REC-05": {
+    "title": "BMI",
+    "descriptionMd": "`BMI = weight / height²`. **Input:** name, weight (kg), height (m). **Output:** BMI. The source displays 2 decimal places (`22.86`).",
+    "inputSpec": "name, weight (kg), height (m)",
+    "outputSpec": "BMI. The source displays 2 decimal places (`22.86`)"
+  },
+  "REC-06": {
+    "title": "Cylinder",
+    "descriptionMd": "A cylinder record with constant `PI`. **Input:** radius and height (integers). **Output:** lateral surface area (`2πrt`), then volume (`πr²t`).\n\nNote: the answer key in the slides stores the *total surface area* in the `luas` field and prints it, whereas the problem's sample output is the lateral surface area. The reference solution follows the **sample output**.",
+    "inputSpec": "radius and height (integers)",
+    "outputSpec": "lateral surface area (`2πrt`), then volume (`πr²t`)"
+  },
+  "REC-07": {
+    "title": "Stock Investment",
+    "descriptionMd": "Record: buy price, sell price, share count, total investment, total sales, gross profit, transaction fee (0.2% of total sales), tax (10% of gross profit, **only if gross profit is positive**), net profit = gross − fee − tax.\n\n**Input:** buy price, sell price, number of shares (real). **Output:** net profit.",
+    "inputSpec": "buy price, sell price, number of shares (real)",
+    "outputSpec": "net profit",
+    "editorialNotes": "The second example is a loss: tax is 0, while the transaction fee is still 0.2% of total sales (`5400`)."
+  },
+  "FOR-01": {
+    "title": "Print Sequence from n to m",
+    "descriptionMd": "**Input:** two integers `n ≤ m`. **Output:** all integers from `n` to `m`.",
+    "inputSpec": "two integers `n ≤ m`",
+    "outputSpec": "all integers from `n` to `m`"
+  },
+  "FOR-02": {
+    "title": "Print Text n Times",
+    "descriptionMd": "**Input:** `n ≥ 0`, followed by a string. **Output:** that string printed `n` lines (no output if `n = 0`).",
+    "inputSpec": "`n ≥ 0`, followed by a string",
+    "outputSpec": "that string printed `n` lines (no output if `n = 0`)",
+    "editorialNotes": "If the upper bound is smaller than the lower bound (`1 to 0`), the loop body is not executed at all."
+  },
+  "FOR-03": {
+    "title": "Countdown",
+    "descriptionMd": "**Input:** positive integer `n`. **Output:** `n`, `n−1`, ..., `1`.",
+    "inputSpec": "positive integer `n`",
+    "outputSpec": "`n`, `n−1`, ..., `1`"
+  },
+  "FOR-04": {
+    "title": "Sum from 1 to n",
+    "descriptionMd": "**Input:** positive integer `n`. **Output:** `1 + 2 + ... + n`.",
+    "inputSpec": "positive integer `n`",
+    "outputSpec": "`1 + 2 + ... + n`"
+  },
+  "FOR-05": {
+    "title": "Sum from x to y",
+    "descriptionMd": "**Input:** `x ≤ y`. **Output:** sum of all integers from `x` to `y` (inclusive).",
+    "inputSpec": "`x ≤ y`",
+    "outputSpec": "sum of all integers from `x` to `y` (inclusive)",
+    "editorialNotes": "Two solutions: using a loop, and using the arithmetic series formula `S = n × (x + y) / 2`, `n = y − x + 1`.\n\n**Alternative solution:**\n\n```pseudo\nprogram JumlahXYRumus\nkamus\n    x, y, n : integer\nalgoritma\n    input(x, y)\n    n = y - x + 1\n    output(n * (x + y) / 2)\nendprogram\n```"
+  },
+  "FOR-06": {
+    "title": "Squares from 1 to N",
+    "descriptionMd": "**Input:** `N`. **Output:** squares of `1`, `2`, ..., `N`.",
+    "inputSpec": "`N`",
+    "outputSpec": "squares of `1`, `2`, ..., `N`"
+  },
+  "FOR-07": {
+    "title": "Flour for 10 Cakes",
+    "descriptionMd": "**Input:** `n` types of cake, followed by `n` numbers: grams of flour per cake for each type. **Output:** for each type, total flour needed to make 10 cakes.",
+    "inputSpec": "`n` types of cake, followed by `n` numbers: grams of flour per cake for each type",
+    "outputSpec": "for each type, total flour needed to make 10 cakes"
+  },
+  "FOR-08": {
+    "title": "Swimming Distance",
+    "descriptionMd": "Each swimmer swims `x` meters per lap for 5 laps. **Input:** `n` swimmers, followed by `n` values of `x`. **Output:** total distance for each swimmer.",
+    "inputSpec": "`n` swimmers, followed by `n` values of `x`",
+    "outputSpec": "total distance for each swimmer"
+  },
+  "FOR-09": {
+    "title": "Multiply by Index",
+    "descriptionMd": "**Input:** `n`, followed by `n` numbers. **Output:** each number multiplied by its position index (starting from 1).",
+    "inputSpec": "`n`, followed by `n` numbers",
+    "outputSpec": "each number multiplied by its position index (starting from 1)",
+    "editorialNotes": "The loop counter variable (`i`) doubles as the index."
+  },
+  "FOR-10": {
+    "title": "Area of n Triangles",
+    "descriptionMd": "**Input:** `n`, followed by `n` lines of `base height`. **Output:** area of each triangle.",
+    "inputSpec": "`n`, followed by `n` lines of `base height`",
+    "outputSpec": "area of each triangle"
+  },
+  "FOR-11": {
+    "title": "Area and Perimeter of n Squares",
+    "descriptionMd": "**Input:** `n`, followed by `n` side lengths. **Output:** for each square, its area followed by its perimeter.",
+    "inputSpec": "`n`, followed by `n` side lengths",
+    "outputSpec": "for each square, its area followed by its perimeter"
+  },
+  "FOR-12": {
+    "title": "Volume of n Cones",
+    "descriptionMd": "`V = ⅓ π r² t`. **Input:** `n`, followed by `n` lines of `r t`. **Output:** volume of each cone.",
+    "inputSpec": "`n`, followed by `n` lines of `r t`",
+    "outputSpec": "volume of each cone"
+  },
+  "FOR-13": {
+    "title": "Average Coding Time",
+    "descriptionMd": "**Input:** `n` days, followed by `n` integers representing hours per day. **Output:** average hours per day.",
+    "inputSpec": "`n` days, followed by `n` integers representing hours per day",
+    "outputSpec": "average hours per day"
+  },
+  "FOR-14": {
+    "title": "Multiplication Without the `*` Operator",
+    "descriptionMd": "**Input:** two positive integers `a b`. **Output:** `a × b` without using `*` (repeated addition `b` times).",
+    "inputSpec": "two positive integers `a b`",
+    "outputSpec": "`a × b` without using `*` (repeated addition `b` times)"
+  },
+  "FOR-15": {
+    "title": "Exponentiation Using a Loop",
+    "descriptionMd": "**Input:** base `a` and exponent `b` (positive integers). **Output:** `aᵇ`, computed via repeated multiplication (do not use `^`).",
+    "inputSpec": "base `a` and exponent `b` (positive integers)",
+    "outputSpec": "`aᵇ`, computed via repeated multiplication (do not use `^`)"
+  },
+  "FOR-16": {
+    "title": "Factorial",
+    "descriptionMd": "**Input:** integer `n ≥ 0`. **Output:** `n!` (`0! = 1`).",
+    "inputSpec": "integer `n ≥ 0`",
+    "outputSpec": "`n!` (`0! = 1`)"
+  },
+  "FOR-17": {
+    "title": "List of Factors with Status",
+    "descriptionMd": "**Input:** positive integer `N`. **Output:** for every `d` from 1 to `N`: the pair `d` and a boolean indicating whether `d` is a factor of `N`.",
+    "inputSpec": "positive integer `N`",
+    "outputSpec": "for every `d` from 1 to `N`: the pair `d` and a boolean indicating whether `d` is a factor of `N`"
+  },
+  "FOR-18": {
+    "title": "Weekly Steps (Nested Loops)",
+    "descriptionMd": "**Input:** `n` people; each person has one line containing 7 integers (steps per day). **Output:** total 7-day steps for each person.",
+    "inputSpec": "`n` people; each person has one line containing 7 integers (steps per day)",
+    "outputSpec": "total 7-day steps for each person",
+    "editorialNotes": "Outer loop per person, inner loop per day. `total` must be reset to 0 for each person."
+  },
+  "FOR-19": {
+    "title": "Cipher: First + Last Digit",
+    "descriptionMd": "For a 4-digit number, add its first digit and its last digit. **Input:** `n`, followed by `n` 4-digit numbers. **Output:** the **total** of all those sums (source example: `2022, 4321, 5578` → `(2+2) + (4+1) + (5+8) = 22`).",
+    "inputSpec": "`n`, followed by `n` 4-digit numbers",
+    "outputSpec": "the **total** of all those sums (source example: `2022, 4321, 5578` → `(2+2) + (4+1) + (5+8) = 22`)"
+  },
+  "FOR-20": {
+    "title": "Approximation of √2 (Product Series)",
+    "descriptionMd": "`√2 ≈ ∏ᵢ₌₀ᴷ (4i+2)² / ((4i+1)(4i+3))`. The larger `K` is, the closer the approximation. **Input:** `K`. **Output:** approximation (the source displays 10 decimal places).",
+    "inputSpec": "`K`",
+    "outputSpec": "approximation (the source displays 10 decimal places)"
+  },
+  "IF-01": {
+    "title": "Absolute Value",
+    "descriptionMd": "**Input:** integer. **Output:** its absolute value.",
+    "inputSpec": "integer",
+    "outputSpec": "its absolute value"
+  },
+  "IF-02": {
+    "title": "Positive or Not Positive",
+    "descriptionMd": "**Input:** integer. **Output:** text `positif` or `bukan positif` (zero is not positive).",
+    "inputSpec": "integer",
+    "outputSpec": "text `positif` or `bukan positif` (zero is not positive)"
+  },
+  "IF-03": {
+    "title": "Negative Even (Text)",
+    "descriptionMd": "**Input:** integer. **Output:** `genap negatif` or `bukan`.",
+    "inputSpec": "integer",
+    "outputSpec": "`genap negatif` or `bukan`"
+  },
+  "IF-04": {
+    "title": "Alphabet or Not",
+    "descriptionMd": "Characters are integers (ASCII codes) in a fixed order: `'a'..'z'` are contiguous and `'A'..'Z'` are contiguous. **Input:** one character. **Output:** `Alphabet` or `Bukan Alphabet`.",
+    "inputSpec": "one character",
+    "outputSpec": "`Alphabet` or `Bukan Alphabet`"
+  },
+  "IF-05": {
+    "title": "Consonant",
+    "descriptionMd": "**Input:** one letter character. **Output:** `konsonan` if it is a consonant, otherwise `bukan konsonan`.",
+    "inputSpec": "one letter character",
+    "outputSpec": "`konsonan` if it is a consonant, otherwise `bukan konsonan`"
+  },
+  "IF-06": {
+    "title": "Shimmer & Shine",
+    "descriptionMd": "A snowball forms if the two wands' intensities are **one odd and one even**. **Input:** two integers. **Output:** `berhasil` if formed, otherwise no output.",
+    "inputSpec": "two integers",
+    "outputSpec": "`berhasil` if formed, otherwise no output",
+    "editorialNotes": "Adding two odd numbers yields an even number, and adding two even numbers also yields an even number. Therefore, an odd sum means one is odd and the other is even."
+  },
+  "IF-07": {
+    "title": "Motorcycles for Touring",
+    "descriptionMd": "One motorcycle holds two people. **Input:** number of participants. **Output:** minimum number of motorcycles.",
+    "inputSpec": "number of participants",
+    "outputSpec": "minimum number of motorcycles"
+  }
+}

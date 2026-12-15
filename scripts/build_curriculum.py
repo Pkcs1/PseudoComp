@@ -48,8 +48,12 @@ from compiler.parser import parse  # noqa: E402
 
 SOAL_PATH = PROJECT_ROOT / "docs" / "curriculum" / "SOAL-LATIHAN.md"
 EXAMPLES_DIR = PROJECT_ROOT / "examples"
+PROBLEMS_EN_PART1 = PROJECT_ROOT / "scripts" / "i18n" / "problems_en_part1.json"
+PROBLEMS_EN_PART2 = PROJECT_ROOT / "scripts" / "i18n" / "problems_en_part2.json"
 OUT_PROBLEMS = PROJECT_ROOT / "web" / "lib" / "curriculum" / "generated-problems.ts"
+OUT_PROBLEMS_EN = PROJECT_ROOT / "web" / "lib" / "curriculum" / "generated-problems-en.ts"
 OUT_EXAMPLES = PROJECT_ROOT / "web" / "lib" / "curriculum" / "generated-examples.ts"
+OUT_EXAMPLES_EN = PROJECT_ROOT / "web" / "lib" / "curriculum" / "generated-examples-en.ts"
 
 DIFFICULTY_MAP = {
     "Mudah": "easy",
@@ -678,6 +682,253 @@ def _build_starter_code(program_name: str) -> str:
     )
 
 
+def _build_starter_code_en(program_name: str) -> str:
+    return (
+        f"program {program_name}\n"
+        "kamus\n"
+        "    // Declare variables here\n"
+        "algoritma\n"
+        "    // Write algorithm here\n"
+        "endprogram\n"
+    )
+
+
+def _translate_week_label_en(week_label: str) -> str:
+    return week_label.replace("Minggu ", "Week ").replace("Modul ", "Module ")
+
+
+def _translate_source_en(source: str) -> str:
+    replacements = [
+        (
+            "(contoh pertama sumber tidak konsisten dengan datanya, saya ganti)",
+            "(first source example was inconsistent with its data, replaced)",
+        ),
+        (
+            "(disesuaikan agar karakter dipisah spasi)",
+            "(adjusted so characters are space-separated)",
+        ),
+        ("(diubah jadi soal keluaran)", "(adapted as an output problem)"),
+        ("(di modul memakai switch-case)", "(uses switch-case in lab module)"),
+        ("(format keluaran disederhanakan)", "(simplified output format)"),
+        ("(contoh sendiri; tafsir dari teks soal)", "(custom example; interpreted from problem text)"),
+        ("(contoh sebagian sendiri)", "(partially custom example)"),
+        ("(contoh disesuaikan)", "(example adjusted)"),
+        ("(asesmen praktikum 1)", "(lab assessment 1)"),
+        ("(asesmen praktikum 2)", "(lab assessment 2)"),
+        ("(asesmen 1)", "(assessment 1)"),
+        ("(tabel Fibonacci)", "(Fibonacci table)"),
+        ("(bagian pertama)", "(part 1)"),
+        ("(bagian kedua)", "(part 2)"),
+        ("(contoh sendiri)", "(custom example)"),
+        ("contoh sendiri, memakai ", "custom example, using "),
+        ("contoh program ", "example program "),
+        ("bagian alias dan contoh tipe ", "type alias section and example type "),
+        ("bagian Integer (contoh ", "Integer section (examples "),
+        ("bagian String", "String section"),
+        ("bagian 16.4–16.5", "sections 16.4–16.5"),
+        ("Contoh #", "Example #"),
+        ("Latihan #", "Exercise #"),
+        ("Soal ", "Problem "),
+        ("Modul ", "Module "),
+        ("Tabel ", "Table "),
+        (" dan ", " and "),
+    ]
+    out = source
+    for old, new in replacements:
+        out = out.replace(old, new)
+    return out
+
+
+def _build_constraints_en(ast_info: dict[str, Any], test_cases: list[dict[str, Any]]) -> list[str]:
+    constraints: list[str] = []
+    types_sorted = sorted(ast_info["var_types"])
+    if types_sorted:
+        constraints.append(f"Primary Kamus data types: {', '.join(types_sorted)}")
+    if ast_info["has_const"]:
+        constraints.append("Constants (`constant`) are immutable and cannot be reassigned in the algorithm.")
+    if ast_info["has_struct"]:
+        constraints.append("Access struct fields using dot notation (`.`); struct assignment copies by value (deep-copy).")
+    tols = [tc["tolerance"] for tc in test_cases if "tolerance" in tc]
+    if tols:
+        constraints.append(f"Real number outputs are compared with a ±{min(tols):g} per-token tolerance.")
+    if "string" in ast_info["var_types"]:
+        constraints.append("`input(...)` reads strings per whitespace-separated token; `+` only concatenates two strings.")
+    if not constraints:
+        constraints.append("All variables must be declared in `kamus` and initialized before reading.")
+    return constraints
+
+
+def _build_hints_en(
+    ast_info: dict[str, Any],
+    complexity: dict[str, str],
+    editorial_notes_en: str | None,
+) -> list[dict[str, Any]]:
+    kamus_parts: list[str] = []
+    if ast_info["const_decls"]:
+        kamus_parts.extend(ast_info["const_decls"])
+    if ast_info["alias_decls"]:
+        kamus_parts.extend(ast_info["alias_decls"])
+    if ast_info["struct_decls"]:
+        kamus_parts.extend(ast_info["struct_decls"])
+    if ast_info["var_decls"]:
+        kamus_parts.extend(ast_info["var_decls"])
+    tier1_content = (
+        "Declare the following items in the `kamus` block: "
+        + "; ".join(f"`{p}`" for p in kamus_parts)
+        + ". Make sure every variable is initialized before reading to avoid UNINITIALIZED runtime errors."
+    )
+
+    patterns: list[str] = []
+    ops: set[str] = ast_info["ops"]
+    if ast_info["has_struct"]:
+        patterns.append("a record/struct type `type ... < ... >` with dot field access (`.`)")
+    if ast_info["has_alias"]:
+        patterns.append("a type alias `type name : baseType`")
+    if ast_info["has_for"]:
+        for_desc = "`for ... downto ... do`" if ast_info["has_downto"] else "`for ... to ... do`"
+        if ast_info["has_step"]:
+            for_desc += " with `step`"
+        patterns.append(f"a counted {for_desc} loop")
+    if ast_info["has_while"]:
+        patterns.append("a pre-check `while ... do ... endwhile` loop")
+    if ast_info["has_repeat"]:
+        patterns.append("a post-check `repeat ... until` loop (runs at least once)")
+    if ast_info["has_elif"]:
+        patterns.append("chained `if / else if / else / endif` branching (note: two words `else if`)")
+    elif ast_info["has_if"]:
+        patterns.append("`if ... then ... endif` conditional branching")
+    if "div" in ops or "mod" in ops:
+        patterns.append("integer division `div` and remainder `mod` (int64 truncate toward zero)")
+    if "/" in ops:
+        patterns.append("real division `/` (always returns `real`)")
+    if any(op in ops for op in ("and", "or", "unary:not")):
+        patterns.append("boolean operators `and` / `or` / `not` following 9-level precedence")
+    if any(op in ops for op in ("<<", ">>", "&", "|")):
+        patterns.append("bitwise operators (`&`, `|`, `<<`, `>>`) on integers")
+    if ast_info["has_len"]:
+        patterns.append("the built-in `len(s)` function to compute string length")
+    if not patterns:
+        patterns.append("sequential `input(...)`, assignment `<-` / `=`, and `output(...)` statements")
+
+    tier2_content = "Use " + ", ".join(patterns) + "."
+    if editorial_notes_en:
+        first_note = editorial_notes_en.splitlines()[0].strip()
+        if first_note and not first_note.startswith("```") and not first_note.startswith("**Alternative solution"):
+            tier2_content += f" {first_note}"
+
+    time_c = complexity["time"]
+    space_c = complexity["space"]
+    if ast_info["max_loop_depth"] >= 2:
+        edge_tip = "Reset row/inner accumulators inside the outer loop so previous rows do not bleed into the next."
+    elif ast_info["has_while"]:
+        edge_tip = "Read the first input before `while` and the next input at the end of the loop body so the sentinel marker is not processed."
+    elif ast_info["has_repeat"]:
+        edge_tip = "The `until` expression is a stopping condition (the logical negation of a `while` continuation condition)."
+    elif ast_info["has_elif"]:
+        edge_tip = "Order `else if` thresholds from strictest to broadest so only a single branch matches."
+    else:
+        edge_tip = "All calculations fit in constant memory with fixed Kamus variables and no arrays."
+
+    tier3_content = (
+        f"Target time complexity `{time_c}` and space complexity `{space_c}` (fixed Kamus variables, no arrays). {edge_tip}"
+    )
+
+    return [
+        {
+            "tier": 1,
+            "title": "Kamus Variable Declarations",
+            "badge": "Kamus",
+            "content": tier1_content,
+        },
+        {
+            "tier": 2,
+            "title": "Strategy & Control Structure",
+            "badge": "Pattern",
+            "content": tier2_content,
+        },
+        {
+            "tier": 3,
+            "title": "Target Complexity & Kamus",
+            "badge": time_c,
+            "content": tier3_content,
+        },
+    ]
+
+
+def load_problems_en_translations(
+    part1_path: Path = PROBLEMS_EN_PART1,
+    part2_path: Path = PROBLEMS_EN_PART2,
+) -> dict[str, dict[str, str]]:
+    merged: dict[str, dict[str, str]] = {}
+    for p in (part1_path, part2_path):
+        data = json.loads(p.read_text(encoding="utf-8"))
+        for pid, entry in data.items():
+            if pid in merged:
+                raise RuntimeError(f"Duplicate English translation entry for {pid}")
+            merged[pid] = entry
+    return merged
+
+
+def build_english_problems(
+    problems_id: list[dict[str, Any]],
+    translations: dict[str, dict[str, str]] | None = None,
+) -> list[dict[str, Any]]:
+    tr_map = translations if translations is not None else load_problems_en_translations()
+    problems_en: list[dict[str, Any]] = []
+
+    for p in problems_id:
+        pid = p["id"]
+        if pid not in tr_map:
+            raise RuntimeError(f"Missing English translation for problem {pid}")
+        tr = tr_map[pid]
+
+        norm_sol = normalize_smart_quotes(p["solutionCode"])
+        ast_prog = parse(tokenize(norm_sol), norm_sol)
+        ast_info = _analyze_ast(ast_prog)
+
+        test_cases_en: list[dict[str, Any]] = []
+        for idx, tc in enumerate(p["testCases"], start=1):
+            tc_en: dict[str, Any] = {
+                "id": tc["id"],
+                "label": f"Example {idx}",
+                "input": tc["input"],
+                "expected": tc["expected"],
+            }
+            if "tolerance" in tc:
+                tc_en["tolerance"] = tc["tolerance"]
+            if "explanation" in tc:
+                tc_en["explanation"] = tc["explanation"]
+            test_cases_en.append(tc_en)
+
+        editorial_notes_en = tr.get("editorialNotes")
+        item_en: dict[str, Any] = {
+            "id": p["id"],
+            "code": p["code"],
+            "number": p["number"],
+            "title": tr["title"],
+            "difficulty": p["difficulty"],
+            "source": _translate_source_en(p["source"]),
+            "weekLabel": _translate_week_label_en(p["weekLabel"]),
+            "dagNodeId": p["dagNodeId"],
+            "tracks": list(p["tracks"]),
+            "descriptionMd": tr["descriptionMd"],
+            "inputSpec": tr["inputSpec"],
+            "outputSpec": tr["outputSpec"],
+            "constraints": _build_constraints_en(ast_info, test_cases_en),
+            "testCases": test_cases_en,
+            "starterCode": _build_starter_code_en(ast_prog.name),
+            "solutionCode": p["solutionCode"],
+            "hints": _build_hints_en(ast_info, p["complexity"], editorial_notes_en),
+            "complexity": dict(p["complexity"]),
+        }
+        if editorial_notes_en:
+            item_en["editorialNotes"] = editorial_notes_en
+
+        problems_en.append(item_en)
+
+    return problems_en
+
+
 def parse_curriculum_problems(soal_path: Path = SOAL_PATH) -> tuple[list[dict[str, Any]], list[tuple[str, str, list[dict[str, Any]]]]]:
     """
     Returns:
@@ -893,14 +1144,230 @@ def collect_sandbox_examples(examples_dir: Path = EXAMPLES_DIR) -> list[dict[str
     return items
 
 
+EXAMPLE_META_EN: dict[str, dict[str, str]] = {
+    "tak": {
+        "category": "Weeks 09 & 10 - If-Else Branching",
+        "title": "Taxi Fare (If / Else If)",
+        "desc": "Calculates taxi fare based on day type and distance traveled.",
+    },
+    "nilai_mutlak": {
+        "category": "Week 09 - Basic Conditionals",
+        "title": "Absolute Value (|x|)",
+        "desc": "Evaluates the absolute value of an input integer.",
+    },
+    "genap_while": {
+        "category": "Weeks 11 & 12 - While Loops",
+        "title": "Print Even Numbers (While-Do)",
+        "desc": "Displays a sequence of even integers up to N using a while loop.",
+    },
+    "barisan_repeat": {
+        "category": "Weeks 11 & 12 - Repeat-Until Loops",
+        "title": "Number Sequence (Repeat-Until)",
+        "desc": "Computes and prints a sequence of multiples using a repeat-until loop.",
+    },
+    "faktor": {
+        "category": "Weeks 11 & 12 - Control Composition",
+        "title": "Integer Divisors",
+        "desc": "Finds all positive divisors of a given positive integer.",
+    },
+    "jarak": {
+        "category": "Week 01 - Basic Input & Output",
+        "title": "Distance Traveled (v × t)",
+        "desc": "Required example #1: calculates final position from initial position, velocity, and time.",
+    },
+    "bilangan": {
+        "category": "Week 02 - Boolean Ops & Types",
+        "title": "Positive Number Check",
+        "desc": "Required example #2: checks whether an input integer is greater than zero.",
+    },
+    "rahasia": {
+        "category": "Week 02 - Characters & Encoding",
+        "title": "Secret Character Decryption",
+        "desc": "Required example #4: reads 5 integers and decodes them into ASCII characters.",
+    },
+    "tabung_properti": {
+        "category": "Week 04 - Structured Types (Struct)",
+        "title": "Cylinder Volume & Area",
+        "desc": "Demonstrates a cylinder struct record and the real constant PI.",
+    },
+    "renang": {
+        "category": "Weeks 05 & 06 - For Loops",
+        "title": "Swimming Practice Distance",
+        "desc": "Required example #3: counted for loop accumulating swimming distance.",
+    },
+    "suhu": {
+        "category": "Week 01 - Real Numbers & Arithmetic",
+        "title": "Celsius Temperature Conversion",
+        "desc": "Required example #6: converts Celsius into Reamur, Fahrenheit, and Kelvin.",
+    },
+    "cetak_barisan": {
+        "category": "Weeks 05 & 06 - For Loops",
+        "title": "Print Number Range",
+        "desc": "Uses a counted for loop to print integers across a given range.",
+    },
+    "contoh_struktur": {
+        "category": "Week 04 - Struct & Type Alias",
+        "title": "Struct & Kamus Example",
+        "desc": "Required example #5: manipulates a date struct declared in kamus.",
+    },
+    "latihan_w2_1_persegi_panjang": {
+        "category": "Week 02 - Practice Exercises",
+        "title": "Exercise W2 #1 — Rectangle",
+        "desc": "Computes the perimeter and area of a rectangle from length and width.",
+    },
+    "latihan_w2_2_lingkaran": {
+        "category": "Week 02 - Practice Exercises",
+        "title": "Exercise W2 #2 — Circle",
+        "desc": "Computes circle area and circumference using constant PI = 3.14.",
+    },
+    "latihan_w2_3_fungsi": {
+        "category": "Week 02 - Practice Exercises",
+        "title": "Exercise W2 #3 — Function f(x)",
+        "desc": "Evaluates a rational arithmetic expression with real division.",
+    },
+    "latihan_w2_4_digit": {
+        "category": "Week 02 - Practice Exercises",
+        "title": "Exercise W2 #4 — Three Digits",
+        "desc": "Extracts hundreds, tens, and ones digits using div and mod.",
+    },
+    "latihan_w2_5_toko": {
+        "category": "Week 02 - Practice Exercises",
+        "title": "Exercise W2 #5 — Shop Markup",
+        "desc": "Calculates selling prices with a 5% profit margin over purchase cost.",
+    },
+    "latihan_w3_1_ganjil": {
+        "category": "Week 03 - Practice Exercises",
+        "title": "Exercise W3 #1 — Odd Check",
+        "desc": "Evaluates whether an integer is odd using modulo and boolean logic.",
+    },
+    "latihan_w3_2_cumlaude": {
+        "category": "Week 03 - Practice Exercises",
+        "title": "Exercise W3 #2 — Cumlaude Check",
+        "desc": "Determines cumlaude eligibility from GPA and study duration.",
+    },
+    "latihan_w3_3_digit_terurut": {
+        "category": "Week 03 - Practice Exercises",
+        "title": "Exercise W3 #3 — Descending Digits",
+        "desc": "Checks whether a 3-digit integer has strictly decreasing digits.",
+    },
+    "latihan_w3_4_terurut2": {
+        "category": "Week 03 - Practice Exercises",
+        "title": "Exercise W3 #4 — Sorted Digits",
+        "desc": "Checks whether a 3-digit integer has digits sorted ascending or descending.",
+    },
+    "latihan_w4_1_transaksi": {
+        "category": "Week 04 - Practice Exercises",
+        "title": "Exercise W4 #1 — Sales Transaction",
+        "desc": "Models a sales transaction record using a struct type.",
+    },
+    "latihan_w4_2_persegi_panjang": {
+        "category": "Week 04 - Practice Exercises",
+        "title": "Exercise W4 #2 — Rectangle Struct",
+        "desc": "Stores rectangle dimensions, perimeter, and area inside a struct.",
+    },
+    "latihan_w4_3_bmi": {
+        "category": "Week 04 - Practice Exercises",
+        "title": "Exercise W4 #3 — Body Mass Index (BMI)",
+        "desc": "Computes Body Mass Index using a person record struct.",
+    },
+    "latihan_w4_4_gaji": {
+        "category": "Week 04 - Practice Exercises",
+        "title": "Exercise W4 #4 — Employee Salary",
+        "desc": "Calculates employee net salary using a structured record.",
+    },
+    "latihan_w4_5_saham": {
+        "category": "Week 04 - Practice Exercises",
+        "title": "Exercise W4 #5 — Stock Investment",
+        "desc": "Tracks stock purchase and sale values in a struct to compute profit/loss.",
+    },
+    "latihan_w5_1_cetak_teks": {
+        "category": "Weeks 05 & 06 - Practice Exercises",
+        "title": "Exercise W5 #1 — Repeat Text N Times",
+        "desc": "Prints a given string N times using a counted for loop.",
+    },
+    "latihan_w5_2_kue": {
+        "category": "Weeks 05 & 06 - Practice Exercises",
+        "title": "Exercise W5 #2 — Flour for 10 Cakes",
+        "desc": "Accumulates flour requirements across 10 cakes using a for loop.",
+    },
+    "latihan_w5_3_perkalian": {
+        "category": "Weeks 05 & 06 - Practice Exercises",
+        "title": "Exercise W5 #3 — Multiply by Index",
+        "desc": "Reads N numbers and multiplies each by its 1-based loop index.",
+    },
+    "latihan_w5_4_olahraga": {
+        "category": "Weeks 05 & 06 - Practice Exercises",
+        "title": "Exercise W5 #4 — Weekly Steps (Nested Loop)",
+        "desc": "Uses nested for loops to sum daily exercise steps over a week.",
+    },
+    "latihan_w5_5_sandi": {
+        "category": "Weeks 05 & 06 - Practice Exercises",
+        "title": "Exercise W5 #5 — Secret Code Digits",
+        "desc": "Sums the first and last digits of N 4-digit codes in a for loop.",
+    },
+    "latihan_w5_6_persegi": {
+        "category": "Weeks 05 & 06 - Practice Exercises",
+        "title": "Exercise W5 #6 — N Squares Area & Perimeter",
+        "desc": "Computes area and perimeter for N squares in a for loop.",
+    },
+    "latihan_w5_7_koding": {
+        "category": "Weeks 05 & 06 - Practice Exercises",
+        "title": "Exercise W5 #7 — Average Coding Hours",
+        "desc": "Computes average daily coding duration across N days.",
+    },
+    "latihan_w5_8_faktorial": {
+        "category": "Weeks 05 & 06 - Practice Exercises",
+        "title": "Exercise W5 #8 — Factorial",
+        "desc": "Computes n! iteratively using a multiplicative accumulator.",
+    },
+    "latihan_w5_9_faktor": {
+        "category": "Weeks 05 & 06 - Practice Exercises",
+        "title": "Exercise W5 #9 — Factors with Boolean Status",
+        "desc": "Lists each candidate divisor from 1 to N along with whether it divides N.",
+    },
+}
+
+
+def collect_sandbox_examples_en(examples_id: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
+    base = examples_id if examples_id is not None else collect_sandbox_examples()
+    items_en: list[dict[str, Any]] = []
+    for ex in base:
+        ex_id = ex["id"]
+        if ex_id not in EXAMPLE_META_EN:
+            raise RuntimeError(f"Missing English sandbox example metadata for {ex_id}")
+        meta = EXAMPLE_META_EN[ex_id]
+        entry: dict[str, Any] = {
+            "id": ex["id"],
+            "filename": ex["filename"],
+            "title": meta["title"],
+            "category": meta["category"],
+            "tag": ex["tag"],
+            "weekBadge": ex["weekBadge"],
+            "code": ex["code"],
+            "description": meta["desc"],
+        }
+        if "defaultInput" in ex:
+            entry["defaultInput"] = ex["defaultInput"]
+        if "expectedOutput" in ex:
+            entry["expectedOutput"] = ex["expectedOutput"]
+        items_en.append(entry)
+    return items_en
+
+
 def write_generated_files() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     problems, all_runs = parse_curriculum_problems()
+    problems_en = build_english_problems(problems)
     examples = collect_sandbox_examples()
+    examples_en = collect_sandbox_examples_en(examples)
 
     if len(problems) != 143:
         raise RuntimeError(f"Expected 143 runnable problems, got {len(problems)}")
+    if len(problems_en) != 143:
+        raise RuntimeError(f"Expected 143 English problems, got {len(problems_en)}")
     if len(examples) != 36:
         raise RuntimeError(f"Expected 36 sandbox examples, got {len(examples)}")
+    if len(examples_en) != 36:
+        raise RuntimeError(f"Expected 36 English sandbox examples, got {len(examples_en)}")
 
     dag_counts: dict[str, int] = {node_id: 0 for node_id in ALL_DAG_NODE_IDS}
     for p in problems:
@@ -918,6 +1385,14 @@ def write_generated_files() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]
     )
     OUT_PROBLEMS.write_text(problems_ts, encoding="utf-8", newline="\n")
 
+    problems_en_ts = (
+        "// AUTO-GENERATED by scripts/build_curriculum.py from docs/curriculum/SOAL-LATIHAN.md + scripts/i18n/problems_en_part*.json\n"
+        "// Do not edit manually; re-run `py scripts/build_curriculum.py` after curriculum updates.\n"
+        'import type { ProblemItem } from "./types";\n\n'
+        f"export const PROBLEMS_EN: ProblemItem[] = {json.dumps(problems_en, ensure_ascii=False, indent=2)};\n"
+    )
+    OUT_PROBLEMS_EN.write_text(problems_en_ts, encoding="utf-8", newline="\n")
+
     examples_ts = (
         "// AUTO-GENERATED by scripts/build_curriculum.py from examples/*.pseudo\n"
         "// Do not edit manually; re-run `py scripts/build_curriculum.py` after fixture updates.\n"
@@ -926,14 +1401,22 @@ def write_generated_files() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]
     )
     OUT_EXAMPLES.write_text(examples_ts, encoding="utf-8", newline="\n")
 
+    examples_en_ts = (
+        "// AUTO-GENERATED by scripts/build_curriculum.py from examples/*.pseudo (English metadata)\n"
+        "// Do not edit manually; re-run `py scripts/build_curriculum.py` after fixture updates.\n"
+        'import type { SandboxExampleItem } from "./types";\n\n'
+        f"export const SANDBOX_EXAMPLES_EN: SandboxExampleItem[] = {json.dumps(examples_en, ensure_ascii=False, indent=2)};\n"
+    )
+    OUT_EXAMPLES_EN.write_text(examples_en_ts, encoding="utf-8", newline="\n")
+
     total_io_cases = sum(len(p["testCases"]) for p in problems)
     total_solution_checks = sum(len(cases) for _, _, cases in all_runs)
     inti_count = sum(1 for p in problems if "inti-15" in p["tracks"])
     ess_count = sum(1 for p in problems if "essential-50" in p["tracks"])
     uts_count = sum(1 for p in problems if "uts-uas" in p["tracks"])
 
-    print(f"Generated {OUT_PROBLEMS.relative_to(PROJECT_ROOT)}: {len(problems)} problems, {total_io_cases} io cases ({total_solution_checks} checks across {len(all_runs)} solutions)")
-    print(f"Generated {OUT_EXAMPLES.relative_to(PROJECT_ROOT)}: {len(examples)} sandbox examples")
+    print(f"Generated {OUT_PROBLEMS.relative_to(PROJECT_ROOT)} & {OUT_PROBLEMS_EN.relative_to(PROJECT_ROOT)}: {len(problems)} problems, {total_io_cases} io cases ({total_solution_checks} checks across {len(all_runs)} solutions)")
+    print(f"Generated {OUT_EXAMPLES.relative_to(PROJECT_ROOT)} & {OUT_EXAMPLES_EN.relative_to(PROJECT_ROOT)}: {len(examples)} sandbox examples")
     print(f"Tracks: inti-15={inti_count}, essential-50={ess_count}, uts-uas={uts_count}, alpro-143={len(problems)}")
     print(f"DAG distribution ({sum(dag_counts.values())}): {dag_counts}")
     return problems, examples

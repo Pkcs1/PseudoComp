@@ -22,8 +22,8 @@ import {
   Zap,
 } from "lucide-react";
 import { AppShell } from "@/components/shell";
-import { FLASH_QUIZ_QUESTIONS, SANDBOX_EXAMPLES } from "@/lib/curriculum";
-import { DOC_SECTIONS, DocBlock, DocExample, DocMistake, DocSection } from "@/lib/docs-content";
+import { SANDBOX_EXAMPLES, getLocalizedFlashQuiz } from "@/lib/curriculum";
+import { getDocSections, DocBlock, DocExample, DocMistake, DocSection } from "@/lib/docs-content";
 import { useLocale, useT } from "@/lib/locale";
 import { saveFlashQuizScore, useProgress } from "@/lib/progress-store";
 import { TOKEN_STYLE, tokenizeLine } from "@/lib/syntax-highlighter";
@@ -98,11 +98,21 @@ const SPEC_CHAPTERS: SpecChapter[] = [
   },
 ];
 
-const SKELETON_SNIPPET = `program NamaProgram
+const SKELETON_SNIPPET_ID = `program NamaProgram
 kamus
     constant PI : real = 3.14
     type bilangan : integer
     x, y : bilangan // awal: UNINITIALIZED
+algoritma
+    input(x)
+    output(x * PI)
+endprogram`;
+
+const SKELETON_SNIPPET_EN = `program ProgramName
+kamus
+    constant PI : real = 3.14
+    type bilangan : integer
+    x, y : bilangan // initially: UNINITIALIZED
 algoritma
     input(x)
     output(x * PI)
@@ -211,98 +221,149 @@ lvalue         = IDENTIFIER { "." IDENTIFIER } ;`;
 
 interface EbnfCardItem {
   id: string;
-  badge: string;
-  title: string;
+  badgeId: string;
+  badgeEn: string;
+  titleId: string;
+  titleEn: string;
   searchKeywords: string;
-  items: Array<{ label: string; detail: string }>;
+  items: Array<{
+    labelId: string;
+    labelEn: string;
+    detailId: string;
+    detailEn: string;
+  }>;
 }
 
 const EBNF_SECTIONS: EbnfCardItem[] = [
   {
     id: "lexical",
-    badge: "SPEC.md · Bab 2 & DECISIONS #8–9",
-    title: "Aturan Leksikal, Literal & Komentar",
+    badgeId: "SPEC.md · Bab 2 & DECISIONS #8–9",
+    badgeEn: "SPEC.md · Ch. 2 & DECISIONS #8–9",
+    titleId: "Aturan Leksikal, Literal & Komentar",
+    titleEn: "Lexical Rules, Literals & Comments",
     searchKeywords: "lexical literal integer real string char boolean comment smart quotes arrow",
     items: [
       {
-        label: "integer (int64 wrap-around)",
-        detail:
+        labelId: "integer (int64 wrap-around)",
+        labelEn: "integer (int64 wrap-around)",
+        detailId:
           "Bilangan bulat 64-bit signed (-9223372036854775808 s.d. 9223372036854775807) dengan perilaku wrap-around identik `int64` di Go.",
+        detailEn:
+          "64-bit signed integers (-9223372036854775808 to 9223372036854775807) with two's-complement wrap-around matching Go's `int64`.",
       },
       {
-        label: "real (IEEE-754 float64)",
-        detail:
+        labelId: "real (IEEE-754 float64)",
+        labelEn: "real (IEEE-754 float64)",
+        detailId:
           "Bilangan desimal memakai titik (`3.14`, `-0.5`). Format output mengikuti `fmt.Println` Go (bilangan bulat seperti `314.0` dicetak `314`).",
+        detailEn:
+          "Decimal floating-point values using dot notation (`3.14`, `-0.5`). Output formatting matches Go's `fmt.Println` (whole floats like `314.0` print as `314`).",
       },
       {
-        label: "char & string",
-        detail:
+        labelId: "char & string",
+        labelEn: "char & string",
+        detailId:
           "`char` diapit petik tunggal (`'A'`, disimpan sebagai kode integer ASCII/Unicode). `string` diapit petik ganda (`\"Alpro\"`).",
+        detailEn:
+          "`char` uses single quotes (`'A'`, stored internally as an ASCII/Unicode integer code). `string` uses double quotes (`\"Alpro\"`).",
       },
       {
-        label: "Komentar & Normalisasi",
-        detail:
+        labelId: "Komentar & Normalisasi",
+        labelEn: "Comments & Normalization",
+        detailId:
           "Mendukung `// ...` satu baris dan `{ ... }` blok multi-baris. Kutip pintar PowerPoint (`“”`, `‘’`) dan panah Unicode (`←`) otomatis dinormalisasi.",
+        detailEn:
+          "Supports single-line `// ...` and multi-line `{ ... }` block comments. Smart quotes (`“”`, `‘’`) and Unicode arrows (`←`) from slides are automatically normalized.",
       },
     ],
   },
   {
     id: "semantic",
-    badge: "DECISIONS.md · Checker & Runtime",
-    title: "Invarian Semantic Checker & Runtime",
-    searchKeywords: "semantic checker kamus uninitialized constant else if boolean max_steps disambiguasi",
+    badgeId: "DECISIONS.md · Checker & Runtime",
+    badgeEn: "DECISIONS.md · Checker & Runtime",
+    titleId: "Invarian Semantic Checker & Runtime",
+    titleEn: "Semantic Checker & Runtime Invariants",
+    searchKeywords: "semantic checker kamus uninitialized constant else if boolean max_steps disambiguasi disambiguation",
     items: [
       {
-        label: "Urutan Bebas di Kamus",
-        detail:
+        labelId: "Urutan Bebas di Kamus",
+        labelEn: "Free Declaration Order in Kamus",
+        detailId:
           "Tahap 1 memindai `type` (alias & struct) lebih dulu, sehingga variabel `t : date` sah meski ditulis sebelum `type date < ... >`.",
+        detailEn:
+          "Pass 1 scans all `type` declarations (aliases & structs) first, so `t : date` is valid even when written before `type date < ... >`.",
       },
       {
-        label: "Konversi Numerik Satu Arah",
-        detail:
+        labelId: "Konversi Numerik Satu Arah",
+        labelEn: "One-Way Numeric Widening",
+        detailId:
           "`integer -> real` otomatis/implisit. Menyimpan `real` ke `integer` ditolak secara statis oleh checker sebelum eksekusi.",
+        detailEn:
+          "`integer -> real` widens implicitly. Assigning a `real` expression into an `integer` variable is rejected statically by the checker.",
       },
       {
-        label: "Kondisi Boolean Ketat & Short-Circuit",
-        detail:
+        labelId: "Kondisi Boolean Ketat & Short-Circuit",
+        labelEn: "Strict Boolean Conditions & Short-Circuit",
+        detailId:
           "Kondisi `if`, `else if`, `while`, dan `repeat-until` wajib bertipe `boolean` (tanpa truthiness implisit). `and`/`or` bersifat short-circuit.",
+        detailEn:
+          "`if`, `else if`, `while`, and `repeat-until` conditions must be strictly `boolean` (no implicit truthiness). `and`/`or` evaluate short-circuit.",
       },
       {
-        label: "Disambiguasi `else if` & `x<-5`",
-        detail:
+        labelId: "Disambiguasi `else if` & `x<-5`",
+        labelEn: "`else if` & `x<-5` Disambiguation",
+        detailId:
           "`else if` pada baris sama berbagi satu `endif`; `else` diikuti `if` baris baru dianggap `if` bersarang (dua `endif`). Di ekspresi, `x<-5` dipecah menjadi `x < -5`.",
+        detailEn:
+          "Same-line `else if` chains share one `endif`; `else` followed by a newline `if` forms a nested `if` (two `endif`s). Inside expressions, `x<-5` splits into `x < -5`.",
       },
       {
-        label: "Sentinel UNINITIALIZED & Batas Langkah",
-        detail:
+        labelId: "Sentinel UNINITIALIZED & Batas Langkah",
+        labelEn: "UNINITIALIZED Sentinel & Step Limit",
+        detailId:
           "Membaca variabel/field sebelum di-assign atau dibaca `input()` memicu RuntimeError. Eksekusi web dibatasi `max_steps` untuk mencegah infinite loop.",
+        detailEn:
+          "Reading any variable or struct field before assignment or `input()` raises a RuntimeError. Web execution enforces `max_steps` to guard against infinite loops.",
       },
     ],
   },
   {
     id: "go-parity",
-    badge: "Go 100% Parity · package main",
-    title: "Pemetaan Paritas Pseudocode -> Go",
+    badgeId: "Go 100% Parity · package main",
+    badgeEn: "Go 100% Parity · package main",
+    titleId: "Pemetaan Paritas Pseudocode -> Go",
+    titleEn: "Pseudocode -> Go Parity Mapping",
     searchKeywords: "go parity int64 float64 fmt.Scan fmt.Println struct deep copy div mod",
     items: [
       {
-        label: "integer / real / boolean / char",
-        detail: "`integer -> int64`, `real -> float64`, `boolean -> bool`, `char -> rune`, `string -> string`.",
+        labelId: "integer / real / boolean / char",
+        labelEn: "integer / real / boolean / char",
+        detailId: "`integer -> int64`, `real -> float64`, `boolean -> bool`, `char -> rune`, `string -> string`.",
+        detailEn: "`integer -> int64`, `real -> float64`, `boolean -> bool`, `char -> rune`, `string -> string`.",
       },
       {
-        label: "Pembagian `/` vs `div` / `mod`",
-        detail:
+        labelId: "Pembagian `/` vs `div` / `mod`",
+        labelEn: "Division `/` vs `div` / `mod`",
+        detailId:
           "`a / b` ditranspilasi ke `float64(a) / float64(b)`. `a div b` -> `a / b` (truncate toward zero), `a mod b` -> `a % b` (tanda mengikuti dividen).",
+        detailEn:
+          "`a / b` transpiles to `float64(a) / float64(b)`. `a div b` -> `a / b` (truncates toward zero), `a mod b` -> `a % b` (sign follows dividend).",
       },
       {
-        label: "Input & Output",
-        detail:
+        labelId: "Input & Output",
+        labelEn: "Input & Output",
+        detailId:
           "`input(a, b)` -> `fmt.Scan(&a, &b)` (pemisah spasi/newline). `output(a, b)` -> `fmt.Println(a, b)` (pemisah satu spasi + newline).",
+        detailEn:
+          "`input(a, b)` -> `fmt.Scan(&a, &b)` (whitespace-separated tokens). `output(a, b)` -> `fmt.Println(a, b)` (single-space separated + newline).",
       },
       {
-        label: "Tipe Bentukan Struct (Value Copy)",
-        detail:
+        labelId: "Tipe Bentukan Struct (Value Copy)",
+        labelEn: "Struct Record Types (Value Copy)",
+        detailId:
           "`type Titik < x, y : real >` -> `type Titik struct { x float64; y float64 }`. Assignment `p2 <- p1` melakukan salinan mendalam (*value semantics*).",
+        detailEn:
+          "`type Titik < x, y : real >` -> `type Titik struct { x float64; y float64 }`. Assignment `p2 <- p1` performs a deep copy (*value semantics*).",
       },
     ],
   },
@@ -320,7 +381,7 @@ function Inline({ text }: { text: string }) {
           return (
             <code
               key={i}
-              className="rounded border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-1 py-px font-mono text-[0.85em] text-[var(--nc-brand)] dark:text-sky-300"
+              className="rounded border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-1 py-px font-mono text-[0.85em] text-[var(--nc-brand)] dark:text-[#5eead4]"
             >
               {part.slice(1, -1)}
             </code>
@@ -417,13 +478,19 @@ function CopyButton({ text, label }: { text: string; label?: string }) {
   );
 }
 
-function CodeExample({ example }: { example: DocExample }) {
+function CodeExample({ example, isEn }: { example: DocExample; isEn: boolean }) {
   const hasOutput = example.output !== undefined;
   return (
     <div className="w-fit max-w-full min-w-[min(100%,340px)] overflow-hidden rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)] shadow-xs">
       <div className="flex items-center justify-between gap-6 border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-3 py-1.5">
         <span className="font-mono text-[10px] font-semibold tracking-wider text-[var(--nc-fg-muted)]">
-          {hasOutput ? "PROGRAM LENGKAP" : "POTONGAN KODE"}
+          {hasOutput
+            ? isEn
+              ? "COMPLETE PROGRAM"
+              : "PROGRAM LENGKAP"
+            : isEn
+              ? "CODE SNIPPET"
+              : "POTONGAN KODE"}
         </span>
         <CopyButton text={example.code} />
       </div>
@@ -456,13 +523,13 @@ function CodeExample({ example }: { example: DocExample }) {
   );
 }
 
-function MistakeCard({ mistake }: { mistake: DocMistake }) {
+function MistakeCard({ mistake, isEn }: { mistake: DocMistake; isEn: boolean }) {
   return (
     <div className="w-fit max-w-full overflow-hidden rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)] shadow-xs">
       <div className="flex items-center gap-2 border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-3 py-2">
         <Lightbulb className="h-3.5 w-3.5 shrink-0 text-[var(--nc-medium)]" />
         <span className="font-mono text-[10px] font-semibold tracking-wider text-[var(--nc-fg-muted)]">
-          KESALAHAN UMUM
+          {isEn ? "COMMON MISTAKE" : "KESALAHAN UMUM"}
         </span>
         <span className="text-sm font-semibold text-[var(--nc-fg)]">{mistake.title}</span>
       </div>
@@ -470,12 +537,12 @@ function MistakeCard({ mistake }: { mistake: DocMistake }) {
       <div className="md:flex">
         <div className="min-w-0 border-[var(--nc-border-subtle)] md:border-r">
           <div className="flex items-center gap-1.5 px-3 pt-2 text-[11px] font-semibold text-[var(--nc-hard)]">
-            <CircleX className="h-3.5 w-3.5" strokeWidth={2.5} /> Salah
+            <CircleX className="h-3.5 w-3.5" strokeWidth={2.5} /> {isEn ? "Wrong" : "Salah"}
           </div>
           <CodeLines code={mistake.wrong} />
           {mistake.input !== undefined ? (
             <div className="px-3 pb-2 font-mono text-xs text-[var(--nc-fg-muted)]">
-              dengan input:{" "}
+              {isEn ? "with input:" : "dengan input:"}{" "}
               <span className="text-[var(--nc-brand)] dark:text-sky-300">{mistake.input}</span>
             </div>
           ) : null}
@@ -487,7 +554,7 @@ function MistakeCard({ mistake }: { mistake: DocMistake }) {
 
         <div className="min-w-0 border-t border-[var(--nc-border-subtle)] md:border-t-0">
           <div className="flex items-center gap-1.5 px-3 pt-2 text-[11px] font-semibold text-[var(--nc-emerald-bright)]">
-            <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2.5} /> Benar
+            <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2.5} /> {isEn ? "Correct" : "Benar"}
           </div>
           <CodeLines code={mistake.right} />
         </div>
@@ -500,7 +567,7 @@ function MistakeCard({ mistake }: { mistake: DocMistake }) {
   );
 }
 
-function Block({ block }: { block: DocBlock }) {
+function Block({ block, isEn }: { block: DocBlock; isEn: boolean }) {
   const bodyText = "text-[14.5px] leading-7 text-[var(--nc-fg-secondary)]";
   switch (block.kind) {
     case "p":
@@ -512,9 +579,9 @@ function Block({ block }: { block: DocBlock }) {
     case "h3":
       return <h3 className="pt-2 text-base font-semibold text-[var(--nc-fg)]">{block.text}</h3>;
     case "code":
-      return <CodeExample example={block.example} />;
+      return <CodeExample example={block.example} isEn={isEn} />;
     case "mistake":
-      return <MistakeCard mistake={block.mistake} />;
+      return <MistakeCard mistake={block.mistake} isEn={isEn} />;
     case "list":
       return (
         <ul className={cn("space-y-1.5", bodyText)}>
@@ -533,7 +600,7 @@ function Block({ block }: { block: DocBlock }) {
         <ol className={cn("space-y-2", bodyText)}>
           {block.items.map((item, i) => (
             <li key={i} className="flex gap-3">
-              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--nc-brand-tint)] font-mono text-xs font-bold text-[var(--nc-brand)] dark:text-sky-300">
+              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--nc-brand-tint)] font-mono text-xs font-bold text-[var(--nc-brand)] dark:text-[#5eead4]">
                 {i + 1}
               </span>
               <span>
@@ -590,19 +657,19 @@ function Block({ block }: { block: DocBlock }) {
       const tone = {
         warning: {
           Icon: TriangleAlert,
-          label: "Perhatian",
+          label: isEn ? "Warning" : "Perhatian",
           box: "border border-[var(--nc-medium)]/35 bg-[var(--nc-medium-bg)] text-[var(--nc-fg)]",
           icon: "text-[var(--nc-medium)]",
         },
         info: {
           Icon: Info,
-          label: "Catatan",
+          label: isEn ? "Note" : "Catatan",
           box: "border border-[var(--nc-brand)]/30 bg-[var(--nc-brand-tint)] text-[var(--nc-fg)]",
-          icon: "text-[var(--nc-brand)] dark:text-sky-300",
+          icon: "text-[var(--nc-brand)] dark:text-[#5eead4]",
         },
         tip: {
           Icon: Lightbulb,
-          label: "Tips",
+          label: isEn ? "Tip" : "Tips",
           box: "border border-[var(--nc-emerald)]/35 bg-[var(--nc-emerald-tint)] text-[var(--nc-fg)]",
           icon: "text-[var(--nc-emerald-bright)]",
         },
@@ -634,6 +701,7 @@ function sectionText(section: DocSection): string {
 
 export function DocsView() {
   const locale = useLocale();
+  const isEn = locale === "en";
   const t = useT();
   const progress = useProgress();
 
@@ -648,9 +716,12 @@ export function DocsView() {
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
   const [quizFinished, setQuizFinished] = useState(false);
 
+  const docSections = useMemo(() => getDocSections(locale), [locale]);
+  const flashQuizQuestions = useMemo(() => getLocalizedFlashQuiz(locale), [locale]);
+
   const sectionById = useMemo(
-    () => new Map(DOC_SECTIONS.map((s) => [s.id, s])),
-    []
+    () => new Map(docSections.map((s) => [s.id, s])),
+    [docSections]
   );
 
   const activeChapter = useMemo(
@@ -661,29 +732,32 @@ export function DocsView() {
   const displayedDocSections = useMemo(() => {
     const q = chapterQuery.trim().toLowerCase();
     if (q) {
-      return DOC_SECTIONS.filter((s) => sectionText(s).includes(q));
+      return docSections.filter((s) => sectionText(s).includes(q));
     }
     if (showAllChapters) {
-      return DOC_SECTIONS;
+      return docSections;
     }
     return activeChapter.sectionIds
       .map((id) => sectionById.get(id))
       .filter((s): s is DocSection => Boolean(s));
-  }, [chapterQuery, showAllChapters, activeChapter, sectionById]);
+  }, [chapterQuery, showAllChapters, activeChapter, sectionById, docSections]);
 
   const filteredEbnfSections = useMemo(() => {
     const q = ebnfQuery.trim().toLowerCase();
     if (!q) return EBNF_SECTIONS;
-    return EBNF_SECTIONS.filter(
-      (s) =>
-        s.title.toLowerCase().includes(q) ||
+    return EBNF_SECTIONS.filter((s) => {
+      const title = isEn ? s.titleEn : s.titleId;
+      return (
+        title.toLowerCase().includes(q) ||
         s.searchKeywords.toLowerCase().includes(q) ||
-        s.items.some(
-          (item) =>
-            item.label.toLowerCase().includes(q) || item.detail.toLowerCase().includes(q)
-        )
-    );
-  }, [ebnfQuery]);
+        s.items.some((item) => {
+          const label = isEn ? item.labelEn : item.labelId;
+          const detail = isEn ? item.detailEn : item.detailId;
+          return label.toLowerCase().includes(q) || detail.toLowerCase().includes(q);
+        })
+      );
+    });
+  }, [ebnfQuery, isEn]);
 
   const handleOpenQuiz = () => {
     setMode("quiz");
@@ -706,16 +780,16 @@ export function DocsView() {
   };
 
   // Quiz handlers
-  const currentQuestion = FLASH_QUIZ_QUESTIONS[quizIndex];
+  const currentQuestion = flashQuizQuestions[quizIndex];
   const selectedOption = currentQuestion ? quizAnswers[currentQuestion.id] : undefined;
-  const totalQuestions = FLASH_QUIZ_QUESTIONS.length;
+  const totalQuestions = flashQuizQuestions.length;
 
   const currentQuizScore = useMemo(
     () =>
-      FLASH_QUIZ_QUESTIONS.reduce((acc, q) => {
+      flashQuizQuestions.reduce((acc, q) => {
         return acc + (quizAnswers[q.id] === q.correctIndex ? 1 : 0);
       }, 0),
-    [quizAnswers]
+    [quizAnswers, flashQuizQuestions]
   );
 
   const handleChooseOption = (optionIndex: number) => {
@@ -938,10 +1012,10 @@ export function DocsView() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-semibold">
-                  <span className="rounded-lg border border-[var(--nc-brand)]/40 bg-[var(--nc-brand-tint)] px-2.5 py-1 text-[var(--nc-brand)] dark:text-sky-300">
+                  <span className="rounded-lg border border-[var(--nc-brand)]/40 bg-[var(--nc-brand-tint)] px-2.5 py-1 text-[var(--nc-brand)] dark:text-[#5eead4]">
                     SPEC.md · W1-W15
                   </span>
-                  <span className="rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-cyan-700 dark:text-cyan-300">
+                  <span className="rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1 text-cyan-700 dark:text-[#5eead4]">
                     Go 100% Parity
                   </span>
                 </div>
@@ -964,7 +1038,7 @@ export function DocsView() {
                     </div>
 
                     <div className="overflow-hidden rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)]">
-                      <CodeLines code={SKELETON_SNIPPET} compact />
+                      <CodeLines code={isEn ? SKELETON_SNIPPET_EN : SKELETON_SNIPPET_ID} compact />
                     </div>
                   </div>
 
@@ -1204,7 +1278,13 @@ export function DocsView() {
                             Pseudocode Struct (Deep-Copy)
                           </span>
                           <pre className="mt-2 overflow-x-auto font-mono text-[11.5px] leading-5 text-[var(--nc-fg-secondary)]">
-{`type Titik <
+{isEn
+  ? `type Titik <
+    x, y : real
+>
+p1, p2 : Titik
+p2 <- p1 // value copy`
+  : `type Titik <
     x, y : real
 >
 p1, p2 : Titik
@@ -1263,7 +1343,7 @@ p2 = p1 // value copy Go`}
                 <button
                   type="button"
                   onClick={handleOpenQuiz}
-                  className="nc-press inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--nc-emerald)] px-4 py-2.5 text-xs font-bold text-[#041309] shadow-xs transition-opacity hover:opacity-90"
+                  className="nc-press inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--nc-emerald)] px-4 py-2.5 text-xs font-bold text-[#041718] shadow-xs transition-opacity hover:opacity-90"
                 >
                   <span>
                     {locale === "en"
@@ -1281,7 +1361,7 @@ p2 = p1 // value copy Go`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--nc-brand)] dark:text-sky-300">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--nc-brand)] dark:text-[#5eead4]">
                       {locale === "en" ? "DETAILED CURRICULUM GUIDE" : "PANDUAN LENGKAP BAB SPESIFIKASI"}
                     </span>
                     <h2 className="mt-0.5 text-lg font-bold text-[var(--nc-fg)]">
@@ -1365,7 +1445,7 @@ p2 = p1 // value copy Go`}
                         id={sec.id}
                         className="scroll-mt-20 rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-5 shadow-xs"
                       >
-                        <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--nc-brand)] dark:text-sky-300">
+                        <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--nc-brand)] dark:text-[#5eead4]">
                           {sec.group}
                         </div>
                         <h3 className="mt-1 text-xl font-bold tracking-tight text-[var(--nc-fg)]">
@@ -1374,7 +1454,7 @@ p2 = p1 // value copy Go`}
                         <p className="mt-1 text-xs text-[var(--nc-fg-muted)]">{sec.summary}</p>
                         <div className="mt-4 space-y-4">
                           {sec.blocks.map((block, idx) => (
-                            <Block key={idx} block={block} />
+                            <Block key={idx} block={block} isEn={isEn} />
                           ))}
                         </div>
                       </article>
@@ -1521,7 +1601,7 @@ p2 = p1 // value copy Go`}
                             className={cn(
                               "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold",
                               isAnswered && isCorrect
-                                ? "bg-[var(--nc-emerald)] text-[#041309]"
+                                ? "bg-[var(--nc-emerald)] text-[#041718]"
                                 : isAnswered && isSelected && !isCorrect
                                   ? "bg-[var(--nc-hard)] text-white"
                                   : "bg-[var(--nc-bg-interactive)] text-[var(--nc-fg-secondary)]"
@@ -1642,7 +1722,7 @@ p2 = p1 // value copy Go`}
                     <div className="text-xs font-bold uppercase tracking-wider text-[var(--nc-fg-muted)]">
                       {locale === "en" ? "Answer Breakdown" : "Ringkasan Jawaban"}
                     </div>
-                    {FLASH_QUIZ_QUESTIONS.map((q, idx) => {
+                    {flashQuizQuestions.map((q, idx) => {
                       const picked = quizAnswers[q.id];
                       const ok = picked === q.correctIndex;
                       return (
@@ -1711,9 +1791,11 @@ p2 = p1 // value copy Go`}
               <section className="overflow-hidden rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] shadow-xs">
                 <div className="flex items-center justify-between gap-2 border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] px-4 py-2.5">
                   <div className="flex items-center gap-2">
-                    <FileCode2 className="h-4 w-4 text-[var(--nc-brand)]" />
+                    <FileCode2 className="h-4 w-4 text-[var(--nc-brand)] dark:text-[#5eead4]" />
                     <span className="font-mono text-xs font-bold text-[var(--nc-fg)]">
-                      docs/SPEC.md · Tata Bahasa Formal (EBNF)
+                      {isEn
+                        ? "docs/SPEC.md · Formal Grammar (EBNF)"
+                        : "docs/SPEC.md · Tata Bahasa Formal (EBNF)"}
                     </span>
                   </div>
                   <CopyButton text={EBNF_GRAMMAR} />
@@ -1749,7 +1831,7 @@ p2 = p1 // value copy Go`}
                     <tbody className="divide-y divide-[var(--nc-border-subtle)]/70">
                       {PRECEDENCE_LEVELS.map((row) => (
                         <tr key={row.level} className="hover:bg-[var(--nc-bg-interactive)]/40">
-                          <td className="px-4 py-2 font-mono font-bold text-[var(--nc-brand)] dark:text-sky-300">
+                          <td className="px-4 py-2 font-mono font-bold text-[var(--nc-brand)] dark:text-[#5eead4]">
                             {row.level}
                           </td>
                           <td className="px-4 py-2 font-mono font-semibold text-[var(--nc-fg)]">
@@ -1776,22 +1858,24 @@ p2 = p1 // value copy Go`}
                     className="rounded-2xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] p-4 shadow-xs"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h2 className="text-sm font-bold text-[var(--nc-fg)]">{sec.title}</h2>
+                      <h2 className="text-sm font-bold text-[var(--nc-fg)]">
+                        {isEn ? sec.titleEn : sec.titleId}
+                      </h2>
                       <span className="rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--nc-fg-muted)]">
-                        {sec.badge}
+                        {isEn ? sec.badgeEn : sec.badgeId}
                       </span>
                     </div>
                     <div className="mt-3 grid grid-cols-1 gap-2.5 md:grid-cols-2">
                       {sec.items.map((item) => (
                         <div
-                          key={item.label}
+                          key={item.labelId}
                           className="rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] p-3"
                         >
                           <div className="font-mono text-xs font-bold text-[var(--nc-fg)]">
-                            {item.label}
+                            {isEn ? item.labelEn : item.labelId}
                           </div>
                           <p className="mt-1 text-xs leading-relaxed text-[var(--nc-fg-secondary)]">
-                            <Inline text={item.detail} />
+                            <Inline text={isEn ? item.detailEn : item.detailId} />
                           </p>
                         </div>
                       ))}

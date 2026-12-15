@@ -19,12 +19,14 @@ import {
   Terminal,
 } from "lucide-react";
 import {
-  COURSE_TRACKS,
   DAG_NODES,
-  PROBLEMS,
-  SANDBOX_EXAMPLES,
-  getProblemsForDagNode,
+  getLocalizedCourseTracks,
+  getLocalizedProblems,
+  getLocalizedSandboxExamples,
+  type DagNodeId,
   type Difficulty,
+  type ProblemItem,
+  type SandboxExampleItem,
 } from "@/lib/curriculum";
 import { toggleLocale, useLocale, useT } from "@/lib/locale";
 import { useProgress } from "@/lib/progress-store";
@@ -101,9 +103,12 @@ function fuzzyScore(query: string, target: string): number {
   return Math.max(5, Math.min(55, score));
 }
 
-function pickRandomProblemId(solvedSet: Set<string>): string | null {
-  const unsolved = PROBLEMS.filter((p) => !solvedSet.has(p.id));
-  const pool = unsolved.length > 0 ? unsolved : PROBLEMS;
+function pickRandomProblemId(
+  problems: ProblemItem[],
+  solvedSet: Set<string>
+): string | null {
+  const unsolved = problems.filter((p) => !solvedSet.has(p.id));
+  const pool = unsolved.length > 0 ? unsolved : problems;
   if (pool.length === 0) return null;
   const idx = Math.floor(Math.random() * pool.length);
   return pool[idx]?.id ?? null;
@@ -158,6 +163,26 @@ function CommandPaletteInner({
     [progress.completedLessons]
   );
 
+  const localizedProblems = useMemo(() => getLocalizedProblems(locale), [locale]);
+  const localizedTracks = useMemo(() => getLocalizedCourseTracks(locale), [locale]);
+  const localizedExamples = useMemo(
+    () => getLocalizedSandboxExamples(locale),
+    [locale]
+  );
+
+  const problemsByDagNode = useMemo(() => {
+    const map = new Map<DagNodeId, ProblemItem[]>();
+    for (const problem of localizedProblems) {
+      const list = map.get(problem.dagNodeId);
+      if (list) {
+        list.push(problem);
+      } else {
+        map.set(problem.dagNodeId, [problem]);
+      }
+    }
+    return map;
+  }, [localizedProblems]);
+
   useEffect(() => {
     if (stage === "enter") {
       inputRef.current?.focus();
@@ -170,17 +195,29 @@ function CommandPaletteInner({
       router.push(href);
     };
 
+    const localizeExampleTag = (tag: SandboxExampleItem["tag"]): string => {
+      if (tag === "Dasar") return t.sandbox.tags.basics;
+      if (tag === "If") return t.sandbox.tags.ifBranch;
+      if (tag === "Loop") return t.sandbox.tags.loop;
+      if (tag === "Struct") return t.sandbox.tags.struct;
+      return t.sandbox.tags.kamus;
+    };
+
     // 1. 11 DAG Roadmap Topics
     const dagItems: PaletteItem[] = DAG_NODES.map((node, index) => {
-      const nodeProblems = getProblemsForDagNode(node.id);
+      const nodeProblems = problemsByDagNode.get(node.id) ?? [];
       const solvedInNode = nodeProblems.filter((p) => solvedSet.has(p.id)).length;
       const title = locale === "en" ? node.titleEn : node.titleId;
+      const weeks = locale === "en" ? node.weeksEn : node.weeks;
       return {
         id: `dag:${node.id}`,
         category: "dag",
         title,
-        subtitle: `Node DAG #${index + 1} · ${solvedInNode}/${nodeProblems.length} ${t.common.solved} · ${node.weeks}`,
-        searchText: `${node.id} ${node.titleId} ${node.titleEn} ${node.shortId} ${node.shortEn} ${node.weeks} dag roadmap peta`,
+        subtitle:
+          locale === "en"
+            ? `DAG Node #${index + 1} · ${solvedInNode}/${nodeProblems.length} ${t.common.solved} · ${weeks}`
+            : `Node DAG #${index + 1} · ${solvedInNode}/${nodeProblems.length} ${t.common.solved} · ${weeks}`,
+        searchText: `${node.id} ${node.titleId} ${node.titleEn} ${node.shortId} ${node.shortEn} ${node.weeks} ${node.weeksEn} dag roadmap peta`,
         badgeText: locale === "en" ? "DAG Map" : "Peta DAG",
         solved: nodeProblems.length > 0 && solvedInNode === nodeProblems.length,
         onSelect: () => navigate(`/roadmap?node=${node.id}`),
@@ -188,7 +225,7 @@ function CommandPaletteInner({
     });
 
     // 2. 143 Practice Problems
-    const problemItems: PaletteItem[] = PROBLEMS.map((problem) => {
+    const problemItems: PaletteItem[] = localizedProblems.map((problem) => {
       const isSolved = solvedSet.has(problem.id);
       const statusText = isSolved ? ` · ${t.common.solved}` : "";
       return {
@@ -204,7 +241,7 @@ function CommandPaletteInner({
     });
 
     // 3. Course Lessons (16 lessons across 4 tracks)
-    const courseItems: PaletteItem[] = COURSE_TRACKS.flatMap((track) =>
+    const courseItems: PaletteItem[] = localizedTracks.flatMap((track) =>
       track.lessons.map((lesson) => {
         const lessonKey = `${track.slug}/${lesson.slug}`;
         const done = completedLessonsSet.has(lessonKey);
@@ -222,16 +259,19 @@ function CommandPaletteInner({
     );
 
     // 4. 36 Sandbox Examples
-    const exampleItems: PaletteItem[] = SANDBOX_EXAMPLES.map((ex) => ({
-      id: `example:${ex.id}`,
-      category: "examples",
-      title: ex.filename,
-      subtitle: `${ex.title} · ${ex.category} · ${ex.weekBadge}`,
-      searchText: `${ex.filename} ${ex.title} ${ex.category} ${ex.tag} ${ex.description} pseudo fixture`,
-      badgeText: ex.tag,
-      onSelect: () =>
-        navigate(`/sandbox?example=${encodeURIComponent(ex.filename)}`),
-    }));
+    const exampleItems: PaletteItem[] = localizedExamples.map((ex) => {
+      const localizedTag = localizeExampleTag(ex.tag);
+      return {
+        id: `example:${ex.id}`,
+        category: "examples",
+        title: ex.filename,
+        subtitle: `${ex.title} · ${ex.category} · ${ex.weekBadge}`,
+        searchText: `${ex.filename} ${ex.title} ${ex.category} ${ex.tag} ${localizedTag} ${ex.description} pseudo fixture`,
+        badgeText: localizedTag,
+        onSelect: () =>
+          navigate(`/sandbox?example=${encodeURIComponent(ex.filename)}`),
+      };
+    });
 
     // 5. Quick Actions
     const actionItems: PaletteItem[] = [
@@ -275,7 +315,7 @@ function CommandPaletteInner({
             : "Langsung kerjakan soal Alpro 1 yang belum selesai",
         searchText: "random acak soal latihan practice",
         onSelect: () => {
-          const id = pickRandomProblemId(solvedSet);
+          const id = pickRandomProblemId(localizedProblems, solvedSet);
           if (id) navigate(`/problems/${id}`);
         },
       },
@@ -302,8 +342,8 @@ function CommandPaletteInner({
         title: t.commandPalette.actions.toggleLocale,
         subtitle:
           locale === "id"
-            ? "Switch UI chrome to English (EN)"
-            : "Ubah antarmuka ke Bahasa Indonesia (ID)",
+            ? "Ubah antarmuka & kurikulum ke English (EN)"
+            : "Switch UI & curriculum to Bahasa Indonesia (ID)",
         searchText: "language bahasa locale indonesia english id en",
         onSelect: () => {
           toggleLocale();
@@ -336,16 +376,16 @@ function CommandPaletteInner({
           category: "problems" as const,
           label:
             locale === "en"
-              ? `PRACTICE PROBLEMS (${PROBLEMS.length})`
-              : `SOAL LATIHAN (${PROBLEMS.length})`,
+              ? `PRACTICE PROBLEMS (${localizedProblems.length})`
+              : `SOAL LATIHAN (${localizedProblems.length})`,
           items: problemItems.slice(0, 4),
         },
         {
           category: "examples" as const,
           label:
             locale === "en"
-              ? `SANDBOX FIXTURES (${SANDBOX_EXAMPLES.length} .pseudo)`
-              : `FIXTURE SANDBOX (${SANDBOX_EXAMPLES.length} .pseudo)`,
+              ? `SANDBOX FIXTURES (${localizedExamples.length} .pseudo)`
+              : `FIXTURE SANDBOX (${localizedExamples.length} .pseudo)`,
           items: exampleItems.slice(0, 3),
         },
         {
@@ -413,7 +453,21 @@ function CommandPaletteInner({
     ];
 
     return sections.filter((section) => section.items.length > 0);
-  }, [completedLessonsSet, isDark, locale, onClose, onOpenSettings, query, router, solvedSet, t]);
+  }, [
+    completedLessonsSet,
+    isDark,
+    locale,
+    localizedExamples,
+    localizedProblems,
+    localizedTracks,
+    onClose,
+    onOpenSettings,
+    problemsByDagNode,
+    query,
+    router,
+    solvedSet,
+    t,
+  ]);
 
   const flatItems = useMemo(
     () => grouped.flatMap((section) => section.items),
@@ -463,7 +517,7 @@ function CommandPaletteInner({
 
   const renderIcon = (item: PaletteItem) => {
     if (item.category === "dag") {
-      return <GitFork className="h-4 w-4 text-[var(--nc-brand)]" />;
+      return <GitFork className="h-4 w-4 text-[var(--nc-brand)] dark:text-[#5eead4]" />;
     }
     if (item.category === "problems") {
       return item.solved ? (
@@ -473,16 +527,16 @@ function CommandPaletteInner({
       );
     }
     if (item.category === "courses") {
-      return <BookOpen className="h-4 w-4 text-[var(--nc-brand)]" />;
+      return <BookOpen className="h-4 w-4 text-[var(--nc-brand)] dark:text-[#5eead4]" />;
     }
     if (item.category === "examples") {
       return <FileCode2 className="h-4 w-4 text-[var(--nc-emerald)]" />;
     }
     if (item.id === "action:sandbox") {
-      return <Terminal className="h-4 w-4 text-[var(--nc-brand)]" />;
+      return <Terminal className="h-4 w-4 text-[var(--nc-brand)] dark:text-[#5eead4]" />;
     }
     if (item.id === "action:trace") {
-      return <Table2 className="h-4 w-4 text-[var(--nc-brand)]" />;
+      return <Table2 className="h-4 w-4 text-[var(--nc-brand)] dark:text-[#5eead4]" />;
     }
     if (item.id === "action:random-problem") {
       return <Shuffle className="h-4 w-4 text-[var(--nc-emerald)]" />;
@@ -495,7 +549,7 @@ function CommandPaletteInner({
       );
     }
     if (item.id === "action:toggle-locale") {
-      return <Globe className="h-4 w-4 text-[var(--nc-brand)]" />;
+      return <Globe className="h-4 w-4 text-[var(--nc-brand)] dark:text-[#5eead4]" />;
     }
     if (item.id === "action:settings") {
       return <SlidersHorizontal className="h-4 w-4 text-[var(--nc-fg-muted)]" />;
@@ -530,7 +584,7 @@ function CommandPaletteInner({
       >
         {/* Search Input Header */}
         <div className="flex items-center gap-3 border-b border-[var(--nc-border-subtle)] px-4 py-3.5">
-          <Search className="h-4 w-4 shrink-0 text-[var(--nc-brand)]" />
+          <Search className="h-4 w-4 shrink-0 text-[var(--nc-brand)] dark:text-[#5eead4]" />
           <input
             ref={inputRef}
             type="text"
@@ -547,7 +601,7 @@ function CommandPaletteInner({
             className="w-full bg-transparent text-sm text-[var(--nc-fg)] placeholder:text-[var(--nc-fg-muted)] focus:outline-none"
           />
           <div className="flex shrink-0 items-center gap-1.5">
-            <kbd className="hidden sm:inline-flex items-center rounded-md border border-[var(--nc-brand)]/30 bg-[var(--nc-brand-tint)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--nc-brand)] dark:text-[#93c5fd]">
+            <kbd className="hidden sm:inline-flex items-center rounded-md border border-[var(--nc-brand)]/40 bg-[var(--nc-brand-tint)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--nc-brand)] dark:border-[#36ADA3]/40 dark:text-[#5eead4]">
               Ctrl K
             </kbd>
             <button
@@ -636,7 +690,7 @@ function CommandPaletteInner({
                             </kbd>
                           ) : null}
                           {isActive ? (
-                            <span className="rounded-md bg-[var(--nc-brand)] px-2 py-0.5 text-[11px] font-semibold text-white">
+                            <span className="rounded-md bg-[var(--nc-brand)] px-2 py-0.5 text-[11px] font-semibold text-white dark:bg-[var(--nc-emerald)] dark:text-[#041718]">
                               Enter
                             </span>
                           ) : null}
@@ -667,8 +721,8 @@ function CommandPaletteInner({
           </div>
           <span className="font-mono text-[11px] font-medium text-[var(--nc-fg-secondary)]">
             {locale === "en"
-              ? `${PROBLEMS.length} Problems · ${SANDBOX_EXAMPLES.length} Fixtures Indexed Locally`
-              : `${PROBLEMS.length} Soal · ${SANDBOX_EXAMPLES.length} Fixture Terindeks Lokal`}
+              ? `${localizedProblems.length} Problems · ${localizedExamples.length} Fixtures Indexed Locally`
+              : `${localizedProblems.length} Soal · ${localizedExamples.length} Fixture Terindeks Lokal`}
           </span>
         </div>
       </div>
