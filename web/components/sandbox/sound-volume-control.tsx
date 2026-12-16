@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { Volume2, Volume1, VolumeX, Sliders } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/lib/locale";
+import { useAnimatedPresence } from "@/lib/use-animated-presence";
 
 interface SoundVolumeControlProps {
   volume: number; // 0.0 to 1.0
@@ -18,6 +19,7 @@ export function SoundVolumeControl({
 }: SoundVolumeControlProps) {
   const isEn = useLocale() === "en";
   const [isOpen, setIsOpen] = useState(false);
+  const { mounted: popMounted, stage: popStage } = useAnimatedPresence(isOpen, 165);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const prevVolumeRef = useRef<number>(volume > 0 ? volume : 0.7);
 
@@ -121,8 +123,11 @@ export function SoundVolumeControl({
       </div>
 
       {/* Popover */}
-      {isOpen && (
-        <div className="absolute right-0 top-full mt-2 w-56 rounded-2xl border border-[#e2e2dc] bg-[#ffffff] p-3 shadow-2xl z-[100] animate-in fade-in zoom-in-95 duration-150 dark:border-[var(--nc-border)] dark:bg-[var(--nc-bg-card)]">
+      {popMounted && (
+        <div className={cn(
+          "absolute right-0 top-full mt-2 w-56 rounded-2xl border border-[#e2e2dc] bg-[#ffffff] p-3 shadow-2xl z-[100] dark:border-[var(--nc-border)] dark:bg-[var(--nc-bg-card)]",
+          popStage === "enter" ? "nc-modal-enter" : "nc-modal-exit pointer-events-none"
+        )}>
           <div className="space-y-3">
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-[#64748b] dark:text-[var(--nc-fg-muted)]">

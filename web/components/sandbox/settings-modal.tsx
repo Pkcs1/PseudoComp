@@ -15,6 +15,7 @@ import {
 } from "@/lib/editor-settings";
 import { ThemePreference, setThemePreference, useThemePreference } from "@/lib/theme";
 import { useLocale } from "@/lib/locale";
+import { useAnimatedPresence } from "@/lib/use-animated-presence";
 import { IndentGuides } from "./indent-guides";
 
 type TabId = "appearance" | "editor" | "rainbow";
@@ -584,7 +585,9 @@ export function SettingsModal({
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
-  if (!open) return null;
+  const { mounted, stage } = useAnimatedPresence(open, 175);
+
+  if (!mounted) return null;
 
   const current = TABS.find((t) => t.id === tab)!;
   const resetTab = () => {
@@ -604,7 +607,10 @@ export function SettingsModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-[2px] sm:p-4"
+      className={cn(
+        "fixed inset-0 z-[200] flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-[2px] sm:p-4",
+        stage === "enter" ? "nc-backdrop-enter" : "nc-backdrop-exit pointer-events-none"
+      )}
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -615,7 +621,7 @@ export function SettingsModal({
         aria-modal="true"
         aria-labelledby="settings-title"
         tabIndex={-1}
-        className="w-full sm:max-w-3xl h-[88dvh] sm:h-[min(600px,85dvh)] flex flex-col sm:flex-row overflow-hidden rounded-t-2xl sm:rounded-2xl border border-[#e2e2dc] bg-white shadow-2xl outline-none font-mono dark:border-[var(--nc-border)] dark:bg-[var(--nc-bg-panel)]"
+        className={cn(stage === "enter" ? "nc-modal-enter" : "nc-modal-exit", "w-full sm:max-w-3xl h-[88dvh] sm:h-[min(600px,85dvh)] flex flex-col sm:flex-row overflow-hidden rounded-t-2xl sm:rounded-2xl border border-[#e2e2dc] bg-white shadow-2xl outline-none font-mono dark:border-[var(--nc-border)] dark:bg-[var(--nc-bg-panel)]")}
       >
         {/* Sidebar (desktop) / tab strip (mobile) */}
         <nav className="shrink-0 sm:w-52 border-b sm:border-b-0 sm:border-r border-[#e5e5df] bg-[#fbfbfa] dark:border-[var(--nc-border-subtle)] dark:bg-[var(--nc-bg-card)]">
