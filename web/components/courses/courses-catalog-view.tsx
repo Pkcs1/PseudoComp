@@ -15,6 +15,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { AppShell } from "@/components/shell/app-shell";
+import { MaskText } from "@/components/shell/mask-text";
 import { getLocalizedCourseTracks, type CourseTrack } from "@/lib/curriculum";
 import { useLocale, useT } from "@/lib/locale";
 import { useProgress } from "@/lib/progress-store";
@@ -260,9 +261,13 @@ export function CoursesCatalogView() {
                 : "KURIKULUM ALPRO 1 · CAK1BAB3 · TELKOM UNIVERSITY"}
             </p>
             <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-[var(--nc-fg)] sm:text-3xl">
-              {locale === "en"
-                ? "Course Catalog & Study Tracks"
-                : "Katalog Kursus & Jalur Kuliah"}
+              <MaskText
+                text={
+                  locale === "en"
+                    ? "Course Catalog & Study Tracks"
+                    : "Katalog Kursus & Jalur Kuliah"
+                }
+              />
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-[var(--nc-fg-muted)]">
               {locale === "en"

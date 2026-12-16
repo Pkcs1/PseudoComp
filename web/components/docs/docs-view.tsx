@@ -18,6 +18,7 @@ import {
   Zap,
 } from "lucide-react";
 import { AppShell } from "@/components/shell";
+import { MaskText } from "@/components/shell/mask-text";
 import { getLocalizedFlashQuiz } from "@/lib/curriculum";
 import { getDocSections, DocBlock, DocExample, DocMistake, DocSection } from "@/lib/docs-content";
 import { useLocale, useT } from "@/lib/locale";
@@ -761,9 +762,13 @@ export function DocsView() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <h1 className="text-2xl font-bold tracking-tight text-[var(--nc-fg)] sm:text-[26px]">
-                    {locale === "en"
-                      ? "Kamus, Operator & Alpro 1 Specification Cheatsheet"
-                      : "Cheatsheet Kamus, Operator & Spesifikasi Alpro 1"}
+                    <MaskText
+                      text={
+                        locale === "en"
+                          ? "Kamus, Operator & Alpro 1 Specification Cheatsheet"
+                          : "Cheatsheet Kamus, Operator & Spesifikasi Alpro 1"
+                      }
+                    />
                   </h1>
                   <p className="mt-1 text-sm text-[var(--nc-fg-muted)]">
                     {locale === "en"

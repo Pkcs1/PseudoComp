@@ -12,6 +12,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { AppShell } from "@/components/shell";
+import { MaskText } from "@/components/shell/mask-text";
 import {
   DAG_EDGES,
   DAG_NODES,
@@ -318,9 +319,13 @@ export function RoadmapView() {
                         <span>CAK1BAB3 · 16 {locale === "en" ? "Weeks" : "Minggu"}</span>
                       </div>
                       <h1 className="mt-2 text-lg font-extrabold text-[var(--nc-fg)] sm:text-xl">
-                        {locale === "en"
-                          ? "Weekly Curriculum Schedule (Weeks 1–16)"
-                          : "Jadwal Kurikulum Mingguan Alpro 1 (Minggu 1–16)"}
+                        <MaskText
+                          text={
+                            locale === "en"
+                              ? "Weekly Curriculum Schedule (Weeks 1–16)"
+                              : "Jadwal Kurikulum Mingguan Alpro 1 (Minggu 1–16)"
+                          }
+                        />
                       </h1>
                     </div>
 

@@ -473,11 +473,11 @@ textarea.code-input::selection {
   from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-[data-reveal]:not(.is-revealed),
+[data-reveal]:not([data-reveal="mask"]):not(.is-revealed),
 [data-reveal-group]:not(.is-revealed) > * {
   opacity: 0;
 }
-[data-reveal].is-revealed {
+[data-reveal].is-revealed:not([data-reveal="mask"]) {
   animation: nc-reveal-up 560ms var(--nc-ease-out) backwards;
 }
 [data-reveal-group].is-revealed > * {
@@ -517,7 +517,34 @@ textarea.code-input::selection {
   transform: translateY(-1px);
 }
 
+/* Mask text reveal (data-reveal="mask"): each word slides up out of a clip.
+   Adapted from the "Type > Mask/Stagger" exhibit in
+   github.com/johnpolacek/museum-of-motion (MIT). --i is the word index;
+   the delay is capped at 12 words so long titles stay quick. */
+.nc-mask-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* Room for descenders so the clip does not cut g, p, y. */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.nc-mask-word > span {
+  display: inline-block;
+  transform: translateY(110%);
+}
+[data-reveal="mask"].is-revealed .nc-mask-word > span {
+  transform: translateY(0);
+  animation: nc-mask-up 600ms var(--nc-ease-out) backwards;
+  animation-delay: calc(min(var(--i, 0), 12) * 60ms);
+}
+@keyframes nc-mask-up {
+  from { transform: translateY(110%); }
+  to   { transform: translateY(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .nc-mask-word > span { transform: none; }
   [data-reveal]:not(.is-revealed),
   [data-reveal-group]:not(.is-revealed) > * {
     opacity: 1;

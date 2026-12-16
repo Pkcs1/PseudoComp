@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import { TypewriterText } from "./typewriter-text";
+import { MaskText } from "@/components/shell/mask-text";
 import {
   ArrowRight,
   BookOpen,
@@ -187,7 +187,7 @@ export function LandingView() {
           {/* Left Column: Headline, Subtitle, CTAs, 2x2 Stats */}
           <div className="nc-page-enter nc-stagger-1 flex flex-col lg:col-span-6">
             <h1 className="text-[30px] font-extrabold leading-[1.12] tracking-tight text-[var(--nc-fg)] sm:text-[42px] lg:text-[46px]">
-              <TypewriterText text={t.hero.headline} />
+              <MaskText text={t.hero.headline} />
             </h1>
 
             <p className="mt-4 max-w-[560px] text-[15px] leading-relaxed text-[var(--nc-fg-muted)]">
