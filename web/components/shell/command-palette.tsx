@@ -684,7 +684,7 @@ export function CommandPalette({
   onClose,
   onOpenSettings,
 }: CommandPaletteProps) {
-  const { mounted, stage } = useAnimatedPresence(open, 175);
+  const { mounted, stage } = useAnimatedPresence(open, 260);
   if (!mounted) return null;
   return (
     <CommandPaletteInner

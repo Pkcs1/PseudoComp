@@ -585,7 +585,7 @@ export function SettingsModal({
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
-  const { mounted, stage } = useAnimatedPresence(open, 175);
+  const { mounted, stage } = useAnimatedPresence(open, 260);
 
   if (!mounted) return null;
 

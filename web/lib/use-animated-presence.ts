@@ -16,7 +16,7 @@ export interface AnimatedPresenceState {
  */
 export function useAnimatedPresence(
   open: boolean,
-  exitMs = 180
+  exitMs = 260
 ): AnimatedPresenceState {
   const [latched, setLatched] = useState(open);
 

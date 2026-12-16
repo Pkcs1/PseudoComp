@@ -156,7 +156,7 @@ textarea.code-input::selection {
 }
 
 .nc-page-enter {
-  animation: nc-page-enter 320ms var(--nc-ease-out) both;
+  animation: nc-page-enter 420ms var(--nc-ease-out) both;
 }
 
 .nc-stagger-1 {
@@ -187,7 +187,7 @@ textarea.code-input::selection {
 }
 
 .nc-tab-panel-enter {
-  animation: nc-tab-panel-enter 190ms var(--nc-ease-out) both;
+  animation: nc-tab-panel-enter 260ms var(--nc-ease-out) both;
 }
 
 @keyframes nc-backdrop-enter {
@@ -209,11 +209,11 @@ textarea.code-input::selection {
 }
 
 .nc-backdrop-enter {
-  animation: nc-backdrop-enter 180ms ease-out forwards;
+  animation: nc-backdrop-enter 260ms ease-out forwards;
 }
 
 .nc-backdrop-exit {
-  animation: nc-backdrop-exit 170ms ease-in forwards;
+  animation: nc-backdrop-exit 240ms ease-in forwards;
 }
 
 @keyframes nc-modal-enter {
@@ -239,11 +239,11 @@ textarea.code-input::selection {
 }
 
 .nc-modal-enter {
-  animation: nc-modal-enter 210ms var(--nc-ease-out) forwards;
+  animation: nc-modal-enter 320ms var(--nc-ease-out) forwards;
 }
 
 .nc-modal-exit {
-  animation: nc-modal-exit 165ms ease-in forwards;
+  animation: nc-modal-exit 240ms ease-in forwards;
 }
 
 @keyframes nc-drawer-sheet-enter {
@@ -283,20 +283,20 @@ textarea.code-input::selection {
 }
 
 .nc-drawer-enter {
-  animation: nc-drawer-sheet-enter 240ms var(--nc-ease-out) forwards;
+  animation: nc-drawer-sheet-enter 340ms var(--nc-ease-out) forwards;
 }
 
 .nc-drawer-exit {
-  animation: nc-drawer-sheet-exit 190ms ease-in forwards;
+  animation: nc-drawer-sheet-exit 260ms ease-in forwards;
 }
 
 @media (min-width: 1024px) {
   .nc-drawer-enter {
-    animation: nc-drawer-side-enter 240ms var(--nc-ease-out) forwards;
+    animation: nc-drawer-side-enter 340ms var(--nc-ease-out) forwards;
   }
 
   .nc-drawer-exit {
-    animation: nc-drawer-side-exit 190ms ease-in forwards;
+    animation: nc-drawer-side-exit 260ms ease-in forwards;
   }
 }
 
@@ -304,7 +304,7 @@ textarea.code-input::selection {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  transition: grid-template-rows 240ms var(--nc-ease-in-out), opacity 190ms ease;
+  transition: grid-template-rows 320ms var(--nc-ease-in-out), opacity 260ms ease;
 }
 
 .nc-accordion-grid[data-open="true"] {
@@ -322,7 +322,7 @@ textarea.code-input::selection {
 }
 
 .nc-press {
-  transition: transform 130ms var(--nc-ease-out);
+  transition: transform 180ms var(--nc-ease-out);
 }
 
 .nc-press:active:not(:disabled) {
@@ -330,7 +330,7 @@ textarea.code-input::selection {
 }
 
 .nc-card-lift {
-  transition: transform 220ms var(--nc-ease-out), box-shadow 220ms ease, border-color 180ms ease;
+  transition: transform 300ms var(--nc-ease-out), box-shadow 300ms ease, border-color 240ms ease;
 }
 
 .nc-card-lift:hover {
@@ -350,7 +350,7 @@ textarea.code-input::selection {
 }
 
 .nc-pop {
-  animation: nc-pop 260ms var(--nc-ease-spring);
+  animation: nc-pop 340ms var(--nc-ease-spring);
 }
 
 @keyframes nc-dag-dash {

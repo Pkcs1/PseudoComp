@@ -430,7 +430,7 @@ function QuickSettingsModalInner({
 }
 
 export function QuickSettingsModal({ open, onClose }: QuickSettingsModalProps) {
-  const { mounted, stage } = useAnimatedPresence(open, 175);
+  const { mounted, stage } = useAnimatedPresence(open, 260);
   if (!mounted) return null;
   return <QuickSettingsModalInner stage={stage} onClose={onClose} />;
 }

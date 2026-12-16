@@ -19,7 +19,7 @@ export function SoundVolumeControl({
 }: SoundVolumeControlProps) {
   const isEn = useLocale() === "en";
   const [isOpen, setIsOpen] = useState(false);
-  const { mounted: popMounted, stage: popStage } = useAnimatedPresence(isOpen, 165);
+  const { mounted: popMounted, stage: popStage } = useAnimatedPresence(isOpen, 260);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const prevVolumeRef = useRef<number>(volume > 0 ? volume : 0.7);
 
