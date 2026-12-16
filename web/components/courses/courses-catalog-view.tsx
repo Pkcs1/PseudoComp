@@ -255,12 +255,7 @@ export function CoursesCatalogView() {
         {/* Header + Overall Progress Card */}
         <header className="nc-page-enter flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-2xl">
-            <p className="font-mono text-[11px] font-bold tracking-[0.12em] uppercase text-sky-600 dark:text-sky-400">
-              {locale === "en"
-                ? "ALPRO 1 CURRICULUM · CAK1BAB3 · TELKOM UNIVERSITY"
-                : "KURIKULUM ALPRO 1 · CAK1BAB3 · TELKOM UNIVERSITY"}
-            </p>
-            <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-[var(--nc-fg)] sm:text-3xl">
+            <h1 className="text-2xl font-extrabold tracking-tight text-[var(--nc-fg)] sm:text-3xl">
               <MaskText
                 text={
                   locale === "en"

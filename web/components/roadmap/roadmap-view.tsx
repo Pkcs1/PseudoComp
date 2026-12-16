@@ -323,7 +323,7 @@ export function RoadmapView() {
                           text={
                             locale === "en"
                               ? "Weekly Curriculum Schedule (Weeks 1–16)"
-                              : "Jadwal Kurikulum Mingguan Alpro 1 (Minggu 1–16)"
+                              : "Jadwal Kurikulum Mingguan (Minggu 1–16)"
                           }
                         />
                       </h1>

@@ -337,7 +337,7 @@ export function DagCanvas({
         <div className="flex items-center gap-2">
           <GitFork className="h-4 w-4 text-[var(--nc-brand)] dark:text-[#5eead4]" />
           <span className="text-xs font-bold text-[var(--nc-fg)]">
-            {locale === "en" ? "Alpro 1 Algorithm Roadmap" : "Peta Belajar Alpro 1"}
+            {locale === "en" ? "Algorithm Roadmap" : "Peta Belajar"}
           </span>
           <span className="rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--nc-brand)] dark:text-[#5eead4]">
             {t.roadmap.subtitleBadge}

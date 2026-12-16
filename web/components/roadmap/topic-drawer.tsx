@@ -189,8 +189,7 @@ export function TopicDrawer({
             <div className="min-w-0">
               <div className="inline-flex items-center rounded-md border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--nc-brand)] dark:text-[#5eead4]">
                 {locale === "en" ? "TIER" : "TINGKAT"} {node.tier} ·{" "}
-                {(locale === "en" ? node.weeksEn : node.weeks).toUpperCase()} ·
-                ALPRO 1
+                {(locale === "en" ? node.weeksEn : node.weeks).toUpperCase()}
               </div>
 
               <h2 className="mt-2.5 text-lg font-extrabold tracking-tight text-[var(--nc-fg)] sm:text-xl">
@@ -288,7 +287,7 @@ export function TopicDrawer({
                         {t.practice.table.star}
                       </th>
                       <th className="px-2 py-2.5">
-                        {locale === "en" ? "Alpro 1 Problem" : "Soal Alpro 1"}
+                        {locale === "en" ? "Problem" : "Soal"}
                       </th>
                       <th className="w-[64px] px-1 py-2.5 text-center">
                         {t.practice.table.difficulty}
@@ -515,8 +514,8 @@ export function TopicDrawer({
               <Code2 className="h-3.5 w-3.5 text-[var(--nc-brand)] dark:text-[#5eead4]" />
               <span>
                 {locale === "en"
-                  ? "Alpro 1 Syntax Pattern (CAK1BAB3)"
-                  : "Pola Sintaks Alpro 1 (CAK1BAB3)"}
+                  ? "Syntax Pattern (CAK1BAB3)"
+                  : "Pola Sintaks (CAK1BAB3)"}
               </span>
             </div>
             <pre className="mt-2.5 overflow-x-auto rounded-lg border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)] p-3 font-mono text-[11px] leading-relaxed text-[var(--nc-fg-secondary)]">
@@ -546,7 +545,7 @@ export function TopicDrawer({
                 {locale === "en" ? "Final Tier" : "Tingkat Akhir"}
               </p>
               <p className="truncate text-xs font-bold text-[var(--nc-fg)]">
-                {locale === "en" ? "Alpro 1 Complete" : "Kurikulum Alpro 1"}
+                {locale === "en" ? "Curriculum Complete" : "Kurikulum Lengkap"}
               </p>
             </div>
           )}

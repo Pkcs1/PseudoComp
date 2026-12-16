@@ -525,7 +525,7 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
         goTitle: "1-Klik Transpilasi Go",
         goSubtitle: "Paritas int64 & float64",
       },
-      previewHeader: "Peta Belajar Interaktif · Alpro 1 DAG",
+      previewHeader: "Peta Belajar Interaktif",
       previewTopicsCount: "11 Topik",
       previewSolvedSuffix: "Selesai",
       previewContinuePrefix: "Lanjut:",
@@ -548,7 +548,7 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
       },
     },
     roadmap: {
-      title: "Peta Belajar Algoritma Alpro 1",
+      title: "Peta Belajar Algoritma",
       subtitleBadge: "11 Topik · 6 Tingkat",
       viewAlgorithms: "Algoritma",
       viewWeeks: "Materi",
@@ -563,7 +563,7 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
         resetView: "Reset tampilan",
       },
       sidebar: {
-        progressLabel: "Progres Alpro 1",
+        progressLabel: "Progres",
         solvedSuffix: "Selesai",
         nextRecommended: "TOPIK REKOMENDASI BERIKUTNYA",
         practiceCountSuffix: "soal latihan",
@@ -992,7 +992,7 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
         goTitle: "1-Click Go Transpiler",
         goSubtitle: "int64 & float64 parity",
       },
-      previewHeader: "Interactive Roadmap · Alpro 1 DAG",
+      previewHeader: "Interactive Roadmap",
       previewTopicsCount: "11 Topics",
       previewSolvedSuffix: "Solved",
       previewContinuePrefix: "Continue:",
@@ -1015,7 +1015,7 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
       },
     },
     roadmap: {
-      title: "Alpro 1 Algorithm Roadmap",
+      title: "Algorithm Roadmap",
       subtitleBadge: "11 Topics · 6 Tiers",
       viewAlgorithms: "Algorithm",
       viewWeeks: "Materials",
@@ -1030,7 +1030,7 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
         resetView: "Reset view",
       },
       sidebar: {
-        progressLabel: "Alpro 1 Progress",
+        progressLabel: "Progress",
         solvedSuffix: "Solved",
         nextRecommended: "NEXT RECOMMENDED TOPIC",
         practiceCountSuffix: "practice problems",
