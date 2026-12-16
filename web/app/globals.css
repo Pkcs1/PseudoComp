@@ -450,19 +450,6 @@ textarea.code-input::selection {
   }
 }
 
-/* Landing headline typewriter caret: blinks once typing finishes. */
-@keyframes nc-typewriter-caret {
-  0%, 50% { opacity: 1; }
-  50.01%, 100% { opacity: 0; }
-}
-.nc-typewriter-caret-idle {
-  animation: nc-typewriter-caret 1.06s step-end infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .nc-typewriter-caret-idle {
-    animation: none;
-  }
-}
 
 /* ==========================================================================
    Whole-app motion additions
