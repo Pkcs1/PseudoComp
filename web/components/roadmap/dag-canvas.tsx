@@ -534,8 +534,9 @@ export function DagCanvas({
                 top: `${cy}px`,
                 width: `${nodeW}px`,
                 height: `${nodeH}px`,
-              }}
-              className={`group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-xl border bg-[#3b5bdb] text-left text-white transition-all duration-200 hover:scale-[1.02] hover:bg-[#4666e5] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-emerald)] dark:bg-[#282828] dark:hover:bg-[#3e3e3e] ${
+                "--nc-delay": `${120 + node.tier * 60}ms`,
+              } as React.CSSProperties}
+              className={`nc-node-in group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-xl border bg-[#3b5bdb] text-left text-white transition-all duration-200 hover:scale-[1.02] hover:bg-[#4666e5] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-emerald)] dark:bg-[#282828] dark:hover:bg-[#3e3e3e] ${
                 isCompact ? "px-2.5 py-2" : "px-4 py-3"
               } ${
                 isHighlighted
@@ -545,7 +546,7 @@ export function DagCanvas({
             >
               {/* Active Emerald Floating Badge */}
               {isHighlighted ? (
-                <span className="pointer-events-none absolute -top-7 left-0 inline-flex items-center rounded-full bg-[var(--nc-emerald)] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#041718] shadow-sm whitespace-nowrap">
+                <span className="nc-slide-down pointer-events-none absolute -top-7 left-0 inline-flex items-center rounded-full bg-[var(--nc-emerald)] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#041718] shadow-sm whitespace-nowrap">
                   {activeBadgeText}
                 </span>
               ) : null}
@@ -574,7 +575,7 @@ export function DagCanvas({
                 }`}
               >
                 <div
-                  className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
+                  className="h-full rounded-full bg-[var(--nc-emerald)]"
                   data-nc-bar style={{ width: `${pct}%` }}
                 />
               </div>

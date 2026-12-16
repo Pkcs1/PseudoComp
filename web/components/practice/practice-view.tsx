@@ -386,7 +386,7 @@ export function PracticeView() {
 
               <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
                 <div
-                  className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
+                  className="h-full rounded-full bg-[var(--nc-emerald)]"
                   data-nc-bar style={{ width: `${trackStats.pct}%` }}
                 />
               </div>
@@ -635,7 +635,7 @@ export function PracticeView() {
                           </span>
                           <div className="hidden h-1.5 w-24 overflow-hidden rounded-full bg-[var(--nc-bg-raised)] sm:block">
                             <div
-                              className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
+                              className="h-full rounded-full bg-[var(--nc-emerald)]"
                               data-nc-bar style={{ width: `${groupPct}%` }}
                             />
                           </div>

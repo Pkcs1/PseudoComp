@@ -39,6 +39,11 @@
   --nc-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
   --nc-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
+  /* Motion duration tokens: hover/press, component transitions, entrances. */
+  --nc-dur-fast: 180ms;
+  --nc-dur-base: 300ms;
+  --nc-dur-slow: 560ms;
+
   /* Light mode syntax palette (from the reference image: indigo keywords, green strings, amber numbers) */
   --syn-keyword: #4f46e5;
   --syn-type: #0d9488;
@@ -156,23 +161,23 @@ textarea.code-input::selection {
 }
 
 .nc-page-enter {
-  animation: nc-page-enter 420ms var(--nc-ease-out) both;
+  animation: nc-page-enter 480ms var(--nc-ease-out) backwards;
 }
 
 .nc-stagger-1 {
-  animation-delay: 45ms;
+  animation-delay: 60ms;
 }
 
 .nc-stagger-2 {
-  animation-delay: 90ms;
+  animation-delay: 120ms;
 }
 
 .nc-stagger-3 {
-  animation-delay: 135ms;
+  animation-delay: 180ms;
 }
 
 .nc-stagger-4 {
-  animation-delay: 180ms;
+  animation-delay: 240ms;
 }
 
 @keyframes nc-tab-panel-enter {
@@ -187,7 +192,7 @@ textarea.code-input::selection {
 }
 
 .nc-tab-panel-enter {
-  animation: nc-tab-panel-enter 260ms var(--nc-ease-out) both;
+  animation: nc-tab-panel-enter 280ms var(--nc-ease-out) backwards;
 }
 
 @keyframes nc-backdrop-enter {
@@ -322,19 +327,43 @@ textarea.code-input::selection {
 }
 
 .nc-press {
-  transition: transform 180ms var(--nc-ease-out);
+  /* Lists every property hover states change: this unlayered rule beats
+     Tailwind's transition-* utilities, so a transform-only list made
+     hover colors snap instead of fade. */
+  transition:
+    transform var(--nc-dur-fast) var(--nc-ease-out),
+    color var(--nc-dur-fast) ease,
+    background-color var(--nc-dur-fast) ease,
+    border-color var(--nc-dur-fast) ease,
+    box-shadow var(--nc-dur-fast) ease,
+    opacity var(--nc-dur-fast) ease;
 }
 
 .nc-press:active:not(:disabled) {
   transform: scale(0.97);
+  transition-duration: 90ms;
+}
+
+.nc-press:disabled,
+.nc-press[aria-disabled="true"] {
+  transform: none;
 }
 
 .nc-card-lift {
-  transition: transform 300ms var(--nc-ease-out), box-shadow 300ms ease, border-color 240ms ease;
+  transition:
+    transform var(--nc-dur-base) var(--nc-ease-out),
+    box-shadow var(--nc-dur-base) ease,
+    border-color 240ms ease,
+    background-color 240ms ease;
 }
 
 .nc-card-lift:hover {
   transform: translateY(-2px);
+}
+
+.nc-card-lift:active {
+  transform: translateY(-1px);
+  transition-duration: 90ms;
 }
 
 @keyframes nc-pop {
@@ -342,7 +371,7 @@ textarea.code-input::selection {
     transform: scale(0.76);
   }
   55% {
-    transform: scale(1.14);
+    transform: scale(1.08);
   }
   100% {
     transform: scale(1);
@@ -350,7 +379,7 @@ textarea.code-input::selection {
 }
 
 .nc-pop {
-  animation: nc-pop 340ms var(--nc-ease-spring);
+  animation: nc-pop 340ms var(--nc-ease-out);
 }
 
 @keyframes nc-dag-dash {
@@ -445,6 +474,8 @@ textarea.code-input::selection {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
@@ -455,29 +486,102 @@ textarea.code-input::selection {
    Whole-app motion additions
    ========================================================================== */
 
-/* Scroll reveal: single element (data-reveal) or staggered children (data-reveal-group). */
+/* Base interaction defaults. In @layer base so any Tailwind transition-*
+   utility on an element still wins. */
+@layer base {
+  a,
+  button,
+  summary,
+  [role="button"],
+  [role="tab"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  [role="button"],
+  [role="tab"] {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: var(--nc-dur-fast);
+    transition-timing-function: var(--nc-ease-out);
+  }
+
+  /* Table rows (trace tables, step lists) ease between highlight states. */
+  tbody tr {
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+}
+
+@layer components {
+  /* Soft hover shadow for lift cards that do not set their own hover shadow. */
+  .nc-card-lift:hover {
+    box-shadow: 0 8px 24px -14px rgb(15 23 42 / 0.22);
+  }
+  .dark .nc-card-lift:hover {
+    box-shadow: 0 10px 28px -14px rgb(0 0 0 / 0.75);
+  }
+}
+
+/* --- Entrance -------------------------------------------------------------
+   .nc-enter: one element, delay via --nc-delay.
+   .nc-enter-group: every direct child fades up, 60ms apart, after --nc-delay.
+   `backwards` fill: nothing lingers after the animation, so no transform
+   is left behind to trap fixed-position children. */
+.nc-enter {
+  animation: nc-page-enter var(--nc-dur-slow) var(--nc-ease-out) backwards;
+  animation-delay: var(--nc-delay, 0ms);
+}
+.nc-enter-group > * {
+  animation: nc-page-enter 520ms var(--nc-ease-out) backwards;
+  animation-delay: calc(var(--nc-delay, 0ms) + var(--nc-i, 0) * 60ms);
+}
+.nc-enter-group > :nth-child(2) { --nc-i: 1; }
+.nc-enter-group > :nth-child(3) { --nc-i: 2; }
+.nc-enter-group > :nth-child(4) { --nc-i: 3; }
+.nc-enter-group > :nth-child(5) { --nc-i: 4; }
+.nc-enter-group > :nth-child(6) { --nc-i: 5; }
+.nc-enter-group > :nth-child(n+7) { --nc-i: 6; }
+
+/* Plain opacity fade for the page body on route change (AppShell <main>).
+   Opacity only: no transform, so sticky and fixed children are unaffected. */
+@keyframes nc-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.nc-main-enter {
+  animation: nc-fade-in 320ms ease-out backwards;
+}
+
+/* Roadmap preview nodes: settle in from 94% scale. Uses `transform`, which
+   composes with Tailwind v4's separate `translate` property. */
+@keyframes nc-node-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.nc-node-in {
+  animation: nc-node-in 480ms var(--nc-ease-out) backwards;
+  animation-delay: var(--nc-delay, 0ms);
+}
+
+/* --- Scroll reveal --------------------------------------------------------
+   Driven by components/shell/scroll-reveal.tsx. Content is only hidden when
+   JS is running (html.nc-js, set by the boot script in app/layout.tsx). */
 @keyframes nc-reveal-up {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-[data-reveal]:not([data-reveal="mask"]):not(.is-revealed),
-[data-reveal-group]:not(.is-revealed) > * {
+.nc-js [data-reveal]:not([data-reveal="mask"]):not([data-revealed]),
+.nc-js [data-reveal-group] > :not([data-revealed]) {
   opacity: 0;
 }
-[data-reveal].is-revealed:not([data-reveal="mask"]) {
-  animation: nc-reveal-up 560ms var(--nc-ease-out) backwards;
+[data-reveal][data-revealed]:not([data-reveal="mask"]),
+[data-reveal-group] > [data-revealed] {
+  animation: nc-reveal-up 520ms var(--nc-ease-out) backwards;
+  animation-delay: var(--nc-reveal-delay, 0ms);
 }
-[data-reveal-group].is-revealed > * {
-  animation: nc-reveal-up 560ms var(--nc-ease-out) backwards;
-}
-[data-reveal-group].is-revealed > :nth-child(2) { animation-delay: 70ms; }
-[data-reveal-group].is-revealed > :nth-child(3) { animation-delay: 140ms; }
-[data-reveal-group].is-revealed > :nth-child(4) { animation-delay: 210ms; }
-[data-reveal-group].is-revealed > :nth-child(5) { animation-delay: 280ms; }
-[data-reveal-group].is-revealed > :nth-child(6) { animation-delay: 350ms; }
-[data-reveal-group].is-revealed > :nth-child(n+7) { animation-delay: 420ms; }
 
-/* Progress bars grow from the left on first paint. */
+/* --- Progress bars --------------------------------------------------------
+   Grow from the left on first paint, then ease to every new value instead of
+   snapping. Unlayered, so it overrides `transition-all duration-500`. */
 @keyframes nc-bar-grow {
   from { transform: scaleX(0); }
   to   { transform: scaleX(1); }
@@ -485,23 +589,66 @@ textarea.code-input::selection {
 [data-nc-bar] {
   transform-origin: left center;
   animation: nc-bar-grow 900ms var(--nc-ease-out) 200ms backwards;
+  transition: width 700ms var(--nc-ease-out), background-color 300ms ease;
 }
-
-/* Roadmap preview nodes drift gently so the DAG feels alive. */
-@keyframes nc-float {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-3px); }
-}
-.nc-float {
-  animation: nc-float 4.5s ease-in-out infinite;
-}
-.nc-float:nth-child(3n)   { animation-delay: -1.5s; }
-.nc-float:nth-child(3n+1) { animation-delay: -3s; }
-.nc-float:hover { animation-play-state: paused; }
 
 /* Buttons and links with .nc-press also lift slightly on hover. */
-.nc-press:hover:not(:disabled):not(:active) {
+.nc-press:hover:not(:disabled):not([aria-disabled="true"]):not(:active) {
   transform: translateY(-1px);
+}
+
+/* --- Navigation -----------------------------------------------------------
+   Desktop nav indicator: the active bar draws in from the center; inactive
+   items preview a faint bar on hover. */
+.nc-nav-indicator {
+  transform: scaleX(0);
+  opacity: 0;
+  transition:
+    transform var(--nc-dur-base) var(--nc-ease-out),
+    opacity var(--nc-dur-fast) ease;
+}
+.group:hover > .nc-nav-indicator {
+  transform: scaleX(0.6);
+  opacity: 0.35;
+}
+.nc-nav-indicator[data-active="true"] {
+  transform: scaleX(1);
+  opacity: 1;
+  animation: nc-indicator-in var(--nc-dur-base) var(--nc-ease-out) backwards;
+}
+@keyframes nc-indicator-in {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* --- Feedback -------------------------------------------------------------
+   Status icons (correct / wrong / verdict) settle in with a small scale. */
+@keyframes nc-icon-in {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.nc-icon-in {
+  animation: nc-icon-in 260ms var(--nc-ease-out) backwards;
+}
+
+/* Explanations and result blocks that appear below an answer. */
+@keyframes nc-slide-down {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.nc-slide-down {
+  animation: nc-slide-down 280ms var(--nc-ease-out) backwards;
+}
+
+/* --- Trace ----------------------------------------------------------------
+   The newly current step row / source line gets a brief brighter tint that
+   eases into its steady highlight. Re-triggers each time the class is added.
+   Background only: code text never moves. */
+@keyframes nc-step-flash {
+  from { background-color: color-mix(in srgb, var(--nc-emerald) 30%, transparent); }
+}
+.nc-step-current {
+  animation: nc-step-flash 520ms var(--nc-ease-out);
 }
 
 /* Mask text reveal (data-reveal="mask"): each word slides up out of a clip.
@@ -516,14 +663,14 @@ textarea.code-input::selection {
   padding-bottom: 0.14em;
   margin-bottom: -0.14em;
 }
-.nc-mask-word > span {
+.nc-js .nc-mask-word > span {
   display: inline-block;
   transform: translateY(110%);
 }
-[data-reveal="mask"].is-revealed .nc-mask-word > span {
+.nc-js [data-reveal="mask"][data-revealed] .nc-mask-word > span {
   transform: translateY(0);
   animation: nc-mask-up 600ms var(--nc-ease-out) backwards;
-  animation-delay: calc(min(var(--i, 0), 12) * 60ms);
+  animation-delay: calc(min(var(--i, 0), 12) * 50ms);
 }
 @keyframes nc-mask-up {
   from { transform: translateY(110%); }
@@ -531,10 +678,34 @@ textarea.code-input::selection {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nc-mask-word > span { transform: none; }
-  [data-reveal]:not(.is-revealed),
-  [data-reveal-group]:not(.is-revealed) > * {
+  .nc-js .nc-mask-word > span { transform: none; }
+  .nc-js [data-reveal]:not([data-revealed]),
+  .nc-js [data-reveal-group] > :not([data-revealed]) {
     opacity: 1;
   }
-  .nc-float { animation: none; }
+  .nc-press:hover:not(:disabled):not(:active),
+  .nc-card-lift:hover {
+    transform: none;
+  }
+  .nc-dag-flow,
+  .nc-emerald-pulse {
+    animation: none;
+  }
+}
+
+/* Underline of the active tab in tab bars: draws in from the center when a
+   tab becomes active (the element mounts with the active state). */
+.nc-tab-indicator {
+  animation: nc-indicator-in var(--nc-dur-base) var(--nc-ease-out) backwards;
+}
+
+/* Segmented controls already show a sliding pill; no hover lift on the tabs. */
+[role="tab"].nc-press:hover:not(:disabled):not([aria-disabled="true"]):not(:active) {
+  transform: none;
+}
+
+/* Disabled buttons show they are not clickable. */
+button:disabled,
+button[aria-disabled="true"] {
+  cursor: not-allowed;
 }

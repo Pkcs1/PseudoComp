@@ -903,7 +903,7 @@ export function TraceDebuggerView() {
               className={cn(
                 "flex items-center justify-between gap-3 px-3 py-0.5 transition-colors",
                 isCurrent
-                  ? "border-l-2 border-[var(--nc-emerald)] bg-[var(--nc-emerald-tint)]"
+                  ? "nc-step-current border-l-2 border-[var(--nc-emerald)] bg-[var(--nc-emerald-tint)]"
                   : isLoopHeader
                     ? "border-l-2 border-[var(--nc-brand)]/60 bg-[var(--nc-brand-tint)]/40"
                     : "border-l-2 border-transparent hover:bg-[var(--nc-bg-interactive)]/40"
@@ -1170,7 +1170,7 @@ export function TraceDebuggerView() {
                     className={cn(
                       "cursor-pointer transition-colors",
                       isSelected
-                        ? "bg-[var(--nc-emerald-tint)] text-[var(--nc-fg)]"
+                        ? "nc-step-current bg-[var(--nc-emerald-tint)] text-[var(--nc-fg)]"
                         : "text-[var(--nc-fg-secondary)] hover:bg-[var(--nc-bg-interactive)]/60"
                     )}
                   >

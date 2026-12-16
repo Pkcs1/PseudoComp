@@ -252,19 +252,19 @@ export function AppShell({
                     <Link
                       key={item.key}
                       href={item.href}
-                      className={`relative flex h-full items-center px-3 text-[13px] font-medium transition-colors ${
+                      aria-current={active ? "page" : undefined}
+                      className={`group relative flex h-full items-center px-3 text-[13px] font-medium transition-colors duration-200 ${
                         active
                           ? "font-semibold text-[var(--nc-brand)] dark:text-[var(--nc-fg)]"
                           : "text-[var(--nc-fg-muted)] hover:text-[var(--nc-fg)]"
                       }`}
                     >
                       <span>{item.label}</span>
-                      {active ? (
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-x-2 bottom-0 h-[2.5px] rounded-t-full bg-[var(--nc-brand)] dark:bg-[var(--nc-emerald)]"
-                        />
-                      ) : null}
+                      <span
+                        aria-hidden="true"
+                        data-active={active}
+                        className="nc-nav-indicator absolute inset-x-2 bottom-0 h-[2.5px] rounded-t-full bg-[var(--nc-brand)] dark:bg-[var(--nc-emerald)]"
+                      />
                     </Link>
                   );
                 })}
@@ -387,8 +387,8 @@ export function AppShell({
       <main
         className={
           fullHeight
-            ? "flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden pb-14 lg:pb-0"
-            : "min-w-0 flex-1 pb-20 lg:pb-0"
+            ? "nc-main-enter flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden pb-14 lg:pb-0"
+            : "nc-main-enter min-w-0 flex-1 pb-20 lg:pb-0"
         }
       >
         {children}

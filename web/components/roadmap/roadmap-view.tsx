@@ -236,16 +236,22 @@ export function RoadmapView() {
     <div
       role="tablist"
       aria-label={locale === "en" ? "Roadmap view mode" : "Mode peta belajar"}
-      className="grid grid-cols-2 gap-1 rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-interactive)] p-1"
+      className="relative grid grid-cols-2 gap-1 rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-interactive)] p-1"
     >
+      {/* Sliding active pill: glides between the two tabs instead of snapping. */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-6px)] rounded-lg bg-[var(--nc-brand)] shadow-xs transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+        style={{ transform: mode === "weeks" ? "translateX(calc(100% + 4px))" : "translateX(0)" }}
+      />
       <button
         type="button"
         role="tab"
         aria-selected={mode === "dag"}
         onClick={() => setMode("dag")}
-        className={`nc-press cursor-pointer truncate rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
+        className={`nc-press relative z-10 cursor-pointer truncate rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
           mode === "dag"
-            ? "bg-[var(--nc-brand)] text-white shadow-xs"
+            ? "text-white"
             : "text-[var(--nc-fg-muted)] hover:text-[var(--nc-fg)]"
         }`}
       >
@@ -256,9 +262,9 @@ export function RoadmapView() {
         role="tab"
         aria-selected={mode === "weeks"}
         onClick={() => setMode("weeks")}
-        className={`nc-press cursor-pointer truncate rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
+        className={`nc-press relative z-10 cursor-pointer truncate rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
           mode === "weeks"
-            ? "bg-[var(--nc-brand)] text-white shadow-xs"
+            ? "text-white"
             : "text-[var(--nc-fg-muted)] hover:text-[var(--nc-fg)]"
         }`}
       >
@@ -286,8 +292,8 @@ export function RoadmapView() {
             </div>
             <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
               <div
-                className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
-                style={{ width: `${overallPercent}%` }}
+                className="h-full rounded-full bg-[var(--nc-emerald)]"
+                data-nc-bar style={{ width: `${overallPercent}%` }}
               />
             </div>
           </div>
@@ -341,7 +347,10 @@ export function RoadmapView() {
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                  <div
+                    data-reveal-group
+                    className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
+                  >
                     {WEEK_GROUPS.map((week) => {
                       const relatedNodes = week.dagNodeIds
                         .map((id) => nodeMap.get(id))
@@ -454,8 +463,8 @@ export function RoadmapView() {
                             </div>
                             <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
                               <div
-                                className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
-                                style={{ width: `${weekPct}%` }}
+                                className="h-full rounded-full bg-[var(--nc-emerald)]"
+                                data-nc-bar style={{ width: `${weekPct}%` }}
                               />
                             </div>
 
@@ -501,7 +510,8 @@ export function RoadmapView() {
           {/* Right Progress Sidebar (Desktop lg+) */}
           <aside
             aria-label={t.roadmap.sidebar.progressLabel}
-            className="hidden w-[320px] shrink-0 flex-col gap-4 overflow-y-auto border-l border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] p-4 lg:flex xl:w-[344px]"
+            className="nc-enter-group hidden w-[320px] shrink-0 flex-col gap-4 overflow-y-auto border-l border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] p-4 lg:flex xl:w-[344px]"
+            style={{ "--nc-delay": "120ms" } as React.CSSProperties}
           >
             {/* Top-Right Mode Toggle */}
             {modeToggleButtons}
@@ -526,8 +536,8 @@ export function RoadmapView() {
 
               <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
                 <div
-                  className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
-                  style={{ width: `${overallPercent}%` }}
+                  className="h-full rounded-full bg-[var(--nc-emerald)]"
+                  data-nc-bar style={{ width: `${overallPercent}%` }}
                 />
               </div>
 
@@ -555,8 +565,8 @@ export function RoadmapView() {
                       </div>
                       <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
                         <div
-                          className={`h-full rounded-full transition-all duration-500 ${row.barClass}`}
-                          style={{ width: `${pct}%` }}
+                          className={`h-full rounded-full ${row.barClass}`}
+                          data-nc-bar style={{ width: `${pct}%` }}
                         />
                       </div>
                     </div>

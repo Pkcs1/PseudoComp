@@ -185,17 +185,23 @@ export function LandingView() {
         {/* Hero 2-Column Section */}
         <section className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Headline, Subtitle, CTAs, 2x2 Stats */}
-          <div className="nc-page-enter nc-stagger-1 flex flex-col lg:col-span-6">
+          <div className="flex flex-col lg:col-span-6">
             <h1 className="text-[30px] font-extrabold leading-[1.12] tracking-tight text-[var(--nc-fg)] sm:text-[42px] lg:text-[46px]">
               <MaskText text={t.hero.headline} />
             </h1>
 
-            <p className="mt-4 max-w-[560px] text-[15px] leading-relaxed text-[var(--nc-fg-muted)]">
+            <p
+              className="nc-enter mt-4 max-w-[560px] text-[15px] leading-relaxed text-[var(--nc-fg-muted)]"
+              style={{ "--nc-delay": "160ms" } as React.CSSProperties}
+            >
               {t.hero.subheadline}
             </p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div
+              className="nc-enter-group mt-6 flex flex-col gap-3 sm:flex-row sm:items-center"
+              style={{ "--nc-delay": "240ms" } as React.CSSProperties}
+            >
               <Link
                 href="/roadmap"
                 className="nc-press group inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--nc-emerald)] px-5 text-sm font-bold text-[#041718] shadow-sm transition-opacity hover:opacity-90 sm:w-auto"
@@ -215,7 +221,10 @@ export function LandingView() {
             </div>
 
             {/* 2x2 Stat Cards */}
-            <div className="mt-6 grid grid-cols-2 gap-3">
+            <div
+              className="nc-enter-group mt-6 grid grid-cols-2 gap-3"
+              style={{ "--nc-delay": "340ms" } as React.CSSProperties}
+            >
               {statCards.map((card) => (
                 <div
                   key={card.title}
@@ -241,7 +250,10 @@ export function LandingView() {
           </div>
 
           {/* Right Column: Interactive Mini-DAG Preview Window */}
-          <div className="nc-page-enter nc-stagger-2 lg:col-span-6">
+          <div
+            className="nc-enter lg:col-span-6"
+            style={{ "--nc-delay": "200ms" } as React.CSSProperties}
+          >
             <div className="overflow-hidden rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] shadow-sm">
               {/* Window Title Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)] px-4 py-3">
@@ -387,8 +399,9 @@ export function LandingView() {
                           left: `${(node.x / DESKTOP_W) * 100}%`,
                           top: `${(node.y / DESKTOP_H) * 100}%`,
                           width: `${widthPct}%`,
-                        }}
-                        className={`nc-float group absolute -translate-x-1/2 -translate-y-1/2 rounded-xl border bg-[#3b5bdb] px-2.5 py-2 text-white shadow-sm transition-all hover:-translate-y-[53%] hover:bg-[#4666e5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-emerald)] dark:bg-[#282828] dark:hover:bg-[#3e3e3e] ${
+                          "--nc-delay": `${380 + node.tier * 70}ms`,
+                        } as React.CSSProperties}
+                        className={`nc-node-in group absolute -translate-x-1/2 -translate-y-1/2 rounded-xl border bg-[#3b5bdb] px-2.5 py-2 text-white shadow-sm transition-all hover:-translate-y-[53%] hover:bg-[#4666e5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nc-emerald)] dark:bg-[#282828] dark:hover:bg-[#3e3e3e] ${
                           isRecommended
                             ? "border-[var(--nc-emerald-bright)] ring-2 ring-[var(--nc-emerald)] shadow-[0_0_20px_rgba(34,197,94,0.3)] dark:shadow-[0_0_26px_rgba(54,173,163,0.45)]"
                             : "border-[#5c7cfa]/70 dark:border-[#3e3e3e]"
@@ -404,7 +417,7 @@ export function LandingView() {
                         </div>
                         <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#152259]/75 dark:bg-[#1a1a1a]/85">
                           <div
-                            className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
+                            className="h-full rounded-full bg-[var(--nc-emerald)]"
                             data-nc-bar style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -490,8 +503,9 @@ export function LandingView() {
                           left: `${(node.mobileX / MOBILE_W) * 100}%`,
                           top: `${(node.mobileY / MOBILE_H) * 100}%`,
                           width: `${widthPct}%`,
-                        }}
-                        className={`nc-float absolute -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-[#3b5bdb] px-2 py-1.5 text-white shadow-sm dark:bg-[#282828] dark:hover:bg-[#3e3e3e] ${
+                          "--nc-delay": `${380 + node.tier * 70}ms`,
+                        } as React.CSSProperties}
+                        className={`nc-node-in absolute -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-[#3b5bdb] px-2 py-1.5 text-white shadow-sm dark:bg-[#282828] dark:hover:bg-[#3e3e3e] ${
                           isRecommended
                             ? "border-[var(--nc-emerald-bright)] ring-2 ring-[var(--nc-emerald)] dark:shadow-[0_0_20px_rgba(54,173,163,0.4)]"
                             : "border-[#5c7cfa]/70 dark:border-[#3e3e3e]"
@@ -507,7 +521,7 @@ export function LandingView() {
                         </div>
                         <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-[#152259]/75 dark:bg-[#1a1a1a]/85">
                           <div
-                            className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
+                            className="h-full rounded-full bg-[var(--nc-emerald)]"
                             data-nc-bar style={{ width: `${pct}%` }}
                           />
                         </div>

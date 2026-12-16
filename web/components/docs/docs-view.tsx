@@ -1314,14 +1314,17 @@ p2 = p1 // value copy Go`}
 
                     <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--nc-bg-interactive)]">
                       <div
-                        className="h-full rounded-full bg-[var(--nc-brand)] transition-[width] duration-500 ease-out"
+                        className="h-full rounded-full bg-[var(--nc-brand)]"
                         data-nc-bar style={{ width: `${Math.round(((quizIndex + 1) / totalQuestions) * 100)}%` }}
                       />
                     </div>
                   </div>
 
-                  {/* Question Prompt */}
-                  <h2 className="text-base font-bold leading-relaxed text-[var(--nc-fg)]">
+                  {/* Question Prompt (keyed so each new question slides in) */}
+                  <h2
+                    key={`q-${quizIndex}`}
+                    className="nc-tab-panel-enter text-base font-bold leading-relaxed text-[var(--nc-fg)]"
+                  >
                     <Inline text={currentQuestion.prompt} />
                   </h2>
 
@@ -1333,7 +1336,11 @@ p2 = p1 // value copy Go`}
                   ) : null}
 
                   {/* 4 Clickable Options */}
-                  <div className="space-y-2">
+                  <div
+                    key={`opts-${quizIndex}`}
+                    className="nc-enter-group space-y-2"
+                    style={{ "--nc-delay": "60ms" } as React.CSSProperties}
+                  >
                     {currentQuestion.options.map((opt, idx) => {
                       const letter = String.fromCharCode(65 + idx);
                       const isAnswered = selectedOption !== undefined;
@@ -1379,10 +1386,10 @@ p2 = p1 // value copy Go`}
                             <Inline text={opt} />
                           </span>
                           {isAnswered && isCorrect ? (
-                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--nc-emerald-bright)]" />
+                            <CheckCircle2 className="nc-icon-in mt-0.5 h-4 w-4 shrink-0 text-[var(--nc-emerald-bright)]" />
                           ) : null}
                           {isAnswered && isSelected && !isCorrect ? (
-                            <CircleX className="mt-0.5 h-4 w-4 shrink-0 text-[var(--nc-hard)]" />
+                            <CircleX className="nc-icon-in mt-0.5 h-4 w-4 shrink-0 text-[var(--nc-hard)]" />
                           ) : null}
                         </button>
                       );

@@ -1,6 +1,6 @@
 /**
  * Word-by-word mask reveal. Each word slides up out of an overflow clip when
- * the surrounding `data-reveal="mask"` element gets `.is-revealed` from
+ * the surrounding `data-reveal="mask"` element gets `data-revealed` from
  * `scroll-reveal.tsx`. The CSS lives in globals.css (.nc-mask-word).
  * Screen readers get the full text once via the sr-only copy.
  *

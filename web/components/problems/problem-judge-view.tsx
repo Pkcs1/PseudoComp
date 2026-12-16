@@ -848,7 +848,7 @@ export function ProblemJudgeView({
               {active && (
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-1.5 bottom-0 h-[2px] rounded-t-full bg-[var(--nc-brand)]"
+                  className="nc-tab-indicator absolute inset-x-1.5 bottom-0 h-[2px] rounded-t-full bg-[var(--nc-brand)]"
                 />
               )}
             </button>
@@ -1694,7 +1694,7 @@ export function ProblemJudgeView({
                 {active && (
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-1.5 bottom-0 h-[2px] rounded-t-full ${
+                    className={`nc-tab-indicator absolute inset-x-1.5 bottom-0 h-[2px] rounded-t-full ${
                       tab.id === "result" && verdict?.verdict === "ACCEPTED"
                         ? "bg-[var(--nc-emerald)]"
                         : "bg-[var(--nc-brand)]"

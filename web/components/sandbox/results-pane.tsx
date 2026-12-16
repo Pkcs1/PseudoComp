@@ -270,7 +270,7 @@ export function ResultsPane({
         {/* Right side status badge & clear button */}
         <div className="flex items-center gap-2 shrink-0">
           {isRunning && (
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/35 font-medium">
+            <div className="nc-tab-panel-enter inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/35 font-medium">
               <Loader2 className="w-2.5 h-2.5 animate-spin text-amber-600 dark:text-amber-300" />
               <span className="whitespace-nowrap">
                 {isWaitingInput ? (
@@ -307,7 +307,7 @@ export function ResultsPane({
       <div className="relative flex-1 min-h-0 overflow-hidden text-xs bg-[#ffffff] dark:bg-transparent">
         {/* VIEW 0: PROBLEMS (VS Code style) — click a row to jump to it */}
         {currentTab === "problems" && (
-          <div className="h-full min-h-0 overflow-y-auto py-1.5">
+          <div className="nc-tab-panel-enter h-full min-h-0 overflow-y-auto py-1.5">
             {diagnostics.length === 0 ? (
               <div className="px-4 py-3 text-[#64748b] dark:text-[var(--nc-fg-muted)] text-xs">
                 {isEn ? "No problems detected." : "Tidak ada masalah yang terdeteksi."}
@@ -420,7 +420,7 @@ export function ResultsPane({
                 return (
                   <div
                     key={entry.id}
-                    className="my-2 p-3 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 dark:border-rose-500/40 dark:bg-rose-950/35 dark:text-rose-200 space-y-1.5"
+                    className="nc-slide-down my-2 p-3 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 dark:border-rose-500/40 dark:bg-rose-950/35 dark:text-rose-200 space-y-1.5"
                   >
                     <div className="flex items-center gap-2 text-rose-700 dark:text-rose-300 font-semibold text-xs">
                       <AlertCircle className="w-3.5 h-3.5 shrink-0" />
@@ -447,9 +447,9 @@ export function ResultsPane({
                 return (
                   <div
                     key={entry.id}
-                    className="pt-1.5 text-[11px] text-[#16a34a] dark:text-[var(--nc-fg-muted)] flex items-center gap-1.5 font-medium"
+                    className="nc-slide-down pt-1.5 text-[11px] text-[#16a34a] dark:text-[var(--nc-fg-muted)] flex items-center gap-1.5 font-medium"
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#16a34a] dark:text-[var(--nc-emerald-bright)]" />
+                    <CheckCircle2 className="nc-icon-in w-3.5 h-3.5 text-[#16a34a] dark:text-[var(--nc-emerald-bright)]" />
                     <span>
                       {isEn
                         ? `[Program finished${entry.durationMs !== undefined ? ` in ${entry.durationMs}ms` : ""}]`
@@ -509,7 +509,7 @@ export function ResultsPane({
 
         {/* VIEW 2: KAMUS & SIMBOL (Structured Table with Sparkbars like Image 2 RESULTS) */}
         {currentTab === "kamus" && (
-          <div className="h-full min-h-0 overflow-y-auto p-3 flex flex-col justify-between">
+          <div className="nc-tab-panel-enter h-full min-h-0 overflow-y-auto p-3 flex flex-col justify-between">
             {totalVars === 0 ? (
               <div className="text-[#64748b] dark:text-[var(--nc-fg-muted)] text-center py-8">
                 {isEn

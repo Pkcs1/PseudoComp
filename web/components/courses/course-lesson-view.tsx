@@ -347,7 +347,7 @@ export function CourseLessonView({
               </div>
               <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
                 <div
-                  className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
+                  className="h-full rounded-full bg-[var(--nc-emerald)]"
                   data-nc-bar style={{ width: `${trackPct}%` }}
                 />
               </div>
@@ -918,9 +918,9 @@ export function CourseLessonView({
                               </span>
 
                               {isSelectedCorrect ? (
-                                <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--nc-emerald-bright)]" />
+                                <CheckCircle2 className="nc-icon-in h-4 w-4 shrink-0 text-[var(--nc-emerald-bright)]" />
                               ) : isSelectedWrong ? (
-                                <XCircle className="h-4 w-4 shrink-0 text-[var(--nc-hard)]" />
+                                <XCircle className="nc-icon-in h-4 w-4 shrink-0 text-[var(--nc-hard)]" />
                               ) : null}
                             </button>
                           );

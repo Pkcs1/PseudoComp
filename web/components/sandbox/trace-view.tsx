@@ -1519,7 +1519,7 @@ export function TraceView({
                         "border-t-2 border-t-[#a78bfa] dark:border-t-[var(--nc-emerald)]",
                       s.kind === "loop-end" && "bg-emerald-50/40 dark:bg-[var(--nc-emerald-tint)]/40",
                       isSel
-                        ? "bg-[#ede9fe]/70 dark:bg-[var(--nc-bg-interactive)]/80"
+                        ? "nc-step-current bg-[#ede9fe]/70 dark:bg-[var(--nc-bg-interactive)]/80"
                         : "hover:bg-[#fbfbfa] dark:hover:bg-[var(--nc-bg-card)]/65"
                     )}
                   >

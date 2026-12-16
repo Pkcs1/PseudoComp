@@ -238,8 +238,8 @@ export function TopicDrawer({
 
             <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[var(--nc-bg-raised)]">
               <div
-                className="h-full rounded-full bg-[var(--nc-emerald)] transition-all duration-500"
-                style={{ width: `${percent}%` }}
+                className="h-full rounded-full bg-[var(--nc-emerald)]"
+                data-nc-bar style={{ width: `${percent}%` }}
               />
             </div>
 
@@ -297,7 +297,7 @@ export function TopicDrawer({
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[var(--nc-border-subtle)] text-xs">
+                  <tbody style={{ "--nc-delay": "180ms" } as React.CSSProperties} className="nc-enter-group divide-y divide-[var(--nc-border-subtle)] text-xs">
                     {problems.map((problem) => {
                       const isSolved = solvedSet.has(problem.id);
                       const isStarred = starredSet.has(problem.id);
@@ -404,7 +404,7 @@ export function TopicDrawer({
               </div>
 
               {/* Mobile Problem Cards (< sm) */}
-              <div className="space-y-2 sm:hidden">
+              <div style={{ "--nc-delay": "180ms" } as React.CSSProperties} className="nc-enter-group space-y-2 sm:hidden">
                 <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-[var(--nc-fg-muted)]">
                   <span>{t.roadmap.drawer.problemsHeading}</span>
                   <span className="font-mono">{problems.length}</span>
