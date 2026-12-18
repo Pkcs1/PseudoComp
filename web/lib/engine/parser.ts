@@ -886,6 +886,7 @@ export class Parser {
       const opTok = this.advance();
       const opStr = String(opTok.value) === "<>" ? "!=" : String(opTok.value);
       const right = this.parseAddExpr();
+      this._rejectChainedComparison();
       return {
         _type: "BinaryExpr",
         left,
@@ -907,6 +908,7 @@ export class Parser {
         col: opTok.col + 1,
       };
       const right = this._continueMulAndAdd(negFirst);
+      this._rejectChainedComparison();
       return {
         _type: "BinaryExpr",
         left,
@@ -918,6 +920,21 @@ export class Parser {
     }
 
     return left;
+  }
+
+  /**
+   * Comparisons don't chain: `1 < 2 < 3` would otherwise fail later with an unrelated
+   * "expected ')'" message, so say what is actually wrong.
+   */
+  _rejectChainedComparison(): void {
+    const tok = this.current();
+    if (!["LT", "LE", "GT", "GE", "EQ", "NEQ"].includes(tok.type)) return;
+    throw syntaxError(
+      "operator perbandingan tidak bisa dirangkai (seperti 1 < x < 10); gabungkan dengan 'and', misalnya (1 < x) and (x < 10).",
+      tok.line,
+      tok.col,
+      this._lineText(tok.line)
+    );
   }
 
   _continueMulAndAdd(firstUnary: Expr): Expr {

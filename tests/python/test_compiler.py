@@ -1226,5 +1226,36 @@ class TestMilestone6Weeks9To15(unittest.TestCase):
         self.assertEqual(ctx.exception.category, KATEGORI_RUNTIME)
 
 
+class TestClearerSyntaxErrors(unittest.TestCase):
+    """KAN-27: pesan kesalahan untuk notasi ilmiah dan perbandingan berantai."""
+
+    def _syntax_error(self, statement: str) -> PseudoError:
+        code = f"program Tes\nkamus\n    r : real\nalgoritma\n    {statement}\nendprogram"
+        with self.assertRaises(PseudoError) as ctx:
+            execute_program(code)
+        self.assertEqual(ctx.exception.category, KATEGORI_SINTAKS)
+        self.assertEqual(ctx.exception.line, 5)
+        return ctx.exception
+
+    def test_scientific_notation_is_named(self):
+        for literal in ["1e308", "2.5E-3", "7e+2"]:
+            err = self._syntax_error(f"r <- {literal} * 10.0")
+            self.assertIn("notasi ilmiah", err.message)
+            self.assertIn(literal, err.message)
+
+    def test_letters_after_number_that_are_not_an_exponent_still_parse(self):
+        code = "program Tes\nkamus\n    x : integer\nalgoritma\n    x <- 7div 2\n    output(x)\nendprogram"
+        self.assertEqual(execute_program(code), "3\n")
+
+    def test_chained_comparison_is_named(self):
+        for expr in ["1 < 2 < 3", "1 == 1 == 1", "r <-5 < 3"]:
+            err = self._syntax_error(f"output({expr})")
+            self.assertIn("tidak bisa dirangkai", err.message)
+
+    def test_single_comparison_still_works(self):
+        code = "program Tes\nkamus\nalgoritma\n    output((1 < 2) and (2 < 3))\nendprogram"
+        self.assertEqual(execute_program(code), "true\n")
+
+
 if __name__ == "__main__":
     unittest.main()
