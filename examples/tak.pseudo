@@ -1,15 +1,15 @@
-program TAK
+program PredikatAktivitas
 kamus
-    ikk : real
+    indeks : real
 algoritma
-    input(ikk)
-    if ikk < 2.00 then
+    input(indeks)
+    if indeks < 2.00 then
         output("Poor")
-    else if 2.00 <= ikk and ikk <= 2.75 then
+    else if 2.00 <= indeks and indeks <= 2.75 then
         output("Fair")
-    else if 2.76 <= ikk and ikk <= 3.00 then
+    else if 2.76 <= indeks and indeks <= 3.00 then
         output("Sastifactory")
-    else if 3.01 <= ikk and ikk <= 3.50 then
+    else if 3.01 <= indeks and indeks <= 3.50 then
         output("Very Good")
     else
         output("Excellent")

@@ -109,7 +109,7 @@ class Token:
 def normalize_smart_quotes(source: str) -> str:
     """
     Mengubah tanda kutip miring ("smart quotes") serta karakter panah Unicode
-    hasil copy-paste dari slide PPT menjadi simbol ASCII standar.
+    hasil copy-paste dari dokumen menjadi simbol ASCII standar.
     """
     return (
         source.replace("\u201c", '"')
@@ -183,7 +183,7 @@ def tokenize(source: str) -> list[Token]:
             col += 1
             continue
 
-        # 2. Komentar satu baris '//' dan komentar blok '{ ... }' sesuai slide kuliah
+        # 2. Komentar satu baris '//' dan komentar blok '{ ... }'
         if ch == "/" and pos + 1 < length and source[pos + 1] == "/":
             while pos < length and source[pos] != "\n":
                 pos += 1

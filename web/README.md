@@ -1,6 +1,6 @@
 # Pseudocode Compiler — Web IDE
 
-Next.js 16 + React 19 + Tailwind CSS v4 browser IDE for the Alpro 1 pseudocode language.
+Next.js 16 + React 19 + Tailwind CSS v4 browser IDE for the PseudoComp pseudocode language.
 
 The editor runs a TypeScript compiler/interpreter engine in `lib/engine/` (lexer, parser, semantic checker, interpreter, execution trace, linter, and Go transpiler) directly in the browser, alongside Next.js App Router API routes under `app/api/`.
 

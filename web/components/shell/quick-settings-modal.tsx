@@ -339,8 +339,8 @@ function QuickSettingsModalInner({
                   label={t.settings.editor.intellisense}
                   description={
                     locale === "en"
-                      ? "Show Alpro 1 keyword & Kamus completions while typing"
-                      : "Tampilkan saran kata kunci Alpro 1 & variabel Kamus saat mengetik"
+                      ? "Show PseudoComp keyword & Kamus completions while typing"
+                      : "Tampilkan saran kata kunci PseudoComp & variabel Kamus saat mengetik"
                   }
                 />
                 <ToggleSwitch

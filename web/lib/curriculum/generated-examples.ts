@@ -10,7 +10,7 @@ export const SANDBOX_EXAMPLES: SandboxExampleItem[] = [
     "category": "Week 09 & 10 - Percabangan If-Else",
     "tag": "If",
     "weekBadge": "W9–10",
-    "code": "program TAK\nkamus\n    ikk : real\nalgoritma\n    input(ikk)\n    if ikk < 2.00 then\n        output(\"Poor\")\n    else if 2.00 <= ikk and ikk <= 2.75 then\n        output(\"Fair\")\n    else if 2.76 <= ikk and ikk <= 3.00 then\n        output(\"Sastifactory\")\n    else if 3.01 <= ikk and ikk <= 3.50 then\n        output(\"Very Good\")\n    else\n        output(\"Excellent\")\n    endif\nendprogram\n",
+    "code": "program PredikatAktivitas\nkamus\n    indeks : real\nalgoritma\n    input(indeks)\n    if indeks < 2.00 then\n        output(\"Poor\")\n    else if 2.00 <= indeks and indeks <= 2.75 then\n        output(\"Fair\")\n    else if 2.76 <= indeks and indeks <= 3.00 then\n        output(\"Sastifactory\")\n    else if 3.01 <= indeks and indeks <= 3.50 then\n        output(\"Very Good\")\n    else\n        output(\"Excellent\")\n    endif\nendprogram\n",
     "description": "Menghitung biaya sewa taksi berdasarkan jenis hari dan jarak tempuh."
   },
   {
@@ -210,14 +210,14 @@ export const SANDBOX_EXAMPLES: SandboxExampleItem[] = [
     "description": "Program pseudocode latihan_w3_1_ganjil.pseudo"
   },
   {
-    "id": "latihan_w3_2_cumlaude",
-    "filename": "latihan_w3_2_cumlaude.pseudo",
-    "title": "Latihan W3 #2 — Cumlaude",
+    "id": "latihan_w3_2_medali",
+    "filename": "latihan_w3_2_medali.pseudo",
+    "title": "Latihan W3 #2 — Medali Emas",
     "category": "Week 03 - Latihan Soal",
     "tag": "Kamus",
     "weekBadge": "W3",
-    "code": "program Cumlaude\nkamus\n    semester, eprt : integer\n    lulus_cumlaude : boolean\nalgoritma\n    input(semester, eprt)\n    lulus_cumlaude = (semester <= 8) and (eprt >= 500)\n    output(lulus_cumlaude)\nendprogram\n",
-    "description": "Program pseudocode latihan_w3_2_cumlaude.pseudo"
+    "code": "program Medali\nkamus\n    menit, skor : integer\n    dapat_medali : boolean\nalgoritma\n    input(menit, skor)\n    dapat_medali = (menit <= 8) and (skor >= 500)\n    output(dapat_medali)\nendprogram\n",
+    "description": "Program pseudocode latihan_w3_2_medali.pseudo"
   },
   {
     "id": "latihan_w3_3_digit_terurut",

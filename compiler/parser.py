@@ -5,7 +5,7 @@ Tahap 2: Recursive-Descent Parser (Pengurai Tata Bahasa).
 
 APA TUGAS FILE INI?
 Menerima daftar Token dari Lexer (lexer.py), memeriksa apakah urutannya sesuai
-dengan aturan tata bahasa (grammar) pseudocode Alpro 1, lalu menyusunnya menjadi
+dengan aturan tata bahasa (grammar) pseudocode PseudoComp, lalu menyusunnya menjadi
 pohon struktur program (AST) yang didefinisikan di ast_nodes.py.
 
 Pada Milestone 3, Parser sudah mendukung:

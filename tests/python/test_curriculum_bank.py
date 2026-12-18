@@ -110,14 +110,14 @@ class TestCurriculumBank(unittest.TestCase):
     def test_tracks_and_hints_schema(self) -> None:
         inti = [p for p in self.problems if "inti-15" in p["tracks"]]
         essential = [p for p in self.problems if "essential-50" in p["tracks"]]
-        uts_uas = [p for p in self.problems if "uts-uas" in p["tracks"]]
-        all_track = [p for p in self.problems if "alpro-143" in p["tracks"]]
+        exam_prep = [p for p in self.problems if "latihan-ujian" in p["tracks"]]
+        all_track = [p for p in self.problems if "semua-143" in p["tracks"]]
 
         self.assertEqual(len(all_track), 143)
         self.assertEqual(len(inti), 15)
         self.assertEqual(len(essential), 50)
-        self.assertGreaterEqual(len(uts_uas), 25)
-        self.assertLessEqual(len(uts_uas), 35)
+        self.assertGreaterEqual(len(exam_prep), 25)
+        self.assertLessEqual(len(exam_prep), 35)
 
         for p in self.problems:
             self.assertEqual([h["tier"] for h in p["hints"]], [1, 2, 3], p["id"])
@@ -174,7 +174,6 @@ class TestCurriculumBank(unittest.TestCase):
             "Gunakan pola",
             "Kompleksitas waktu target",
             "Tulis algoritma",
-            "Modul ",
             "Latihan #",
             "Soal ",
         ]

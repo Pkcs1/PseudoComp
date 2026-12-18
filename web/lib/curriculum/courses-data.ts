@@ -2,7 +2,7 @@ import type { CourseTrack, FlashQuizQuestion } from "./types";
 
 export const COURSE_TRACKS: CourseTrack[] = [
   {
-    slug: "dasar-alpro-1",
+    slug: "dasar-pseudocode",
     title: "Algoritma & Pseudocode untuk Pemula",
     level: "Pemula",
     accent: "emerald",
@@ -20,7 +20,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
         weekLabel: "Minggu 1",
         specBadge: "docs/SPEC.md · Kerangka Wajib",
         summary:
-          "Membedakan belajar pemrograman vs bahasa pemrograman, menyelesaikan 4 latihan algoritma sehari-hari (ALG-01..04), dan memahami tiga bagian wajib pseudocode Alpro 1.",
+          "Membedakan belajar pemrograman vs bahasa pemrograman, menyelesaikan 4 latihan algoritma sehari-hari (ALG-01..04), dan memahami tiga bagian wajib pseudocode PseudoComp.",
         sections: [
           {
             heading: "Model Komputer & Hakikat Algoritma",
@@ -38,9 +38,9 @@ export const COURSE_TRACKS: CourseTrack[] = [
             ].join("\n"),
           },
           {
-            heading: "Tiga Bagian Wajib Notasi Pseudocode Alpro 1",
+            heading: "Tiga Bagian Wajib Notasi PseudoComp",
             bodyMd:
-              "Setiap program Alpro 1 wajib memiliki **Judul** (`program Nama`), **Kamus** (`kamus` — deklarasi seluruh variabel, konstanta, dan tipe), dan **Algoritma** (`algoritma` ... `endprogram`). Semua kata kunci wajib huruf kecil (*lowercase*). Komentar memakai `//` atau `{ ... }` (catatan compiler: `/* ... */` belum didukung).",
+              "Setiap program PseudoComp wajib memiliki **Judul** (`program Nama`), **Kamus** (`kamus` — deklarasi seluruh variabel, konstanta, dan tipe), dan **Algoritma** (`algoritma` ... `endprogram`). Semua kata kunci wajib huruf kecil (*lowercase*). Komentar memakai `//` atau `{ ... }` (catatan compiler: `/* ... */` belum didukung).",
           },
         ],
         exampleFile: "anatomi_jarak.pseudo",
@@ -86,22 +86,22 @@ export const COURSE_TRACKS: CourseTrack[] = [
         weekLabel: "Minggu 1–2",
         specBadge: "docs/SPEC.md · 5 Tipe Dasar",
         summary:
-          "Mengenal 5 tipe data primitif Alpro 1, aturan ketat UNINITIALIZED saat runtime, operator assignment `<-` / `=`, dan teknik menukar isi variabel dengan variabel sementara.",
+          "Mengenal 5 tipe data primitif PseudoComp, aturan ketat UNINITIALIZED saat runtime, operator assignment `<-` / `=`, dan teknik menukar isi variabel dengan variabel sementara.",
         sections: [
           {
-            heading: "Lima Tipe Data Primitif Alpro 1",
+            heading: "Lima Tipe Data Primitif PseudoComp",
             bodyMd: [
               "- `integer`: bilangan bulat 64-bit (`-45`, `0`, `1234`).",
               "- `real`: bilangan pecahan IEEE-754 64-bit (`3.14`, `0.5`). Integer boleh di-assign ke `real`, tetapi `real` **tidak boleh** di-assign ke `integer`.",
               "- `boolean`: nilai logika murni (`true` atau `false`), bukan angka 0/1.",
               "- `char` / `character`: satu simbol bertanda petik tunggal (`'A'` = ASCII 65, `'a'` = 97; selisih kapital dan kecil = 32).",
-              "- `string`: untaian karakter bertanda petik ganda (`\"IF-48\"`).",
+              "- `string`: untaian karakter bertanda petik ganda (`\"Halo-48\"`).",
             ].join("\n"),
           },
           {
             heading: "Aturan UNINITIALIZED & Pola Swap",
             bodyMd:
-              "Berbeda dari Go yang otomatis memberi *zero-value* (`0`, `false`, `\"\"`), variabel yang dideklarasikan di `kamus` Alpro 1 berstatus **UNINITIALIZED** sampai diisi lewat `input(...)` atau assignment (`<-` / `=`). Membaca variabel sebelum diisi memicu error runtime. Untuk menukar isi `a` dan `b`, wajib memakai variabel sementara `temp` karena assignment paralel (`a, b = b, a`) dilarang.",
+              "Berbeda dari Go yang otomatis memberi *zero-value* (`0`, `false`, `\"\"`), variabel yang dideklarasikan di `kamus` PseudoComp berstatus **UNINITIALIZED** sampai diisi lewat `input(...)` atau assignment (`<-` / `=`). Membaca variabel sebelum diisi memicu error runtime. Untuk menukar isi `a` dan `b`, wajib memakai variabel sementara `temp` karena assignment paralel (`a, b = b, a`) dilarang.",
           },
         ],
         visualCards: [
@@ -146,7 +146,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
         ].join("\n"),
         exampleOutput: "25 10",
         goNote:
-          "Go mendukung `a, b = b, a`, tetapi aturan praktikum Alpro 1 (Modul 1.4) melarang assignment paralel dan mewajibkan variabel `temp`.",
+          "Go mendukung `a, b = b, a`, tetapi aturan gaya PseudoComp melarang assignment paralel dan mewajibkan variabel `temp`.",
         kamusNote:
           "Variabel `temp` harus memiliki tipe data yang sama persis dengan dua variabel yang ditukar.",
         quiz: {
@@ -161,7 +161,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
           ],
           correctIndex: 1,
           explanation:
-            "Sesuai docs/SPEC.md dan prinsip Alpro 1, setiap variabel wajib diisi sebelum dibaca; membaca variabel kosong memicu error UNINITIALIZED.",
+            "Sesuai docs/SPEC.md dan prinsip PseudoComp, setiap variabel wajib diisi sebelum dibaca; membaca variabel kosong memicu error UNINITIALIZED.",
         },
       },
       {
@@ -178,7 +178,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
           {
             heading: "Konstanta di Kamus",
             bodyMd:
-              "Gunakan `constant NAMA : tipe = nilai` untuk nilai tetap seperti `constant PI : real = 3.14`. Konvensi Alpro 1 memakai `HURUF_BESAR`. Mencoba mengubah konstanta di blok `algoritma` ditolak langsung oleh semantic checker sebelum program berjalan.",
+              "Gunakan `constant NAMA : tipe = nilai` untuk nilai tetap seperti `constant PI : real = 3.14`. Konvensi PseudoComp memakai `HURUF_BESAR`. Mencoba mengubah konstanta di blok `algoritma` ditolak langsung oleh semantic checker sebelum program berjalan.",
           },
           {
             heading: "Perilaku input(...) dan output(...)",
@@ -241,7 +241,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
           {
             heading: "Operator / Selalu Menghasilkan real",
             bodyMd:
-              "Di pseudocode Alpro 1 (dan compiler proyek ini), `a / b` **selalu** menghasilkan `real` (IEEE-754 float64) meskipun kedua operannya `integer` (`7 / 2 = 3.5`). Ini berbeda dengan Go di mana `7 / 2` pada dua `int` menghasilkan `3`! Pola klasik ekstraksi digit selalu memakai `x mod 10` (satuan) dan `x div 10` (buang satuan).",
+              "Di pseudocode PseudoComp (dan compiler proyek ini), `a / b` **selalu** menghasilkan `real` (IEEE-754 float64) meskipun kedua operannya `integer` (`7 / 2 = 3.5`). Ini berbeda dengan Go di mana `7 / 2` pada dua `int` menghasilkan `3`! Pola klasik ekstraksi digit selalu memakai `x mod 10` (satuan) dan `x div 10` (buang satuan).",
           },
         ],
         visualCards: [
@@ -291,7 +291,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
         quiz: {
           id: "q-dasar-2-1",
           prompt:
-            "Apa hasil nilai dan tipe data dari ekspresi `-9 div 4` pada Pseudocode Alpro 1?",
+            "Apa hasil nilai dan tipe data dari ekspresi `-9 div 4` pada PseudoComp?",
           options: [
             "-3 (integer, pembulatan floor ke bawah)",
             "-2 (integer, truncate menuju nol)",
@@ -368,12 +368,12 @@ export const COURSE_TRACKS: CourseTrack[] = [
           "algoritma",
           "    tahun <- 2024",
           "    kabisat <- (tahun mod 400 == 0) or (tahun mod 4 == 0 and tahun mod 100 != 0)",
-          '    kata <- "Alpro" + "1"',
+          '    kata <- "Kode" + "1"',
           "    output(kabisat, kata, len(kata))",
           "endprogram",
           "",
         ].join("\n"),
-        exampleOutput: "true Alpro1 6",
+        exampleOutput: "true Kode1 5",
         goNote:
           "Operator logika Go: `&&` (`and`), `||` (`or`), `!` (`not`). Hati-hati: di Go `^` adalah bitwise XOR, sedangkan di pseudocode `^` adalah pangkat!",
         kamusNote:
@@ -381,7 +381,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
         quiz: {
           id: "q-dasar-2-2",
           prompt:
-            "Sesuai tabel presedensi 9 tingkat Alpro 1 (Week 3), berapakah nilai dari ekspresi `-2 ^ 2` dan `not 3 == 4`?",
+            "Sesuai tabel presedensi 9 tingkat PseudoComp (Week 3), berapakah nilai dari ekspresi `-2 ^ 2` dan `not 3 == 4`?",
           options: [
             "4 dan false",
             "-4 dan true",
@@ -424,7 +424,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
           {
             heading: "Aturan Penulisan di Compiler",
             bodyMd:
-              "Gunakan **dua kata** `else if` (bukan satu kata `elseif` seperti pada beberapa slide cetak). Blok selalu ditutup dengan `endif`. Untuk soal praktikum Modul 11 yang memakai `switch-case` / `depend on`, padanan resminya di compiler ini adalah rantai `else if`.",
+              "Gunakan **dua kata** `else if` (bukan satu kata `elseif`). Blok selalu ditutup dengan `endif`. Untuk soal yang biasanya memakai `switch-case` / `depend on`, padanannya di compiler ini adalah rantai `else if`.",
           },
         ],
         exampleFile: "predikat_tak.pseudo",
@@ -474,7 +474,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
         title: "Nested If, Validasi Rentang & Analisis Kasus",
         durationMin: 12,
         weekLabel: "Minggu 10–11 & 15",
-        specBadge: "CAK1BAB3 · Modul 10–11",
+        specBadge: "· Minggu 10–11",
         summary:
           "Menyusun percabangan bersarang (*nested if*) dan pengecekan batas atas-bawah secara aman untuk kasus segitiga, tarif bertingkat, dan validasi jam.",
         sections: [
@@ -486,7 +486,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
           {
             heading: "Tracing Percabangan Bersarang",
             bodyMd:
-              "Saat menelusuri *nested if* (seperti contoh slide Week 10: cek positif/negatif di luar, lalu genap/ganjil di dalam), pastikan setiap `if` berpasangan tepat dengan `endif` miliknya dan gunakan indentasi 4 spasi agar alur eksekusi mudah di-trace di ujian tulis.",
+              "Saat menelusuri *nested if* (misalnya: cek positif/negatif di luar, lalu genap/ganjil di dalam), pastikan setiap `if` berpasangan tepat dengan `endif` miliknya dan gunakan indentasi 4 spasi agar alur eksekusi mudah di-trace di ujian tulis.",
           },
         ],
         exampleFile: "nested_positif_genap.pseudo",
@@ -512,7 +512,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
         exampleInput: "11",
         exampleOutput: "Positive\nOdd",
         goNote:
-          "Aturan praktikum melarang *fallthrough*; setiap cabang harus selesai jelas di akhir bloknya.",
+          "Aturan gaya PseudoComp melarang *fallthrough*; setiap cabang harus selesai jelas di akhir bloknya.",
         kamusNote:
           "Hindari ekspresi berlebih seperti `if valid == true then`; cukup tulis `if valid then` atau `if not valid then`.",
         quiz: {
@@ -746,7 +746,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
     weeksLabel: "Minggu 4 & 12–15",
     hoursLabel: "7 Jam",
     description:
-      "Deklarasi constant, type alias, tipe bentukan type Nama < field : tipe >, akses field titik (mhs.ipk), struct bersarang, serta semantik deep-copy.",
+      "Deklarasi constant, type alias, tipe bentukan type Nama < field : tipe >, akses field titik (b.harga), struct bersarang, serta semantik deep-copy.",
     lessons: [
       {
         slug: "alias-tipe-konstanta",
@@ -767,7 +767,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
           {
             heading: "Disiplin Konstanta",
             bodyMd:
-              "Gunakan `constant` untuk faktor konversi atau tarif baku (`constant PAJAK : real = 0.11`). Semantic checker Alpro 1 memverifikasi bahwa konstanta tidak pernah muncul di sisi kiri `<-` atau di dalam `input(...)`.",
+              "Gunakan `constant` untuk faktor konversi atau tarif baku (`constant PAJAK : real = 0.11`). Semantic checker PseudoComp memverifikasi bahwa konstanta tidak pernah muncul di sisi kiri `<-` atau di dalam `input(...)`.",
           },
         ],
         exampleFile: "alias_harga.pseudo",
@@ -794,7 +794,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
         quiz: {
           id: "q-struct-1-1",
           prompt:
-            "Manakah deklarasi `type alias` yang sah di dalam blok `kamus` Alpro 1?",
+            "Manakah deklarasi `type alias` yang sah di dalam blok `kamus` PseudoComp?",
           options: [
             "alias bilangan = integer",
             "type bilangan : integer",
@@ -803,7 +803,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
           ],
           correctIndex: 1,
           explanation:
-            "Sintaks resmi Alpro 1 (Week 4 & docs/SPEC.md) untuk alias tipe adalah `type <nama_baru> : <tipe_asal>`.",
+            "Sintaks PseudoComp (docs/SPEC.md) untuk alias tipe adalah `type <nama_baru> : <tipe_asal>`.",
         },
       },
       {
@@ -818,7 +818,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
           "Mengelompokkan beberapa field berelasi ke dalam satu tipe record `type Nama < ... >`, membaca input langsung ke field, dan membangun struct bersarang.",
         sections: [
           {
-            heading: "Sintaks Record / Struct Alpro 1",
+            heading: "Sintaks Record / Struct PseudoComp",
             bodyMd:
               "Record mengelompokkan data yang saling terkait (mis. `Tabung`, `Date`, `PersegiPanjang`). Definisi memakai kurung sudut `< ... >`, dan akses tiap field memakai operator titik `.` (mis. `tbg.r`, `tgl.tahun`). Field di dalam struct boleh bertipe dasar maupun bertipe struct lain (nested struct).",
           },
@@ -944,7 +944,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
           ],
           correctIndex: 1,
           explanation:
-            "Assignment struct di Alpro 1 dan Go bersifat salinan nilai (*deep-copy*), sehingga mengubah `p2.x` tidak memengaruhi `p1.x`.",
+            "Assignment struct di PseudoComp dan Go bersifat salinan nilai (*deep-copy*), sehingga mengubah `p2.x` tidak memengaruhi `p1.x`.",
         },
       },
     ],
@@ -954,10 +954,10 @@ export const COURSE_TRACKS: CourseTrack[] = [
     title: "Jembatan Pseudocode ke Go (int64, float64 & Struct Parity)",
     level: "Menengah",
     accent: "cyan",
-    weeksLabel: "Pengayaan Praktikum",
+    weeksLabel: "Pengayaan Go",
     hoursLabel: "4 Jam",
     description:
-      "Pemetaan 1-ke-1 ke package main Go: integer -> int64, real -> float64, div truncate-toward-zero, struct literal, dan fmt.Scan/Println untuk kelas praktikum.",
+      "Pemetaan 1-ke-1 ke package main Go: integer -> int64, real -> float64, div truncate-toward-zero, struct literal, dan fmt.Scan/Println untuk latihan Go.",
     lessons: [
       {
         slug: "pemetaan-kamus-ke-go",
@@ -965,15 +965,15 @@ export const COURSE_TRACKS: CourseTrack[] = [
         code: "1.1",
         title: "Pemetaan Kamus, Tipe Data & fmt.Scan/Println",
         durationMin: 9,
-        weekLabel: "Praktikum Modul 1–4",
+        weekLabel: "Go Bagian 1",
         specBadge: "MATERI.md · Bab 13",
         summary:
-          "Menerjemahkan kerangka pseudocode kelas teori menjadi kode Go siap kompilasi (`go build`) lengkap dengan perbedaan zero-value dan awalan `&` pada `fmt.Scan`.",
+          "Menerjemahkan kerangka pseudocode menjadi kode Go siap kompilasi (`go build`) lengkap dengan perbedaan zero-value dan awalan `&` pada `fmt.Scan`.",
         sections: [
           {
             heading: "Tabel Padanan Tipe Data",
             bodyMd: [
-              "- `integer` ↔ `int64` (atau `int` di praktikum)",
+              "- `integer` ↔ `int64` (atau `int` di banyak contoh Go)",
               "- `real` ↔ `float64`",
               "- `boolean` ↔ `bool`",
               "- `char` / `character` ↔ `byte` / `rune`",
@@ -993,10 +993,10 @@ export const COURSE_TRACKS: CourseTrack[] = [
             tone: "emerald",
             expression: "input(a, b)",
             result: "output(a + b)",
-            caption: "Sintaks ringkas kelas teori CAK1BAB3.",
+            caption: "Sintaks ringkas pseudocode.",
           },
           {
-            badge: "Go Praktikum",
+            badge: "Go",
             tone: "sky",
             expression: "fmt.Scan(&a, &b)",
             result: "fmt.Println(a + b)",
@@ -1049,7 +1049,7 @@ export const COURSE_TRACKS: CourseTrack[] = [
         code: "2.1",
         title: "Jebakan Pembagian Go vs Pseudocode & Loop Go",
         durationMin: 10,
-        weekLabel: "Praktikum Modul 5–13",
+        weekLabel: "Go Bagian 2",
         specBadge: "Go int64 / float64 Parity",
         summary:
           "Menghindari jebakan terbesar saat pindah dari pseudocode ke Go: `2 / 5` di Go menghasilkan `0` (bukan `0.4`), serta menerjemahkan `while` dan `repeat-until` ke kata kunci `for` tunggal milik Go.",
@@ -1103,23 +1103,23 @@ export const COURSE_TRACKS: CourseTrack[] = [
         },
       },
       {
-        slug: "struct-praktikum-go",
-        chapterTitle: "Bab 3 · Struct & Praktikum",
+        slug: "struct-dan-format-go",
+        chapterTitle: "Bab 3 · Struct & Kode Bersih",
         code: "3.1",
-        title: "Struct Go, Formatting %.2f & Aturan Praktikum",
+        title: "Struct Go, Formatting %.2f & Aturan Kode Bersih",
         durationMin: 10,
-        weekLabel: "Praktikum Modul 14–16",
+        weekLabel: "Go Bagian 3",
         specBadge: "MATERI.md · Bab 12–13",
         summary:
-          "Memetakan struct Alpro 1 ke Go `struct`, memahami format presisi `fmt.Printf(\"%.2f\")` vs toleransi auto-grader, dan menerapkan 9 aturan kode bersih praktikum.",
+          "Memetakan struct PseudoComp ke Go `struct`, memahami format presisi `fmt.Printf(\"%.2f\")` vs toleransi auto-grader, dan menerapkan 9 aturan kode bersih.",
         sections: [
           {
-            heading: "Struct & Pemformatan Desimal di Praktikum",
+            heading: "Struct & Pemformatan Desimal di Go",
             bodyMd:
-              "Pada soal praktikum Go, keluaran pecahan sering diformat memakai `fmt.Printf(\"%.2f\\n\", x)`. Karena pseudocode Alpro 1 belum memiliki format presisi tetap pada `output(...)`, auto-grader PseudoComp membandingkan angka real menggunakan toleransi (`tol=`) per token.",
+              "Pada soal Go, keluaran pecahan sering diformat memakai `fmt.Printf(\"%.2f\\n\", x)`. Karena pseudocode PseudoComp belum memiliki format presisi tetap pada `output(...)`, auto-grader PseudoComp membandingkan angka real menggunakan toleransi (`tol=`) per token.",
           },
           {
-            heading: "Ringkas Etika & Kode Bersih Praktikum (Modul 1.4)",
+            heading: "Ringkas Etika & Kode Bersih",
             bodyMd:
               "Gunakan nama variabel bermakna (`rerata`, `ketemu`, `terbesar`), indentasi rapi 4 spasi, **satu pintu masuk & satu pintu keluar** (tanpa `break`/`continue`), tipe data tepat guna (pakai `boolean`, bukan 0/1), dan hapus seluruh `output` debugging sebelum submisi.",
           },
@@ -1144,22 +1144,22 @@ export const COURSE_TRACKS: CourseTrack[] = [
         exampleInput: "Buku 25000 3",
         exampleOutput: "Buku 75000",
         goNote:
-          "Perintah CLI praktikum Go: `go build file.go`, `go fmt file.go`, dan `go run file.go`.",
+          "Perintah CLI Go: `go build file.go`, `go fmt file.go`, dan `go run file.go`.",
         kamusNote:
           "Hindari deklarasi field atau variabel yang tidak terpakai — di Go, variabel lokal tak terpakai langsung menyebabkan compile error!",
         quiz: {
           id: "q-go-3-1",
           prompt:
-            "Manakah aturan penulisan kode yang WAJIB dipatuhi baik di teori maupun praktikum Alpro 1 (Modul 1.4)?",
+            "Manakah aturan penulisan kode yang WAJIB dipatuhi di PseudoComp?",
           options: [
             "Boleh memakai `break` di tengah `while` agar lebih singkat",
             "Gunakan `integer` 0/1 sebagai pengganti `boolean`",
             "Satu pintu masuk & satu pintu keluar: loop berhenti hanya melalui kondisinya, tanpa `break`/`continue`",
-            "Biarkan semua `output` debugging saat mengumpulkan tugas",
+            "Biarkan semua `output` debugging saat menyerahkan program",
           ],
           correctIndex: 2,
           explanation:
-            "Aturan 4 di Modul 1.4 (MATERI.md Bab 12) menegaskan prinsip *single entry, single exit*: tidak memakai `break` atau `continue` di dalam loop.",
+            "Aturan 4 dari aturan kode bersih menegaskan prinsip *single entry, single exit*: tidak memakai `break` atau `continue` di dalam loop.",
         },
       },
     ],
@@ -1170,7 +1170,7 @@ export const FLASH_QUIZ_QUESTIONS: FlashQuizQuestion[] = [
   {
     id: "fq-01",
     category: "Kerangka & Kamus",
-    prompt: "Manakah urutan dan huruf kata kunci kerangka program yang VALID di Pseudocode Compiler Alpro 1?",
+    prompt: "Manakah urutan dan huruf kata kunci kerangka program yang VALID di PseudoComp?",
     codeSnippet: "program Uji\nkamus\n    x : integer\nalgoritma\n    x <- 1\n    output(x)\nendprogram",
     options: [
       "PROGRAM / KAMUS / ALGORITMA / ENDPROGRAM (huruf kapital semua)",
@@ -1200,7 +1200,7 @@ export const FLASH_QUIZ_QUESTIONS: FlashQuizQuestion[] = [
   {
     id: "fq-03",
     category: "Pembagian div & mod",
-    prompt: "Berapakah hasil dari `-7 div 2` pada Pseudocode Alpro 1 (Go int64 parity)?",
+    prompt: "Berapakah hasil dari `-7 div 2` pada PseudoComp (Go int64 parity)?",
     codeSnippet: "output(-7 div 2)",
     options: ["-4", "-3", "-3.5", "3"],
     correctIndex: 1,
@@ -1210,7 +1210,7 @@ export const FLASH_QUIZ_QUESTIONS: FlashQuizQuestion[] = [
   {
     id: "fq-04",
     category: "Pembagian div & mod",
-    prompt: "Berapakah hasil dari `-7 mod 2` pada Pseudocode Alpro 1?",
+    prompt: "Berapakah hasil dari `-7 mod 2` pada PseudoComp?",
     codeSnippet: "output(-7 mod 2)",
     options: ["1", "-1", "0", "-3"],
     correctIndex: 1,
@@ -1230,12 +1230,12 @@ export const FLASH_QUIZ_QUESTIONS: FlashQuizQuestion[] = [
     ],
     correctIndex: 1,
     explanation:
-      "Di Alpro 1, `/` selalu menghasilkan `real` (float64) meski hasilnya bulat seperti `5.0`. Gunakan `10 div 2` untuk hasil `integer`.",
+      "Di PseudoComp, `/` selalu menghasilkan `real` (float64) meski hasilnya bulat seperti `5.0`. Gunakan `10 div 2` untuk hasil `integer`.",
   },
   {
     id: "fq-06",
     category: "Presedensi 9 Tingkat",
-    prompt: "Berapakah nilai dari `-2 ^ 2` dan `2 ^ 3 ^ 2` sesuai presedensi 9 tingkat Alpro 1?",
+    prompt: "Berapakah nilai dari `-2 ^ 2` dan `2 ^ 3 ^ 2` sesuai presedensi 9 tingkat PseudoComp?",
     codeSnippet: "output(-2 ^ 2, 2 ^ 3 ^ 2)",
     options: [
       "4 dan 64",
@@ -1350,7 +1350,7 @@ export const FLASH_QUIZ_QUESTIONS: FlashQuizQuestion[] = [
   {
     id: "fq-14",
     category: "Constant & Struct",
-    prompt: "Manakah pernyataan yang BENAR mengenai `constant` dan `struct` di Alpro 1?",
+    prompt: "Manakah pernyataan yang BENAR mengenai `constant` dan `struct` di PseudoComp?",
     options: [
       "Konstanta boleh diubah sekali di dalam algoritma",
       "Assignment struct `b <- a` membuat referensi bersama sehingga mengubah `b.x` mengubah `a.x`",
@@ -1364,7 +1364,7 @@ export const FLASH_QUIZ_QUESTIONS: FlashQuizQuestion[] = [
   {
     id: "fq-15",
     category: "String & Paritas Go",
-    prompt: "Apa hasil ekspresi `len(\"Alpro\" + \" 1\")` dan aturan komentar yang valid di compiler?",
+    prompt: "Apa hasil ekspresi `len(\"Kode\" + \" 12\")` dan aturan komentar yang valid di compiler?",
     options: [
       "7, dan komentar memakai `//` atau `{ ... }` (tanpa `/* ... */`)",
       "6, dan komentar memakai `/* ... */` saja",
@@ -1373,6 +1373,6 @@ export const FLASH_QUIZ_QUESTIONS: FlashQuizQuestion[] = [
     ],
     correctIndex: 0,
     explanation:
-      "`\"Alpro\" + \" 1\"` menghasilkan `\"Alpro 1\"` sepanjang 7 karakter (spasi ikut dihitung). Compiler mendukung komentar `//` dan `{ ... }`.",
+      "`\"Kode\" + \" 12\"` menghasilkan `\"Kode 12\"` sepanjang 7 karakter (spasi ikut dihitung). Compiler mendukung komentar `//` dan `{ ... }`.",
   },
 ];

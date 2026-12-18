@@ -1,7 +1,7 @@
 """
 pseudo.py
 ---------
-Pintu Masuk Utama (Command-Line Interface / CLI) untuk Interpreter Pseudocode Alpro 1.
+Pintu Masuk Utama (Command-Line Interface / CLI) untuk Interpreter PseudoComp.
 
 CARA PAKAI DI TERMINAL:
     python pseudo.py nama_file.pseudo

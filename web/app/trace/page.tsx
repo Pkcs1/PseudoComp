@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { TraceDebuggerView } from "@/components/trace/trace-debugger-view";
 
 export const metadata: Metadata = {
-  title: "Tabel Trace & Kamus Debugger | PseudoComp Alpro 1",
+  title: "Tabel Trace & Kamus Debugger | PseudoComp",
   description:
-    "Visual debugger layar penuh untuk melacak eksekusi pseudocode Alpro 1 baris demi baris, frame perulangan TraceLoopFrame, dan snapshot slot memori Kamus.",
+    "Visual debugger layar penuh untuk melacak eksekusi pseudocode PseudoComp baris demi baris, frame perulangan TraceLoopFrame, dan snapshot slot memori Kamus.",
 };
 
 function TraceFallback() {

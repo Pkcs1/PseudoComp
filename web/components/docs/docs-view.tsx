@@ -765,15 +765,15 @@ export function DocsView() {
                     <MaskText
                       text={
                         locale === "en"
-                          ? "Kamus, Operator & Alpro 1 Specification Cheatsheet"
-                          : "Cheatsheet Kamus, Operator & Spesifikasi Alpro 1"
+                          ? "Kamus, Operator & PseudoComp Specification Cheatsheet"
+                          : "Cheatsheet Kamus, Operator & Spesifikasi PseudoComp"
                       }
                     />
                   </h1>
                   <p className="mt-1 text-sm text-[var(--nc-fg-muted)]">
                     {locale === "en"
-                      ? "Compact CAK1BAB3 syntax overview, UNINITIALIZED runtime rules, 9-level operator precedence, and Go parity."
-                      : "Ringkasan padat sintaks CAK1BAB3, aturan runtime UNINITIALIZED, 9 tingkat presedensi, dan paritas Go."}
+                      ? "Compact syntax overview, UNINITIALIZED runtime rules, 9-level operator precedence, and Go parity."
+                      : "Ringkasan padat sintaks, aturan runtime UNINITIALIZED, 9 tingkat presedensi, dan paritas Go."}
                   </p>
                 </div>
 
@@ -1091,8 +1091,8 @@ p2 = p1 // value copy Go`}
                   <div>
                     <h3 className="text-sm font-bold text-[var(--nc-fg)]">
                       {locale === "en"
-                        ? "Ready to Test Your Alpro 1 Kamus, Operators & Loop Skills?"
-                        : "Siap Uji Pemahaman Kamus, Operator & Kalang Alpro 1?"}
+                        ? "Ready to Test Your PseudoComp Kamus, Operators & Loop Skills?"
+                        : "Siap Uji Pemahaman Kamus, Operator & Kalang PseudoComp?"}
                     </h3>
                     <p className="mt-0.5 text-xs text-[var(--nc-fg-secondary)]">
                       {progress.flashQuizScore
@@ -1113,8 +1113,8 @@ p2 = p1 // value copy Go`}
                 >
                   <span>
                     {locale === "en"
-                      ? "Start 15-Question Alpro 1 Flash Quiz"
-                      : "Mulai Kuis Kilat 15 Soal Alpro 1"}
+                      ? "Start 15-Question PseudoComp Flash Quiz"
+                      : "Mulai Kuis Kilat 15 Soal PseudoComp"}
                   </span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
@@ -1459,8 +1459,8 @@ p2 = p1 // value copy Go`}
                     <p className="mt-1 text-sm text-[var(--nc-fg-muted)]">
                       {currentQuizScore >= 13
                         ? locale === "en"
-                          ? "Excellent mastery of Alpro 1 syntax, typing, and Go parity."
-                          : "Penguasaan sangat kuat terhadap sintaks Alpro 1, aturan tipe, dan paritas Go."
+                          ? "Excellent mastery of PseudoComp syntax, typing, and Go parity."
+                          : "Penguasaan sangat kuat terhadap sintaks PseudoComp, aturan tipe, dan paritas Go."
                         : currentQuizScore >= 9
                           ? locale === "en"
                             ? "Solid foundation! Review the missed rules below to hit 15/15."

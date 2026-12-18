@@ -28,7 +28,7 @@ export async function generateMetadata({
   }
   return {
     title: `${problem.id}. ${problem.title} — PseudoComp`,
-    description: `${problem.weekLabel} (${problem.code}) · Latihan pseudocode Alpro 1 CAK1BAB3 dengan Judge otomatis, Tabel Trace, dan transpilasi Go.`,
+    description: `${problem.weekLabel} (${problem.code}) · Latihan pseudocode PseudoComp dengan Judge otomatis, Tabel Trace, dan transpilasi Go.`,
   };
 }
 

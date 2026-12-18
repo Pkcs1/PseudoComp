@@ -129,8 +129,8 @@ export const TOPIC_GROUPS: TopicGroupSpec[] = [
     code: "SEQ",
     titleId: "Pemrosesan Sekuensial (Marker)",
     titleEn: "Sequential Processing (Markers)",
-    weeks: "Modul 15–16",
-    weeksEn: "Modules 15–16",
+    weeks: "Minggu 15–16",
+    weeksEn: "Weeks 15–16",
     descriptionId: "Skema pembacaan data dengan marker/sentinel, kasus kosong, pencarian maksimum, dan pencarian string.",
     descriptionEn: "Sentinel/marker stream processing, empty-input guards, max tracking, and linear search.",
   },
@@ -156,20 +156,20 @@ export const TRACK_DEFS: TrackDef[] = [
     badgeEn: "Blind Style",
   },
   {
-    id: "alpro-143",
-    titleId: "Alpro 143",
-    titleEn: "Alpro 143",
-    subtitleId: "Bank soal lengkap CAK1BAB3 (143 soal · 395+ kasus uji)",
-    subtitleEn: "Full CAK1BAB3 problem bank (143 problems · 395+ test cases)",
+    id: "semua-143",
+    titleId: "PseudoComp43",
+    titleEn: "PseudoComp43",
+    subtitleId: "Bank soal lengkap (143 soal · 395+ kasus uji)",
+    subtitleEn: "Full problem bank (143 problems · 395+ test cases)",
     badge: "Lengkap",
     badgeEn: "Complete",
   },
   {
-    id: "uts-uas",
-    titleId: "Persiapan UTS & UAS",
-    titleEn: "UTS & UAS Exam Prep",
-    subtitleId: "30 soal pilihan Asesmen Praktikum & Ujian Tulis (W7, W8, W15, W16)",
-    subtitleEn: "30 curated lab assessment & written exam problems (W7, W8, W15, W16)",
+    id: "latihan-ujian",
+    titleId: "Latihan Ujian",
+    titleEn: "Exam-Style Review",
+    subtitleId: "30 soal pilihan bergaya ujian untuk mengulang materi (W7, W8, W15, W16)",
+    subtitleEn: "30 curated exam-style review problems (W7, W8, W15, W16)",
     badge: "Paket Ujian",
     badgeEn: "Exam Prep",
   },
@@ -236,7 +236,7 @@ export function getLocalizedFlashQuiz(
 }
 
 export function getProblemsForTrack(trackId: ProblemTrackId): ProblemItem[] {
-  if (trackId === "alpro-143") {
+  if (trackId === "semua-143") {
     return PROBLEMS;
   }
   return PROBLEMS.filter((problem) => problem.tracks.includes(trackId));
@@ -244,7 +244,7 @@ export function getProblemsForTrack(trackId: ProblemTrackId): ProblemItem[] {
 
 export function getAdjacentProblems(
   id: string,
-  trackId: ProblemTrackId = "alpro-143"
+  trackId: ProblemTrackId = "semua-143"
 ): { prev: ProblemItem | null; next: ProblemItem | null } {
   const pool = getProblemsForTrack(trackId);
   const normalized = id.trim().toLowerCase();

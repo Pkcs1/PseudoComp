@@ -1,8 +1,8 @@
 {
   "IF-08": {
     "title": "Cars for a Field Trip",
-    "descriptionMd": "One car seats 7 people. **Input:** `N` students. **Output:** minimum number of cars required (ceiling division).",
-    "inputSpec": "`N` students",
+    "descriptionMd": "One car seats 7 people. **Input:** `N` people. **Output:** minimum number of cars required (ceiling division).",
+    "inputSpec": "`N` people",
     "outputSpec": "minimum number of cars required (ceiling division)"
   },
   "IF-09": {
@@ -31,9 +31,9 @@
     "outputSpec": "`bisa membuat KTP` or `belum bisa membuat KTP`"
   },
   "IF-13": {
-    "title": "CLO Assessment Discount",
-    "descriptionMd": "A 35% discount is given to students currently taking a CLO assessment. **Input:** total purchase amount (real), boolean indicating whether taking the assessment. **Output:** final amount to pay.",
-    "inputSpec": "total purchase amount (real), boolean indicating whether taking the assessment",
+    "title": "Member Card Discount",
+    "descriptionMd": "A 35% discount is given to shoppers who hold a member card. **Input:** total purchase amount (real), boolean indicating whether the shopper has a member card. **Output:** final amount to pay.",
+    "inputSpec": "total purchase amount (real), boolean indicating whether the shopper has a member card",
     "outputSpec": "final amount to pay"
   },
   "IF-14": {
@@ -44,8 +44,8 @@
     "editorialNotes": "Check \"not a letter\" (`bukan huruf`) either first or last, never in the middle: the `else if` order determines the result."
   },
   "IF-15": {
-    "title": "TAK Predicate",
-    "descriptionMd": "Student Activity Transcript (TAK). The index (0–4) determines the predicate: `< 2.00` `Poor`; `2.00–2.75` `Fair`; `2.76–3.00` `Sastifactory` (exact spelling from the lecture slide); `3.01–3.50` `Very Good`; `> 3.50` `Excellent`. **Input:** a real number. **Output:** the predicate.",
+    "title": "Activity Index Predicate",
+    "descriptionMd": "An activity index (0–4) determines the predicate: `< 2.00` `Poor`; `2.00–2.75` `Fair`; `2.76–3.00` `Sastifactory` (keep this exact spelling); `3.01–3.50` `Very Good`; `> 3.50` `Excellent`. **Input:** a real number. **Output:** the predicate.",
     "inputSpec": "a real number",
     "outputSpec": "the predicate",
     "editorialNotes": "Use upper bounds only (`<=`) in an `else if` chain. Lower bounds are already guaranteed by previous branches, and values in gaps (e.g., 2.755) will no longer slip through."
@@ -69,11 +69,11 @@
     "outputSpec": "the hour in 12-hour format with `AM` or `PM`. Hour 0 becomes `12 AM`, and hour 12 becomes `12 PM`"
   },
   "IF-19": {
-    "title": "Course Grade (NAM to NMK)",
-    "descriptionMd": "`NAM > 80` gives `A`; `> 72.5` gives `AB`; `> 65` gives `B`; `> 57.5` gives `BC`; `> 50` gives `C`; `> 40` gives `D`; otherwise `E`. **Input:** NAM (real). **Output:** NMK (letter grade).",
-    "inputSpec": "NAM (real)",
-    "outputSpec": "NMK (letter grade)",
-    "editorialNotes": "The sample program in the module (intended for debugging) uses **separate `if` statements** instead of `else if`, so `80.1` satisfies multiple conditions and the final result gets overwritten by the last matching block. It also assigns to the wrong variable (`nam` instead of `nmk`). The correct solution uses a single `else if` chain so only one branch executes."
+    "title": "Letter Grade from Score",
+    "descriptionMd": "`angka > 80` gives `A`; `> 72.5` gives `AB`; `> 65` gives `B`; `> 57.5` gives `BC`; `> 50` gives `C`; `> 40` gives `D`; otherwise `E`. **Input:** numeric score (real). **Output:** letter grade.",
+    "inputSpec": "numeric score (real)",
+    "outputSpec": "letter grade",
+    "editorialNotes": "A common mistake is to use **separate `if` statements** instead of `else if`, so `80.1` satisfies multiple conditions and the final result gets overwritten by the last matching block. The correct solution uses a single `else if` chain so only one branch executes."
   },
   "IF-20": {
     "title": "Drinking Water Safety (pH)",
@@ -332,9 +332,9 @@
   },
   "COMP-07": {
     "title": "Prime Number",
-    "descriptionMd": "A prime number has exactly two distinct factors (1 and itself). `1` is not prime. **Input:** a positive integer. **Output:** boolean (the original module outputs text `prima` / `bukan prima`).",
+    "descriptionMd": "A prime number has exactly two distinct factors (1 and itself). `1` is not prime. **Input:** a positive integer. **Output:** boolean.",
     "inputSpec": "a positive integer",
-    "outputSpec": "boolean (the original module outputs text `prima` / `bukan prima`)"
+    "outputSpec": "boolean"
   },
   "COMP-08": {
     "title": "Number Pattern (Constant Rows)",
@@ -374,9 +374,9 @@
   },
   "COMP-14": {
     "title": "Decimal to Binary",
-    "descriptionMd": "**Input:** a positive integer. **Output:** its binary representation, most significant (leftmost) bit first. Examples: `159 → 10011111`, `1000000 → 11110100001001000000` (20 bits, which exceeds 64-bit integer limits if stored as a base-10 number, so print the bits one by one). The compiler prints one bit per line, while the source prints them continuously on one line.\n\nNote: the lecture slide wrote `159 → 10011100`, which is actually `156`. The correct value is `159 = 128 + 16 + 8 + 4 + 2 + 1 = 10011111`.\n\nIdea: find the largest power of 2 such that `p ≤ n`, then for each `p` from largest down to 1 print `n div p`, update `n` to `n mod p`, and divide `p` by 2.",
+    "descriptionMd": "**Input:** a positive integer. **Output:** its binary representation, most significant (leftmost) bit first. Examples: `159 → 10011111`, `1000000 → 11110100001001000000` (20 bits, which exceeds 64-bit integer limits if stored as a base-10 number, so print the bits one by one). The compiler prints one bit per line.\n\nIdea: find the largest power of 2 such that `p ≤ n`, then for each `p` from largest down to 1 print `n div p`, update `n` to `n mod p`, and divide `p` by 2.",
     "inputSpec": "a positive integer",
-    "outputSpec": "its binary representation, most significant (leftmost) bit first. Examples: `159 → 10011111`, `1000000 → 11110100001001000000` (20 bits, which exceeds 64-bit integer limits if stored as a base-10 number, so print the bits one by one). The compiler prints one bit per line, while the source prints them continuously on one line"
+    "outputSpec": "its binary representation, most significant (leftmost) bit first. Examples: `159 → 10011111`, `1000000 → 11110100001001000000` (20 bits, which exceeds 64-bit integer limits if stored as a base-10 number, so print the bits one by one). The compiler prints one bit per line"
   },
   "COMP-15": {
     "title": "Flower Ribbon",
@@ -424,7 +424,7 @@
   },
   "SEQ-07": {
     "title": "Arithmetic Sequence",
-    "descriptionMd": "**Input:** `n`, followed by `n` integers. **Output:** `Deret tidak valid` if `n < 3`; `Jumlah total: S` if the difference between consecutive terms is constant; otherwise `Bukan deret aritmatika`. All `n` integers must be read.\n\nNote: the reference code in the module never initializes `selisih` and never accumulates `total` inside the loop (a bug). The solution below has been fixed.",
+    "descriptionMd": "**Input:** `n`, followed by `n` integers. **Output:** `Deret tidak valid` if `n < 3`; `Jumlah total: S` if the difference between consecutive terms is constant; otherwise `Bukan deret aritmatika`. All `n` integers must be read.",
     "inputSpec": "`n`, followed by `n` integers",
     "outputSpec": "`Deret tidak valid` if `n < 3`; `Jumlah total: S` if the difference between consecutive terms is constant; otherwise `Bukan deret aritmatika`. All `n` integers must be read"
   },

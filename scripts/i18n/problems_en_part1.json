@@ -75,8 +75,8 @@
   },
   "NUM-12": {
     "title": "Short Biodata",
-    "descriptionMd": "**Input:** name, student ID (NIM), class (three space-free words). **Output:** one introductory sentence.",
-    "inputSpec": "name, student ID (NIM), class (three space-free words)",
+    "descriptionMd": "**Input:** name, member number, team (three space-free words). **Output:** one introductory sentence.",
+    "inputSpec": "name, member number, team (three space-free words)",
     "outputSpec": "one introductory sentence"
   },
   "NUM-13": {
@@ -133,7 +133,7 @@
     "descriptionMd": "**Input:** two integers `a` and `b`. **Output:** `a & b`, `a | b`, `a >> 2`, `a << 2`.",
     "inputSpec": "two integers `a` and `b`",
     "outputSpec": "`a & b`, `a | b`, `a >> 2`, `a << 2`",
-    "editorialNotes": "Note: the W2 slide shows `71 << 2 = 28` because its example uses 8-bit integers (overflowing bits are truncated). This compiler uses 64-bit integers, so the result is `284`. XOR (`^` in Go, giving `82` for `71 ^ 21`) is not available here because `^` denotes exponentiation in this compiler."
+    "editorialNotes": "Note: with 8-bit integers, `71 << 2` gives `28` because overflowing bits are truncated. This compiler uses 64-bit integers, so the result is `284`. XOR (`^` in Go, giving `82` for `71 ^ 21`) is not available here because `^` denotes exponentiation in this compiler."
   },
   "NUM-22": {
     "title": "Average of Three Vectors",
@@ -187,9 +187,9 @@
     "editorialNotes": "The `true`/`false` value can come directly from a boolean expression; no `if` statement is needed."
   },
   "BOOL-04": {
-    "title": "Cumlaude",
-    "descriptionMd": "A student graduates cumlaude if they graduate in at most 8 semesters **and** have an EPrT score of at least 500. **Input:** number of semesters, EPrT score. **Output:** boolean.",
-    "inputSpec": "number of semesters, EPrT score",
+    "title": "Gold Medal",
+    "descriptionMd": "A runner earns a gold medal if they finish in at most 8 minutes **and** have a score of at least 500. **Input:** time (minutes), score. **Output:** boolean.",
+    "inputSpec": "time (minutes), score",
     "outputSpec": "boolean"
   },
   "BOOL-05": {
@@ -267,7 +267,7 @@
   },
   "REC-06": {
     "title": "Cylinder",
-    "descriptionMd": "A cylinder record with constant `PI`. **Input:** radius and height (integers). **Output:** lateral surface area (`2πrt`), then volume (`πr²t`).\n\nNote: the answer key in the slides stores the *total surface area* in the `luas` field and prints it, whereas the problem's sample output is the lateral surface area. The reference solution follows the **sample output**.",
+    "descriptionMd": "A cylinder record with constant `PI`. **Input:** radius and height (integers). **Output:** lateral surface area (`2πrt`), then volume (`πr²t`).",
     "inputSpec": "radius and height (integers)",
     "outputSpec": "lateral surface area (`2πrt`), then volume (`πr²t`)"
   },

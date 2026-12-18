@@ -514,8 +514,8 @@ export function TopicDrawer({
               <Code2 className="h-3.5 w-3.5 text-[var(--nc-brand)] dark:text-[#5eead4]" />
               <span>
                 {locale === "en"
-                  ? "Syntax Pattern (CAK1BAB3)"
-                  : "Pola Sintaks (CAK1BAB3)"}
+                  ? "Syntax Pattern"
+                  : "Pola Sintaks"}
               </span>
             </div>
             <pre className="mt-2.5 overflow-x-auto rounded-lg border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)] p-3 font-mono text-[11px] leading-relaxed text-[var(--nc-fg-secondary)]">

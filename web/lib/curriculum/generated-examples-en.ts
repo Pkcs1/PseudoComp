@@ -10,7 +10,7 @@ export const SANDBOX_EXAMPLES_EN: SandboxExampleItem[] = [
     "category": "Weeks 09 & 10 - If-Else Branching",
     "tag": "If",
     "weekBadge": "W9–10",
-    "code": "program TAK\nkamus\n    ikk : real\nalgoritma\n    input(ikk)\n    if ikk < 2.00 then\n        output(\"Poor\")\n    else if 2.00 <= ikk and ikk <= 2.75 then\n        output(\"Fair\")\n    else if 2.76 <= ikk and ikk <= 3.00 then\n        output(\"Sastifactory\")\n    else if 3.01 <= ikk and ikk <= 3.50 then\n        output(\"Very Good\")\n    else\n        output(\"Excellent\")\n    endif\nendprogram\n",
+    "code": "program PredikatAktivitas\nkamus\n    indeks : real\nalgoritma\n    input(indeks)\n    if indeks < 2.00 then\n        output(\"Poor\")\n    else if 2.00 <= indeks and indeks <= 2.75 then\n        output(\"Fair\")\n    else if 2.76 <= indeks and indeks <= 3.00 then\n        output(\"Sastifactory\")\n    else if 3.01 <= indeks and indeks <= 3.50 then\n        output(\"Very Good\")\n    else\n        output(\"Excellent\")\n    endif\nendprogram\n",
     "description": "Calculates taxi fare based on day type and distance traveled."
   },
   {
@@ -210,14 +210,14 @@ export const SANDBOX_EXAMPLES_EN: SandboxExampleItem[] = [
     "description": "Evaluates whether an integer is odd using modulo and boolean logic."
   },
   {
-    "id": "latihan_w3_2_cumlaude",
-    "filename": "latihan_w3_2_cumlaude.pseudo",
-    "title": "Exercise W3 #2 — Cumlaude Check",
+    "id": "latihan_w3_2_medali",
+    "filename": "latihan_w3_2_medali.pseudo",
+    "title": "Exercise W3 #2 — Gold Medal Check",
     "category": "Week 03 - Practice Exercises",
     "tag": "Kamus",
     "weekBadge": "W3",
-    "code": "program Cumlaude\nkamus\n    semester, eprt : integer\n    lulus_cumlaude : boolean\nalgoritma\n    input(semester, eprt)\n    lulus_cumlaude = (semester <= 8) and (eprt >= 500)\n    output(lulus_cumlaude)\nendprogram\n",
-    "description": "Determines cumlaude eligibility from GPA and study duration."
+    "code": "program Medali\nkamus\n    menit, skor : integer\n    dapat_medali : boolean\nalgoritma\n    input(menit, skor)\n    dapat_medali = (menit <= 8) and (skor >= 500)\n    output(dapat_medali)\nendprogram\n",
+    "description": "Checks gold-medal eligibility from finish time and score."
   },
   {
     "id": "latihan_w3_3_digit_terurut",

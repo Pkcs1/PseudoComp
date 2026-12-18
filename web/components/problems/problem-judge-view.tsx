@@ -877,7 +877,7 @@ export function ProblemJudgeView({
                     {topicLabel}
                   </span>
                   <span className="inline-flex items-center rounded-full border border-[var(--nc-brand)]/35 bg-[var(--nc-brand-tint)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--nc-brand)] dark:text-[#5eead4]">
-                    {localizedProblem.weekLabel} · CAK1BAB3
+                    {localizedProblem.weekLabel}
                   </span>
                 </div>
               </div>
@@ -1391,7 +1391,7 @@ export function ProblemJudgeView({
         <div className="flex min-w-0 items-center gap-2">
           <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--nc-brand)]/40 bg-[var(--nc-brand-tint)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--nc-brand)] dark:text-[#5eead4]">
             <Code2 className="h-3 w-3" />
-            <span>Alpro 1 Pseudocode</span>
+            <span>PseudoComp</span>
           </span>
           <span className="truncate font-mono text-xs font-medium text-[var(--nc-fg-secondary)]">
             {filename}
@@ -1437,8 +1437,8 @@ export function ProblemJudgeView({
             onClick={handleFormatCode}
             title={
               isEn
-                ? "Format Alpro 1 indentation (4 spaces)"
-                : "Rapikan indentasi Alpro 1 (4 spasi)"
+                ? "Format PseudoComp indentation (4 spaces)"
+                : "Rapikan indentasi PseudoComp (4 spasi)"
             }
             className="nc-press inline-flex cursor-pointer items-center gap-1 rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 py-1 text-[11px] font-medium text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
           >
@@ -1606,7 +1606,7 @@ export function ProblemJudgeView({
             <strong className="text-[var(--nc-fg-secondary)]">
               {kamusVarCount} {isEn ? "variables" : "variabel"}
             </strong>{" "}
-            · Alpro 1 (CAK1BAB3)
+           
           </span>
           {warningCount > 0 && (
             <span className="rounded bg-[var(--nc-medium-bg)] px-1.5 py-0.2 text-[10px] font-semibold text-[var(--nc-medium)]">

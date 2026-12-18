@@ -1,7 +1,7 @@
 const INDENT_UNIT = "    ";
 
 /**
- * Strip strings and Alpro 1 comments (`// ...`, `{ ... }`) so indentation
+ * Strip strings and PseudoComp comments (`// ...`, `{ ... }`) so indentation
  * heuristics never get confused by keywords inside comments or string literals.
  */
 function stripStringsAndComments(line: string): string {
@@ -56,7 +56,7 @@ function stripStringsAndComments(line: string): string {
 }
 
 /**
- * Format Alpro 1 pseudocode with consistent 4-space indentation:
+ * Format PseudoComp pseudocode with consistent 4-space indentation:
  * - `program`, `kamus`, `algoritma`, `endprogram` at indent 0
  * - Declarations inside `kamus` and statements inside `algoritma` at indent 1
  * - Nested blocks (`if ... then` / `else if` / `else` / `endif`,

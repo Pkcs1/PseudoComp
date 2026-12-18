@@ -1,7 +1,7 @@
 import type { DagEdge, DagNodeSpec, WeekGroup } from "./types";
 
 /**
- * 11-node, 6-tier Alpro 1 (CAK1BAB3) curriculum DAG matching
+ * 11-node, 6-tier PseudoComp curriculum DAG matching
  * docs/design/exports/neetcode/nc-02a-dag-roadmap-dark-id.png and
  * nc-02c-dag-roadmap-light-en.png.
  *
@@ -25,7 +25,7 @@ export const DAG_NODES: DagNodeSpec[] = [
     mobileY: 48,
     syntaxSnippet:
       "program Jarak\nkamus\n    v, t, s : integer\nalgoritma\n    input(v, t)\n    s <- v * t\n    output(s)\nendprogram",
-    courseHref: "/courses/dasar-alpro-1/anatomi-program-kamus",
+    courseHref: "/courses/dasar-pseudocode/anatomi-program-kamus",
   },
   {
     id: "tipe-konstanta",
@@ -43,7 +43,7 @@ export const DAG_NODES: DagNodeSpec[] = [
     mobileY: 152,
     syntaxSnippet:
       "kamus\n    constant PI : real = 3.14159265\n    r, luas : real\nalgoritma\n    input(r)\n    luas <- PI * r * r",
-    courseHref: "/courses/dasar-alpro-1/tipe-primitif-assignment",
+    courseHref: "/courses/dasar-pseudocode/tipe-primitif-assignment",
   },
   {
     id: "aritmetika-div-mod",
@@ -61,7 +61,7 @@ export const DAG_NODES: DagNodeSpec[] = [
     mobileY: 152,
     syntaxSnippet:
       "satuan <- x mod 10\npuluhan <- (x div 10) mod 10\nratusan <- x div 100\n// -7 div 2 = -3 (truncate -> 0)",
-    courseHref: "/courses/dasar-alpro-1/pembagian-div-mod-vs-real",
+    courseHref: "/courses/dasar-pseudocode/pembagian-div-mod-vs-real",
   },
   {
     id: "io-format",
@@ -79,7 +79,7 @@ export const DAG_NODES: DagNodeSpec[] = [
     mobileY: 256,
     syntaxSnippet:
       'input(s1, s2)\ngabung <- s1 + s2\noutput(gabung, len(gabung))',
-    courseHref: "/courses/dasar-alpro-1/konstanta-dan-io",
+    courseHref: "/courses/dasar-pseudocode/konstanta-dan-io",
   },
   {
     id: "relasional-boolean",
@@ -97,7 +97,7 @@ export const DAG_NODES: DagNodeSpec[] = [
     mobileY: 256,
     syntaxSnippet:
       "kabisat <- (tahun mod 400 == 0) or\n    (tahun mod 4 == 0 and tahun mod 100 != 0)\noutput(kabisat)",
-    courseHref: "/courses/dasar-alpro-1/presedensi-operator-boolean",
+    courseHref: "/courses/dasar-pseudocode/presedensi-operator-boolean",
   },
   {
     id: "percabangan-if",
@@ -114,7 +114,7 @@ export const DAG_NODES: DagNodeSpec[] = [
     mobileX: 92,
     mobileY: 360,
     syntaxSnippet:
-      'if ipk >= 3.51 and sem <= 8 then\n    output("Cumlaude")\nelse if ipk >= 3.0 then\n    output("Sangat Memuaskan")\nelse\n    output("Memuaskan")\nendif',
+      'if skor >= 90 and waktu <= 8 then\n    output("Emas")\nelse if skor >= 75 then\n    output("Perak")\nelse\n    output("Perunggu")\nendif',
     courseHref: "/courses/percabangan-perulangan/percabangan-if-else-if",
   },
   {
@@ -227,8 +227,7 @@ export const DAG_EDGES: DagEdge[] = [
 ];
 
 /**
- * Weeks 1-16 schedule from docs/curriculum/MATERI.md Section 14
- * for the "Minggu Kuliah 1-15" view toggle on /roadmap.
+ * Weeks 1-16 schedule for the week view toggle on /roadmap.
  */
 export const WEEK_GROUPS: WeekGroup[] = [
   {
@@ -289,8 +288,8 @@ export const WEEK_GROUPS: WeekGroup[] = [
     weekNumber: 7,
     weekLabel: "Minggu 7",
     weekLabelEn: "Week 7",
-    titleId: "Latihan Sub-CLO-03-2-1 & Asesmen Praktikum 1",
-    titleEn: "Sub-CLO-03-2-1 Review & Lab Assessment 1",
+    titleId: "Latihan Gabungan 1",
+    titleEn: "Combined Practice 1",
     topicCodes: ["NUM", "FOR"],
     dagNodeIds: ["aritmetika-div-mod", "for-loop"],
   },
@@ -298,8 +297,8 @@ export const WEEK_GROUPS: WeekGroup[] = [
     weekNumber: 8,
     weekLabel: "Minggu 8",
     weekLabelEn: "Week 8",
-    titleId: "Ujian Tulis 1 (UTS — Cakupan Minggu 1–7)",
-    titleEn: "Midterm Exam (UTS — Weeks 1–7 Coverage)",
+    titleId: "Evaluasi Tengah (Cakupan Minggu 1–7)",
+    titleEn: "Mid-point Review (Weeks 1–7 Coverage)",
     topicCodes: ["ALG", "NUM", "BOOL", "REC", "FOR"],
     dagNodeIds: [
       "program-kamus",
@@ -369,8 +368,8 @@ export const WEEK_GROUPS: WeekGroup[] = [
     weekNumber: 15,
     weekLabel: "Minggu 15",
     weekLabelEn: "Week 15",
-    titleId: "Latihan Sub-CLO-03-4-2 & Asesmen Praktikum 2",
-    titleEn: "Sub-CLO-03-4-2 Review & Lab Assessment 2",
+    titleId: "Latihan Gabungan 2",
+    titleEn: "Combined Practice 2",
     topicCodes: ["IF", "COMP", "SEQ"],
     dagNodeIds: ["nested-if-validasi", "for-loop", "while-sentinel"],
   },
@@ -378,8 +377,8 @@ export const WEEK_GROUPS: WeekGroup[] = [
     weekNumber: 16,
     weekLabel: "Minggu 16",
     weekLabelEn: "Week 16",
-    titleId: "Skema Pemrosesan Sekuensial (Marker) & Ujian Tulis 2 (UAS)",
-    titleEn: "Sequential Processing Schemes (Markers) & Final Exam (UAS)",
+    titleId: "Skema Pemrosesan Sekuensial (Marker) & Evaluasi Akhir",
+    titleEn: "Sequential Processing Schemes (Markers) & Final Review",
     topicCodes: ["SEQ", "IF", "LOOP", "COMP"],
     dagNodeIds: ["while-sentinel", "repeat-until", "for-loop", "nested-if-validasi"],
     isExam: true,

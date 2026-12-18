@@ -9,11 +9,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 5,
     "title": "Koper",
     "difficulty": "medium",
-    "source": "Week 1, Soal 5",
+    "source": "",
     "weekLabel": "Minggu 1",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "Petugas bandara menghitung rata-rata berat koper dari `N` penumpang memakai kalkulator. Tulis algoritmanya.\n\n**Masukan:** `N`, lalu `N` bilangan berat koper. **Keluaran:** rata-rata berat.",
@@ -69,11 +69,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 1,
     "title": "Mencari Posisi",
     "difficulty": "easy",
-    "source": "Week 2, Contoh #1",
+    "source": "",
     "weekLabel": "Minggu 2",
     "dagNodeId": "program-kamus",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -136,11 +136,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 2,
     "title": "Persegi Panjang",
     "difficulty": "easy",
-    "source": "Week 2, Latihan #1",
+    "source": "",
     "weekLabel": "Minggu 2",
     "dagNodeId": "program-kamus",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Masukan:** panjang dan lebar (bilangan bulat). **Keluaran:** keliling lalu luas.",
@@ -202,11 +202,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 3,
     "title": "Jumlah Lima Bilangan",
     "difficulty": "easy",
-    "source": "Modul 2, Contoh #1",
-    "weekLabel": "Modul 2",
+    "source": "",
+    "weekLabel": "Minggu 2",
     "dagNodeId": "program-kamus",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** lima bilangan bulat. **Keluaran:** jumlahnya.",
     "inputSpec": "lima bilangan bulat",
@@ -261,11 +261,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 4,
     "title": "Volume Kubus",
     "difficulty": "easy",
-    "source": "Modul 3, Contoh #1",
-    "weekLabel": "Modul 3",
+    "source": "",
+    "weekLabel": "Minggu 3",
     "dagNodeId": "program-kamus",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** panjang sisi (bilangan bulat positif). **Keluaran:** volume kubus.",
     "inputSpec": "panjang sisi (bilangan bulat positif)",
@@ -326,11 +326,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 5,
     "title": "Luas Segitiga",
     "difficulty": "easy",
-    "source": "Modul 3, Contoh #2",
-    "weekLabel": "Modul 3",
+    "source": "",
+    "weekLabel": "Minggu 3",
     "dagNodeId": "program-kamus",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** alas dan tinggi (bilangan bulat positif). **Keluaran:** luas segitiga.",
     "inputSpec": "alas dan tinggi (bilangan bulat positif)",
@@ -391,11 +391,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 6,
     "title": "Rupiah ke Dolar",
     "difficulty": "easy",
-    "source": "Modul 3, Contoh #3",
-    "weekLabel": "Modul 3",
+    "source": "",
+    "weekLabel": "Minggu 3",
     "dagNodeId": "aritmetika-div-mod",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "Kurs 15.000 IDR per USD. **Masukan:** uang dalam IDR (bilangan bulat). **Keluaran:** uang dalam USD (pembagian bilangan bulat).",
@@ -457,11 +457,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 7,
     "title": "Fahrenheit ke Celsius",
     "difficulty": "easy",
-    "source": "Modul 2, Latihan #4",
-    "weekLabel": "Modul 2",
+    "source": "",
+    "weekLabel": "Minggu 2",
     "dagNodeId": "program-kamus",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "`C = (F − 32) × 5/9`. **Masukan:** suhu Fahrenheit (bilangan bulat). **Keluaran:** suhu Celsius.",
     "inputSpec": "suhu Fahrenheit (bilangan bulat)",
@@ -522,11 +522,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 8,
     "title": "Luas Lingkaran (π lengkap)",
     "difficulty": "easy",
-    "source": "Modul 2, Latihan #3",
-    "weekLabel": "Modul 2",
+    "source": "",
+    "weekLabel": "Minggu 2",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -594,11 +594,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 9,
     "title": "Nilai Fungsi f(x)",
     "difficulty": "easy",
-    "source": "Modul 2, Contoh #2",
-    "weekLabel": "Modul 2",
+    "source": "",
+    "weekLabel": "Minggu 2",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Hitung `f(x) = 2 / (x + 5) + 5`. **Masukan:** bilangan bulat `x`. **Keluaran:** `f(x)`.",
     "inputSpec": "bilangan bulat `x`",
@@ -656,11 +656,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 10,
     "title": "Lingkaran: Luas dan Keliling (π = 3.14)",
     "difficulty": "easy",
-    "source": "Week 2, Latihan #2",
+    "source": "",
     "weekLabel": "Minggu 2",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Pakai konstanta `PI = 3.14`. **Masukan:** jari-jari (bilangan bulat). **Keluaran:** luas, lalu keliling.",
     "inputSpec": "jari-jari (bilangan bulat)",
@@ -726,11 +726,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 11,
     "title": "Rotasi Tiga String",
     "difficulty": "easy",
-    "source": "Modul 2, Latihan #1 (diubah jadi soal keluaran)",
-    "weekLabel": "Modul 2",
+    "source": "",
+    "weekLabel": "Minggu 2",
     "dagNodeId": "program-kamus",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -789,15 +789,15 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 12,
     "title": "Biodata Singkat",
     "difficulty": "easy",
-    "source": "Modul 2, Latihan #2",
-    "weekLabel": "Modul 2",
+    "source": "",
+    "weekLabel": "Minggu 2",
     "dagNodeId": "io-format",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
-    "descriptionMd": "**Masukan:** nama, NIM, kelas (tiga kata tanpa spasi). **Keluaran:** satu kalimat perkenalan.",
-    "inputSpec": "nama, NIM, kelas (tiga kata tanpa spasi)",
+    "descriptionMd": "**Masukan:** nama, nomor anggota, tim (tiga kata tanpa spasi). **Keluaran:** satu kalimat perkenalan.",
+    "inputSpec": "nama, nomor anggota, tim (tiga kata tanpa spasi)",
     "outputSpec": "satu kalimat perkenalan",
     "constraints": [
       "Tipe data utama di Kamus: string",
@@ -807,18 +807,18 @@ export const PROBLEMS: ProblemItem[] = [
       {
         "id": "num-12-case-1",
         "label": "Contoh 1",
-        "input": "Bima 1124431414 IF-48-GAB",
-        "expected": "Perkenalkan saya adalah Bima, salah satu mahasiswa Prodi S1-IF dari kelas IF-48-GAB dengan NIM 1124431414."
+        "input": "Bima 1124431414 Merah-48",
+        "expected": "Perkenalkan saya adalah Bima, salah satu anggota klub Robotika dari tim Merah-48 dengan nomor anggota 1124431414."
       }
     ],
     "starterCode": "program Biodata\nkamus\n    // Deklarasikan variabel di sini\nalgoritma\n    // Tulis algoritma di sini\nendprogram\n",
-    "solutionCode": "program Biodata\nkamus\n    nama, nim, kelas : string\nalgoritma\n    input(nama, nim, kelas)\n    output(\"Perkenalkan saya adalah\", nama + \",\", \"salah satu mahasiswa Prodi S1-IF dari kelas\", kelas, \"dengan NIM\", nim + \".\")\nendprogram\n",
+    "solutionCode": "program Biodata\nkamus\n    nama, nomor, tim : string\nalgoritma\n    input(nama, nomor, tim)\n    output(\"Perkenalkan saya adalah\", nama + \",\", \"salah satu anggota klub Robotika dari tim\", tim, \"dengan nomor anggota\", nomor + \".\")\nendprogram\n",
     "hints": [
       {
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `nama, nim, kelas : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `nama, nomor, tim : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -844,11 +844,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 13,
     "title": "Suhu Empat Skala",
     "difficulty": "medium",
-    "source": "Week 2, Contoh #2 dan Modul 3, Latihan #4",
+    "source": "",
     "weekLabel": "Minggu 2",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "Konversi Celsius ke Reamur (`C × 4/5`), Fahrenheit (`C × 9/5 + 32`), Kelvin (`C + 273.15`). **Masukan:** suhu Celsius (real). **Keluaran:** Reamur, Fahrenheit, Kelvin.",
@@ -907,11 +907,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 14,
     "title": "Tiga Digit",
     "difficulty": "medium",
-    "source": "Week 2, Latihan #4",
+    "source": "",
     "weekLabel": "Minggu 2",
     "dagNodeId": "aritmetika-div-mod",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -975,11 +975,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 15,
     "title": "Harga Jual dengan Untung 5%",
     "difficulty": "medium",
-    "source": "Week 2, Latihan #5",
+    "source": "",
     "weekLabel": "Minggu 2",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** tiga harga beli. **Keluaran:** tiga harga jual dengan keuntungan 5% dari modal.",
     "inputSpec": "tiga harga beli",
@@ -1044,11 +1044,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 16,
     "title": "Total Harga Setelah Diskon Persen",
     "difficulty": "medium",
-    "source": "Modul 4, Latihan #1",
-    "weekLabel": "Modul 4",
+    "source": "",
+    "weekLabel": "Minggu 4",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** total belanja (bilangan bulat), lalu diskon dalam persen. **Keluaran:** total setelah diskon.",
     "inputSpec": "total belanja (bilangan bulat), lalu diskon dalam persen",
@@ -1109,11 +1109,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 17,
     "title": "Berat Badan dari BMI",
     "difficulty": "medium",
-    "source": "Modul 4, Latihan #2",
-    "weekLabel": "Modul 4",
+    "source": "",
+    "weekLabel": "Minggu 4",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "`BMI = berat / tinggi²`. Balik rumusnya. **Masukan:** BMI dan tinggi (m). **Keluaran:** berat (kg). Sumber membulatkan keluaran, jadi dibandingkan dengan toleransi.",
     "inputSpec": "BMI dan tinggi (m)",
@@ -1178,14 +1178,14 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 18,
     "title": "Detik ke Jam, Menit, Detik",
     "difficulty": "medium",
-    "source": "Week 7 Soal #2, Modul 4 Contoh #1",
+    "source": "",
     "weekLabel": "Minggu 7",
     "dagNodeId": "aritmetika-div-mod",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
     "descriptionMd": "1 jam = 3600 detik, 1 menit = 60 detik. **Masukan:** total detik. **Keluaran:** `J jam M menit dan D detik`.",
     "inputSpec": "total detik",
@@ -1246,13 +1246,13 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 19,
     "title": "Tukar Mata Uang Kekhalifahan",
     "difficulty": "medium",
-    "source": "Modul 7 (asesmen 1), Contoh #3",
-    "weekLabel": "Modul 7",
+    "source": "",
+    "weekLabel": "Minggu 7",
     "dagNodeId": "aritmetika-div-mod",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
     "descriptionMd": "1 dinar = 10 dirham, 1 dirham = 10 fals, 1 fals = 6 qirat. **Masukan:** uang dalam qirat. **Keluaran:** jumlah dinar, dirham, fals, qirat (sisa) yang setara, memakai satuan terbesar dulu.",
     "inputSpec": "uang dalam qirat",
@@ -1313,12 +1313,12 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 20,
     "title": "Prisma Segiempat",
     "difficulty": "medium",
-    "source": "Week 7, Soal #1 (contoh sendiri)",
+    "source": "",
     "weekLabel": "Minggu 7",
     "dagNodeId": "program-kamus",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Prisma segiempat (balok) dengan panjang, lebar alas, dan tinggi. Volume = luas alas × tinggi. Luas permukaan = jumlah luas semua sisi. **Masukan:** tiga bilangan real. **Keluaran:** volume dan luas permukaan.",
     "inputSpec": "tiga bilangan real",
@@ -1373,11 +1373,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 21,
     "title": "Operasi Bit",
     "difficulty": "medium",
-    "source": "Week 2, bagian Integer (contoh `71` dan `21`)",
+    "source": "",
     "weekLabel": "Minggu 2",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** dua bilangan bulat `a` dan `b`. **Keluaran:** `a & b`, `a | b`, `a >> 2`, `a << 2`.",
     "inputSpec": "dua bilangan bulat `a` dan `b`",
@@ -1406,7 +1406,7 @@ export const PROBLEMS: ProblemItem[] = [
         "tier": 2,
         "title": "Strategi & Struktur Kontrol",
         "badge": "Pola",
-        "content": "Gunakan pola operator bit (`&`, `|`, `<<`, `>>`) pada bilangan integer. Catatan: slide W2 menunjukkan `71 << 2 = 28` karena contohnya memakai integer 8-bit (bit lebih diambil sebanyak yang tersedia). Compiler ini memakai integer 64-bit, jadi hasilnya `284`. XOR (`^` di Go, `82` untuk `71 ^ 21`) belum tersedia karena `^` di compiler berarti pangkat."
+        "content": "Gunakan pola operator bit (`&`, `|`, `<<`, `>>`) pada bilangan integer. Catatan: pada integer 8-bit, `71 << 2` menghasilkan `28` karena bit yang melebihi 8 bit terbuang. Compiler ini memakai integer 64-bit, jadi hasilnya `284`. XOR (`^` di Go, `82` untuk `71 ^ 21`) belum tersedia karena `^` di compiler berarti pangkat."
       },
       {
         "tier": 3,
@@ -1419,7 +1419,7 @@ export const PROBLEMS: ProblemItem[] = [
       "time": "O(1)",
       "space": "O(1)"
     },
-    "editorialNotes": "Catatan: slide W2 menunjukkan `71 << 2 = 28` karena contohnya memakai integer 8-bit (bit lebih diambil sebanyak yang tersedia). Compiler ini memakai integer 64-bit, jadi hasilnya `284`. XOR (`^` di Go, `82` untuk `71 ^ 21`) belum tersedia karena `^` di compiler berarti pangkat."
+    "editorialNotes": "Catatan: pada integer 8-bit, `71 << 2` menghasilkan `28` karena bit yang melebihi 8 bit terbuang. Compiler ini memakai integer 64-bit, jadi hasilnya `284`. XOR (`^` di Go, `82` untuk `71 ^ 21`) belum tersedia karena `^` di compiler berarti pangkat."
   },
   {
     "id": "NUM-22",
@@ -1427,12 +1427,12 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 22,
     "title": "Rata-rata Tiga Vektor",
     "difficulty": "medium",
-    "source": "Week 7, Soal #3 (contoh sendiri; tafsir dari teks soal)",
+    "source": "",
     "weekLabel": "Minggu 7",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Tiga vektor 3D, masing-masing `(X, Y, Z)`. Hitung vektor rata-ratanya (rata-rata `X`, rata-rata `Y`, rata-rata `Z`). Teks sumber kurang jelas, jadi ini tafsiran saya. **Masukan:** sembilan bilangan real: `x1 y1 z1 x2 y2 z2 x3 y3 z3`. **Keluaran:** tiga rata-rata.",
     "inputSpec": "sembilan bilangan real: `x1 y1 z1 x2 y2 z2 x3 y3 z3`",
@@ -1490,11 +1490,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 23,
     "title": "Luas Kulit dan Volume Bola",
     "difficulty": "medium",
-    "source": "Modul 3, Latihan #2",
-    "weekLabel": "Modul 3",
+    "source": "",
+    "weekLabel": "Minggu 3",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "`V = 4/3 π r³`, `L = 4 π r²`, dengan π = 3.1415926535. **Masukan:** jari-jari (bilangan bulat). **Keluaran:** volume, lalu luas kulit.",
     "inputSpec": "jari-jari (bilangan bulat)",
@@ -1546,11 +1546,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 24,
     "title": "ASCII: Karakter dari Kode dan Karakter Berikutnya",
     "difficulty": "medium",
-    "source": "Modul 2, Contoh #3 (disesuaikan agar karakter dipisah spasi)",
-    "weekLabel": "Modul 2",
+    "source": "",
+    "weekLabel": "Minggu 2",
     "dagNodeId": "io-format",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Masukan:** lima bilangan bulat (kode ASCII 32..127), lalu tiga karakter (dipisah spasi). **Keluaran:** lima karakter dari kode itu, lalu tiga karakter yang satu tingkat setelah karakter masukan di tabel ASCII.",
@@ -1601,12 +1601,12 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 25,
     "title": "Sisi Terpanjang Segitiga dari Tiga Titik",
     "difficulty": "hard",
-    "source": "Modul 4, Latihan #3 (contoh pertama sumber tidak konsisten dengan datanya, saya ganti)",
-    "weekLabel": "Modul 4",
+    "source": "",
+    "weekLabel": "Minggu 4",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Tiga titik A, B, C di bidang kartesius. Hitung panjang ketiga sisi, tampilkan yang terpanjang. Jarak dua titik: `√((x₂−x₁)² + (y₂−y₁)²)`. Di compiler, akar kuadrat ditulis `nilai ^ 0.5`.\n\n**Masukan:** tiga baris `x y` (real). **Keluaran:** panjang sisi terpanjang.",
     "inputSpec": "tiga baris `x y` (real)",
@@ -1665,12 +1665,12 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 26,
     "title": "Pesan Rahasia",
     "difficulty": "hard",
-    "source": "Week 2, Contoh #3",
+    "source": "",
     "weekLabel": "Minggu 2",
     "dagNodeId": "aritmetika-div-mod",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Diberi lima bilangan bulat `x1..x5`. Untuk setiap pasangan bersebelahan `(xi, xi+1)`: hitung `((xi + xi+1) mod 4096) >> 6 + 64`, lalu tampilkan sebagai karakter ASCII. **Keluaran:** empat karakter.\n\nPerhatikan urutan operator: `>>` setingkat dengan `*` dan `/`, sehingga lebih dulu dari `+`. Jadi `a >> 6 + 64` berarti `(a >> 6) + 64`.",
     "inputSpec": "Lihat deskripsi soal dan contoh masukan di bawah.",
@@ -1719,11 +1719,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 1,
     "title": "Bilangan Positif atau Negatif",
     "difficulty": "easy",
-    "source": "Week 3, Contoh #1",
+    "source": "",
     "weekLabel": "Minggu 3",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Masukan:** satu bilangan bulat. **Keluaran:** `true` jika positif, `false` jika negatif. Nol dianggap positif.",
@@ -1785,11 +1785,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 2,
     "title": "Ganjil",
     "difficulty": "easy",
-    "source": "Week 3, Latihan #1",
+    "source": "",
     "weekLabel": "Minggu 3",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** bilangan bulat positif. **Keluaran:** `true` jika ganjil, `false` jika genap.",
     "inputSpec": "bilangan bulat positif",
@@ -1844,11 +1844,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 3,
     "title": "Genap Negatif",
     "difficulty": "easy",
-    "source": "Modul 9, Contoh #3",
-    "weekLabel": "Modul 9",
+    "source": "",
+    "weekLabel": "Minggu 9",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** bilangan bulat. **Keluaran:** `true` jika bilangan genap **dan** negatif.",
     "inputSpec": "bilangan bulat",
@@ -1914,18 +1914,18 @@ export const PROBLEMS: ProblemItem[] = [
     "id": "BOOL-04",
     "code": "BOOL",
     "number": 4,
-    "title": "Cumlaude",
+    "title": "Medali Emas",
     "difficulty": "easy",
-    "source": "Week 3, Latihan #2",
+    "source": "",
     "weekLabel": "Minggu 3",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
-    "descriptionMd": "Mahasiswa cumlaude jika lulus maksimal 8 semester **dan** skor EPrT tidak kurang dari 500. **Masukan:** jumlah semester, skor EPrT. **Keluaran:** boolean.",
-    "inputSpec": "jumlah semester, skor EPrT",
+    "descriptionMd": "Seorang pelari mendapat medali emas jika finis dalam waktu paling lama 8 menit **dan** skor penilaiannya tidak kurang dari 500. **Masukan:** waktu (menit), skor. **Keluaran:** boolean.",
+    "inputSpec": "waktu (menit), skor",
     "outputSpec": "boolean",
     "constraints": [
       "Tipe data utama di Kamus: integer"
@@ -1950,14 +1950,14 @@ export const PROBLEMS: ProblemItem[] = [
         "expected": "false"
       }
     ],
-    "starterCode": "program Cumlaude\nkamus\n    // Deklarasikan variabel di sini\nalgoritma\n    // Tulis algoritma di sini\nendprogram\n",
-    "solutionCode": "program Cumlaude\nkamus\n    semester, eprt : integer\nalgoritma\n    input(semester, eprt)\n    output(semester <= 8 and eprt >= 500)\nendprogram\n",
+    "starterCode": "program Medali\nkamus\n    // Deklarasikan variabel di sini\nalgoritma\n    // Tulis algoritma di sini\nendprogram\n",
+    "solutionCode": "program Medali\nkamus\n    menit, skor : integer\nalgoritma\n    input(menit, skor)\n    output(menit <= 8 and skor >= 500)\nendprogram\n",
     "hints": [
       {
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `semester, eprt : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `menit, skor : integer`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -1983,11 +1983,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 5,
     "title": "Hipotenusa",
     "difficulty": "easy",
-    "source": "Modul 2, contoh program `hipotenusa`",
-    "weekLabel": "Modul 2",
+    "source": "",
+    "weekLabel": "Minggu 2",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** tiga bilangan bulat `a b c`. **Keluaran:** `true` jika `c` adalah sisi miring segitiga siku-siku dengan sisi `a`, `b` (yaitu `c² = a² + b²`).",
     "inputSpec": "tiga bilangan bulat `a b c`",
@@ -2048,14 +2048,14 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 6,
     "title": "Tahun Kabisat",
     "difficulty": "medium",
-    "source": "Modul 3, Latihan #3",
-    "weekLabel": "Modul 3",
+    "source": "",
+    "weekLabel": "Minggu 3",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
     "descriptionMd": "Tahun kabisat: habis dibagi 400, **atau** habis dibagi 4 tetapi tidak habis dibagi 100. **Masukan:** tahun. **Keluaran:** boolean.",
     "inputSpec": "tahun",
@@ -2123,11 +2123,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 7,
     "title": "Digit Terurut Mengecil",
     "difficulty": "medium",
-    "source": "Week 3, Latihan #3",
+    "source": "",
     "weekLabel": "Minggu 3",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "Bilangan tiga digit terurut mengecil jika digit pertama > kedua > ketiga. **Masukan:** bilangan bulat tiga digit. **Keluaran:** boolean.",
@@ -2189,11 +2189,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 8,
     "title": "Digit Tidak Mengecil",
     "difficulty": "medium",
-    "source": "Modul 4, Contoh #2",
-    "weekLabel": "Modul 4",
+    "source": "",
+    "weekLabel": "Minggu 4",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Berbeda dari `BOOL-07`: terurut membesar **boleh sama** (`d1 ≤ d2 ≤ d3`). **Masukan:** bilangan tiga digit. **Keluaran:** boolean.",
     "inputSpec": "bilangan tiga digit",
@@ -2260,11 +2260,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 9,
     "title": "Faktor Satu Sama Lain",
     "difficulty": "medium",
-    "source": "Modul 9, Latihan #3",
-    "weekLabel": "Modul 9",
+    "source": "",
+    "weekLabel": "Minggu 9",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "`a` faktor `b` jika `a` habis membagi `b`. **Masukan:** bilangan bulat positif `x` dan `y`. **Keluaran:** dua baris boolean: apakah `x` faktor `y`, lalu apakah `y` faktor `x`.",
     "inputSpec": "bilangan bulat positif `x` dan `y`",
@@ -2325,13 +2325,13 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 10,
     "title": "Digit Terurut (Naik atau Turun)",
     "difficulty": "medium",
-    "source": "Week 3, Latihan #4",
+    "source": "",
     "weekLabel": "Minggu 3",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
     "descriptionMd": "Tiga digit disebut terurut jika terurut membesar **atau** mengecil (ketat). **Masukan:** bilangan tiga digit. **Keluaran:** boolean.",
     "inputSpec": "bilangan tiga digit",
@@ -2398,11 +2398,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 11,
     "title": "Gabung dan Panjang String",
     "difficulty": "easy",
-    "source": "Week 3, bagian String (`\"hello\" + \"world\"`, `len`)",
+    "source": "",
     "weekLabel": "Minggu 3",
     "dagNodeId": "io-format",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Masukan:** dua string tanpa spasi. **Keluaran:** gabungan keduanya, lalu panjang gabungan.",
@@ -2459,11 +2459,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 1,
     "title": "Persegi Panjang (Record)",
     "difficulty": "easy",
-    "source": "Week 4, Latihan #2",
+    "source": "",
     "weekLabel": "Minggu 4",
     "dagNodeId": "alias-struct",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "Simpan panjang, lebar, luas, keliling dalam satu record. **Masukan:** panjang dan lebar (real). **Keluaran:** luas, lalu keliling.",
@@ -2514,11 +2514,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 2,
     "title": "Transaksi Penjualan",
     "difficulty": "easy",
-    "source": "Week 4, Latihan #1",
+    "source": "",
     "weekLabel": "Minggu 4",
     "dagNodeId": "alias-struct",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Record: nama barang, jumlah, harga satuan, total. **Masukan:** nama (string), jumlah (bulat), harga satuan (real). **Keluaran:** total harga.",
     "inputSpec": "nama (string), jumlah (bulat), harga satuan (real)",
@@ -2568,11 +2568,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 3,
     "title": "Gaji Karyawan",
     "difficulty": "easy",
-    "source": "Week 4, Latihan #4",
+    "source": "",
     "weekLabel": "Minggu 4",
     "dagNodeId": "alias-struct",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Total gaji = gaji pokok + tunjangan − potongan. **Masukan:** nama, gaji pokok, tunjangan, potongan. **Keluaran:** total gaji.",
     "inputSpec": "nama, gaji pokok, tunjangan, potongan",
@@ -2622,11 +2622,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 4,
     "title": "Tanggal dengan Alias Tipe",
     "difficulty": "easy",
-    "source": "Week 4, bagian alias dan contoh tipe `date` (contoh sendiri)",
+    "source": "",
     "weekLabel": "Minggu 4",
     "dagNodeId": "alias-struct",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -2678,11 +2678,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 5,
     "title": "BMI",
     "difficulty": "medium",
-    "source": "Week 4, Latihan #3",
+    "source": "",
     "weekLabel": "Minggu 4",
     "dagNodeId": "alias-struct",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "`BMI = berat / tinggi²`. **Masukan:** nama, berat (kg), tinggi (m). **Keluaran:** BMI. Sumber menampilkan 2 desimal (`22.86`).",
@@ -2735,16 +2735,16 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 6,
     "title": "Tabung",
     "difficulty": "medium",
-    "source": "Week 4, Contoh #1",
+    "source": "",
     "weekLabel": "Minggu 4",
     "dagNodeId": "alias-struct",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
-    "descriptionMd": "Record tabung dengan konstanta `PI`. **Masukan:** jari-jari dan tinggi (bilangan bulat). **Keluaran:** luas selimut (`2πrt`), lalu volume (`πr²t`).\n\nCatatan: kunci jawaban di slide menyimpan *luas permukaan total* di field `luas` lalu menampilkannya, padahal contoh keluaran soal adalah luas selimut. Solusi di bawah mengikuti **contoh keluaran**.",
+    "descriptionMd": "Record tabung dengan konstanta `PI`. **Masukan:** jari-jari dan tinggi (bilangan bulat). **Keluaran:** luas selimut (`2πrt`), lalu volume (`πr²t`).",
     "inputSpec": "jari-jari dan tinggi (bilangan bulat)",
     "outputSpec": "luas selimut (`2πrt`), lalu volume (`πr²t`)",
     "constraints": [
@@ -2802,13 +2802,13 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 7,
     "title": "Investasi Saham",
     "difficulty": "hard",
-    "source": "Week 4, Latihan #5",
+    "source": "",
     "weekLabel": "Minggu 4",
     "dagNodeId": "alias-struct",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
     "descriptionMd": "Record: harga beli, harga jual, jumlah, total investasi, total penjualan, untung kotor, biaya transaksi (0.2% dari total penjualan), pajak (10% dari untung kotor, **hanya jika untung kotor positif**), untung bersih = kotor − biaya − pajak.\n\n**Masukan:** harga beli, harga jual, jumlah saham (real). **Keluaran:** keuntungan bersih.",
     "inputSpec": "harga beli, harga jual, jumlah saham (real)",
@@ -2865,11 +2865,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 1,
     "title": "Cetak Barisan dari n sampai m",
     "difficulty": "easy",
-    "source": "Week 5–6, Contoh #1 dan Modul 5, Contoh #1",
+    "source": "",
     "weekLabel": "Minggu 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Masukan:** dua bilangan bulat `n ≤ m`. **Keluaran:** semua bilangan dari `n` sampai `m`.",
@@ -2931,11 +2931,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 2,
     "title": "Cetak Teks n Kali",
     "difficulty": "easy",
-    "source": "Week 5–6, Latihan #1",
+    "source": "",
     "weekLabel": "Minggu 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** `n ≥ 0`, lalu sebuah string. **Keluaran:** string itu sebanyak `n` baris (tidak ada keluaran jika `n = 0`).",
     "inputSpec": "`n ≥ 0`, lalu sebuah string",
@@ -2992,11 +2992,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 3,
     "title": "Hitung Mundur",
     "difficulty": "easy",
-    "source": "contoh sendiri, memakai `downto`",
+    "source": "",
     "weekLabel": "Minggu 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Masukan:** bilangan bulat positif `n`. **Keluaran:** `n`, `n−1`, ..., `1`.",
@@ -3052,11 +3052,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 4,
     "title": "Jumlah 1 sampai n",
     "difficulty": "easy",
-    "source": "Modul 5, Latihan #1",
-    "weekLabel": "Modul 5",
+    "source": "",
+    "weekLabel": "Minggu 5",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -3119,13 +3119,13 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 5,
     "title": "Jumlah x sampai y",
     "difficulty": "easy",
-    "source": "Modul 7, Contoh #1 (asesmen praktikum 1)",
-    "weekLabel": "Modul 7",
+    "source": "",
+    "weekLabel": "Minggu 7",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
     "descriptionMd": "**Masukan:** `x ≤ y`. **Keluaran:** jumlah semua bilangan dari `x` sampai `y` (inklusif).",
     "inputSpec": "`x ≤ y`",
@@ -3181,12 +3181,12 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 6,
     "title": "Kuadrat 1 sampai N",
     "difficulty": "easy",
-    "source": "Modul 7, Contoh #2",
-    "weekLabel": "Modul 7",
+    "source": "",
+    "weekLabel": "Minggu 7",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "**Masukan:** `N`. **Keluaran:** kuadrat dari `1`, `2`, ..., `N`.",
     "inputSpec": "`N`",
@@ -3241,11 +3241,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 7,
     "title": "Tepung untuk 10 Kue",
     "difficulty": "medium",
-    "source": "Week 5–6, Latihan #2",
+    "source": "",
     "weekLabel": "Minggu 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** `n` jenis kue, lalu `n` bilangan: gram tepung per satu kue untuk jenis itu. **Keluaran:** untuk tiap jenis, total tepung untuk membuat 10 kue.",
     "inputSpec": "`n` jenis kue, lalu `n` bilangan: gram tepung per satu kue untuk jenis itu",
@@ -3294,11 +3294,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 8,
     "title": "Jarak Renang",
     "difficulty": "medium",
-    "source": "Week 5–6, Contoh #2",
+    "source": "",
     "weekLabel": "Minggu 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Tiap perenang berenang `x` meter per putaran selama 5 putaran. **Masukan:** `n` perenang, lalu `n` nilai `x`. **Keluaran:** total jarak tiap perenang.",
     "inputSpec": "`n` perenang, lalu `n` nilai `x`",
@@ -3347,11 +3347,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 9,
     "title": "Kalikan dengan Indeks",
     "difficulty": "medium",
-    "source": "Week 5–6, Latihan #3",
+    "source": "",
     "weekLabel": "Minggu 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** `n`, lalu `n` bilangan. **Keluaran:** setiap bilangan dikalikan dengan nomor urutnya (mulai dari 1).",
     "inputSpec": "`n`, lalu `n` bilangan",
@@ -3401,11 +3401,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 10,
     "title": "Luas n Segitiga",
     "difficulty": "medium",
-    "source": "Modul 5, Contoh #2",
-    "weekLabel": "Modul 5",
+    "source": "",
+    "weekLabel": "Minggu 5",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** `n`, lalu `n` baris `alas tinggi`. **Keluaran:** luas tiap segitiga.",
     "inputSpec": "`n`, lalu `n` baris `alas tinggi`",
@@ -3454,11 +3454,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 11,
     "title": "Luas dan Keliling n Persegi",
     "difficulty": "medium",
-    "source": "Week 5–6, Latihan #6",
+    "source": "",
     "weekLabel": "Minggu 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** `n`, lalu `n` panjang sisi. **Keluaran:** untuk tiap persegi, luas lalu keliling.",
     "inputSpec": "`n`, lalu `n` panjang sisi",
@@ -3513,11 +3513,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 12,
     "title": "Volume n Kerucut",
     "difficulty": "medium",
-    "source": "Modul 5, Latihan #2",
-    "weekLabel": "Modul 5",
+    "source": "",
+    "weekLabel": "Minggu 5",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "`V = ⅓ π r² t`. **Masukan:** `n`, lalu `n` baris `r t`. **Keluaran:** volume tiap kerucut.",
     "inputSpec": "`n`, lalu `n` baris `r t`",
@@ -3576,11 +3576,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 13,
     "title": "Rata-rata Waktu Ngoding",
     "difficulty": "medium",
-    "source": "Week 5–6, Latihan #7",
+    "source": "",
     "weekLabel": "Minggu 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** `n` hari, lalu `n` bilangan bulat jam per hari. **Keluaran:** rata-rata jam per hari.",
     "inputSpec": "`n` hari, lalu `n` bilangan bulat jam per hari",
@@ -3631,11 +3631,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 14,
     "title": "Perkalian Tanpa Operator `*`",
     "difficulty": "medium",
-    "source": "Modul 5, Contoh #3",
-    "weekLabel": "Modul 5",
+    "source": "",
+    "weekLabel": "Minggu 5",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Masukan:** dua bilangan bulat positif `a b`. **Keluaran:** `a × b` tanpa memakai `*` (penjumlahan berulang sebanyak `b` kali).",
@@ -3691,11 +3691,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 15,
     "title": "Pangkat dengan Perulangan",
     "difficulty": "medium",
-    "source": "Modul 5, Latihan #3",
-    "weekLabel": "Modul 5",
+    "source": "",
+    "weekLabel": "Minggu 5",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** basis `a` dan eksponen `b` (bilangan bulat positif). **Keluaran:** `aᵇ`, dihitung dengan perkalian berulang (jangan pakai `^`).",
     "inputSpec": "basis `a` dan eksponen `b` (bilangan bulat positif)",
@@ -3756,11 +3756,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 16,
     "title": "Faktorial",
     "difficulty": "medium",
-    "source": "Week 5–6, Latihan #8 dan Modul 5, Latihan #4",
+    "source": "",
     "weekLabel": "Minggu 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -3829,11 +3829,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 17,
     "title": "Daftar Faktor dengan Status",
     "difficulty": "medium",
-    "source": "Week 5–6, Latihan #9",
+    "source": "",
     "weekLabel": "Minggu 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** bilangan bulat positif `N`. **Keluaran:** untuk setiap `d` dari 1 sampai `N`: pasangan `d` dan boolean apakah `d` faktor dari `N`.",
     "inputSpec": "bilangan bulat positif `N`",
@@ -3882,13 +3882,13 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 18,
     "title": "Langkah Seminggu (Loop Bersarang)",
     "difficulty": "hard",
-    "source": "Week 5–6, Latihan #4",
+    "source": "",
     "weekLabel": "Minggu 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
     "descriptionMd": "**Masukan:** `n` orang; tiap orang satu baris berisi 7 bilangan (langkah per hari). **Keluaran:** total langkah 7 hari tiap orang.",
     "inputSpec": "`n` orang; tiap orang satu baris berisi 7 bilangan (langkah per hari)",
@@ -3938,12 +3938,12 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 19,
     "title": "Sandi: Digit Pertama + Terakhir",
     "difficulty": "hard",
-    "source": "Week 5–6, Latihan #5",
+    "source": "",
     "weekLabel": "Minggu 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Untuk bilangan 4 digit, jumlahkan digit pertama dan digit terakhir. **Masukan:** `n`, lalu `n` bilangan 4 digit. **Keluaran:** **total** dari semua jumlah itu (contoh sumber: `2022, 4321, 5578` → `(2+2) + (4+1) + (5+8) = 22`).",
     "inputSpec": "`n`, lalu `n` bilangan 4 digit",
@@ -3998,12 +3998,12 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 20,
     "title": "Hampiran Akar 2 (Perkalian Deret)",
     "difficulty": "hard",
-    "source": "Modul 14, Latihan #6",
-    "weekLabel": "Modul 14",
+    "source": "",
+    "weekLabel": "Minggu 14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "`√2 ≈ ∏ᵢ₌₀ᴷ (4i+2)² / ((4i+1)(4i+3))`. Semakin besar `K`, semakin dekat. **Masukan:** `K`. **Keluaran:** hampiran (sumber menampilkan 10 desimal).",
     "inputSpec": "`K`",
@@ -4068,11 +4068,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 1,
     "title": "Nilai Mutlak",
     "difficulty": "easy",
-    "source": "Week 9, Contoh #1 dan Modul 9, Contoh #1",
+    "source": "",
     "weekLabel": "Minggu 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -4141,11 +4141,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 2,
     "title": "Positif atau Bukan Positif",
     "difficulty": "easy",
-    "source": "Modul 9, Contoh #2",
-    "weekLabel": "Modul 9",
+    "source": "",
+    "weekLabel": "Minggu 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** bilangan bulat. **Keluaran:** teks `positif` atau `bukan positif` (nol bukan positif).",
     "inputSpec": "bilangan bulat",
@@ -4206,11 +4206,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 3,
     "title": "Genap Negatif (Teks)",
     "difficulty": "easy",
-    "source": "Modul 9, Latihan #2",
-    "weekLabel": "Modul 9",
+    "source": "",
+    "weekLabel": "Minggu 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** bilangan bulat. **Keluaran:** `genap negatif` atau `bukan`.",
     "inputSpec": "bilangan bulat",
@@ -4277,11 +4277,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 4,
     "title": "Alphabet atau Bukan",
     "difficulty": "easy",
-    "source": "Week 9, Contoh #2",
+    "source": "",
     "weekLabel": "Minggu 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Karakter adalah integer (kode ASCII) dengan urutan tetap: `'a'..'z'` berurutan, `'A'..'Z'` berurutan. **Masukan:** satu karakter. **Keluaran:** `Alphabet` atau `Bukan Alphabet`.",
     "inputSpec": "satu karakter",
@@ -4342,11 +4342,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 5,
     "title": "Konsonan",
     "difficulty": "easy",
-    "source": "Week 9, Latihan #3",
+    "source": "",
     "weekLabel": "Minggu 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** satu karakter huruf. **Keluaran:** `konsonan` jika konsonan, selain itu `bukan konsonan`.",
     "inputSpec": "satu karakter huruf",
@@ -4407,11 +4407,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 6,
     "title": "Shimmer & Shine",
     "difficulty": "easy",
-    "source": "Week 15, Soal #1",
+    "source": "",
     "weekLabel": "Minggu 15",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Bola salju terbentuk jika intensitas dua tongkat **satu ganjil dan satu genap**. **Masukan:** dua bilangan bulat. **Keluaran:** `berhasil` jika terbentuk, selain itu tidak ada keluaran.",
     "inputSpec": "dua bilangan bulat",
@@ -4479,11 +4479,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 7,
     "title": "Motor untuk Touring",
     "difficulty": "easy",
-    "source": "Modul 9, Latihan #1",
-    "weekLabel": "Modul 9",
+    "source": "",
+    "weekLabel": "Minggu 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Satu motor memuat dua orang. **Masukan:** jumlah peserta. **Keluaran:** jumlah motor minimum.",
     "inputSpec": "jumlah peserta",
@@ -4550,15 +4550,15 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 8,
     "title": "Mobil untuk Tamasya",
     "difficulty": "easy",
-    "source": "Week 9, Latihan #1",
+    "source": "",
     "weekLabel": "Minggu 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
-    "descriptionMd": "Satu mobil memuat 7 orang. **Masukan:** `N` mahasiswa. **Keluaran:** jumlah mobil minimum (pembagian ke atas).",
-    "inputSpec": "`N` mahasiswa",
+    "descriptionMd": "Satu mobil memuat 7 orang. **Masukan:** `N` orang. **Keluaran:** jumlah mobil minimum (pembagian ke atas).",
+    "inputSpec": "`N` orang",
     "outputSpec": "jumlah mobil minimum (pembagian ke atas)",
     "constraints": [
       "Tipe data utama di Kamus: integer"
@@ -4622,11 +4622,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 9,
     "title": "Kelipatan Tiga dan Lima",
     "difficulty": "easy",
-    "source": "Week 9, Latihan #4",
+    "source": "",
     "weekLabel": "Minggu 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Masukan:** bilangan bulat positif. **Keluaran:** `Kelipatan 3` jika habis dibagi 3 dan/atau `Kelipatan 5` jika habis dibagi 5 (keduanya, urut 3 lalu 5, bila kedua benar). Tidak ada keluaran jika bukan keduanya.",
@@ -4695,11 +4695,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 10,
     "title": "Gol Terbanyak dan Tersedikit",
     "difficulty": "easy",
-    "source": "Week 9, Latihan #5",
+    "source": "",
     "weekLabel": "Minggu 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** empat bilangan (gol empat tim). **Keluaran:** gol terbanyak lalu tersedikit. Tanpa perulangan: bandingkan satu per satu dengan kandidat saat ini.",
     "inputSpec": "empat bilangan (gol empat tim)",
@@ -4760,11 +4760,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 11,
     "title": "Terbesar dan Terkecil dari Tiga Bilangan",
     "difficulty": "easy",
-    "source": "Modul 14, Contoh #2",
-    "weekLabel": "Modul 14",
+    "source": "",
+    "weekLabel": "Minggu 14",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** tiga bilangan bulat. **Keluaran:** dua baris: `Terbesar x`, `Terkecil y`.",
     "inputSpec": "tiga bilangan bulat",
@@ -4825,11 +4825,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 12,
     "title": "Syarat Membuat KTP",
     "difficulty": "easy",
-    "source": "Modul 10, Contoh #1",
-    "weekLabel": "Modul 10",
+    "source": "",
+    "weekLabel": "Minggu 10",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "KTP bisa dibuat jika usia minimal 17 tahun **dan** punya kartu keluarga. **Masukan:** usia (bulat), lalu boolean punya kartu keluarga. **Keluaran:** `bisa membuat KTP` atau `belum bisa membuat KTP`.",
     "inputSpec": "usia (bulat), lalu boolean punya kartu keluarga",
@@ -4888,16 +4888,16 @@ export const PROBLEMS: ProblemItem[] = [
     "id": "IF-13",
     "code": "IF",
     "number": 13,
-    "title": "Diskon Saat Asesmen CLO",
+    "title": "Diskon Kartu Member",
     "difficulty": "medium",
-    "source": "Week 9, Latihan #2",
+    "source": "",
     "weekLabel": "Minggu 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
-    "descriptionMd": "Diskon 35% bagi mahasiswa yang sedang asesmen CLO. **Masukan:** total belanja (real), boolean sedang asesmen. **Keluaran:** total yang dibayar.",
-    "inputSpec": "total belanja (real), boolean sedang asesmen",
+    "descriptionMd": "Diskon 35% bagi pembeli yang memiliki kartu member. **Masukan:** total belanja (real), boolean punya kartu member. **Keluaran:** total yang dibayar.",
+    "inputSpec": "total belanja (real), boolean punya kartu member",
     "outputSpec": "total yang dibayar",
     "constraints": [
       "Tipe data utama di Kamus: boolean, real",
@@ -4926,14 +4926,14 @@ export const PROBLEMS: ProblemItem[] = [
         "tolerance": 0.0001
       }
     ],
-    "starterCode": "program DiskonCLO\nkamus\n    // Deklarasikan variabel di sini\nalgoritma\n    // Tulis algoritma di sini\nendprogram\n",
-    "solutionCode": "program DiskonCLO\nkamus\n    belanja : real\n    asesmen : boolean\nalgoritma\n    input(belanja, asesmen)\n    if asesmen then\n        belanja = belanja - 0.35 * belanja\n    endif\n    output(belanja)\nendprogram\n",
+    "starterCode": "program DiskonMember\nkamus\n    // Deklarasikan variabel di sini\nalgoritma\n    // Tulis algoritma di sini\nendprogram\n",
+    "solutionCode": "program DiskonMember\nkamus\n    belanja : real\n    member : boolean\nalgoritma\n    input(belanja, member)\n    if member then\n        belanja = belanja - 0.35 * belanja\n    endif\n    output(belanja)\nendprogram\n",
     "hints": [
       {
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `belanja : real`; `asesmen : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `belanja : real`; `member : boolean`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -4959,11 +4959,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 14,
     "title": "Vokal, Konsonan, atau Bukan Huruf",
     "difficulty": "medium",
-    "source": "Modul 10, Contoh #2",
-    "weekLabel": "Modul 10",
+    "source": "",
+    "weekLabel": "Minggu 10",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** satu karakter. **Keluaran:** `vokal`, `konsonan`, atau `bukan huruf`.",
     "inputSpec": "satu karakter",
@@ -5029,17 +5029,17 @@ export const PROBLEMS: ProblemItem[] = [
     "id": "IF-15",
     "code": "IF",
     "number": 15,
-    "title": "Predikat TAK",
+    "title": "Predikat Indeks Aktivitas",
     "difficulty": "medium",
-    "source": "Week 10, Contoh #1",
+    "source": "",
     "weekLabel": "Minggu 10",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
-    "descriptionMd": "Transkrip Aktivitas Kemahasiswaan. Indeks (0–4) menentukan predikat: `< 2.00` Poor; `2.00–2.75` Fair; `2.76–3.00` Sastifactory (ejaan di slide); `3.01–3.50` Very Good; `> 3.50` Excellent. **Masukan:** satu bilangan real. **Keluaran:** predikat.",
+    "descriptionMd": "Indeks aktivitas (0–4) menentukan predikat: `< 2.00` Poor; `2.00–2.75` Fair; `2.76–3.00` Sastifactory (tulis persis dengan ejaan ini); `3.01–3.50` Very Good; `> 3.50` Excellent. **Masukan:** satu bilangan real. **Keluaran:** predikat.",
     "inputSpec": "satu bilangan real",
     "outputSpec": "predikat",
     "constraints": [
@@ -5077,14 +5077,14 @@ export const PROBLEMS: ProblemItem[] = [
         "expected": "Excellent"
       }
     ],
-    "starterCode": "program TAK\nkamus\n    // Deklarasikan variabel di sini\nalgoritma\n    // Tulis algoritma di sini\nendprogram\n",
-    "solutionCode": "program TAK\nkamus\n    ikk : real\nalgoritma\n    input(ikk)\n    if ikk < 2.00 then\n        output(\"Poor\")\n    else if ikk <= 2.75 then\n        output(\"Fair\")\n    else if ikk <= 3.00 then\n        output(\"Sastifactory\")\n    else if ikk <= 3.50 then\n        output(\"Very Good\")\n    else\n        output(\"Excellent\")\n    endif\nendprogram\n",
+    "starterCode": "program PredikatAktivitas\nkamus\n    // Deklarasikan variabel di sini\nalgoritma\n    // Tulis algoritma di sini\nendprogram\n",
+    "solutionCode": "program PredikatAktivitas\nkamus\n    indeks : real\nalgoritma\n    input(indeks)\n    if indeks < 2.00 then\n        output(\"Poor\")\n    else if indeks <= 2.75 then\n        output(\"Fair\")\n    else if indeks <= 3.00 then\n        output(\"Sastifactory\")\n    else if indeks <= 3.50 then\n        output(\"Very Good\")\n    else\n        output(\"Excellent\")\n    endif\nendprogram\n",
     "hints": [
       {
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `ikk : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `indeks : real`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
@@ -5111,11 +5111,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 16,
     "title": "Jenis Segitiga (Sederhana)",
     "difficulty": "medium",
-    "source": "Week 10, Latihan #1",
+    "source": "",
     "weekLabel": "Minggu 10",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** tiga bilangan bulat positif (sisi). **Keluaran:** `Segitiga Sama Sisi`, `Segitiga Sama Kaki`, atau `Segitiga Sembarang`. Soal ini tidak memeriksa apakah ketiga sisi benar-benar membentuk segitiga (lihat `IF-34` untuk versi lengkap).",
     "inputSpec": "tiga bilangan bulat positif (sisi)",
@@ -5176,11 +5176,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 17,
     "title": "Perubahan Keuntungan",
     "difficulty": "medium",
-    "source": "Week 10, Latihan #3",
+    "source": "",
     "weekLabel": "Minggu 10",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** keuntungan bulan **sebelumnya**, lalu bulan **ini** (real). **Keluaran:** `Peningkatan sebesar x`, `Penurunan sebesar x`, atau `Tetap`.",
     "inputSpec": "keuntungan bulan **sebelumnya**, lalu bulan **ini** (real)",
@@ -5244,13 +5244,13 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 18,
     "title": "Jam 24 ke 12",
     "difficulty": "medium",
-    "source": "Week 15 Soal #3, Modul 11 Contoh #1 (di modul memakai switch-case)",
+    "source": "",
     "weekLabel": "Minggu 15",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
     "descriptionMd": "**Masukan:** jam 0–23. **Keluaran:** jam format 12 dengan `AM` atau `PM`. Jam 0 menjadi `12 AM`, jam 12 menjadi `12 PM`.",
     "inputSpec": "jam 0–23",
@@ -5322,18 +5322,18 @@ export const PROBLEMS: ProblemItem[] = [
     "id": "IF-19",
     "code": "IF",
     "number": 19,
-    "title": "Nilai Mata Kuliah (NAM ke NMK)",
+    "title": "Nilai Huruf dari Nilai Angka",
     "difficulty": "medium",
-    "source": "Modul 10, Latihan #2",
-    "weekLabel": "Modul 10",
+    "source": "",
+    "weekLabel": "Minggu 10",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
-    "descriptionMd": "`NAM > 80` A; `> 72.5` AB; `> 65` B; `> 57.5` BC; `> 50` C; `> 40` D; selain itu E. **Masukan:** NAM (real). **Keluaran:** NMK.",
-    "inputSpec": "NAM (real)",
-    "outputSpec": "NMK",
+    "descriptionMd": "`angka > 80` A; `> 72.5` AB; `> 65` B; `> 57.5` BC; `> 50` C; `> 40` D; selain itu E. **Masukan:** nilai angka (real). **Keluaran:** nilai huruf.",
+    "inputSpec": "nilai angka (real)",
+    "outputSpec": "nilai huruf",
     "constraints": [
       "Tipe data utama di Kamus: real, string",
       "`input(...)` membaca string per token (dipisah spasi); `+` hanya menggabungkan dua string."
@@ -5370,20 +5370,20 @@ export const PROBLEMS: ProblemItem[] = [
         "expected": "E"
       }
     ],
-    "starterCode": "program NMK\nkamus\n    // Deklarasikan variabel di sini\nalgoritma\n    // Tulis algoritma di sini\nendprogram\n",
-    "solutionCode": "program NMK\nkamus\n    nam : real\n    nmk : string\nalgoritma\n    input(nam)\n    if nam > 80 then\n        nmk = \"A\"\n    else if nam > 72.5 then\n        nmk = \"AB\"\n    else if nam > 65 then\n        nmk = \"B\"\n    else if nam > 57.5 then\n        nmk = \"BC\"\n    else if nam > 50 then\n        nmk = \"C\"\n    else if nam > 40 then\n        nmk = \"D\"\n    else\n        nmk = \"E\"\n    endif\n    output(nmk)\nendprogram\n",
+    "starterCode": "program NilaiHuruf\nkamus\n    // Deklarasikan variabel di sini\nalgoritma\n    // Tulis algoritma di sini\nendprogram\n",
+    "solutionCode": "program NilaiHuruf\nkamus\n    angka : real\n    huruf : string\nalgoritma\n    input(angka)\n    if angka > 80 then\n        huruf = \"A\"\n    else if angka > 72.5 then\n        huruf = \"AB\"\n    else if angka > 65 then\n        huruf = \"B\"\n    else if angka > 57.5 then\n        huruf = \"BC\"\n    else if angka > 50 then\n        huruf = \"C\"\n    else if angka > 40 then\n        huruf = \"D\"\n    else\n        huruf = \"E\"\n    endif\n    output(huruf)\nendprogram\n",
     "hints": [
       {
         "tier": 1,
         "title": "Deklarasi Variabel Kamus",
         "badge": "Kamus",
-        "content": "Deklarasikan elemen berikut di blok `kamus`: `nam : real`; `nmk : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
+        "content": "Deklarasikan elemen berikut di blok `kamus`: `angka : real`; `huruf : string`. Pastikan setiap variabel diinisialisasi sebelum dibaca agar bebas error UNINITIALIZED."
       },
       {
         "tier": 2,
         "title": "Strategi & Struktur Kontrol",
         "badge": "Pola",
-        "content": "Gunakan pola percabangan bertingkat `if / else if / else / endif` (ingat: dua kata `else if`). Program contoh di modul (untuk dicari kesalahannya) memakai **`if` terpisah**, bukan `else if`, sehingga `80.1` memenuhi banyak kondisi dan hasil akhirnya ditimpa oleh blok terakhir yang benar. Ia juga mengisi variabel yang salah (`nam`, bukan `nmk`). Solusi benar memakai satu rantai `else if` agar hanya satu blok berjalan."
+        "content": "Gunakan pola percabangan bertingkat `if / else if / else / endif` (ingat: dua kata `else if`). Kesalahan yang sering muncul: memakai **`if` terpisah**, bukan `else if`, sehingga `80.1` memenuhi banyak kondisi dan hasil akhirnya ditimpa oleh blok terakhir yang benar. Solusi benar memakai satu rantai `else if` agar hanya satu blok berjalan."
       },
       {
         "tier": 3,
@@ -5396,7 +5396,7 @@ export const PROBLEMS: ProblemItem[] = [
       "time": "O(1)",
       "space": "O(1)"
     },
-    "editorialNotes": "Program contoh di modul (untuk dicari kesalahannya) memakai **`if` terpisah**, bukan `else if`, sehingga `80.1` memenuhi banyak kondisi dan hasil akhirnya ditimpa oleh blok terakhir yang benar. Ia juga mengisi variabel yang salah (`nam`, bukan `nmk`). Solusi benar memakai satu rantai `else if` agar hanya satu blok berjalan."
+    "editorialNotes": "Kesalahan yang sering muncul: memakai **`if` terpisah**, bukan `else if`, sehingga `80.1` memenuhi banyak kondisi dan hasil akhirnya ditimpa oleh blok terakhir yang benar. Solusi benar memakai satu rantai `else if` agar hanya satu blok berjalan."
   },
   {
     "id": "IF-20",
@@ -5404,11 +5404,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 20,
     "title": "Kelayakan Air Minum (pH)",
     "difficulty": "medium",
-    "source": "Modul 11, Latihan #1",
-    "weekLabel": "Modul 11",
+    "source": "",
+    "weekLabel": "Minggu 11",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Air layak minum jika pH antara 6.5 dan 8.6 (inklusif). pH harus di rentang 0–14. **Masukan:** satu bilangan real. **Keluaran:** `Air layak minum`, `Air tidak layak minum`, atau `Nilai pH tidak valid. Nilai pH harus antara 0 dan 14.`",
     "inputSpec": "satu bilangan real",
@@ -5470,11 +5470,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 21,
     "title": "Tanaman Karnivora",
     "difficulty": "medium",
-    "source": "Modul 11, Contoh #2 (di modul memakai switch-case)",
-    "weekLabel": "Modul 11",
+    "source": "",
+    "weekLabel": "Minggu 11",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Karnivora asli Indonesia: `nepenthes`, `drosera`. Karnivora bukan asli: `venus`, `sarracenia`. **Masukan:** nama tanaman (huruf kecil). **Keluaran:** `Termasuk Tanaman Karnivora` lalu `Asli Indonesia` atau `Bukan Asli Indonesia`; atau `Tidak termasuk Tanaman Karnivora`.",
     "inputSpec": "nama tanaman (huruf kecil)",
@@ -5536,11 +5536,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 22,
     "title": "Tarif Parkir Berdasarkan Jenis dan Durasi",
     "difficulty": "medium",
-    "source": "Modul 11, Contoh #3",
-    "weekLabel": "Modul 11",
+    "source": "",
+    "weekLabel": "Minggu 11",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Tarif untuk 1–2 jam / lebih dari 2 jam: Motor 7000 / 9000; Mobil 15000 / 20000; Truk 25000 / 35000. **Masukan:** jenis (`Motor`, `Mobil`, `Truk`), durasi jam (bulat). **Keluaran:** `Tarif Parkir: Rp x`. Jika jenis tidak dikenal atau durasi < 1, tampilkan `Jenis kendaraan atau durasi parkir tidak valid` lalu `Tarif Parkir: Rp 0`.",
     "inputSpec": "jenis (`Motor`, `Mobil`, `Truk`), durasi jam (bulat)",
@@ -5608,11 +5608,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 23,
     "title": "Tarif Parkir per Jam",
     "difficulty": "medium",
-    "source": "Modul 11, Latihan #2",
-    "weekLabel": "Modul 11",
+    "source": "",
+    "weekLabel": "Minggu 11",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Tarif per jam: motor 2000, mobil 5000, truk 8000. Durasi di bawah 1 jam dihitung 1 jam. **Masukan:** jenis (huruf kecil), durasi (bulat). **Keluaran:** `Rp total`.",
     "inputSpec": "jenis (huruf kecil), durasi (bulat)",
@@ -5680,12 +5680,12 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 24,
     "title": "Sport Club (Minggu ke-berapa)",
     "difficulty": "medium",
-    "source": "Week 15, Soal #8",
+    "source": "",
     "weekLabel": "Minggu 15",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Jatah renang `S` kali, satu kali per hari, 7 hari per minggu. **Masukan:** `S ≥ 0`. **Keluaran:** minggu ke berapa jatah habis paling cepat. Compiler tidak bisa menyambung angka ke string, jadi `Minggu ke-` dan angkanya terpisah spasi (sumber: `Minggu ke-2`).",
     "inputSpec": "`S ≥ 0`",
@@ -5752,12 +5752,12 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 25,
     "title": "Novel",
     "difficulty": "medium",
-    "source": "Week 15, Soal #9",
+    "source": "",
     "weekLabel": "Minggu 15",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Pola sama dengan `IF-24`: halaman `P`, maksimum `R` halaman per hari. **Masukan:** `P R`. **Keluaran:** `N hari` (hari minimum).",
     "inputSpec": "`P R`",
@@ -5824,11 +5824,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 26,
     "title": "Diskon dengan Batas Maksimum",
     "difficulty": "medium",
-    "source": "Week 15, Soal #4",
+    "source": "",
     "weekLabel": "Minggu 15",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Diskon `x%` dengan batas maksimum `y` rupiah. **Masukan:** `x y z` (`z` total belanja). **Keluaran:** `N rupiah` yang harus dibayar.",
     "inputSpec": "`x y z` (`z` total belanja)",
@@ -5889,11 +5889,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 27,
     "title": "Ice Cream",
     "difficulty": "medium",
-    "source": "Week 15, Soal #5",
+    "source": "",
     "weekLabel": "Minggu 15",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Hadiah ice cream jika memenuhi salah satu: (a) kamar tidur ≥ 60%, tempat bermain ≥ 75%, kebun ≥ 60%; (b) kamar tidur ≥ 80% dan kebun ≥ 80%; (c) kamar tidur = 100%. **Masukan:** persentase kamar tidur, tempat bermain, kebun. **Keluaran:** `Ice Cream` atau `Tidak`.",
     "inputSpec": "persentase kamar tidur, tempat bermain, kebun",
@@ -5960,12 +5960,12 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 28,
     "title": "Tarif Playground",
     "difficulty": "medium",
-    "source": "Week 15, Soal #6",
+    "source": "",
     "weekLabel": "Minggu 15",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Tarif 65.000/jam untuk 2 jam pertama, lalu 20.000/jam untuk jam berikutnya. Member `Gold` diskon 50%, `Silver` 25%, `None` tidak diskon. **Masukan:** member, durasi (bulat positif). **Keluaran:** `IDR total`.",
     "inputSpec": "member, durasi (bulat positif)",
@@ -6033,11 +6033,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 29,
     "title": "Dua Karakter Sama (Tanpa Peduli Kapital)",
     "difficulty": "medium",
-    "source": "Modul 15, Contoh #2",
-    "weekLabel": "Modul 15",
+    "source": "",
+    "weekLabel": "Minggu 15",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Dua karakter dianggap sama jika keduanya huruf dan sama (huruf besar dan kecil dianggap sama). Selisih kode huruf besar dan kecil adalah 32. **Masukan:** dua karakter dipisah spasi. **Keluaran:** `Ya` atau `Tidak`.",
     "inputSpec": "dua karakter dipisah spasi",
@@ -6104,11 +6104,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 30,
     "title": "Temperatur Stabil",
     "difficulty": "medium",
-    "source": "Week 10, Latihan #2",
+    "source": "",
     "weekLabel": "Minggu 10",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** lima bilangan real (temperatur berturut-turut). **Keluaran:** `Stabil naik/turun` jika terus naik **atau** terus turun, selain itu `Tidak stabil`.",
     "inputSpec": "lima bilangan real (temperatur berturut-turut)",
@@ -6169,12 +6169,12 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 31,
     "title": "Service Mobil",
     "difficulty": "medium",
-    "source": "Week 15, Soal #2",
+    "source": "",
     "weekLabel": "Minggu 15",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Bengkel buka pukul 08.00–20.00. **Masukan:** jam datang, menit datang, durasi service (menit). **Keluaran:** jam dan menit selesai, atau `Silakan datang kembali besok` jika selesai lewat pukul 20.00.",
     "inputSpec": "jam datang, menit datang, durasi service (menit)",
@@ -6236,12 +6236,12 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 32,
     "title": "Durasi Parkir Tempat Wisata (Jam 12)",
     "difficulty": "hard",
-    "source": "Week 10, Latihan #4",
+    "source": "",
     "weekLabel": "Minggu 10",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Tempat wisata buka 07.00–17.00, jam ditulis format 12 (jadi `1`–`6` berarti siang/sore). **Masukan:** `h1 m1 h2 m2` (mulai dan selesai). **Keluaran:** `hh jam mm menit`.",
     "inputSpec": "`h1 m1 h2 m2` (mulai dan selesai)",
@@ -6303,12 +6303,12 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 33,
     "title": "Promo Akhir Tahun",
     "difficulty": "hard",
-    "source": "Week 10, Latihan #5",
+    "source": "",
     "weekLabel": "Minggu 10",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Aturan: **kartu** diperoleh jika pembeli bersedia dibuatkan. **Diskon** 10% jika belanja ≥ 100.000. **Cashback** 75.000 jika belanja ≥ 200.000 **dan** punya kartu; cashback dihitung setelah diskon. **Masukan:** total belanja (bulat), boolean bersedia kartu. **Keluaran:** empat baris: `Kartu? x`, `Diskon? x`, `Cashback? x`, `Rp. total`. (Syarat dicek pada belanja awal; sumber tidak menjelaskan lebih lanjut.)",
     "inputSpec": "total belanja (bulat), boolean bersedia kartu",
@@ -6369,12 +6369,12 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 34,
     "title": "Biaya Pos",
     "difficulty": "hard",
-    "source": "Modul 10, Latihan #1",
-    "weekLabel": "Modul 10",
+    "source": "",
+    "weekLabel": "Minggu 10",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Berat parsel dalam gram. Pecah menjadi `kg` dan `sisa` gram. Biaya per kg: 10.000. Biaya sisa: Rp 5 per gram jika sisa ≥ 500, Rp 15 per gram jika sisa < 500. Sisa **digratiskan** jika total berat lebih dari 10 kg (10.000 gram). **Masukan:** berat (gram). **Keluaran:** `kg`, `sisa`, biaya kg, biaya sisa yang ditagih, total biaya.",
     "inputSpec": "berat (gram)",
@@ -6441,13 +6441,13 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 35,
     "title": "Jenis Segitiga (Lengkap)",
     "difficulty": "hard",
-    "source": "Modul 15, Contoh #1 (asesmen praktikum 2)",
-    "weekLabel": "Modul 15",
+    "source": "",
+    "weekLabel": "Minggu 15",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
     "descriptionMd": "Tiga sisi membentuk segitiga jika jumlah dua sisi terpendek > sisi terpanjang. **Masukan:** tiga bilangan bulat positif. **Keluaran:** `Segitiga sama sisi`, `Segitiga sama kaki`, `Segitiga siku-siku` (Pythagoras), `Segitiga sembarang`, atau `Bukan segitiga`.",
     "inputSpec": "tiga bilangan bulat positif",
@@ -6527,11 +6527,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 1,
     "title": "Jumlah Bilangan Genap Sampai Muncul Ganjil",
     "difficulty": "easy",
-    "source": "Week 11–12, Contoh #1",
+    "source": "",
     "weekLabel": "Minggu 11–12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -6588,11 +6588,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 2,
     "title": "Barisan 1 sampai N (While dan Repeat-Until)",
     "difficulty": "easy",
-    "source": "Week 11–12, Contoh #2",
+    "source": "",
     "weekLabel": "Minggu 11–12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Masukan:** `N` positif. **Keluaran:** `1 2 ... N`. Dua solusi: kondisi ulang `iterasi != N` (while) dan kondisi berhenti `iterasi == N` (repeat-until). Keduanya benar untuk `N ≥ 1`.",
@@ -6649,11 +6649,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 3,
     "title": "Login dengan Token",
     "difficulty": "easy",
-    "source": "Modul 12, Contoh #2",
-    "weekLabel": "Modul 12",
+    "source": "",
+    "weekLabel": "Minggu 12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Token valid adalah `12345abcde`. **Masukan:** token berulang sampai benar. **Keluaran:** `Selamat Anda berhasil login`.",
     "inputSpec": "token berulang sampai benar",
@@ -6709,11 +6709,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 4,
     "title": "Cetak Kata Berulang (Repeat-Until)",
     "difficulty": "easy",
-    "source": "Modul 13, Contoh #1",
-    "weekLabel": "Modul 13",
+    "source": "",
+    "weekLabel": "Minggu 13",
     "dagNodeId": "repeat-until",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** sebuah kata, jumlah pengulangan `n ≥ 1`. **Keluaran:** kata itu sebanyak `n` baris. Dengan `repeat`, badan loop selalu jalan minimal sekali, jadi `n = 0` tetap mencetak satu baris. Soal menjamin `n ≥ 1`.",
     "inputSpec": "sebuah kata, jumlah pengulangan `n ≥ 1`",
@@ -6769,11 +6769,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 5,
     "title": "Minta Sampai Bilangan Positif",
     "difficulty": "easy",
-    "source": "Modul 13, Contoh #2",
-    "weekLabel": "Modul 13",
+    "source": "",
+    "weekLabel": "Minggu 13",
     "dagNodeId": "repeat-until",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -6830,11 +6830,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 6,
     "title": "Deret Faktorial",
     "difficulty": "easy",
-    "source": "Modul 12, Contoh #1",
-    "weekLabel": "Modul 12",
+    "source": "",
+    "weekLabel": "Minggu 12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** `n ≥ 0`. **Keluaran:** `n x (n-1) x ... x 1` (untuk 0 dan 1: `1`).",
     "inputSpec": "`n ≥ 0`",
@@ -6896,11 +6896,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 7,
     "title": "Saldo Dompet",
     "difficulty": "easy",
-    "source": "Week 11–12, Latihan #2",
+    "source": "",
     "weekLabel": "Minggu 11–12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** transaksi (bilangan bulat; positif masuk, negatif keluar), berakhir dengan `0`. **Keluaran:** saldo akhir.",
     "inputSpec": "transaksi (bilangan bulat; positif masuk, negatif keluar), berakhir dengan `0`",
@@ -6949,11 +6949,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 8,
     "title": "Banyak Digit",
     "difficulty": "medium",
-    "source": "Modul 13, Latihan #1",
-    "weekLabel": "Modul 13",
+    "source": "",
+    "weekLabel": "Minggu 13",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Masukan:** bilangan bulat positif. **Keluaran:** banyaknya digit.",
@@ -7021,11 +7021,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 9,
     "title": "Cacah Digit dari Kanan",
     "difficulty": "medium",
-    "source": "Week 11–12, Latihan #3",
+    "source": "",
     "weekLabel": "Minggu 11–12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** bilangan bulat positif `X`. **Keluaran:** tiap digit dari yang paling kanan, lalu jumlah semua digit.",
     "inputSpec": "bilangan bulat positif `X`",
@@ -7086,11 +7086,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 10,
     "title": "Div dan Mod dengan Pengurangan",
     "difficulty": "medium",
-    "source": "Week 11–12, Contoh #3 dan Modul 12, Latihan #3",
+    "source": "",
     "weekLabel": "Minggu 11–12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "Hitung `x mod y` dan `x div y` **tanpa** operator `mod`, `div`, `/`. **Masukan:** bilangan bulat `x ≥ 0`, `y > 0`. **Keluaran:** dua baris: `x mod y = hasil` lalu `x div y = hasil`.",
@@ -7153,11 +7153,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 11,
     "title": "Kelipatan dengan Pengurangan Berulang",
     "difficulty": "medium",
-    "source": "Modul 13, Contoh #3",
-    "weekLabel": "Modul 13",
+    "source": "",
+    "weekLabel": "Minggu 13",
     "dagNodeId": "repeat-until",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** `X Y` (positif). Kurangi `Y` dari `X` berulang sampai hasilnya ≤ 0, cetak setiap hasil. **Keluaran:** setiap hasil pengurangan, lalu `true` jika `X` kelipatan `Y` (hasil akhir `0`).",
     "inputSpec": "`X Y` (positif). Kurangi `Y` dari `X` berulang sampai hasilnya ≤ 0, cetak setiap hasil",
@@ -7219,11 +7219,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 12,
     "title": "Hitung Gagal Login",
     "difficulty": "medium",
-    "source": "Week 11–12, Latihan #1; Modul 12, Latihan #1",
+    "source": "",
     "weekLabel": "Minggu 11–12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Username dan password benar: `admin` dan `admin` (huruf kecil, sensitif kapital). **Masukan:** pasangan `username password` berulang sampai benar. **Keluaran:** banyaknya percobaan gagal, lalu `Login berhasil`.",
     "inputSpec": "pasangan `username password` berulang sampai benar",
@@ -7285,11 +7285,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 13,
     "title": "Cangkir Kopi",
     "difficulty": "medium",
-    "source": "Week 11–12, Latihan #4",
+    "source": "",
     "weekLabel": "Minggu 11–12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Tersedia `n` gula dan `m` kopi; satu cangkir butuh `x` gula dan `y` kopi. **Masukan:** `n m x y`. **Keluaran:** banyak cangkir maksimum. Gunakan perulangan.",
     "inputSpec": "`n m x y`",
@@ -7350,11 +7350,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 14,
     "title": "Mengisi Tangki",
     "difficulty": "medium",
-    "source": "Week 11–12, Latihan #6",
+    "source": "",
     "weekLabel": "Minggu 11–12",
     "dagNodeId": "repeat-until",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** kapasitas tangki `T`, lalu volume ember satu per satu (bilangan bulat positif). **Keluaran:** setelah setiap ember dituang, boolean `true` jika tangki sudah penuh (total ≥ `T`). Berhenti begitu penuh.",
     "inputSpec": "kapasitas tangki `T`, lalu volume ember satu per satu (bilangan bulat positif)",
@@ -7409,11 +7409,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 15,
     "title": "Deret Fibonacci",
     "difficulty": "medium",
-    "source": "Modul 12, Contoh #3 dan Modul 13 (tabel Fibonacci)",
-    "weekLabel": "Modul 12",
+    "source": "",
+    "weekLabel": "Minggu 12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Masukan:** `N ≥ 2`. **Keluaran:** `N` bilangan Fibonacci pertama: `0 1 1 2 3 ...`.",
@@ -7475,11 +7475,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 16,
     "title": "Donasi sampai Target",
     "difficulty": "medium",
-    "source": "Modul 13, Latihan #3 (format keluaran disederhanakan)",
-    "weekLabel": "Modul 13",
+    "source": "",
+    "weekLabel": "Minggu 13",
     "dagNodeId": "repeat-until",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** target donasi, lalu donasi tiap donatur sampai total ≥ target. **Keluaran:** untuk tiap donatur satu baris `nomor sumbangan total-terkumpul`; terakhir `total jumlah-donatur`. (Sumber memakai kalimat seperti `Donatur 1: Menyumbang 100. Total terkumpul: 100`, yang tidak bisa dibuat karena angka tidak bisa disambung ke string.)",
     "inputSpec": "target donasi, lalu donasi tiap donatur sampai total ≥ target",
@@ -7534,12 +7534,12 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 17,
     "title": "Bilangan Konsekutif",
     "difficulty": "hard",
-    "source": "Week 11–12, Latihan #5",
+    "source": "",
     "weekLabel": "Minggu 11–12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Bilangan konsekutif: selisih setiap dua digit bersebelahan tepat 1. **Masukan:** bilangan bulat positif. **Keluaran:** boolean.",
     "inputSpec": "bilangan bulat positif",
@@ -7607,11 +7607,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 18,
     "title": "Akar Kuadrat dengan Iterasi Newton",
     "difficulty": "hard",
-    "source": "Modul 12, Tabel 12-2",
-    "weekLabel": "Modul 12",
+    "source": "",
+    "weekLabel": "Minggu 12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Hampiri `√x` dengan `y₁ = ½·y + ½·(x / y)`, ulangi sampai `|y₁ − y| ≤ ε` dengan `ε = 0.0000001`. **Masukan:** `x > 0` (real). **Keluaran:** hampiran `√x`.",
     "inputSpec": "`x > 0` (real)",
@@ -7676,11 +7676,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 19,
     "title": "Hampiran π (Deret Leibniz)",
     "difficulty": "hard",
-    "source": "Modul 16, Latihan #4 (bagian pertama)",
-    "weekLabel": "Modul 16",
+    "source": "",
+    "weekLabel": "Minggu 16",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "`π/4 = 1 − 1/3 + 1/5 − 1/7 + ...`. Suku ke-`i` (mulai 0) adalah `(−1)ⁱ / (2i + 1)`. **Masukan:** banyak suku `N`. **Keluaran:** hampiran `π`. (Di sumber, `N = 1.000.000` memberi `3.1415951`.)",
     "inputSpec": "banyak suku `N`",
@@ -7738,11 +7738,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 1,
     "title": "Bilangan Ganjil sampai n",
     "difficulty": "easy",
-    "source": "Modul 14, Contoh #1",
-    "weekLabel": "Modul 14",
+    "source": "",
+    "weekLabel": "Minggu 14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** bilangan bulat `n`. **Keluaran:** semua bilangan ganjil dari 1 sampai `n`.",
     "inputSpec": "bilangan bulat `n`",
@@ -7803,11 +7803,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 2,
     "title": "Hitung Bilangan Ganjil",
     "difficulty": "easy",
-    "source": "Modul 14, Latihan #1",
-    "weekLabel": "Modul 14",
+    "source": "",
+    "weekLabel": "Minggu 14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** bilangan bulat positif `n`. **Keluaran:** `Terdapat k bilangan ganjil`, `k` banyaknya ganjil dari 1 sampai `n`. Pakai perulangan, bukan rumus.",
     "inputSpec": "bilangan bulat positif `n`",
@@ -7868,11 +7868,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 3,
     "title": "Faktor Bilangan",
     "difficulty": "easy",
-    "source": "Week 13–14, Contoh #1; Modul 14, Contoh #3",
+    "source": "",
     "weekLabel": "Minggu 13–14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Masukan:** bilangan bulat positif `x`. **Keluaran:** semua faktor `x` (bilangan yang habis membagi `x`), menaik.",
@@ -7934,11 +7934,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 4,
     "title": "Digit Terbesar",
     "difficulty": "medium",
-    "source": "Week 13–14, Latihan #4",
+    "source": "",
     "weekLabel": "Minggu 13–14",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Masukan:** bilangan bulat positif. **Keluaran:** digit terbesarnya.",
@@ -8006,11 +8006,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 5,
     "title": "Cari Digit",
     "difficulty": "medium",
-    "source": "Week 13–14, Latihan #5",
+    "source": "",
     "weekLabel": "Minggu 13–14",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** digit `x` dan bilangan bulat positif `n`. **Keluaran:** `true` jika `x` muncul sebagai salah satu digit `n`.",
     "inputSpec": "digit `x` dan bilangan bulat positif `n`",
@@ -8077,11 +8077,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 6,
     "title": "Banyak Digit Genap",
     "difficulty": "medium",
-    "source": "Week 13–14, Contoh #2",
+    "source": "",
     "weekLabel": "Minggu 13–14",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Hitung digit genap tidak nol (contoh `1000000` hasilnya `0`, jadi digit `0` tidak dihitung). **Masukan:** bilangan bulat positif. **Keluaran:** banyaknya digit genap bukan nol.",
     "inputSpec": "bilangan bulat positif",
@@ -8148,16 +8148,16 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 7,
     "title": "Bilangan Prima",
     "difficulty": "medium",
-    "source": "Week 13–14, Latihan #1; Modul 14, Latihan #2",
+    "source": "",
     "weekLabel": "Minggu 13–14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
-    "descriptionMd": "Prima: tepat dua faktor (1 dan dirinya). `1` bukan prima. **Masukan:** bilangan bulat positif. **Keluaran:** boolean (sumber modul memakai teks `prima` / `bukan prima`).",
+    "descriptionMd": "Prima: tepat dua faktor (1 dan dirinya). `1` bukan prima. **Masukan:** bilangan bulat positif. **Keluaran:** boolean.",
     "inputSpec": "bilangan bulat positif",
-    "outputSpec": "boolean (sumber modul memakai teks `prima` / `bukan prima`)",
+    "outputSpec": "boolean",
     "constraints": [
       "Tipe data utama di Kamus: integer"
     ],
@@ -8226,11 +8226,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 8,
     "title": "Pola Angka (Baris Sama)",
     "difficulty": "medium",
-    "source": "Week 13–14, Contoh #3",
+    "source": "",
     "weekLabel": "Minggu 13–14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** bilangan bulat positif `n`. **Keluaran:** `n` baris; baris ke-`j` berisi angka `j` sebanyak `n` kali. Loop dalam mencetak satu baris, loop luar mengulang baris.",
     "inputSpec": "bilangan bulat positif `n`",
@@ -8285,11 +8285,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 9,
     "title": "Pola Bilangan A (Baris 1..n)",
     "difficulty": "medium",
-    "source": "Week 13–14, Latihan #8",
+    "source": "",
     "weekLabel": "Minggu 13–14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** `n`. **Keluaran:** `n` baris, tiap baris `1 2 ... n`.",
     "inputSpec": "`n`",
@@ -8344,12 +8344,12 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 10,
     "title": "Modus dari Nol dan x",
     "difficulty": "medium",
-    "source": "Week 15, Soal #7",
+    "source": "",
     "weekLabel": "Minggu 15",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "**Masukan:** sepuluh bilangan bulat. Yang pertama adalah `x`; sembilan berikutnya masing-masing `0` atau `x`. **Keluaran:** `Modus = 0` atau `Modus = x` (nilai yang paling sering muncul).",
     "inputSpec": "sepuluh bilangan bulat. Yang pertama adalah `x`; sembilan berikutnya masing-masing `0` atau `x`",
@@ -8404,12 +8404,12 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 11,
     "title": "Median dari Nol dan y",
     "difficulty": "medium",
-    "source": "Week 15, Soal #10 (contoh sebagian sendiri)",
+    "source": "",
     "weekLabel": "Minggu 15",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Sembilan bilangan, masing-masing `0` atau `y`, belum terurut. Setelah diurutkan, median adalah bilangan ke-5. **Masukan:** `y`, lalu sembilan bilangan. **Keluaran:** `Median bernilai 0` atau `Median bernilai y`.\n\nMedian = `y` bila jumlah `y` paling sedikit 5; selain itu `0`. Jadi cukup hitung jumlah total dan bandingkan dengan `5 × y`.",
     "inputSpec": "`y`, lalu sembilan bilangan",
@@ -8470,11 +8470,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 12,
     "title": "Pola Bilangan B (Persegi Berongga)",
     "difficulty": "hard",
-    "source": "Week 13–14, Latihan #9",
+    "source": "",
     "weekLabel": "Minggu 13–14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Masukan:** `n`. **Keluaran:** persegi `n × n`. Baris pertama berisi `1` sebanyak `n`; baris terakhir berisi `n` sebanyak `n`; baris tengah ke-`j` berisi `j` di kolom pertama dan terakhir, sisanya kosong. Satu sel dicetak jika baris pertama atau terakhir, atau kolom pertama atau terakhir.",
@@ -8530,12 +8530,12 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 13,
     "title": "Pola Bilangan X",
     "difficulty": "hard",
-    "source": "Week 13–14, Latihan #10 dan Modul 15, Contoh #5",
+    "source": "",
     "weekLabel": "Minggu 13–14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "**Masukan:** bilangan bulat ganjil `n`. **Keluaran:** huruf `X` dari angka: baris `j` mencetak `j` di kolom `j` dan kolom `n + 1 − j`, sisanya kosong. Sel tengah (`j = n + 1 − j`) hanya sekali.",
     "inputSpec": "bilangan bulat ganjil `n`",
@@ -8590,15 +8590,15 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 14,
     "title": "Desimal ke Biner",
     "difficulty": "hard",
-    "source": "Week 13–14, Latihan #2",
+    "source": "",
     "weekLabel": "Minggu 13–14",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
-    "descriptionMd": "**Masukan:** bilangan bulat positif. **Keluaran:** representasi biner, bit paling kiri (paling berarti) lebih dulu. Contoh `159 → 10011111`, `1000000 → 11110100001001000000` (20 bit, lebih dari batas integer 64-bit jika disimpan sebagai angka desimal, jadi cetak bit satu per satu). Compiler mencetak satu bit per baris, sumber mencetaknya berurutan di satu baris.\n\nPeringatan: slide menulis `159 → 10011100`, tetapi itu nilai `156`. Yang benar `159 = 128 + 16 + 8 + 4 + 2 + 1 = 10011111`.\n\nIdenya: cari pangkat 2 terbesar `p ≤ n`, lalu untuk tiap `p` dari besar ke kecil cetak `n div p`, ganti `n` dengan `n mod p`, bagi `p` dengan 2.",
+    "descriptionMd": "**Masukan:** bilangan bulat positif. **Keluaran:** representasi biner, bit paling kiri (paling berarti) lebih dulu. Contoh `159 → 10011111`, `1000000 → 11110100001001000000` (20 bit, lebih dari batas integer 64-bit jika disimpan sebagai angka desimal, jadi cetak bit satu per satu). Compiler mencetak satu bit per baris.\n\nIdenya: cari pangkat 2 terbesar `p ≤ n`, lalu untuk tiap `p` dari besar ke kecil cetak `n div p`, ganti `n` dengan `n mod p`, bagi `p` dengan 2.",
     "inputSpec": "bilangan bulat positif",
-    "outputSpec": "representasi biner, bit paling kiri (paling berarti) lebih dulu. Contoh `159 → 10011111`, `1000000 → 11110100001001000000` (20 bit, lebih dari batas integer 64-bit jika disimpan sebagai angka desimal, jadi cetak bit satu per satu). Compiler mencetak satu bit per baris, sumber mencetaknya berurutan di satu baris",
+    "outputSpec": "representasi biner, bit paling kiri (paling berarti) lebih dulu. Contoh `159 → 10011111`, `1000000 → 11110100001001000000` (20 bit, lebih dari batas integer 64-bit jika disimpan sebagai angka desimal, jadi cetak bit satu per satu). Compiler mencetak satu bit per baris",
     "constraints": [
       "Tipe data utama di Kamus: integer"
     ],
@@ -8661,11 +8661,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 15,
     "title": "Pita Bunga",
     "difficulty": "medium",
-    "source": "Modul 14, Latihan #4 (bagian pertama)",
-    "weekLabel": "Modul 14",
+    "source": "",
+    "weekLabel": "Minggu 14",
     "dagNodeId": "io-format",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Sebuah \"pita\" adalah string berisi nama bunga dipisahkan ` - `. **Masukan:** `N`, lalu `N` nama bunga (satu kata). **Keluaran:** `Pita:` dan isi pita (tiap nama diikuti ` - `). Untuk `N = 0` pita kosong. Versi dengan penanda `SELESAI` ada di `SEQ-09`.",
     "inputSpec": "`N`, lalu `N` nama bunga (satu kata)",
@@ -8721,11 +8721,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 1,
     "title": "Daun Terlebar",
     "difficulty": "easy",
-    "source": "Week 13–14, Latihan #3",
+    "source": "",
     "weekLabel": "Minggu 13–14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Masukan:** `n` daun (n ≥ 1), lalu `n` lebar. **Keluaran:** lebar terbesar. Inisialisasi maksimum dengan data pertama.",
@@ -8793,11 +8793,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 2,
     "title": "Rerata dengan Marker 9999",
     "difficulty": "easy",
-    "source": "Modul 16, Latihan #1",
-    "weekLabel": "Modul 16",
+    "source": "",
+    "weekLabel": "Minggu 16",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Masukan:** bilangan real berakhir `9999` (marker, tidak ikut dihitung). **Keluaran:** rerata, atau `tidak ada data` jika langsung marker.",
@@ -8862,11 +8862,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 3,
     "title": "Gerbang Tol Buahbatu",
     "difficulty": "medium",
-    "source": "Week 13–14, Latihan #6",
+    "source": "",
     "weekLabel": "Minggu 13–14",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Kendaraan tipe `A`, `B`, `C`. **Masukan:** karakter dipisah spasi; berakhir pada karakter selain `A`, `B`, `C`. **Keluaran:** tiga baris `Tipe A = n`, `Tipe B = n`, `Tipe C = n`.",
     "inputSpec": "karakter dipisah spasi; berakhir pada karakter selain `A`, `B`, `C`",
@@ -8921,12 +8921,12 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 4,
     "title": "Sensor Temperatur",
     "difficulty": "hard",
-    "source": "Week 13–14, Latihan #7",
+    "source": "",
     "weekLabel": "Minggu 13–14",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "**Masukan:** temperatur bulat; berakhir saat muncul `0` **dua kali berturut-turut**. **Keluaran:** tertinggi, terendah, rata-rata. Nol terakhir (yang kedua dari pasangan penutup) tidak ikut dihitung, nol pertama dari pasangan tetap ikut.",
     "inputSpec": "temperatur bulat; berakhir saat muncul `0` **dua kali berturut-turut**",
@@ -8985,11 +8985,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 5,
     "title": "Maksimum dengan Marker dan Kasus Kosong",
     "difficulty": "medium",
-    "source": "Modul 16, bagian 16.4–16.5",
-    "weekLabel": "Modul 16",
+    "source": "",
+    "weekLabel": "Minggu 16",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Masukan:** bilangan bulat berakhir `9999`. **Keluaran:** nilai terbesar, atau `tidak ada data` jika tidak ada data. Memakai \"elemen pertama diproses khusus\", jadi benar juga untuk data yang semuanya negatif.",
@@ -9051,11 +9051,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 6,
     "title": "Hitung Kemunculan \"go\"",
     "difficulty": "medium",
-    "source": "Modul 15, Contoh #3",
-    "weekLabel": "Modul 15",
+    "source": "",
+    "weekLabel": "Minggu 15",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Hitung berapa kali `go` (huruf kecil) muncul berurutan. **Masukan:** karakter dipisah spasi, berakhir `.` (di sumber karakter ditulis rapat; compiler membaca per token, jadi dipisah spasi). **Keluaran:** jumlah kemunculan.",
     "inputSpec": "karakter dipisah spasi, berakhir `.` (di sumber karakter ditulis rapat; compiler membaca per token, jadi dipisah spasi)",
@@ -9117,14 +9117,14 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 7,
     "title": "Deret Aritmatika",
     "difficulty": "hard",
-    "source": "Modul 15, Contoh #4 (contoh disesuaikan)",
-    "weekLabel": "Modul 15",
+    "source": "",
+    "weekLabel": "Minggu 15",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
-    "descriptionMd": "**Masukan:** `n`, lalu `n` bilangan bulat. **Keluaran:** `Deret tidak valid` jika `n < 3`; `Jumlah total: S` jika selisih antar suku tetap; selain itu `Bukan deret aritmatika`. Semua `n` bilangan harus dibaca.\n\nCatatan: kode jawaban di modul tidak pernah mengisi `selisih` dan tidak menambah `total` dalam loop (bug). Solusi di bawah sudah diperbaiki.",
+    "descriptionMd": "**Masukan:** `n`, lalu `n` bilangan bulat. **Keluaran:** `Deret tidak valid` jika `n < 3`; `Jumlah total: S` jika selisih antar suku tetap; selain itu `Bukan deret aritmatika`. Semua `n` bilangan harus dibaca.",
     "inputSpec": "`n`, lalu `n` bilangan bulat",
     "outputSpec": "`Deret tidak valid` jika `n < 3`; `Jumlah total: S` jika selisih antar suku tetap; selain itu `Bukan deret aritmatika`. Semua `n` bilangan harus dibaca",
     "constraints": [
@@ -9189,11 +9189,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 8,
     "title": "Pencarian String dalam Kumpulan",
     "difficulty": "hard",
-    "source": "Modul 16, Latihan #2",
-    "weekLabel": "Modul 16",
+    "source": "",
+    "weekLabel": "Minggu 16",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** string `x`, bilangan `n`, lalu `n` string. **Keluaran:** empat nilai berurutan: (a) apakah `x` ada (boolean), (b) posisi pertama ditemukan (0 jika tidak ada), (c) berapa kali `x` muncul, (d) apakah ada sedikitnya dua `x` (boolean).",
     "inputSpec": "string `x`, bilangan `n`, lalu `n` string",
@@ -9255,11 +9255,11 @@ export const PROBLEMS: ProblemItem[] = [
     "number": 9,
     "title": "Pita Bunga dengan Penanda SELESAI",
     "difficulty": "medium",
-    "source": "Modul 14, Latihan #4 (bagian kedua)",
-    "weekLabel": "Modul 14",
+    "source": "",
+    "weekLabel": "Minggu 14",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Masukan:** nama bunga berulang, berakhir `SELESAI`. **Keluaran:** `Pita:` dan isinya, lalu `Bunga: k`.",
     "inputSpec": "nama bunga berulang, berakhir `SELESAI`",

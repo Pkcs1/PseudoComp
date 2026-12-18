@@ -150,7 +150,7 @@ export function LandingView() {
     {
       icon: <BookOpen className="h-4 w-4 text-[var(--nc-brand-hover)] dark:text-[#5eead4]" />,
       iconBg: "bg-[var(--nc-brand-tint)] border-[var(--nc-brand)]/30",
-      title: locale === "en" ? "16 Course Weeks" : "16 Minggu Kuliah",
+      title: locale === "en" ? "16 Learning Weeks" : "16 Minggu Belajar",
       subtitle: t.hero.stats.weeksSubtitle,
     },
     {
@@ -584,7 +584,7 @@ export function LandingView() {
                 {[
                   locale === "en" ? "Weeks 1-16" : "Minggu 1-16",
                   locale === "en" ? "Concept Quizzes" : "Kuis Konsep",
-                  locale === "en" ? "Runnable Examples" : "Slide & Contoh",
+                  locale === "en" ? "Runnable Examples" : "Contoh Program",
                 ].map((tag) => (
                   <span
                     key={tag}
@@ -627,7 +627,7 @@ export function LandingView() {
             <div className="mt-5">
               <div className="flex flex-wrap gap-1.5">
                 {[
-                  `Alpro ${totalProblems}`,
+                  locale === "en" ? `${totalProblems} Problems` : `${totalProblems} Soal`,
                   locale === "en" ? "Difficulty Filter" : "Filter Tingkat",
                   locale === "en" ? "Local Progress" : "Progres Lokal",
                 ].map((tag) => (

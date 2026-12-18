@@ -9,11 +9,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 5,
     "title": "Suitcase Weight",
     "difficulty": "medium",
-    "source": "Week 1, Problem 5",
+    "source": "",
     "weekLabel": "Week 1",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "An airport officer calculates the average suitcase weight of `N` passengers using a calculator. Write the algorithm.\n\n**Input:** `N`, followed by `N` suitcase weights. **Output:** average weight.",
@@ -69,11 +69,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 1,
     "title": "Finding Position",
     "difficulty": "easy",
-    "source": "Week 2, Example #1",
+    "source": "",
     "weekLabel": "Week 2",
     "dagNodeId": "program-kamus",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -136,11 +136,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 2,
     "title": "Rectangle",
     "difficulty": "easy",
-    "source": "Week 2, Exercise #1",
+    "source": "",
     "weekLabel": "Week 2",
     "dagNodeId": "program-kamus",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Input:** length and width (integers). **Output:** perimeter followed by area.",
@@ -202,11 +202,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 3,
     "title": "Sum of Five Numbers",
     "difficulty": "easy",
-    "source": "Module 2, Example #1",
-    "weekLabel": "Module 2",
+    "source": "",
+    "weekLabel": "Week 2",
     "dagNodeId": "program-kamus",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** five integers. **Output:** their sum.",
     "inputSpec": "five integers",
@@ -261,11 +261,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 4,
     "title": "Volume of a Cube",
     "difficulty": "easy",
-    "source": "Module 3, Example #1",
-    "weekLabel": "Module 3",
+    "source": "",
+    "weekLabel": "Week 3",
     "dagNodeId": "program-kamus",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** side length (positive integer). **Output:** volume of the cube.",
     "inputSpec": "side length (positive integer)",
@@ -326,11 +326,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 5,
     "title": "Area of a Triangle",
     "difficulty": "easy",
-    "source": "Module 3, Example #2",
-    "weekLabel": "Module 3",
+    "source": "",
+    "weekLabel": "Week 3",
     "dagNodeId": "program-kamus",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** base and height (positive integers). **Output:** area of the triangle.",
     "inputSpec": "base and height (positive integers)",
@@ -391,11 +391,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 6,
     "title": "Rupiah to Dollar",
     "difficulty": "easy",
-    "source": "Module 3, Example #3",
-    "weekLabel": "Module 3",
+    "source": "",
+    "weekLabel": "Week 3",
     "dagNodeId": "aritmetika-div-mod",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "Exchange rate is 15,000 IDR per USD. **Input:** amount in IDR (integer). **Output:** amount in USD (integer division).",
@@ -457,11 +457,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 7,
     "title": "Fahrenheit to Celsius",
     "difficulty": "easy",
-    "source": "Module 2, Exercise #4",
-    "weekLabel": "Module 2",
+    "source": "",
+    "weekLabel": "Week 2",
     "dagNodeId": "program-kamus",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "`C = (F − 32) × 5/9`. **Input:** temperature in Fahrenheit (integer). **Output:** temperature in Celsius.",
     "inputSpec": "temperature in Fahrenheit (integer)",
@@ -522,11 +522,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 8,
     "title": "Area of a Circle (Full π)",
     "difficulty": "easy",
-    "source": "Module 2, Exercise #3",
-    "weekLabel": "Module 2",
+    "source": "",
+    "weekLabel": "Week 2",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -594,11 +594,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 9,
     "title": "Value of Function f(x)",
     "difficulty": "easy",
-    "source": "Module 2, Example #2",
-    "weekLabel": "Module 2",
+    "source": "",
+    "weekLabel": "Week 2",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Compute `f(x) = 2 / (x + 5) + 5`. **Input:** integer `x`. **Output:** `f(x)`.",
     "inputSpec": "integer `x`",
@@ -656,11 +656,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 10,
     "title": "Circle: Area and Circumference (π = 3.14)",
     "difficulty": "easy",
-    "source": "Week 2, Exercise #2",
+    "source": "",
     "weekLabel": "Week 2",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Use the constant `PI = 3.14`. **Input:** radius (integer). **Output:** area, then circumference.",
     "inputSpec": "radius (integer)",
@@ -726,11 +726,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 11,
     "title": "Rotate Three Strings",
     "difficulty": "easy",
-    "source": "Module 2, Exercise #1 (adapted as an output problem)",
-    "weekLabel": "Module 2",
+    "source": "",
+    "weekLabel": "Week 2",
     "dagNodeId": "program-kamus",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -789,15 +789,15 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 12,
     "title": "Short Biodata",
     "difficulty": "easy",
-    "source": "Module 2, Exercise #2",
-    "weekLabel": "Module 2",
+    "source": "",
+    "weekLabel": "Week 2",
     "dagNodeId": "io-format",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
-    "descriptionMd": "**Input:** name, student ID (NIM), class (three space-free words). **Output:** one introductory sentence.",
-    "inputSpec": "name, student ID (NIM), class (three space-free words)",
+    "descriptionMd": "**Input:** name, member number, team (three space-free words). **Output:** one introductory sentence.",
+    "inputSpec": "name, member number, team (three space-free words)",
     "outputSpec": "one introductory sentence",
     "constraints": [
       "Primary Kamus data types: string",
@@ -807,18 +807,18 @@ export const PROBLEMS_EN: ProblemItem[] = [
       {
         "id": "num-12-case-1",
         "label": "Example 1",
-        "input": "Bima 1124431414 IF-48-GAB",
-        "expected": "Perkenalkan saya adalah Bima, salah satu mahasiswa Prodi S1-IF dari kelas IF-48-GAB dengan NIM 1124431414."
+        "input": "Bima 1124431414 Merah-48",
+        "expected": "Perkenalkan saya adalah Bima, salah satu anggota klub Robotika dari tim Merah-48 dengan nomor anggota 1124431414."
       }
     ],
     "starterCode": "program Biodata\nkamus\n    // Declare variables here\nalgoritma\n    // Write algorithm here\nendprogram\n",
-    "solutionCode": "program Biodata\nkamus\n    nama, nim, kelas : string\nalgoritma\n    input(nama, nim, kelas)\n    output(\"Perkenalkan saya adalah\", nama + \",\", \"salah satu mahasiswa Prodi S1-IF dari kelas\", kelas, \"dengan NIM\", nim + \".\")\nendprogram\n",
+    "solutionCode": "program Biodata\nkamus\n    nama, nomor, tim : string\nalgoritma\n    input(nama, nomor, tim)\n    output(\"Perkenalkan saya adalah\", nama + \",\", \"salah satu anggota klub Robotika dari tim\", tim, \"dengan nomor anggota\", nomor + \".\")\nendprogram\n",
     "hints": [
       {
         "tier": 1,
         "title": "Kamus Variable Declarations",
         "badge": "Kamus",
-        "content": "Declare the following items in the `kamus` block: `nama, nim, kelas : string`. Make sure every variable is initialized before reading to avoid UNINITIALIZED runtime errors."
+        "content": "Declare the following items in the `kamus` block: `nama, nomor, tim : string`. Make sure every variable is initialized before reading to avoid UNINITIALIZED runtime errors."
       },
       {
         "tier": 2,
@@ -844,11 +844,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 13,
     "title": "Four Temperature Scales",
     "difficulty": "medium",
-    "source": "Week 2, Example #2 and Module 3, Exercise #4",
+    "source": "",
     "weekLabel": "Week 2",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "Convert Celsius to Reamur (`C × 4/5`), Fahrenheit (`C × 9/5 + 32`), and Kelvin (`C + 273.15`). **Input:** temperature in Celsius (real). **Output:** Reamur, Fahrenheit, Kelvin.",
@@ -907,11 +907,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 14,
     "title": "Three Digits",
     "difficulty": "medium",
-    "source": "Week 2, Exercise #4",
+    "source": "",
     "weekLabel": "Week 2",
     "dagNodeId": "aritmetika-div-mod",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -975,11 +975,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 15,
     "title": "Selling Price with 5% Profit",
     "difficulty": "medium",
-    "source": "Week 2, Exercise #5",
+    "source": "",
     "weekLabel": "Week 2",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** three purchase prices. **Output:** three selling prices with a 5% profit over cost.",
     "inputSpec": "three purchase prices",
@@ -1044,11 +1044,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 16,
     "title": "Total Price After Percentage Discount",
     "difficulty": "medium",
-    "source": "Module 4, Exercise #1",
-    "weekLabel": "Module 4",
+    "source": "",
+    "weekLabel": "Week 4",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** shopping total (integer), followed by discount percentage. **Output:** total after discount.",
     "inputSpec": "shopping total (integer), followed by discount percentage",
@@ -1109,11 +1109,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 17,
     "title": "Body Weight from BMI",
     "difficulty": "medium",
-    "source": "Module 4, Exercise #2",
-    "weekLabel": "Module 4",
+    "source": "",
+    "weekLabel": "Week 4",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "`BMI = weight / height²`. Rearrange the formula. **Input:** BMI and height (m). **Output:** weight (kg). The source rounds the output, so it is compared with tolerance.",
     "inputSpec": "BMI and height (m)",
@@ -1178,14 +1178,14 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 18,
     "title": "Seconds to Hours, Minutes, Seconds",
     "difficulty": "medium",
-    "source": "Week 7 Problem #2, Module 4 Example #1",
+    "source": "",
     "weekLabel": "Week 7",
     "dagNodeId": "aritmetika-div-mod",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
     "descriptionMd": "1 hour = 3600 seconds, 1 minute = 60 seconds. **Input:** total seconds. **Output:** `J jam M menit dan D detik`.",
     "inputSpec": "total seconds",
@@ -1246,13 +1246,13 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 19,
     "title": "Caliphate Currency Exchange",
     "difficulty": "medium",
-    "source": "Module 7 (assessment 1), Example #3",
-    "weekLabel": "Module 7",
+    "source": "",
+    "weekLabel": "Week 7",
     "dagNodeId": "aritmetika-div-mod",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
     "descriptionMd": "1 dinar = 10 dirham, 1 dirham = 10 fals, 1 fals = 6 qirat. **Input:** amount in qirat. **Output:** equivalent count of dinar, dirham, fals, and remaining qirat, using the largest units first.",
     "inputSpec": "amount in qirat",
@@ -1313,12 +1313,12 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 20,
     "title": "Rectangular Prism",
     "difficulty": "medium",
-    "source": "Week 7, Problem #1 (custom example)",
+    "source": "",
     "weekLabel": "Week 7",
     "dagNodeId": "program-kamus",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "A rectangular prism (cuboid) with base length, base width, and height. Volume = base area × height. Surface area = sum of the areas of all faces. **Input:** three real numbers. **Output:** volume and surface area.",
     "inputSpec": "three real numbers",
@@ -1373,11 +1373,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 21,
     "title": "Bitwise Operations",
     "difficulty": "medium",
-    "source": "Week 2, Integer section (examples `71` and `21`)",
+    "source": "",
     "weekLabel": "Week 2",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** two integers `a` and `b`. **Output:** `a & b`, `a | b`, `a >> 2`, `a << 2`.",
     "inputSpec": "two integers `a` and `b`",
@@ -1406,7 +1406,7 @@ export const PROBLEMS_EN: ProblemItem[] = [
         "tier": 2,
         "title": "Strategy & Control Structure",
         "badge": "Pattern",
-        "content": "Use bitwise operators (`&`, `|`, `<<`, `>>`) on integers. Note: the W2 slide shows `71 << 2 = 28` because its example uses 8-bit integers (overflowing bits are truncated). This compiler uses 64-bit integers, so the result is `284`. XOR (`^` in Go, giving `82` for `71 ^ 21`) is not available here because `^` denotes exponentiation in this compiler."
+        "content": "Use bitwise operators (`&`, `|`, `<<`, `>>`) on integers. Note: with 8-bit integers, `71 << 2` gives `28` because overflowing bits are truncated. This compiler uses 64-bit integers, so the result is `284`. XOR (`^` in Go, giving `82` for `71 ^ 21`) is not available here because `^` denotes exponentiation in this compiler."
       },
       {
         "tier": 3,
@@ -1419,7 +1419,7 @@ export const PROBLEMS_EN: ProblemItem[] = [
       "time": "O(1)",
       "space": "O(1)"
     },
-    "editorialNotes": "Note: the W2 slide shows `71 << 2 = 28` because its example uses 8-bit integers (overflowing bits are truncated). This compiler uses 64-bit integers, so the result is `284`. XOR (`^` in Go, giving `82` for `71 ^ 21`) is not available here because `^` denotes exponentiation in this compiler."
+    "editorialNotes": "Note: with 8-bit integers, `71 << 2` gives `28` because overflowing bits are truncated. This compiler uses 64-bit integers, so the result is `284`. XOR (`^` in Go, giving `82` for `71 ^ 21`) is not available here because `^` denotes exponentiation in this compiler."
   },
   {
     "id": "NUM-22",
@@ -1427,12 +1427,12 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 22,
     "title": "Average of Three Vectors",
     "difficulty": "medium",
-    "source": "Week 7, Problem #3 (custom example; interpreted from problem text)",
+    "source": "",
     "weekLabel": "Week 7",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Three 3D vectors, each `(X, Y, Z)`. Calculate their average vector (average `X`, average `Y`, average `Z`). The source wording is ambiguous, so this is the adopted interpretation. **Input:** nine real numbers: `x1 y1 z1 x2 y2 z2 x3 y3 z3`. **Output:** three averages.",
     "inputSpec": "nine real numbers: `x1 y1 z1 x2 y2 z2 x3 y3 z3`",
@@ -1490,11 +1490,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 23,
     "title": "Surface Area and Volume of a Sphere",
     "difficulty": "medium",
-    "source": "Module 3, Exercise #2",
-    "weekLabel": "Module 3",
+    "source": "",
+    "weekLabel": "Week 3",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "`V = 4/3 π r³`, `L = 4 π r²`, with π = 3.1415926535. **Input:** radius (integer). **Output:** volume, then surface area.",
     "inputSpec": "radius (integer)",
@@ -1546,11 +1546,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 24,
     "title": "ASCII: Characters from Codes and Next Characters",
     "difficulty": "medium",
-    "source": "Module 2, Example #3 (adjusted so characters are space-separated)",
-    "weekLabel": "Module 2",
+    "source": "",
+    "weekLabel": "Week 2",
     "dagNodeId": "io-format",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Input:** five integers (ASCII codes 32..127), followed by three characters (space-separated). **Output:** the five characters corresponding to those codes, followed by the three characters one position after each input character in the ASCII table.",
@@ -1601,12 +1601,12 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 25,
     "title": "Longest Side of a Triangle from Three Points",
     "difficulty": "hard",
-    "source": "Module 4, Exercise #3 (first source example was inconsistent with its data, replaced)",
-    "weekLabel": "Module 4",
+    "source": "",
+    "weekLabel": "Week 4",
     "dagNodeId": "tipe-konstanta",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Three points A, B, C on the Cartesian plane. Compute the lengths of all three sides and display the longest one. Distance between two points: `√((x₂−x₁)² + (y₂−y₁)²)`. In this compiler, square root is written as `value ^ 0.5`.\n\n**Input:** three lines of `x y` (real). **Output:** length of the longest side.",
     "inputSpec": "three lines of `x y` (real)",
@@ -1665,12 +1665,12 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 26,
     "title": "Secret Message",
     "difficulty": "hard",
-    "source": "Week 2, Example #3",
+    "source": "",
     "weekLabel": "Week 2",
     "dagNodeId": "aritmetika-div-mod",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Given five integers `x1..x5`. For each adjacent pair `(xi, xi+1)`: compute `((xi + xi+1) mod 4096) >> 6 + 64`, then display it as an ASCII character. **Output:** four characters.\n\nNote operator precedence: `>>` has the same precedence as `*` and `/`, so it executes before `+`. Thus `a >> 6 + 64` means `(a >> 6) + 64`.",
     "inputSpec": "See problem description and sample inputs below.",
@@ -1719,11 +1719,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 1,
     "title": "Positive or Negative Number",
     "difficulty": "easy",
-    "source": "Week 3, Example #1",
+    "source": "",
     "weekLabel": "Week 3",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Input:** one integer. **Output:** `true` if positive, `false` if negative. Zero is considered positive.",
@@ -1785,11 +1785,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 2,
     "title": "Odd Number",
     "difficulty": "easy",
-    "source": "Week 3, Exercise #1",
+    "source": "",
     "weekLabel": "Week 3",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** positive integer. **Output:** `true` if odd, `false` if even.",
     "inputSpec": "positive integer",
@@ -1844,11 +1844,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 3,
     "title": "Negative Even Number",
     "difficulty": "easy",
-    "source": "Module 9, Example #3",
-    "weekLabel": "Module 9",
+    "source": "",
+    "weekLabel": "Week 9",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** integer. **Output:** `true` if the number is even **and** negative.",
     "inputSpec": "integer",
@@ -1914,18 +1914,18 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "id": "BOOL-04",
     "code": "BOOL",
     "number": 4,
-    "title": "Cumlaude",
+    "title": "Gold Medal",
     "difficulty": "easy",
-    "source": "Week 3, Exercise #2",
+    "source": "",
     "weekLabel": "Week 3",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
-    "descriptionMd": "A student graduates cumlaude if they graduate in at most 8 semesters **and** have an EPrT score of at least 500. **Input:** number of semesters, EPrT score. **Output:** boolean.",
-    "inputSpec": "number of semesters, EPrT score",
+    "descriptionMd": "A runner earns a gold medal if they finish in at most 8 minutes **and** have a score of at least 500. **Input:** time (minutes), score. **Output:** boolean.",
+    "inputSpec": "time (minutes), score",
     "outputSpec": "boolean",
     "constraints": [
       "Primary Kamus data types: integer"
@@ -1950,14 +1950,14 @@ export const PROBLEMS_EN: ProblemItem[] = [
         "expected": "false"
       }
     ],
-    "starterCode": "program Cumlaude\nkamus\n    // Declare variables here\nalgoritma\n    // Write algorithm here\nendprogram\n",
-    "solutionCode": "program Cumlaude\nkamus\n    semester, eprt : integer\nalgoritma\n    input(semester, eprt)\n    output(semester <= 8 and eprt >= 500)\nendprogram\n",
+    "starterCode": "program Medali\nkamus\n    // Declare variables here\nalgoritma\n    // Write algorithm here\nendprogram\n",
+    "solutionCode": "program Medali\nkamus\n    menit, skor : integer\nalgoritma\n    input(menit, skor)\n    output(menit <= 8 and skor >= 500)\nendprogram\n",
     "hints": [
       {
         "tier": 1,
         "title": "Kamus Variable Declarations",
         "badge": "Kamus",
-        "content": "Declare the following items in the `kamus` block: `semester, eprt : integer`. Make sure every variable is initialized before reading to avoid UNINITIALIZED runtime errors."
+        "content": "Declare the following items in the `kamus` block: `menit, skor : integer`. Make sure every variable is initialized before reading to avoid UNINITIALIZED runtime errors."
       },
       {
         "tier": 2,
@@ -1983,11 +1983,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 5,
     "title": "Hypotenuse",
     "difficulty": "easy",
-    "source": "Module 2, example program `hipotenusa`",
-    "weekLabel": "Module 2",
+    "source": "",
+    "weekLabel": "Week 2",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** three integers `a b c`. **Output:** `true` if `c` is the hypotenuse of a right triangle with legs `a`, `b` (that is, `c² = a² + b²`).",
     "inputSpec": "three integers `a b c`",
@@ -2048,14 +2048,14 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 6,
     "title": "Leap Year",
     "difficulty": "medium",
-    "source": "Module 3, Exercise #3",
-    "weekLabel": "Module 3",
+    "source": "",
+    "weekLabel": "Week 3",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
     "descriptionMd": "Leap year: divisible by 400, **or** divisible by 4 and not divisible by 100. **Input:** year. **Output:** boolean.",
     "inputSpec": "year",
@@ -2123,11 +2123,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 7,
     "title": "Strictly Decreasing Digits",
     "difficulty": "medium",
-    "source": "Week 3, Exercise #3",
+    "source": "",
     "weekLabel": "Week 3",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "A three-digit number has strictly decreasing digits if the first digit > second > third. **Input:** three-digit integer. **Output:** boolean.",
@@ -2189,11 +2189,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 8,
     "title": "Non-Decreasing Digits",
     "difficulty": "medium",
-    "source": "Module 4, Example #2",
-    "weekLabel": "Module 4",
+    "source": "",
+    "weekLabel": "Week 4",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Different from `BOOL-07`: sorted in ascending order **with ties allowed** (`d1 ≤ d2 ≤ d3`). **Input:** three-digit number. **Output:** boolean.",
     "inputSpec": "three-digit number",
@@ -2260,11 +2260,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 9,
     "title": "Mutual Factors",
     "difficulty": "medium",
-    "source": "Module 9, Exercise #3",
-    "weekLabel": "Module 9",
+    "source": "",
+    "weekLabel": "Week 9",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "`a` is a factor of `b` if `a` divides `b` evenly. **Input:** positive integers `x` and `y`. **Output:** two lines of booleans: whether `x` is a factor of `y`, then whether `y` is a factor of `x`.",
     "inputSpec": "positive integers `x` and `y`",
@@ -2325,13 +2325,13 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 10,
     "title": "Sorted Digits (Ascending or Descending)",
     "difficulty": "medium",
-    "source": "Week 3, Exercise #4",
+    "source": "",
     "weekLabel": "Week 3",
     "dagNodeId": "relasional-boolean",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
     "descriptionMd": "Three digits are considered sorted if they are strictly ascending **or** strictly descending. **Input:** three-digit number. **Output:** boolean.",
     "inputSpec": "three-digit number",
@@ -2398,11 +2398,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 11,
     "title": "Concatenate and String Length",
     "difficulty": "easy",
-    "source": "Week 3, String section (`\"hello\" + \"world\"`, `len`)",
+    "source": "",
     "weekLabel": "Week 3",
     "dagNodeId": "io-format",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Input:** two space-free strings. **Output:** their concatenation, followed by the combined length.",
@@ -2459,11 +2459,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 1,
     "title": "Rectangle (Record)",
     "difficulty": "easy",
-    "source": "Week 4, Exercise #2",
+    "source": "",
     "weekLabel": "Week 4",
     "dagNodeId": "alias-struct",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "Store length, width, area, and perimeter in a single record. **Input:** length and width (real). **Output:** area, then perimeter.",
@@ -2514,11 +2514,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 2,
     "title": "Sales Transaction",
     "difficulty": "easy",
-    "source": "Week 4, Exercise #1",
+    "source": "",
     "weekLabel": "Week 4",
     "dagNodeId": "alias-struct",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Record: item name, quantity, unit price, total. **Input:** name (string), quantity (integer), unit price (real). **Output:** total price.",
     "inputSpec": "name (string), quantity (integer), unit price (real)",
@@ -2568,11 +2568,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 3,
     "title": "Employee Salary",
     "difficulty": "easy",
-    "source": "Week 4, Exercise #4",
+    "source": "",
     "weekLabel": "Week 4",
     "dagNodeId": "alias-struct",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Total salary = base salary + allowance − deduction. **Input:** name, base salary, allowance, deduction. **Output:** total salary.",
     "inputSpec": "name, base salary, allowance, deduction",
@@ -2622,11 +2622,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 4,
     "title": "Date with Type Alias",
     "difficulty": "easy",
-    "source": "Week 4, type alias section and example type `date` (custom example)",
+    "source": "",
     "weekLabel": "Week 4",
     "dagNodeId": "alias-struct",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -2678,11 +2678,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 5,
     "title": "BMI",
     "difficulty": "medium",
-    "source": "Week 4, Exercise #3",
+    "source": "",
     "weekLabel": "Week 4",
     "dagNodeId": "alias-struct",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "`BMI = weight / height²`. **Input:** name, weight (kg), height (m). **Output:** BMI. The source displays 2 decimal places (`22.86`).",
@@ -2735,16 +2735,16 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 6,
     "title": "Cylinder",
     "difficulty": "medium",
-    "source": "Week 4, Example #1",
+    "source": "",
     "weekLabel": "Week 4",
     "dagNodeId": "alias-struct",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
-    "descriptionMd": "A cylinder record with constant `PI`. **Input:** radius and height (integers). **Output:** lateral surface area (`2πrt`), then volume (`πr²t`).\n\nNote: the answer key in the slides stores the *total surface area* in the `luas` field and prints it, whereas the problem's sample output is the lateral surface area. The reference solution follows the **sample output**.",
+    "descriptionMd": "A cylinder record with constant `PI`. **Input:** radius and height (integers). **Output:** lateral surface area (`2πrt`), then volume (`πr²t`).",
     "inputSpec": "radius and height (integers)",
     "outputSpec": "lateral surface area (`2πrt`), then volume (`πr²t`)",
     "constraints": [
@@ -2802,13 +2802,13 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 7,
     "title": "Stock Investment",
     "difficulty": "hard",
-    "source": "Week 4, Exercise #5",
+    "source": "",
     "weekLabel": "Week 4",
     "dagNodeId": "alias-struct",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
     "descriptionMd": "Record: buy price, sell price, share count, total investment, total sales, gross profit, transaction fee (0.2% of total sales), tax (10% of gross profit, **only if gross profit is positive**), net profit = gross − fee − tax.\n\n**Input:** buy price, sell price, number of shares (real). **Output:** net profit.",
     "inputSpec": "buy price, sell price, number of shares (real)",
@@ -2865,11 +2865,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 1,
     "title": "Print Sequence from n to m",
     "difficulty": "easy",
-    "source": "Week 5–6, Example #1 and Module 5, Example #1",
+    "source": "",
     "weekLabel": "Week 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Input:** two integers `n ≤ m`. **Output:** all integers from `n` to `m`.",
@@ -2931,11 +2931,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 2,
     "title": "Print Text n Times",
     "difficulty": "easy",
-    "source": "Week 5–6, Exercise #1",
+    "source": "",
     "weekLabel": "Week 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** `n ≥ 0`, followed by a string. **Output:** that string printed `n` lines (no output if `n = 0`).",
     "inputSpec": "`n ≥ 0`, followed by a string",
@@ -2992,11 +2992,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 3,
     "title": "Countdown",
     "difficulty": "easy",
-    "source": "custom example, using `downto`",
+    "source": "",
     "weekLabel": "Week 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Input:** positive integer `n`. **Output:** `n`, `n−1`, ..., `1`.",
@@ -3052,11 +3052,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 4,
     "title": "Sum from 1 to n",
     "difficulty": "easy",
-    "source": "Module 5, Exercise #1",
-    "weekLabel": "Module 5",
+    "source": "",
+    "weekLabel": "Week 5",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -3119,13 +3119,13 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 5,
     "title": "Sum from x to y",
     "difficulty": "easy",
-    "source": "Module 7, Example #1 (lab assessment 1)",
-    "weekLabel": "Module 7",
+    "source": "",
+    "weekLabel": "Week 7",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
     "descriptionMd": "**Input:** `x ≤ y`. **Output:** sum of all integers from `x` to `y` (inclusive).",
     "inputSpec": "`x ≤ y`",
@@ -3181,12 +3181,12 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 6,
     "title": "Squares from 1 to N",
     "difficulty": "easy",
-    "source": "Module 7, Example #2",
-    "weekLabel": "Module 7",
+    "source": "",
+    "weekLabel": "Week 7",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "**Input:** `N`. **Output:** squares of `1`, `2`, ..., `N`.",
     "inputSpec": "`N`",
@@ -3241,11 +3241,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 7,
     "title": "Flour for 10 Cakes",
     "difficulty": "medium",
-    "source": "Week 5–6, Exercise #2",
+    "source": "",
     "weekLabel": "Week 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** `n` types of cake, followed by `n` numbers: grams of flour per cake for each type. **Output:** for each type, total flour needed to make 10 cakes.",
     "inputSpec": "`n` types of cake, followed by `n` numbers: grams of flour per cake for each type",
@@ -3294,11 +3294,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 8,
     "title": "Swimming Distance",
     "difficulty": "medium",
-    "source": "Week 5–6, Example #2",
+    "source": "",
     "weekLabel": "Week 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Each swimmer swims `x` meters per lap for 5 laps. **Input:** `n` swimmers, followed by `n` values of `x`. **Output:** total distance for each swimmer.",
     "inputSpec": "`n` swimmers, followed by `n` values of `x`",
@@ -3347,11 +3347,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 9,
     "title": "Multiply by Index",
     "difficulty": "medium",
-    "source": "Week 5–6, Exercise #3",
+    "source": "",
     "weekLabel": "Week 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** `n`, followed by `n` numbers. **Output:** each number multiplied by its position index (starting from 1).",
     "inputSpec": "`n`, followed by `n` numbers",
@@ -3401,11 +3401,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 10,
     "title": "Area of n Triangles",
     "difficulty": "medium",
-    "source": "Module 5, Example #2",
-    "weekLabel": "Module 5",
+    "source": "",
+    "weekLabel": "Week 5",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** `n`, followed by `n` lines of `base height`. **Output:** area of each triangle.",
     "inputSpec": "`n`, followed by `n` lines of `base height`",
@@ -3454,11 +3454,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 11,
     "title": "Area and Perimeter of n Squares",
     "difficulty": "medium",
-    "source": "Week 5–6, Exercise #6",
+    "source": "",
     "weekLabel": "Week 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** `n`, followed by `n` side lengths. **Output:** for each square, its area followed by its perimeter.",
     "inputSpec": "`n`, followed by `n` side lengths",
@@ -3513,11 +3513,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 12,
     "title": "Volume of n Cones",
     "difficulty": "medium",
-    "source": "Module 5, Exercise #2",
-    "weekLabel": "Module 5",
+    "source": "",
+    "weekLabel": "Week 5",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "`V = ⅓ π r² t`. **Input:** `n`, followed by `n` lines of `r t`. **Output:** volume of each cone.",
     "inputSpec": "`n`, followed by `n` lines of `r t`",
@@ -3576,11 +3576,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 13,
     "title": "Average Coding Time",
     "difficulty": "medium",
-    "source": "Week 5–6, Exercise #7",
+    "source": "",
     "weekLabel": "Week 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** `n` days, followed by `n` integers representing hours per day. **Output:** average hours per day.",
     "inputSpec": "`n` days, followed by `n` integers representing hours per day",
@@ -3631,11 +3631,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 14,
     "title": "Multiplication Without the `*` Operator",
     "difficulty": "medium",
-    "source": "Module 5, Example #3",
-    "weekLabel": "Module 5",
+    "source": "",
+    "weekLabel": "Week 5",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Input:** two positive integers `a b`. **Output:** `a × b` without using `*` (repeated addition `b` times).",
@@ -3691,11 +3691,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 15,
     "title": "Exponentiation Using a Loop",
     "difficulty": "medium",
-    "source": "Module 5, Exercise #3",
-    "weekLabel": "Module 5",
+    "source": "",
+    "weekLabel": "Week 5",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** base `a` and exponent `b` (positive integers). **Output:** `aᵇ`, computed via repeated multiplication (do not use `^`).",
     "inputSpec": "base `a` and exponent `b` (positive integers)",
@@ -3756,11 +3756,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 16,
     "title": "Factorial",
     "difficulty": "medium",
-    "source": "Week 5–6, Exercise #8 and Module 5, Exercise #4",
+    "source": "",
     "weekLabel": "Week 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -3829,11 +3829,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 17,
     "title": "List of Factors with Status",
     "difficulty": "medium",
-    "source": "Week 5–6, Exercise #9",
+    "source": "",
     "weekLabel": "Week 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** positive integer `N`. **Output:** for every `d` from 1 to `N`: the pair `d` and a boolean indicating whether `d` is a factor of `N`.",
     "inputSpec": "positive integer `N`",
@@ -3882,13 +3882,13 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 18,
     "title": "Weekly Steps (Nested Loops)",
     "difficulty": "hard",
-    "source": "Week 5–6, Exercise #4",
+    "source": "",
     "weekLabel": "Week 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
     "descriptionMd": "**Input:** `n` people; each person has one line containing 7 integers (steps per day). **Output:** total 7-day steps for each person.",
     "inputSpec": "`n` people; each person has one line containing 7 integers (steps per day)",
@@ -3938,12 +3938,12 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 19,
     "title": "Cipher: First + Last Digit",
     "difficulty": "hard",
-    "source": "Week 5–6, Exercise #5",
+    "source": "",
     "weekLabel": "Week 5–6",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "For a 4-digit number, add its first digit and its last digit. **Input:** `n`, followed by `n` 4-digit numbers. **Output:** the **total** of all those sums (source example: `2022, 4321, 5578` → `(2+2) + (4+1) + (5+8) = 22`).",
     "inputSpec": "`n`, followed by `n` 4-digit numbers",
@@ -3998,12 +3998,12 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 20,
     "title": "Approximation of √2 (Product Series)",
     "difficulty": "hard",
-    "source": "Module 14, Exercise #6",
-    "weekLabel": "Module 14",
+    "source": "",
+    "weekLabel": "Week 14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "`√2 ≈ ∏ᵢ₌₀ᴷ (4i+2)² / ((4i+1)(4i+3))`. The larger `K` is, the closer the approximation. **Input:** `K`. **Output:** approximation (the source displays 10 decimal places).",
     "inputSpec": "`K`",
@@ -4068,11 +4068,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 1,
     "title": "Absolute Value",
     "difficulty": "easy",
-    "source": "Week 9, Example #1 and Module 9, Example #1",
+    "source": "",
     "weekLabel": "Week 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -4141,11 +4141,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 2,
     "title": "Positive or Not Positive",
     "difficulty": "easy",
-    "source": "Module 9, Example #2",
-    "weekLabel": "Module 9",
+    "source": "",
+    "weekLabel": "Week 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** integer. **Output:** text `positif` or `bukan positif` (zero is not positive).",
     "inputSpec": "integer",
@@ -4206,11 +4206,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 3,
     "title": "Negative Even (Text)",
     "difficulty": "easy",
-    "source": "Module 9, Exercise #2",
-    "weekLabel": "Module 9",
+    "source": "",
+    "weekLabel": "Week 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** integer. **Output:** `genap negatif` or `bukan`.",
     "inputSpec": "integer",
@@ -4277,11 +4277,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 4,
     "title": "Alphabet or Not",
     "difficulty": "easy",
-    "source": "Week 9, Example #2",
+    "source": "",
     "weekLabel": "Week 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Characters are integers (ASCII codes) in a fixed order: `'a'..'z'` are contiguous and `'A'..'Z'` are contiguous. **Input:** one character. **Output:** `Alphabet` or `Bukan Alphabet`.",
     "inputSpec": "one character",
@@ -4342,11 +4342,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 5,
     "title": "Consonant",
     "difficulty": "easy",
-    "source": "Week 9, Exercise #3",
+    "source": "",
     "weekLabel": "Week 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** one letter character. **Output:** `konsonan` if it is a consonant, otherwise `bukan konsonan`.",
     "inputSpec": "one letter character",
@@ -4407,11 +4407,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 6,
     "title": "Shimmer & Shine",
     "difficulty": "easy",
-    "source": "Week 15, Problem #1",
+    "source": "",
     "weekLabel": "Week 15",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "A snowball forms if the two wands' intensities are **one odd and one even**. **Input:** two integers. **Output:** `berhasil` if formed, otherwise no output.",
     "inputSpec": "two integers",
@@ -4479,11 +4479,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 7,
     "title": "Motorcycles for Touring",
     "difficulty": "easy",
-    "source": "Module 9, Exercise #1",
-    "weekLabel": "Module 9",
+    "source": "",
+    "weekLabel": "Week 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "One motorcycle holds two people. **Input:** number of participants. **Output:** minimum number of motorcycles.",
     "inputSpec": "number of participants",
@@ -4550,15 +4550,15 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 8,
     "title": "Cars for a Field Trip",
     "difficulty": "easy",
-    "source": "Week 9, Exercise #1",
+    "source": "",
     "weekLabel": "Week 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
-    "descriptionMd": "One car seats 7 people. **Input:** `N` students. **Output:** minimum number of cars required (ceiling division).",
-    "inputSpec": "`N` students",
+    "descriptionMd": "One car seats 7 people. **Input:** `N` people. **Output:** minimum number of cars required (ceiling division).",
+    "inputSpec": "`N` people",
     "outputSpec": "minimum number of cars required (ceiling division)",
     "constraints": [
       "Primary Kamus data types: integer"
@@ -4622,11 +4622,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 9,
     "title": "Multiples of Three and Five",
     "difficulty": "easy",
-    "source": "Week 9, Exercise #4",
+    "source": "",
     "weekLabel": "Week 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Input:** a positive integer. **Output:** `Kelipatan 3` if divisible by 3 and/or `Kelipatan 5` if divisible by 5 (both, in order 3 then 5, if both conditions hold). Print nothing if divisible by neither.",
@@ -4695,11 +4695,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 10,
     "title": "Most and Fewest Goals",
     "difficulty": "easy",
-    "source": "Week 9, Exercise #5",
+    "source": "",
     "weekLabel": "Week 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** four integers (goals scored by four teams). **Output:** the highest goal count followed by the lowest. Without using a loop: compare each value one by one against the current candidate.",
     "inputSpec": "four integers (goals scored by four teams)",
@@ -4760,11 +4760,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 11,
     "title": "Largest and Smallest of Three Numbers",
     "difficulty": "easy",
-    "source": "Module 14, Example #2",
-    "weekLabel": "Module 14",
+    "source": "",
+    "weekLabel": "Week 14",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** three integers. **Output:** two lines: `Terbesar x`, `Terkecil y`.",
     "inputSpec": "three integers",
@@ -4825,11 +4825,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 12,
     "title": "ID Card (KTP) Eligibility",
     "difficulty": "easy",
-    "source": "Module 10, Example #1",
-    "weekLabel": "Module 10",
+    "source": "",
+    "weekLabel": "Week 10",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "An ID card (KTP) can be issued if the applicant is at least 17 years old **and** has a family card (Kartu Keluarga). **Input:** age (integer), then a boolean indicating whether they have a family card. **Output:** `bisa membuat KTP` or `belum bisa membuat KTP`.",
     "inputSpec": "age (integer), then a boolean indicating whether they have a family card",
@@ -4888,16 +4888,16 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "id": "IF-13",
     "code": "IF",
     "number": 13,
-    "title": "CLO Assessment Discount",
+    "title": "Member Card Discount",
     "difficulty": "medium",
-    "source": "Week 9, Exercise #2",
+    "source": "",
     "weekLabel": "Week 9",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
-    "descriptionMd": "A 35% discount is given to students currently taking a CLO assessment. **Input:** total purchase amount (real), boolean indicating whether taking the assessment. **Output:** final amount to pay.",
-    "inputSpec": "total purchase amount (real), boolean indicating whether taking the assessment",
+    "descriptionMd": "A 35% discount is given to shoppers who hold a member card. **Input:** total purchase amount (real), boolean indicating whether the shopper has a member card. **Output:** final amount to pay.",
+    "inputSpec": "total purchase amount (real), boolean indicating whether the shopper has a member card",
     "outputSpec": "final amount to pay",
     "constraints": [
       "Primary Kamus data types: boolean, real",
@@ -4926,14 +4926,14 @@ export const PROBLEMS_EN: ProblemItem[] = [
         "tolerance": 0.0001
       }
     ],
-    "starterCode": "program DiskonCLO\nkamus\n    // Declare variables here\nalgoritma\n    // Write algorithm here\nendprogram\n",
-    "solutionCode": "program DiskonCLO\nkamus\n    belanja : real\n    asesmen : boolean\nalgoritma\n    input(belanja, asesmen)\n    if asesmen then\n        belanja = belanja - 0.35 * belanja\n    endif\n    output(belanja)\nendprogram\n",
+    "starterCode": "program DiskonMember\nkamus\n    // Declare variables here\nalgoritma\n    // Write algorithm here\nendprogram\n",
+    "solutionCode": "program DiskonMember\nkamus\n    belanja : real\n    member : boolean\nalgoritma\n    input(belanja, member)\n    if member then\n        belanja = belanja - 0.35 * belanja\n    endif\n    output(belanja)\nendprogram\n",
     "hints": [
       {
         "tier": 1,
         "title": "Kamus Variable Declarations",
         "badge": "Kamus",
-        "content": "Declare the following items in the `kamus` block: `belanja : real`; `asesmen : boolean`. Make sure every variable is initialized before reading to avoid UNINITIALIZED runtime errors."
+        "content": "Declare the following items in the `kamus` block: `belanja : real`; `member : boolean`. Make sure every variable is initialized before reading to avoid UNINITIALIZED runtime errors."
       },
       {
         "tier": 2,
@@ -4959,11 +4959,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 14,
     "title": "Vowel, Consonant, or Not a Letter",
     "difficulty": "medium",
-    "source": "Module 10, Example #2",
-    "weekLabel": "Module 10",
+    "source": "",
+    "weekLabel": "Week 10",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** a single character. **Output:** `vokal`, `konsonan`, or `bukan huruf`.",
     "inputSpec": "a single character",
@@ -5029,17 +5029,17 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "id": "IF-15",
     "code": "IF",
     "number": 15,
-    "title": "TAK Predicate",
+    "title": "Activity Index Predicate",
     "difficulty": "medium",
-    "source": "Week 10, Example #1",
+    "source": "",
     "weekLabel": "Week 10",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
-    "descriptionMd": "Student Activity Transcript (TAK). The index (0–4) determines the predicate: `< 2.00` `Poor`; `2.00–2.75` `Fair`; `2.76–3.00` `Sastifactory` (exact spelling from the lecture slide); `3.01–3.50` `Very Good`; `> 3.50` `Excellent`. **Input:** a real number. **Output:** the predicate.",
+    "descriptionMd": "An activity index (0–4) determines the predicate: `< 2.00` `Poor`; `2.00–2.75` `Fair`; `2.76–3.00` `Sastifactory` (keep this exact spelling); `3.01–3.50` `Very Good`; `> 3.50` `Excellent`. **Input:** a real number. **Output:** the predicate.",
     "inputSpec": "a real number",
     "outputSpec": "the predicate",
     "constraints": [
@@ -5077,14 +5077,14 @@ export const PROBLEMS_EN: ProblemItem[] = [
         "expected": "Excellent"
       }
     ],
-    "starterCode": "program TAK\nkamus\n    // Declare variables here\nalgoritma\n    // Write algorithm here\nendprogram\n",
-    "solutionCode": "program TAK\nkamus\n    ikk : real\nalgoritma\n    input(ikk)\n    if ikk < 2.00 then\n        output(\"Poor\")\n    else if ikk <= 2.75 then\n        output(\"Fair\")\n    else if ikk <= 3.00 then\n        output(\"Sastifactory\")\n    else if ikk <= 3.50 then\n        output(\"Very Good\")\n    else\n        output(\"Excellent\")\n    endif\nendprogram\n",
+    "starterCode": "program PredikatAktivitas\nkamus\n    // Declare variables here\nalgoritma\n    // Write algorithm here\nendprogram\n",
+    "solutionCode": "program PredikatAktivitas\nkamus\n    indeks : real\nalgoritma\n    input(indeks)\n    if indeks < 2.00 then\n        output(\"Poor\")\n    else if indeks <= 2.75 then\n        output(\"Fair\")\n    else if indeks <= 3.00 then\n        output(\"Sastifactory\")\n    else if indeks <= 3.50 then\n        output(\"Very Good\")\n    else\n        output(\"Excellent\")\n    endif\nendprogram\n",
     "hints": [
       {
         "tier": 1,
         "title": "Kamus Variable Declarations",
         "badge": "Kamus",
-        "content": "Declare the following items in the `kamus` block: `ikk : real`. Make sure every variable is initialized before reading to avoid UNINITIALIZED runtime errors."
+        "content": "Declare the following items in the `kamus` block: `indeks : real`. Make sure every variable is initialized before reading to avoid UNINITIALIZED runtime errors."
       },
       {
         "tier": 2,
@@ -5111,11 +5111,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 16,
     "title": "Triangle Type (Simple)",
     "difficulty": "medium",
-    "source": "Week 10, Exercise #1",
+    "source": "",
     "weekLabel": "Week 10",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** three positive integers (side lengths). **Output:** `Segitiga Sama Sisi`, `Segitiga Sama Kaki`, or `Segitiga Sembarang`. This problem does not check whether the three sides actually form a valid triangle (see `IF-35` for the complete version).",
     "inputSpec": "three positive integers (side lengths)",
@@ -5176,11 +5176,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 17,
     "title": "Profit Change",
     "difficulty": "medium",
-    "source": "Week 10, Exercise #3",
+    "source": "",
     "weekLabel": "Week 10",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** **previous** month's profit, then **this** month's profit (real). **Output:** `Peningkatan sebesar x`, `Penurunan sebesar x`, or `Tetap`.",
     "inputSpec": "**previous** month's profit, then **this** month's profit (real)",
@@ -5244,13 +5244,13 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 18,
     "title": "24-Hour to 12-Hour Clock",
     "difficulty": "medium",
-    "source": "Week 15 Problem #3, Module 11 Example #1 (uses switch-case in lab module)",
+    "source": "",
     "weekLabel": "Week 15",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
     "descriptionMd": "**Input:** an hour from 0–23. **Output:** the hour in 12-hour format with `AM` or `PM`. Hour 0 becomes `12 AM`, and hour 12 becomes `12 PM`.",
     "inputSpec": "an hour from 0–23",
@@ -5322,18 +5322,18 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "id": "IF-19",
     "code": "IF",
     "number": 19,
-    "title": "Course Grade (NAM to NMK)",
+    "title": "Letter Grade from Score",
     "difficulty": "medium",
-    "source": "Module 10, Exercise #2",
-    "weekLabel": "Module 10",
+    "source": "",
+    "weekLabel": "Week 10",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
-    "descriptionMd": "`NAM > 80` gives `A`; `> 72.5` gives `AB`; `> 65` gives `B`; `> 57.5` gives `BC`; `> 50` gives `C`; `> 40` gives `D`; otherwise `E`. **Input:** NAM (real). **Output:** NMK (letter grade).",
-    "inputSpec": "NAM (real)",
-    "outputSpec": "NMK (letter grade)",
+    "descriptionMd": "`angka > 80` gives `A`; `> 72.5` gives `AB`; `> 65` gives `B`; `> 57.5` gives `BC`; `> 50` gives `C`; `> 40` gives `D`; otherwise `E`. **Input:** numeric score (real). **Output:** letter grade.",
+    "inputSpec": "numeric score (real)",
+    "outputSpec": "letter grade",
     "constraints": [
       "Primary Kamus data types: real, string",
       "`input(...)` reads strings per whitespace-separated token; `+` only concatenates two strings."
@@ -5370,20 +5370,20 @@ export const PROBLEMS_EN: ProblemItem[] = [
         "expected": "E"
       }
     ],
-    "starterCode": "program NMK\nkamus\n    // Declare variables here\nalgoritma\n    // Write algorithm here\nendprogram\n",
-    "solutionCode": "program NMK\nkamus\n    nam : real\n    nmk : string\nalgoritma\n    input(nam)\n    if nam > 80 then\n        nmk = \"A\"\n    else if nam > 72.5 then\n        nmk = \"AB\"\n    else if nam > 65 then\n        nmk = \"B\"\n    else if nam > 57.5 then\n        nmk = \"BC\"\n    else if nam > 50 then\n        nmk = \"C\"\n    else if nam > 40 then\n        nmk = \"D\"\n    else\n        nmk = \"E\"\n    endif\n    output(nmk)\nendprogram\n",
+    "starterCode": "program NilaiHuruf\nkamus\n    // Declare variables here\nalgoritma\n    // Write algorithm here\nendprogram\n",
+    "solutionCode": "program NilaiHuruf\nkamus\n    angka : real\n    huruf : string\nalgoritma\n    input(angka)\n    if angka > 80 then\n        huruf = \"A\"\n    else if angka > 72.5 then\n        huruf = \"AB\"\n    else if angka > 65 then\n        huruf = \"B\"\n    else if angka > 57.5 then\n        huruf = \"BC\"\n    else if angka > 50 then\n        huruf = \"C\"\n    else if angka > 40 then\n        huruf = \"D\"\n    else\n        huruf = \"E\"\n    endif\n    output(huruf)\nendprogram\n",
     "hints": [
       {
         "tier": 1,
         "title": "Kamus Variable Declarations",
         "badge": "Kamus",
-        "content": "Declare the following items in the `kamus` block: `nam : real`; `nmk : string`. Make sure every variable is initialized before reading to avoid UNINITIALIZED runtime errors."
+        "content": "Declare the following items in the `kamus` block: `angka : real`; `huruf : string`. Make sure every variable is initialized before reading to avoid UNINITIALIZED runtime errors."
       },
       {
         "tier": 2,
         "title": "Strategy & Control Structure",
         "badge": "Pattern",
-        "content": "Use chained `if / else if / else / endif` branching (note: two words `else if`). The sample program in the module (intended for debugging) uses **separate `if` statements** instead of `else if`, so `80.1` satisfies multiple conditions and the final result gets overwritten by the last matching block. It also assigns to the wrong variable (`nam` instead of `nmk`). The correct solution uses a single `else if` chain so only one branch executes."
+        "content": "Use chained `if / else if / else / endif` branching (note: two words `else if`). A common mistake is to use **separate `if` statements** instead of `else if`, so `80.1` satisfies multiple conditions and the final result gets overwritten by the last matching block. The correct solution uses a single `else if` chain so only one branch executes."
       },
       {
         "tier": 3,
@@ -5396,7 +5396,7 @@ export const PROBLEMS_EN: ProblemItem[] = [
       "time": "O(1)",
       "space": "O(1)"
     },
-    "editorialNotes": "The sample program in the module (intended for debugging) uses **separate `if` statements** instead of `else if`, so `80.1` satisfies multiple conditions and the final result gets overwritten by the last matching block. It also assigns to the wrong variable (`nam` instead of `nmk`). The correct solution uses a single `else if` chain so only one branch executes."
+    "editorialNotes": "A common mistake is to use **separate `if` statements** instead of `else if`, so `80.1` satisfies multiple conditions and the final result gets overwritten by the last matching block. The correct solution uses a single `else if` chain so only one branch executes."
   },
   {
     "id": "IF-20",
@@ -5404,11 +5404,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 20,
     "title": "Drinking Water Safety (pH)",
     "difficulty": "medium",
-    "source": "Module 11, Exercise #1",
-    "weekLabel": "Module 11",
+    "source": "",
+    "weekLabel": "Week 11",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Water is safe to drink if its pH is between 6.5 and 8.6 (inclusive). Valid pH values must lie in the range 0–14. **Input:** a real number. **Output:** `Air layak minum`, `Air tidak layak minum`, or `Nilai pH tidak valid. Nilai pH harus antara 0 dan 14.`",
     "inputSpec": "a real number",
@@ -5470,11 +5470,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 21,
     "title": "Carnivorous Plants",
     "difficulty": "medium",
-    "source": "Module 11, Example #2 (uses switch-case in lab module)",
-    "weekLabel": "Module 11",
+    "source": "",
+    "weekLabel": "Week 11",
     "dagNodeId": "percabangan-if",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Carnivorous plants native to Indonesia: `nepenthes`, `drosera`. Non-native carnivorous plants: `venus`, `sarracenia`. **Input:** plant name (lowercase). **Output:** `Termasuk Tanaman Karnivora` followed by `Asli Indonesia` or `Bukan Asli Indonesia`; or `Tidak termasuk Tanaman Karnivora`.",
     "inputSpec": "plant name (lowercase)",
@@ -5536,11 +5536,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 22,
     "title": "Parking Fee by Vehicle Type and Duration",
     "difficulty": "medium",
-    "source": "Module 11, Example #3",
-    "weekLabel": "Module 11",
+    "source": "",
+    "weekLabel": "Week 11",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Rates for 1–2 hours / more than 2 hours: `Motor` 7000 / 9000; `Mobil` 15000 / 20000; `Truk` 25000 / 35000. **Input:** vehicle type (`Motor`, `Mobil`, `Truk`), parking duration in hours (integer). **Output:** `Tarif Parkir: Rp x`. If the vehicle type is unrecognized or duration < 1, print `Jenis kendaraan atau durasi parkir tidak valid` followed by `Tarif Parkir: Rp 0`.",
     "inputSpec": "vehicle type (`Motor`, `Mobil`, `Truk`), parking duration in hours (integer)",
@@ -5608,11 +5608,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 23,
     "title": "Hourly Parking Fee",
     "difficulty": "medium",
-    "source": "Module 11, Exercise #2",
-    "weekLabel": "Module 11",
+    "source": "",
+    "weekLabel": "Week 11",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Hourly rates: `motor` 2000, `mobil` 5000, `truk` 8000. Any duration under 1 hour is billed as 1 hour. **Input:** vehicle type (lowercase: `motor`, `mobil`, or `truk`), duration (integer). **Output:** `Rp total`.",
     "inputSpec": "vehicle type (lowercase: `motor`, `mobil`, or `truk`), duration (integer)",
@@ -5680,12 +5680,12 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 24,
     "title": "Sport Club (Which Week)",
     "difficulty": "medium",
-    "source": "Week 15, Problem #8",
+    "source": "",
     "weekLabel": "Week 15",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "A swimming allowance of `S` visits, used at most once per day, with 7 days per week. **Input:** `S ≥ 0`. **Output:** the earliest week in which the allowance runs out. Because the compiler cannot concatenate numbers directly into strings, `Minggu ke-` and the number are separated by a space (source example: `Minggu ke-2`).",
     "inputSpec": "`S ≥ 0`",
@@ -5752,12 +5752,12 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 25,
     "title": "Novel",
     "difficulty": "medium",
-    "source": "Week 15, Problem #9",
+    "source": "",
     "weekLabel": "Week 15",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Same pattern as `IF-24`: a novel has `P` pages, and you read at most `R` pages per day. **Input:** `P R`. **Output:** `N hari` (minimum number of days).",
     "inputSpec": "`P R`",
@@ -5824,11 +5824,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 26,
     "title": "Capped Discount",
     "difficulty": "medium",
-    "source": "Week 15, Problem #4",
+    "source": "",
     "weekLabel": "Week 15",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "A discount of `x%` capped at a maximum of `y` rupiah. **Input:** `x y z` (`z` is the total purchase amount). **Output:** `N rupiah` to be paid.",
     "inputSpec": "`x y z` (`z` is the total purchase amount)",
@@ -5889,11 +5889,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 27,
     "title": "Ice Cream",
     "difficulty": "medium",
-    "source": "Week 15, Problem #5",
+    "source": "",
     "weekLabel": "Week 15",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "An ice cream reward is earned if any of the following holds: (a) bedroom ≥ 60%, playroom ≥ 75%, garden ≥ 60%; (b) bedroom ≥ 80% and garden ≥ 80%; (c) bedroom = 100%. **Input:** cleanliness percentages for bedroom, playroom, and garden. **Output:** `Ice Cream` or `Tidak`.",
     "inputSpec": "cleanliness percentages for bedroom, playroom, and garden",
@@ -5960,12 +5960,12 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 28,
     "title": "Playground Fee",
     "difficulty": "medium",
-    "source": "Week 15, Problem #6",
+    "source": "",
     "weekLabel": "Week 15",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "The rate is 65,000/hour for the first 2 hours, then 20,000/hour for each additional hour. Membership discounts: `Gold` gets 50% off, `Silver` gets 25% off, `None` gets no discount. **Input:** membership tier (`Gold`, `Silver`, `None`), duration (positive integer). **Output:** `IDR total`.",
     "inputSpec": "membership tier (`Gold`, `Silver`, `None`), duration (positive integer)",
@@ -6033,11 +6033,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 29,
     "title": "Two Equal Characters (Case-Insensitive)",
     "difficulty": "medium",
-    "source": "Module 15, Example #2",
-    "weekLabel": "Module 15",
+    "source": "",
+    "weekLabel": "Week 15",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Two characters are considered equal if both are letters and represent the same letter regardless of case. The ASCII code difference between uppercase and lowercase letters is 32. **Input:** two space-separated characters. **Output:** `Ya` or `Tidak`.",
     "inputSpec": "two space-separated characters",
@@ -6104,11 +6104,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 30,
     "title": "Steady Temperature",
     "difficulty": "medium",
-    "source": "Week 10, Exercise #2",
+    "source": "",
     "weekLabel": "Week 10",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** five real numbers (consecutive temperature readings). **Output:** `Stabil naik/turun` if strictly increasing **or** strictly decreasing, otherwise `Tidak stabil`.",
     "inputSpec": "five real numbers (consecutive temperature readings)",
@@ -6169,12 +6169,12 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 31,
     "title": "Car Service",
     "difficulty": "medium",
-    "source": "Week 15, Problem #2",
+    "source": "",
     "weekLabel": "Week 15",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "The workshop is open from 08:00 to 20:00. **Input:** arrival hour, arrival minute, and service duration (in minutes). **Output:** completion hour and minute, or `Silakan datang kembali besok` if completion goes past 20:00.",
     "inputSpec": "arrival hour, arrival minute, and service duration (in minutes)",
@@ -6236,12 +6236,12 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 32,
     "title": "Tourist Attraction Parking Duration (12-Hour Clock)",
     "difficulty": "hard",
-    "source": "Week 10, Exercise #4",
+    "source": "",
     "weekLabel": "Week 10",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "The tourist site is open 07:00–17:00, and times are written in 12-hour format (so `1`–`6` mean afternoon). **Input:** `h1 m1 h2 m2` (start and end times). **Output:** `hh jam mm menit`.",
     "inputSpec": "`h1 m1 h2 m2` (start and end times)",
@@ -6303,12 +6303,12 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 33,
     "title": "Year-End Promo",
     "difficulty": "hard",
-    "source": "Week 10, Exercise #5",
+    "source": "",
     "weekLabel": "Week 10",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Rules: a **membership card** is granted if the customer agrees to sign up. A 10% **discount** applies if purchase ≥ 100,000. A 75,000 **cashback** applies if purchase ≥ 200,000 **and** the customer has a card; cashback is deducted after the discount. **Input:** total purchase (integer), boolean indicating willingness to get a card. **Output:** four lines: `Kartu? x`, `Diskon? x`, `Cashback? x`, `Rp. total`. (Eligibility thresholds are checked against the initial purchase; the source problem does not elaborate further.)",
     "inputSpec": "total purchase (integer), boolean indicating willingness to get a card",
@@ -6369,12 +6369,12 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 34,
     "title": "Postal Fee",
     "difficulty": "hard",
-    "source": "Module 10, Exercise #1",
-    "weekLabel": "Module 10",
+    "source": "",
+    "weekLabel": "Week 10",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Parcel weight is given in grams. Split it into `kg` and remainder `sisa` grams. Cost per kg: 10,000. Remainder cost: Rp 5 per gram if `sisa` ≥ 500, or Rp 15 per gram if `sisa` < 500. The remainder is **free** if total weight exceeds 10 kg (10,000 grams). **Input:** weight (grams). **Output:** `kg`, `sisa`, kg cost, billed remainder cost, and total cost.",
     "inputSpec": "weight (grams)",
@@ -6441,13 +6441,13 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 35,
     "title": "Triangle Type (Complete)",
     "difficulty": "hard",
-    "source": "Module 15, Example #1 (lab assessment 2)",
-    "weekLabel": "Module 15",
+    "source": "",
+    "weekLabel": "Week 15",
     "dagNodeId": "nested-if-validasi",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50",
-      "uts-uas"
+      "latihan-ujian"
     ],
     "descriptionMd": "Three sides form a valid triangle if the sum of the two shorter sides is greater than the longest side. **Input:** three positive integers. **Output:** `Segitiga sama sisi`, `Segitiga sama kaki`, `Segitiga siku-siku` (Pythagorean), `Segitiga sembarang`, or `Bukan segitiga`.",
     "inputSpec": "three positive integers",
@@ -6527,11 +6527,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 1,
     "title": "Sum of Even Numbers Until Odd",
     "difficulty": "easy",
-    "source": "Week 11–12, Example #1",
+    "source": "",
     "weekLabel": "Week 11–12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -6588,11 +6588,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 2,
     "title": "Sequence 1 to N (While and Repeat-Until)",
     "difficulty": "easy",
-    "source": "Week 11–12, Example #2",
+    "source": "",
     "weekLabel": "Week 11–12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Input:** a positive integer `N`. **Output:** `1 2 ... N`. Two solutions: continuation condition `iterasi != N` (`while`) and termination condition `iterasi == N` (`repeat-until`). Both are valid for `N ≥ 1`.",
@@ -6649,11 +6649,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 3,
     "title": "Token Login",
     "difficulty": "easy",
-    "source": "Module 12, Example #2",
-    "weekLabel": "Module 12",
+    "source": "",
+    "weekLabel": "Week 12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "The valid token is `12345abcde`. **Input:** repeated token attempts until the valid token is entered. **Output:** `Selamat Anda berhasil login`.",
     "inputSpec": "repeated token attempts until the valid token is entered",
@@ -6709,11 +6709,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 4,
     "title": "Repeat Word Printing (Repeat-Until)",
     "difficulty": "easy",
-    "source": "Module 13, Example #1",
-    "weekLabel": "Module 13",
+    "source": "",
+    "weekLabel": "Week 13",
     "dagNodeId": "repeat-until",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** a word and a repeat count `n ≥ 1`. **Output:** that word printed on `n` lines. With `repeat-until`, the loop body always runs at least once, so `n = 0` would still print one line. The problem guarantees `n ≥ 1`.",
     "inputSpec": "a word and a repeat count `n ≥ 1`",
@@ -6769,11 +6769,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 5,
     "title": "Prompt Until Positive Integer",
     "difficulty": "easy",
-    "source": "Module 13, Example #2",
-    "weekLabel": "Module 13",
+    "source": "",
+    "weekLabel": "Week 13",
     "dagNodeId": "repeat-until",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "inti-15",
       "essential-50"
     ],
@@ -6830,11 +6830,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 6,
     "title": "Factorial Expansion",
     "difficulty": "easy",
-    "source": "Module 12, Example #1",
-    "weekLabel": "Module 12",
+    "source": "",
+    "weekLabel": "Week 12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** `n ≥ 0`. **Output:** `n x (n-1) x ... x 1` (for 0 and 1: `1`).",
     "inputSpec": "`n ≥ 0`",
@@ -6896,11 +6896,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 7,
     "title": "Wallet Balance",
     "difficulty": "easy",
-    "source": "Week 11–12, Exercise #2",
+    "source": "",
     "weekLabel": "Week 11–12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** transactions (integers; positive for income, negative for expenses), terminated by `0`. **Output:** final balance.",
     "inputSpec": "transactions (integers; positive for income, negative for expenses), terminated by `0`",
@@ -6949,11 +6949,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 8,
     "title": "Digit Count",
     "difficulty": "medium",
-    "source": "Module 13, Exercise #1",
-    "weekLabel": "Module 13",
+    "source": "",
+    "weekLabel": "Week 13",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Input:** a positive integer. **Output:** its number of digits.",
@@ -7021,11 +7021,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 9,
     "title": "Extract Digits from Right",
     "difficulty": "medium",
-    "source": "Week 11–12, Exercise #3",
+    "source": "",
     "weekLabel": "Week 11–12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** a positive integer `X`. **Output:** each digit starting from the rightmost digit, followed by the sum of all digits.",
     "inputSpec": "a positive integer `X`",
@@ -7086,11 +7086,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 10,
     "title": "Div and Mod via Subtraction",
     "difficulty": "medium",
-    "source": "Week 11–12, Example #3 and Module 12, Exercise #3",
+    "source": "",
     "weekLabel": "Week 11–12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "Compute `x mod y` and `x div y` **without** using the `mod`, `div`, or `/` operators. **Input:** integers `x ≥ 0`, `y > 0`. **Output:** two lines: `x mod y = result` followed by `x div y = result`.",
@@ -7153,11 +7153,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 11,
     "title": "Multiple Check via Repeated Subtraction",
     "difficulty": "medium",
-    "source": "Module 13, Example #3",
-    "weekLabel": "Module 13",
+    "source": "",
+    "weekLabel": "Week 13",
     "dagNodeId": "repeat-until",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** positive integers `X Y`. Repeatedly subtract `Y` from `X` until the result is ≤ 0, printing each intermediate result. **Output:** every subtraction result, followed by `true` if `X` is a multiple of `Y` (final result is `0`), or `false` otherwise.",
     "inputSpec": "positive integers `X Y`. Repeatedly subtract `Y` from `X` until the result is ≤ 0, printing each intermediate result",
@@ -7219,11 +7219,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 12,
     "title": "Count Failed Logins",
     "difficulty": "medium",
-    "source": "Week 11–12, Exercise #1; Module 12, Exercise #1",
+    "source": "",
     "weekLabel": "Week 11–12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Valid username and password: `admin` and `admin` (lowercase, case-sensitive). **Input:** `username password` pairs repeated until valid. **Output:** number of failed attempts, followed by `Login berhasil`.",
     "inputSpec": "`username password` pairs repeated until valid",
@@ -7285,11 +7285,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 13,
     "title": "Cups of Coffee",
     "difficulty": "medium",
-    "source": "Week 11–12, Exercise #4",
+    "source": "",
     "weekLabel": "Week 11–12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "You have `n` units of sugar and `m` units of coffee; one cup requires `x` sugar and `y` coffee. **Input:** `n m x y`. **Output:** maximum number of cups that can be made. Use a loop.",
     "inputSpec": "`n m x y`",
@@ -7350,11 +7350,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 14,
     "title": "Filling a Water Tank",
     "difficulty": "medium",
-    "source": "Week 11–12, Exercise #6",
+    "source": "",
     "weekLabel": "Week 11–12",
     "dagNodeId": "repeat-until",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** tank capacity `T`, followed by bucket volumes one by one (positive integers). **Output:** after each bucket is poured, output a boolean (`true` if the tank is full, i.e., total ≥ `T`, otherwise `false`). Stop as soon as the tank is full.",
     "inputSpec": "tank capacity `T`, followed by bucket volumes one by one (positive integers)",
@@ -7409,11 +7409,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 15,
     "title": "Fibonacci Sequence",
     "difficulty": "medium",
-    "source": "Module 12, Example #3 and Module 13 (Fibonacci table)",
-    "weekLabel": "Module 12",
+    "source": "",
+    "weekLabel": "Week 12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Input:** `N ≥ 2`. **Output:** the first `N` Fibonacci numbers: `0 1 1 2 3 ...`.",
@@ -7475,11 +7475,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 16,
     "title": "Donations Until Target",
     "difficulty": "medium",
-    "source": "Module 13, Exercise #3 (simplified output format)",
-    "weekLabel": "Module 13",
+    "source": "",
+    "weekLabel": "Week 13",
     "dagNodeId": "repeat-until",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** donation target, followed by each donor's contribution until total ≥ target. **Output:** for each donor, one line containing `donor-number donation running-total`; on the final line, `total donor-count`. (The original source uses sentences like `Donatur 1: Menyumbang 100. Total terkumpul: 100`, which cannot be formatted directly because numbers cannot be concatenated into strings.)",
     "inputSpec": "donation target, followed by each donor's contribution until total ≥ target",
@@ -7534,12 +7534,12 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 17,
     "title": "Consecutive-Digit Number",
     "difficulty": "hard",
-    "source": "Week 11–12, Exercise #5",
+    "source": "",
     "weekLabel": "Week 11–12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "A consecutive-digit number has an absolute difference of exactly 1 between every pair of adjacent digits. **Input:** a positive integer. **Output:** boolean.",
     "inputSpec": "a positive integer",
@@ -7607,11 +7607,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 18,
     "title": "Square Root via Newton Iteration",
     "difficulty": "hard",
-    "source": "Module 12, Table 12-2",
-    "weekLabel": "Module 12",
+    "source": "",
+    "weekLabel": "Week 12",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Approximate `√x` using `y₁ = ½·y + ½·(x / y)`, repeating until `|y₁ − y| ≤ ε` with `ε = 0.0000001`. **Input:** `x > 0` (real). **Output:** approximation of `√x`.",
     "inputSpec": "`x > 0` (real)",
@@ -7676,11 +7676,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 19,
     "title": "Approximating π (Leibniz Series)",
     "difficulty": "hard",
-    "source": "Module 16, Exercise #4 (part 1)",
-    "weekLabel": "Module 16",
+    "source": "",
+    "weekLabel": "Week 16",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "`π/4 = 1 − 1/3 + 1/5 − 1/7 + ...`. The `i`-th term (0-indexed) is `(−1)ⁱ / (2i + 1)`. **Input:** number of terms `N`. **Output:** approximation of `π`. (In the source material, `N = 1,000,000` yields `3.1415951`.)",
     "inputSpec": "number of terms `N`",
@@ -7738,11 +7738,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 1,
     "title": "Odd Numbers up to n",
     "difficulty": "easy",
-    "source": "Module 14, Example #1",
-    "weekLabel": "Module 14",
+    "source": "",
+    "weekLabel": "Week 14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** an integer `n`. **Output:** all odd numbers from 1 up to `n`.",
     "inputSpec": "an integer `n`",
@@ -7803,11 +7803,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 2,
     "title": "Count Odd Numbers",
     "difficulty": "easy",
-    "source": "Module 14, Exercise #1",
-    "weekLabel": "Module 14",
+    "source": "",
+    "weekLabel": "Week 14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** a positive integer `n`. **Output:** `Terdapat k bilangan ganjil`, where `k` is the count of odd numbers from 1 to `n`. Use a loop, not a closed-form formula.",
     "inputSpec": "a positive integer `n`",
@@ -7868,11 +7868,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 3,
     "title": "Factors of a Number",
     "difficulty": "easy",
-    "source": "Week 13–14, Example #1; Module 14, Example #3",
+    "source": "",
     "weekLabel": "Week 13–14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Input:** a positive integer `x`. **Output:** all factors of `x` (integers that evenly divide `x`), in ascending order.",
@@ -7934,11 +7934,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 4,
     "title": "Largest Digit",
     "difficulty": "medium",
-    "source": "Week 13–14, Exercise #4",
+    "source": "",
     "weekLabel": "Week 13–14",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Input:** a positive integer. **Output:** its largest digit.",
@@ -8006,11 +8006,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 5,
     "title": "Search Digit",
     "difficulty": "medium",
-    "source": "Week 13–14, Exercise #5",
+    "source": "",
     "weekLabel": "Week 13–14",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** a digit `x` and a positive integer `n`. **Output:** `true` if `x` appears as one of the digits of `n`, otherwise `false`.",
     "inputSpec": "a digit `x` and a positive integer `n`",
@@ -8077,11 +8077,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 6,
     "title": "Count Non-Zero Even Digits",
     "difficulty": "medium",
-    "source": "Week 13–14, Example #2",
+    "source": "",
     "weekLabel": "Week 13–14",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Count non-zero even digits (for example, `1000000` gives `0`, so the digit `0` is not counted). **Input:** a positive integer. **Output:** the number of non-zero even digits.",
     "inputSpec": "a positive integer",
@@ -8148,16 +8148,16 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 7,
     "title": "Prime Number",
     "difficulty": "medium",
-    "source": "Week 13–14, Exercise #1; Module 14, Exercise #2",
+    "source": "",
     "weekLabel": "Week 13–14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
-    "descriptionMd": "A prime number has exactly two distinct factors (1 and itself). `1` is not prime. **Input:** a positive integer. **Output:** boolean (the original module outputs text `prima` / `bukan prima`).",
+    "descriptionMd": "A prime number has exactly two distinct factors (1 and itself). `1` is not prime. **Input:** a positive integer. **Output:** boolean.",
     "inputSpec": "a positive integer",
-    "outputSpec": "boolean (the original module outputs text `prima` / `bukan prima`)",
+    "outputSpec": "boolean",
     "constraints": [
       "Primary Kamus data types: integer"
     ],
@@ -8226,11 +8226,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 8,
     "title": "Number Pattern (Constant Rows)",
     "difficulty": "medium",
-    "source": "Week 13–14, Example #3",
+    "source": "",
     "weekLabel": "Week 13–14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** a positive integer `n`. **Output:** `n` rows; row `j` contains the number `j` repeated `n` times. The inner loop prints one row, and the outer loop iterates over the rows.",
     "inputSpec": "a positive integer `n`",
@@ -8285,11 +8285,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 9,
     "title": "Number Pattern A (Rows 1..n)",
     "difficulty": "medium",
-    "source": "Week 13–14, Exercise #8",
+    "source": "",
     "weekLabel": "Week 13–14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** `n`. **Output:** `n` rows, each row containing `1 2 ... n`.",
     "inputSpec": "`n`",
@@ -8344,12 +8344,12 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 10,
     "title": "Mode of Zero and x",
     "difficulty": "medium",
-    "source": "Week 15, Problem #7",
+    "source": "",
     "weekLabel": "Week 15",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "**Input:** ten integers. The first is `x`; each of the remaining nine is either `0` or `x`. **Output:** `Modus = 0` or `Modus = x` (the most frequently occurring value).",
     "inputSpec": "ten integers. The first is `x`; each of the remaining nine is either `0` or `x`",
@@ -8404,12 +8404,12 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 11,
     "title": "Median of Zero and y",
     "difficulty": "medium",
-    "source": "Week 15, Problem #10 (partially custom example)",
+    "source": "",
     "weekLabel": "Week 15",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "Nine numbers, each either `0` or `y`, given unsorted. Once sorted, the median is the 5th element. **Input:** `y`, followed by nine integers. **Output:** `Median bernilai 0` or `Median bernilai y`.\n\nThe median is `y` if `y` appears at least 5 times; otherwise it is `0`. So simply sum the nine numbers and compare the total with `5 × y`.",
     "inputSpec": "`y`, followed by nine integers",
@@ -8470,11 +8470,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 12,
     "title": "Number Pattern B (Hollow Square)",
     "difficulty": "hard",
-    "source": "Week 13–14, Exercise #9",
+    "source": "",
     "weekLabel": "Week 13–14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Input:** `n`. **Output:** an `n × n` square. The first row contains `1` repeated `n` times; the last row contains `n` repeated `n` times; middle row `j` contains `j` in the first and last columns, with spaces in between. A cell prints a digit if it lies on the first or last row, or the first or last column.",
@@ -8530,12 +8530,12 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 13,
     "title": "Number Pattern X",
     "difficulty": "hard",
-    "source": "Week 13–14, Exercise #10 and Module 15, Example #5",
+    "source": "",
     "weekLabel": "Week 13–14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "**Input:** an odd integer `n`. **Output:** an `X` shape made of numbers: row `j` prints `j` in column `j` and column `n + 1 − j`, with spaces elsewhere. The center cell (`j = n + 1 − j`) is printed only once.",
     "inputSpec": "an odd integer `n`",
@@ -8590,15 +8590,15 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 14,
     "title": "Decimal to Binary",
     "difficulty": "hard",
-    "source": "Week 13–14, Exercise #2",
+    "source": "",
     "weekLabel": "Week 13–14",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
-    "descriptionMd": "**Input:** a positive integer. **Output:** its binary representation, most significant (leftmost) bit first. Examples: `159 → 10011111`, `1000000 → 11110100001001000000` (20 bits, which exceeds 64-bit integer limits if stored as a base-10 number, so print the bits one by one). The compiler prints one bit per line, while the source prints them continuously on one line.\n\nNote: the lecture slide wrote `159 → 10011100`, which is actually `156`. The correct value is `159 = 128 + 16 + 8 + 4 + 2 + 1 = 10011111`.\n\nIdea: find the largest power of 2 such that `p ≤ n`, then for each `p` from largest down to 1 print `n div p`, update `n` to `n mod p`, and divide `p` by 2.",
+    "descriptionMd": "**Input:** a positive integer. **Output:** its binary representation, most significant (leftmost) bit first. Examples: `159 → 10011111`, `1000000 → 11110100001001000000` (20 bits, which exceeds 64-bit integer limits if stored as a base-10 number, so print the bits one by one). The compiler prints one bit per line.\n\nIdea: find the largest power of 2 such that `p ≤ n`, then for each `p` from largest down to 1 print `n div p`, update `n` to `n mod p`, and divide `p` by 2.",
     "inputSpec": "a positive integer",
-    "outputSpec": "its binary representation, most significant (leftmost) bit first. Examples: `159 → 10011111`, `1000000 → 11110100001001000000` (20 bits, which exceeds 64-bit integer limits if stored as a base-10 number, so print the bits one by one). The compiler prints one bit per line, while the source prints them continuously on one line",
+    "outputSpec": "its binary representation, most significant (leftmost) bit first. Examples: `159 → 10011111`, `1000000 → 11110100001001000000` (20 bits, which exceeds 64-bit integer limits if stored as a base-10 number, so print the bits one by one). The compiler prints one bit per line",
     "constraints": [
       "Primary Kamus data types: integer"
     ],
@@ -8661,11 +8661,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 15,
     "title": "Flower Ribbon",
     "difficulty": "medium",
-    "source": "Module 14, Exercise #4 (part 1)",
-    "weekLabel": "Module 14",
+    "source": "",
+    "weekLabel": "Week 14",
     "dagNodeId": "io-format",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "A \"ribbon\" (`pita`) is a string of flower names separated by ` - `. **Input:** `N`, followed by `N` single-word flower names. **Output:** `Pita:` followed by the ribbon contents (each name followed by ` - `). For `N = 0`, the ribbon is empty. See `SEQ-09` for the version using the `SELESAI` sentinel.",
     "inputSpec": "`N`, followed by `N` single-word flower names",
@@ -8721,11 +8721,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 1,
     "title": "Widest Leaf",
     "difficulty": "easy",
-    "source": "Week 13–14, Exercise #3",
+    "source": "",
     "weekLabel": "Week 13–14",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Input:** `n` leaves (`n ≥ 1`), followed by `n` leaf widths. **Output:** the largest width. Initialize the maximum with the first data value.",
@@ -8793,11 +8793,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 2,
     "title": "Average with Sentinel 9999",
     "difficulty": "easy",
-    "source": "Module 16, Exercise #1",
-    "weekLabel": "Module 16",
+    "source": "",
+    "weekLabel": "Week 16",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Input:** real numbers terminated by `9999` (sentinel, not included in the calculation). **Output:** the average, or `tidak ada data` if the sentinel appears immediately.",
@@ -8862,11 +8862,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 3,
     "title": "Buahbatu Toll Gate",
     "difficulty": "medium",
-    "source": "Week 13–14, Exercise #6",
+    "source": "",
     "weekLabel": "Week 13–14",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Vehicle classes are `A`, `B`, and `C`. **Input:** space-separated characters; stops upon encountering any character other than `A`, `B`, or `C`. **Output:** three lines `Tipe A = n`, `Tipe B = n`, `Tipe C = n`.",
     "inputSpec": "space-separated characters; stops upon encountering any character other than `A`, `B`, or `C`",
@@ -8921,12 +8921,12 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 4,
     "title": "Temperature Sensor",
     "difficulty": "hard",
-    "source": "Week 13–14, Exercise #7",
+    "source": "",
     "weekLabel": "Week 13–14",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
     "descriptionMd": "**Input:** integer temperatures; terminates when `0` appears **twice consecutively**. **Output:** highest, lowest, and average temperature. The final zero (the second of the terminating pair) is excluded, while the first zero of the pair is still counted.",
     "inputSpec": "integer temperatures; terminates when `0` appears **twice consecutively**",
@@ -8985,11 +8985,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 5,
     "title": "Maximum with Sentinel and Empty Case",
     "difficulty": "medium",
-    "source": "Module 16, sections 16.4–16.5",
-    "weekLabel": "Module 16",
+    "source": "",
+    "weekLabel": "Week 16",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143",
+      "semua-143",
       "essential-50"
     ],
     "descriptionMd": "**Input:** integers terminated by `9999`. **Output:** the largest value, or `tidak ada data` if no data is given. Uses the \"handle first element separately\" pattern so it also works when all values are negative.",
@@ -9051,11 +9051,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 6,
     "title": "Count Occurrences of \"go\"",
     "difficulty": "medium",
-    "source": "Module 15, Example #3",
-    "weekLabel": "Module 15",
+    "source": "",
+    "weekLabel": "Week 15",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "Count how many times `go` (lowercase) appears consecutively. **Input:** space-separated characters terminated by `.` (in the source material characters are written without spaces; this compiler reads token by token, so spaces are required). **Output:** number of occurrences.",
     "inputSpec": "space-separated characters terminated by `.` (in the source material characters are written without spaces; this compiler reads token by token, so spaces are required)",
@@ -9117,14 +9117,14 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 7,
     "title": "Arithmetic Sequence",
     "difficulty": "hard",
-    "source": "Module 15, Example #4 (example adjusted)",
-    "weekLabel": "Module 15",
+    "source": "",
+    "weekLabel": "Week 15",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143",
-      "uts-uas"
+      "semua-143",
+      "latihan-ujian"
     ],
-    "descriptionMd": "**Input:** `n`, followed by `n` integers. **Output:** `Deret tidak valid` if `n < 3`; `Jumlah total: S` if the difference between consecutive terms is constant; otherwise `Bukan deret aritmatika`. All `n` integers must be read.\n\nNote: the reference code in the module never initializes `selisih` and never accumulates `total` inside the loop (a bug). The solution below has been fixed.",
+    "descriptionMd": "**Input:** `n`, followed by `n` integers. **Output:** `Deret tidak valid` if `n < 3`; `Jumlah total: S` if the difference between consecutive terms is constant; otherwise `Bukan deret aritmatika`. All `n` integers must be read.",
     "inputSpec": "`n`, followed by `n` integers",
     "outputSpec": "`Deret tidak valid` if `n < 3`; `Jumlah total: S` if the difference between consecutive terms is constant; otherwise `Bukan deret aritmatika`. All `n` integers must be read",
     "constraints": [
@@ -9189,11 +9189,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 8,
     "title": "String Search in a Collection",
     "difficulty": "hard",
-    "source": "Module 16, Exercise #2",
-    "weekLabel": "Module 16",
+    "source": "",
+    "weekLabel": "Week 16",
     "dagNodeId": "for-loop",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** target string `x`, integer `n`, followed by `n` strings. **Output:** four values in order: (a) whether `x` exists (boolean), (b) 1-based position of its first occurrence (`0` if not found), (c) how many times `x` appears, and (d) whether `x` appears at least twice (boolean).",
     "inputSpec": "target string `x`, integer `n`, followed by `n` strings",
@@ -9255,11 +9255,11 @@ export const PROBLEMS_EN: ProblemItem[] = [
     "number": 9,
     "title": "Flower Ribbon with SELESAI Sentinel",
     "difficulty": "medium",
-    "source": "Module 14, Exercise #4 (part 2)",
-    "weekLabel": "Module 14",
+    "source": "",
+    "weekLabel": "Week 14",
     "dagNodeId": "while-sentinel",
     "tracks": [
-      "alpro-143"
+      "semua-143"
     ],
     "descriptionMd": "**Input:** repeated flower names, terminated by `SELESAI`. **Output:** `Pita:` and its contents, followed by `Bunga: k`.",
     "inputSpec": "repeated flower names, terminated by `SELESAI`",

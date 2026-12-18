@@ -465,7 +465,7 @@ export function CourseLessonView({
           {/* Sidebar Footer */}
           <div className="flex items-center justify-between border-t border-[var(--nc-border-subtle)] px-4 py-2.5 font-mono text-[11px] text-[var(--nc-fg-muted)]">
             <span>
-              CAK1BAB3 · {lesson.weekLabel}
+              · {lesson.weekLabel}
             </span>
             <span className="inline-flex items-center gap-1.5 text-[var(--nc-emerald-bright)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--nc-emerald)]" />

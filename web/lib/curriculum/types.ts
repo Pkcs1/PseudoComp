@@ -1,6 +1,6 @@
 export type Difficulty = "easy" | "medium" | "hard";
 
-export type ProblemTrackId = "inti-15" | "essential-50" | "alpro-143" | "uts-uas";
+export type ProblemTrackId = "inti-15" | "essential-50" | "semua-143" | "latihan-ujian";
 
 export type TopicCode =
   | "ALG"

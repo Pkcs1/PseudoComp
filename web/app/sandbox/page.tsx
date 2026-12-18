@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { Workspace } from "@/components/sandbox/workspace";
 
 export const metadata: Metadata = {
-  title: "Sandbox IDE & Go Transpiler | PseudoComp Alpro 1",
+  title: "Sandbox IDE & Go Transpiler | PseudoComp",
   description:
-    "Multi-tab Pseudocode Alpro 1 Sandbox IDE dengan 36 contoh kurikulum CAK1BAB3, Error Lens, Terminal interaktif, Tabel Trace, dan transpilasi Go 1:1.",
+    "Multi-tab PseudoComp Sandbox IDE dengan 36 contoh program, Error Lens, Terminal interaktif, Tabel Trace, dan transpilasi Go 1:1.",
 };
 
 function SandboxFallback() {

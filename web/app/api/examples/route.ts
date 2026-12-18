@@ -141,7 +141,7 @@ export async function GET() {
     });
   }
 
-  // Priority order: featured slide examples first, then latihan
+  // Priority order: featured examples first, then latihan
   const featuredIds = [
     "tak",
     "nilai_mutlak",

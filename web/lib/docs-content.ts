@@ -1,5 +1,5 @@
 /**
- * Content of the /docs page (Pseudocode Alpro 1 language reference), written
+ * Content of the /docs page (PseudoComp language reference), written
  * for complete beginners.
  *
  * Inline text supports `code`, **bold** and *italic*.
@@ -63,7 +63,7 @@ export const DOC_SECTIONS: DocSection[] = [
       },
       {
         kind: "p",
-        text: "**Pseudocode** adalah cara menuliskan algoritma dengan bahasa yang mirip bahasa pemrograman, tetapi lebih sederhana dan mudah dibaca. Pseudocode di sini memakai aturan mata kuliah *Algoritma dan Pemrograman 1*. Bedanya dengan menulis di kertas: compiler ini bisa **memeriksa** tulisan Anda dan **menjalankannya** seperti program sungguhan.",
+        text: "**Pseudocode** adalah cara menuliskan algoritma dengan bahasa yang mirip bahasa pemrograman, tetapi lebih sederhana dan mudah dibaca. Bedanya dengan menulis di kertas: compiler ini bisa **memeriksa** tulisan Anda dan **menjalankannya** seperti program sungguhan.",
       },
       {
         kind: "table",
@@ -230,7 +230,7 @@ endprogram`,
         kind: "list",
         items: [
           "`//` membuat komentar sampai akhir baris.",
-          "`{ ... }` membuat komentar yang bisa satu baris atau beberapa baris (gaya yang dipakai di slide kuliah).",
+          "`{ ... }` membuat komentar yang bisa satu baris atau beberapa baris.",
         ],
       },
       {
@@ -271,7 +271,7 @@ endprogram`,
         head: ["Tipe", "Untuk menyimpan", "Contoh nilai", "Contoh pemakaian"],
         rows: [
           ["`integer`", "Bilangan bulat (tanpa koma)", "`42`, `-5`, `0`", "umur, jumlah barang, nomor urut"],
-          ["`real`", "Bilangan desimal", "`3.14`, `-0.5`, `2.0`", "tinggi badan, IPK, suhu"],
+          ["`real`", "Bilangan desimal", "`3.14`, `-0.5`, `2.0`", "tinggi badan, harga, suhu"],
           ["`string`", "Teks (kumpulan karakter)", '`"Informatika"`, `"A-12"`', "nama, alamat, pesan"],
           ["`char`", "Tepat satu karakter", "`'A'`, `'k'`, `'7'`", "nilai huruf, inisial"],
           ["`boolean`", "Benar atau salah", "`true`, `false`", "lulus/tidak, ganjil/genap"],

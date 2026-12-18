@@ -2,7 +2,7 @@ import type { CourseTrack, FlashQuizQuestion } from "./types";
 
 export const COURSE_TRACKS_EN: CourseTrack[] = [
   {
-    slug: "dasar-alpro-1",
+    slug: "dasar-pseudocode",
     title: "Algorithms & Pseudocode for Beginners",
     level: "Pemula",
     accent: "emerald",
@@ -20,7 +20,7 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
         weekLabel: "Week 1",
         specBadge: "docs/SPEC.md · Required Skeleton",
         summary:
-          "Distinguish learning to program from learning a programming language, solve 4 everyday algorithmic exercises (ALG-01..04), and master the three mandatory sections of Alpro 1 pseudocode.",
+          "Distinguish learning to program from learning a programming language, solve 4 everyday algorithmic exercises (ALG-01..04), and master the three mandatory sections of PseudoComp pseudocode.",
         sections: [
           {
             heading: "Computer Model & Essence of an Algorithm",
@@ -38,9 +38,9 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
             ].join("\n"),
           },
           {
-            heading: "Three Mandatory Sections of Alpro 1 Pseudocode Notation",
+            heading: "Three Mandatory Sections of PseudoComp Notation",
             bodyMd:
-              "Every Alpro 1 program must have a **Header** (`program Nama`), a **Dictionary** (`kamus` — declaring all variables, constants, and types), and an **Algorithm** (`algoritma` ... `endprogram`). All keywords must be lowercase. Comments use `//` or `{ ... }` (compiler note: `/* ... */` is not supported).",
+              "Every PseudoComp program must have a **Header** (`program Nama`), a **Dictionary** (`kamus` — declaring all variables, constants, and types), and an **Algorithm** (`algoritma` ... `endprogram`). All keywords must be lowercase. Comments use `//` or `{ ... }` (compiler note: `/* ... */` is not supported).",
           },
         ],
         exampleFile: "anatomi_jarak.pseudo",
@@ -86,22 +86,22 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
         weekLabel: "Weeks 1–2",
         specBadge: "docs/SPEC.md · 5 Primitive Types",
         summary:
-          "Learn the 5 primitive data types in Alpro 1, the strict runtime UNINITIALIZED rule, the assignment operator `<-` / `=`, and how to swap variable values using a temporary variable.",
+          "Learn the 5 primitive data types in PseudoComp, the strict runtime UNINITIALIZED rule, the assignment operator `<-` / `=`, and how to swap variable values using a temporary variable.",
         sections: [
           {
-            heading: "Five Primitive Data Types in Alpro 1",
+            heading: "Five Primitive Data Types in PseudoComp",
             bodyMd: [
               "- `integer`: 64-bit whole numbers (`-45`, `0`, `1234`).",
               "- `real`: IEEE-754 64-bit floating-point numbers (`3.14`, `0.5`). An `integer` may be assigned to a `real`, but a `real` **cannot** be assigned to an `integer`.",
               "- `boolean`: pure logical values (`true` or `false`), not numbers 0/1.",
               "- `char` / `character`: a single symbol in single quotes (`'A'` = ASCII 65, `'a'` = 97; difference between uppercase and lowercase = 32).",
-              "- `string`: a sequence of characters in double quotes (`\"IF-48\"`).",
+              "- `string`: a sequence of characters in double quotes (`\"Halo-48\"`).",
             ].join("\n"),
           },
           {
             heading: "UNINITIALIZED Rule & Swap Pattern",
             bodyMd:
-              "Unlike Go, which automatically assigns a *zero-value* (`0`, `false`, `\"\"`), variables declared in Alpro 1 `kamus` start as **UNINITIALIZED** until populated via `input(...)` or assignment (`<-` / `=`). Reading a variable before assigning it triggers a runtime error. To swap `a` and `b`, you must use a temporary variable `temp` because parallel assignment (`a, b = b, a`) is disallowed.",
+              "Unlike Go, which automatically assigns a *zero-value* (`0`, `false`, `\"\"`), variables declared in PseudoComp `kamus` start as **UNINITIALIZED** until populated via `input(...)` or assignment (`<-` / `=`). Reading a variable before assigning it triggers a runtime error. To swap `a` and `b`, you must use a temporary variable `temp` because parallel assignment (`a, b = b, a`) is disallowed.",
           },
         ],
         visualCards: [
@@ -146,7 +146,7 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
         ].join("\n"),
         exampleOutput: "25 10",
         goNote:
-          "Go supports `a, b = b, a`, but Alpro 1 lab guidelines (Module 1.4) forbid parallel assignment and require a `temp` variable.",
+          "Go supports `a, b = b, a`, but PseudoComp style rules forbid parallel assignment and require a `temp` variable.",
         kamusNote:
           "The `temp` variable must have the exact same data type as the two variables being swapped.",
         quiz: {
@@ -161,7 +161,7 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
           ],
           correctIndex: 1,
           explanation:
-            "Per docs/SPEC.md and Alpro 1 principles, every variable must be assigned before being read; reading an empty variable triggers an UNINITIALIZED error.",
+            "Per docs/SPEC.md and PseudoComp principles, every variable must be assigned before being read; reading an empty variable triggers an UNINITIALIZED error.",
         },
       },
       {
@@ -178,7 +178,7 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
           {
             heading: "Constants in Kamus",
             bodyMd:
-              "Use `constant NAMA : tipe = nilai` for fixed values such as `constant PI : real = 3.14`. Alpro 1 convention uses `UPPER_CASE`. Attempting to modify a constant inside the `algoritma` block is immediately rejected by the semantic checker before the program runs.",
+              "Use `constant NAMA : tipe = nilai` for fixed values such as `constant PI : real = 3.14`. PseudoComp convention uses `UPPER_CASE`. Attempting to modify a constant inside the `algoritma` block is immediately rejected by the semantic checker before the program runs.",
           },
           {
             heading: "How input(...) and output(...) Behave",
@@ -241,7 +241,7 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
           {
             heading: "The / Operator Always Returns real",
             bodyMd:
-              "In Alpro 1 pseudocode (and this project's compiler), `a / b` **always** produces a `real` (IEEE-754 float64) even when both operands are `integer` (`7 / 2 = 3.5`). This differs from Go, where `7 / 2` on two `int` values yields `3`! The classic digit-extraction pattern always uses `x mod 10` (ones digit) and `x div 10` (drop ones digit).",
+              "In PseudoComp pseudocode (and this project's compiler), `a / b` **always** produces a `real` (IEEE-754 float64) even when both operands are `integer` (`7 / 2 = 3.5`). This differs from Go, where `7 / 2` on two `int` values yields `3`! The classic digit-extraction pattern always uses `x mod 10` (ones digit) and `x div 10` (drop ones digit).",
           },
         ],
         visualCards: [
@@ -291,7 +291,7 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
         quiz: {
           id: "q-dasar-2-1",
           prompt:
-            "What is the value and data type of the expression `-9 div 4` in Alpro 1 Pseudocode?",
+            "What is the value and data type of the expression `-9 div 4` in PseudoComp?",
           options: [
             "-3 (integer, floor rounded downward)",
             "-2 (integer, truncated toward zero)",
@@ -368,12 +368,12 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
           "algoritma",
           "    tahun <- 2024",
           "    kabisat <- (tahun mod 400 == 0) or (tahun mod 4 == 0 and tahun mod 100 != 0)",
-          '    kata <- "Alpro" + "1"',
+          '    kata <- "Kode" + "1"',
           "    output(kabisat, kata, len(kata))",
           "endprogram",
           "",
         ].join("\n"),
-        exampleOutput: "true Alpro1 6",
+        exampleOutput: "true Kode1 5",
         goNote:
           "Go logical operators: `&&` (`and`), `||` (`or`), `!` (`not`). Watch out: in Go `^` is bitwise XOR, whereas in pseudocode `^` is exponentiation!",
         kamusNote:
@@ -381,7 +381,7 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
         quiz: {
           id: "q-dasar-2-2",
           prompt:
-            "According to the Alpro 1 9-level precedence table (Week 3), what are the values of `-2 ^ 2` and `not 3 == 4`?",
+            "According to the PseudoComp 9-level precedence table (Week 3), what are the values of `-2 ^ 2` and `not 3 == 4`?",
           options: [
             "4 and false",
             "-4 and true",
@@ -424,7 +424,7 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
           {
             heading: "Compiler Syntax Rules",
             bodyMd:
-              "Write **two words** `else if` (not a single word `elseif` as in some printed slides). Always close the block with `endif`. For Module 11 lab problems using `switch-case` / `depend on`, the official equivalent in this compiler is an `else if` chain.",
+              "Write **two words** `else if` (not a single word `elseif`). Always close the block with `endif`. For problems that would normally use `switch-case` / `depend on`, the equivalent in this compiler is an `else if` chain.",
           },
         ],
         exampleFile: "predikat_tak.pseudo",
@@ -474,7 +474,7 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
         title: "Nested If, Range Validation & Case Analysis",
         durationMin: 12,
         weekLabel: "Weeks 10–11 & 15",
-        specBadge: "CAK1BAB3 · Modules 10–11",
+        specBadge: "· Weeks 10–11",
         summary:
           "Build nested conditionals (*nested if*) and safe upper/lower bound checks for triangle classification, tiered tariffs, and time validation.",
         sections: [
@@ -486,7 +486,7 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
           {
             heading: "Tracing Nested Conditionals",
             bodyMd:
-              "When tracing a *nested if* (like the Week 10 slide example: check positive/negative on the outside, then even/odd on the inside), make sure every `if` matches its own `endif` and use 4-space indentation so execution flow is easy to trace on written exams.",
+              "When tracing a *nested if* (for example: check positive/negative on the outside, then even/odd on the inside), make sure every `if` matches its own `endif` and use 4-space indentation so execution flow is easy to trace.",
           },
         ],
         exampleFile: "nested_positif_genap.pseudo",
@@ -512,7 +512,7 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
         exampleInput: "11",
         exampleOutput: "Positive\nOdd",
         goNote:
-          "Lab rules forbid *fallthrough*; every branch must terminate cleanly at the end of its block.",
+          "PseudoComp style rules forbid *fallthrough*; every branch must terminate cleanly at the end of its block.",
         kamusNote:
           "Avoid redundant expressions like `if valid == true then`; simply write `if valid then` or `if not valid then`.",
         quiz: {
@@ -746,7 +746,7 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
     weeksLabel: "Weeks 4 & 12–15",
     hoursLabel: "7 Hours",
     description:
-      "Constant declarations, type aliases, composite record types type Nama < field : tipe >, dot field access (mhs.ipk), nested structs, and deep-copy semantics.",
+      "Constant declarations, type aliases, composite record types type Nama < field : tipe >, dot field access (b.harga), nested structs, and deep-copy semantics.",
     lessons: [
       {
         slug: "alias-tipe-konstanta",
@@ -767,7 +767,7 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
           {
             heading: "Constant Discipline",
             bodyMd:
-              "Use `constant` for conversion factors or standard rates (`constant PAJAK : real = 0.11`). The Alpro 1 semantic checker verifies that a constant never appears on the left side of `<-` or inside `input(...)`.",
+              "Use `constant` for conversion factors or standard rates (`constant PAJAK : real = 0.11`). The PseudoComp semantic checker verifies that a constant never appears on the left side of `<-` or inside `input(...)`.",
           },
         ],
         exampleFile: "alias_harga.pseudo",
@@ -794,7 +794,7 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
         quiz: {
           id: "q-struct-1-1",
           prompt:
-            "Which `type alias` declaration is valid inside an Alpro 1 `kamus` block?",
+            "Which `type alias` declaration is valid inside an PseudoComp `kamus` block?",
           options: [
             "alias bilangan = integer",
             "type bilangan : integer",
@@ -803,7 +803,7 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
           ],
           correctIndex: 1,
           explanation:
-            "The official Alpro 1 syntax (Week 4 & docs/SPEC.md) for a type alias is `type <new_name> : <base_type>`.",
+            "The PseudoComp syntax (docs/SPEC.md) for a type alias is `type <new_name> : <base_type>`.",
         },
       },
       {
@@ -818,7 +818,7 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
           "Group related fields into a single record type `type Nama < ... >`, read input directly into fields, and construct nested structs.",
         sections: [
           {
-            heading: "Alpro 1 Record / Struct Syntax",
+            heading: "PseudoComp Record / Struct Syntax",
             bodyMd:
               "A record groups related data together (e.g. `Tabung`, `Date`, `PersegiPanjang`). Definitions use angle brackets `< ... >`, and each field is accessed via the dot operator `.` (e.g. `tbg.r`, `tgl.tahun`). Fields inside a struct can be primitive types or other struct types (nested structs).",
           },
@@ -944,7 +944,7 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
           ],
           correctIndex: 1,
           explanation:
-            "Struct assignment in Alpro 1 and Go performs a value copy (*deep-copy*), so changing `p2.x` does not affect `p1.x`.",
+            "Struct assignment in PseudoComp and Go performs a value copy (*deep-copy*), so changing `p2.x` does not affect `p1.x`.",
         },
       },
     ],
@@ -954,10 +954,10 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
     title: "Bridge from Pseudocode to Go (int64, float64 & Struct Parity)",
     level: "Menengah",
     accent: "cyan",
-    weeksLabel: "Lab Enrichment",
+    weeksLabel: "Go Enrichment",
     hoursLabel: "4 Hours",
     description:
-      "1-to-1 mapping to Go package main: integer -> int64, real -> float64, truncate-toward-zero div, struct literals, and fmt.Scan/Println for lab sessions.",
+      "1-to-1 mapping to Go package main: integer -> int64, real -> float64, truncate-toward-zero div, struct literals, and fmt.Scan/Println for Go exercises.",
     lessons: [
       {
         slug: "pemetaan-kamus-ke-go",
@@ -965,15 +965,15 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
         code: "1.1",
         title: "Mapping Kamus, Data Types & fmt.Scan/Println",
         durationMin: 9,
-        weekLabel: "Lab Modules 1–4",
+        weekLabel: "Go Part 1",
         specBadge: "MATERI.md · Ch. 13",
         summary:
-          "Translate theory-class pseudocode skeletons into compilable Go code (`go build`), covering zero-value differences and the `&` prefix in `fmt.Scan`.",
+          "Translate pseudocode skeletons into compilable Go code (`go build`), covering zero-value differences and the `&` prefix in `fmt.Scan`.",
         sections: [
           {
             heading: "Data Type Equivalence Table",
             bodyMd: [
-              "- `integer` ↔ `int64` (or `int` in lab exercises)",
+              "- `integer` ↔ `int64` (or `int` in many Go examples)",
               "- `real` ↔ `float64`",
               "- `boolean` ↔ `bool`",
               "- `char` / `character` ↔ `byte` / `rune`",
@@ -993,10 +993,10 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
             tone: "emerald",
             expression: "input(a, b)",
             result: "output(a + b)",
-            caption: "Concise syntax from CAK1BAB3 theory lectures.",
+            caption: "Concise pseudocode syntax.",
           },
           {
-            badge: "Go Lab",
+            badge: "Go",
             tone: "sky",
             expression: "fmt.Scan(&a, &b)",
             result: "fmt.Println(a + b)",
@@ -1049,7 +1049,7 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
         code: "2.1",
         title: "Go vs Pseudocode Division Trap & Go Loops",
         durationMin: 10,
-        weekLabel: "Lab Modules 5–13",
+        weekLabel: "Go Part 2",
         specBadge: "Go int64 / float64 Parity",
         summary:
           "Avoid the biggest trap when switching from pseudocode to Go: `2 / 5` in Go evaluates to `0` (not `0.4`), and translate `while` and `repeat-until` into Go's single `for` keyword.",
@@ -1103,23 +1103,23 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
         },
       },
       {
-        slug: "struct-praktikum-go",
-        chapterTitle: "Chapter 3 · Structs & Lab Guidelines",
+        slug: "struct-dan-format-go",
+        chapterTitle: "Chapter 3 · Structs & Clean Code",
         code: "3.1",
-        title: "Go Structs, %.2f Formatting & Lab Rules",
+        title: "Go Structs, %.2f Formatting & Clean-Code Rules",
         durationMin: 10,
-        weekLabel: "Lab Modules 14–16",
+        weekLabel: "Go Part 3",
         specBadge: "MATERI.md · Ch. 12–13",
         summary:
-          "Map Alpro 1 structs to Go `struct`, understand `fmt.Printf(\"%.2f\")` precision formatting vs auto-grader tolerance, and apply the 9 lab clean-code rules.",
+          "Map PseudoComp structs to Go `struct`, understand `fmt.Printf(\"%.2f\")` precision formatting vs auto-grader tolerance, and apply the 9 clean-code rules.",
         sections: [
           {
-            heading: "Structs & Decimal Formatting in Labs",
+            heading: "Structs & Decimal Formatting in Go",
             bodyMd:
-              "In Go lab problems, decimal output is often formatted with `fmt.Printf(\"%.2f\\n\", x)`. Because Alpro 1 pseudocode has no fixed-precision formatter in `output(...)`, the PseudoComp auto-grader compares real numbers using per-token tolerance (`tol=`).",
+              "In Go problems, decimal output is often formatted with `fmt.Printf(\"%.2f\\n\", x)`. Because PseudoComp pseudocode has no fixed-precision formatter in `output(...)`, the PseudoComp auto-grader compares real numbers using per-token tolerance (`tol=`).",
           },
           {
-            heading: "Lab Clean-Code & Ethics Summary (Module 1.4)",
+            heading: "Clean-Code & Ethics Summary",
             bodyMd:
               "Use meaningful variable names (`rerata`, `ketemu`, `terbesar`), clean 4-space indentation, **single entry & single exit** (no `break`/`continue`), appropriate data types (use `boolean`, not 0/1), and remove all debugging `output` statements before submitting.",
           },
@@ -1144,22 +1144,22 @@ export const COURSE_TRACKS_EN: CourseTrack[] = [
         exampleInput: "Buku 25000 3",
         exampleOutput: "Buku 75000",
         goNote:
-          "Go lab CLI commands: `go build file.go`, `go fmt file.go`, and `go run file.go`.",
+          "Go CLI commands: `go build file.go`, `go fmt file.go`, and `go run file.go`.",
         kamusNote:
           "Avoid declaring unused fields or variables — in Go, an unused local variable immediately causes a compile error!",
         quiz: {
           id: "q-go-3-1",
           prompt:
-            "Which coding rule MUST be followed in both Alpro 1 theory and lab sessions (Module 1.4)?",
+            "Which coding rule MUST be followed in PseudoComp?",
           options: [
             "Using `break` in the middle of a `while` loop is allowed for brevity",
             "Use `integer` 0/1 instead of `boolean`",
             "Single entry & single exit: loops terminate only via their condition, without `break`/`continue`",
-            "Leave all debugging `output` statements in place when submitting assignments",
+            "Leave all debugging `output` statements in place when handing in a program",
           ],
           correctIndex: 2,
           explanation:
-            "Rule 4 in Module 1.4 (MATERI.md Ch. 12) enforces the *single entry, single exit* principle: never use `break` or `continue` inside loops.",
+            "Rule 4 of the clean-code rules enforces the *single entry, single exit* principle: never use `break` or `continue` inside loops.",
         },
       },
     ],
@@ -1170,7 +1170,7 @@ export const FLASH_QUIZ_QUESTIONS_EN: FlashQuizQuestion[] = [
   {
     id: "fq-01",
     category: "Skeleton & Kamus",
-    prompt: "Which program skeleton keyword order and casing is VALID in the Alpro 1 Pseudocode Compiler?",
+    prompt: "Which program skeleton keyword order and casing is VALID in the PseudoComp Compiler?",
     codeSnippet: "program Uji\nkamus\n    x : integer\nalgoritma\n    x <- 1\n    output(x)\nendprogram",
     options: [
       "PROGRAM / KAMUS / ALGORITMA / ENDPROGRAM (all uppercase)",
@@ -1200,7 +1200,7 @@ export const FLASH_QUIZ_QUESTIONS_EN: FlashQuizQuestion[] = [
   {
     id: "fq-03",
     category: "div & mod Division",
-    prompt: "What is the result of `-7 div 2` in Alpro 1 Pseudocode (Go int64 parity)?",
+    prompt: "What is the result of `-7 div 2` in PseudoComp (Go int64 parity)?",
     codeSnippet: "output(-7 div 2)",
     options: ["-4", "-3", "-3.5", "3"],
     correctIndex: 1,
@@ -1210,7 +1210,7 @@ export const FLASH_QUIZ_QUESTIONS_EN: FlashQuizQuestion[] = [
   {
     id: "fq-04",
     category: "div & mod Division",
-    prompt: "What is the result of `-7 mod 2` in Alpro 1 Pseudocode?",
+    prompt: "What is the result of `-7 mod 2` in PseudoComp?",
     codeSnippet: "output(-7 mod 2)",
     options: ["1", "-1", "0", "-3"],
     correctIndex: 1,
@@ -1230,12 +1230,12 @@ export const FLASH_QUIZ_QUESTIONS_EN: FlashQuizQuestion[] = [
     ],
     correctIndex: 1,
     explanation:
-      "In Alpro 1, `/` always returns `real` (float64) even when the quotient is exact like `5.0`. Use `10 div 2` for an `integer` result.",
+      "In PseudoComp, `/` always returns `real` (float64) even when the quotient is exact like `5.0`. Use `10 div 2` for an `integer` result.",
   },
   {
     id: "fq-06",
     category: "9-Level Precedence",
-    prompt: "What are the values of `-2 ^ 2` and `2 ^ 3 ^ 2` under Alpro 1's 9-level precedence?",
+    prompt: "What are the values of `-2 ^ 2` and `2 ^ 3 ^ 2` under PseudoComp's 9-level precedence?",
     codeSnippet: "output(-2 ^ 2, 2 ^ 3 ^ 2)",
     options: [
       "4 and 64",
@@ -1350,7 +1350,7 @@ export const FLASH_QUIZ_QUESTIONS_EN: FlashQuizQuestion[] = [
   {
     id: "fq-14",
     category: "Constant & Struct",
-    prompt: "Which statement is TRUE regarding `constant` and `struct` in Alpro 1?",
+    prompt: "Which statement is TRUE regarding `constant` and `struct` in PseudoComp?",
     options: [
       "A constant may be modified once inside algoritma",
       "Struct assignment `b <- a` shares a reference so changing `b.x` changes `a.x`",
@@ -1364,7 +1364,7 @@ export const FLASH_QUIZ_QUESTIONS_EN: FlashQuizQuestion[] = [
   {
     id: "fq-15",
     category: "Strings & Go Parity",
-    prompt: "What is the result of `len(\"Alpro\" + \" 1\")` and which comment styles are valid in the compiler?",
+    prompt: "What is the result of `len(\"Kode\" + \" 12\")` and which comment styles are valid in the compiler?",
     options: [
       "7, and comments use `//` or `{ ... }` (no `/* ... */`)",
       "6, and comments use `/* ... */` only",
@@ -1373,6 +1373,6 @@ export const FLASH_QUIZ_QUESTIONS_EN: FlashQuizQuestion[] = [
     ],
     correctIndex: 0,
     explanation:
-      "`\"Alpro\" + \" 1\"` yields `\"Alpro 1\"` with length 7 (spaces are counted). The compiler supports `//` and `{ ... }` comments.",
+      "`\"Kode\" + \" 12\"` yields `\"Kode 12\"` with length 7 (spaces are counted). The compiler supports `//` and `{ ... }` comments.",
   },
 ];

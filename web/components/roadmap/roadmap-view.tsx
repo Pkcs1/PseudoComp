@@ -322,7 +322,7 @@ export function RoadmapView() {
                     <div>
                       <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--nc-brand)]/30 bg-[var(--nc-brand-tint)] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-[var(--nc-brand)] dark:text-[#5eead4]">
                         <CalendarDays className="h-3 w-3" />
-                        <span>CAK1BAB3 · 16 {locale === "en" ? "Weeks" : "Minggu"}</span>
+                        <span>· 16 {locale === "en" ? "Weeks" : "Minggu"}</span>
                       </div>
                       <h1 className="mt-2 text-lg font-extrabold text-[var(--nc-fg)] sm:text-xl">
                         <MaskText
@@ -396,11 +396,11 @@ export function RoadmapView() {
                                   <span>
                                     {week.weekNumber === 8
                                       ? locale === "en"
-                                        ? "Midterm Exam"
-                                        : "Ujian Tengah Semester"
+                                        ? "Mid-point Review"
+                                        : "Evaluasi Tengah"
                                       : locale === "en"
-                                        ? "Final Exam"
-                                        : "Ujian Akhir Semester"}
+                                        ? "Final Review"
+                                        : "Evaluasi Akhir"}
                                   </span>
                                 </span>
                               ) : (
@@ -484,7 +484,7 @@ export function RoadmapView() {
                               <Link
                                 href={
                                   week.isExam
-                                    ? "/practice?track=uts-uas"
+                                    ? "/practice?track=latihan-ujian"
                                     : `/practice?topic=${week.topicCodes[0] ?? "ALL"}`
                                 }
                                 className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--nc-brand)] transition-opacity hover:opacity-80 dark:text-[#5eead4]"

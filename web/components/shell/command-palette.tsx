@@ -281,8 +281,8 @@ function CommandPaletteInner({
         title: t.commandPalette.actions.randomProblem,
         subtitle:
           locale === "en"
-            ? "Jump straight into an unsolved Alpro 1 problem"
-            : "Langsung kerjakan soal Alpro 1 yang belum selesai",
+            ? "Jump straight into an unsolved PseudoComp problem"
+            : "Langsung kerjakan soal PseudoComp yang belum selesai",
         searchText: "random acak soal latihan practice",
         onSelect: () => {
           const id = pickRandomProblemId(localizedProblems, solvedSet);

@@ -161,7 +161,7 @@ INTI_15_IDS: set[str] = {
     "LOOP-05",
 }
 
-# 2. essential-50: 50 core Alpro 1 problems across all 9 topic codes (superset of inti-15)
+# 2. essential-50: 50 core PseudoComp problems across all 9 topic codes (superset of inti-15)
 ESSENTIAL_50_IDS: set[str] = (
     INTI_15_IDS
     | {
@@ -212,9 +212,9 @@ ESSENTIAL_50_IDS: set[str] = (
     }
 )
 
-# 3. uts-uas: 30 exam-focused problems (Week 7 / Modul 7 Asesmen 1, Week 15 / Modul 15 Asesmen 2, & medium-hard exam favorites)
-UTS_UAS_IDS: set[str] = {
-    # UTS / Week 7 & Modul 7 Asesmen 1 + core medium-hard W2-W6
+# 3. latihan-ujian: 30 exam-style review problems (mid-point and final review, plus medium-hard favorites)
+EXAM_PREP_IDS: set[str] = {
+    # Mid-point review + core medium-hard W2-W6
     "NUM-18",
     "NUM-19",
     "NUM-20",
@@ -230,7 +230,7 @@ UTS_UAS_IDS: set[str] = {
     "FOR-18",
     "FOR-19",
     "FOR-20",
-    # UAS / Week 15 & Modul 15 Asesmen 2 + core medium-hard W9-W16
+    # Final review + core medium-hard W9-W16
     "IF-18",
     "IF-24",
     "IF-25",
@@ -363,9 +363,9 @@ def _extract_week_label(source: str, code: str) -> str:
     m_week = re.search(r"Week\s+(\d+(?:[–-]\d+)?)", source)
     if m_week:
         return f"Minggu {m_week.group(1).replace('-', '–')}"
-    m_mod = re.search(r"Modul\s+(\d+(?:[–-]\d+)?)", source)
-    if m_mod:
-        return f"Modul {m_mod.group(1).replace('-', '–')}"
+    m_unit = re.search(r"Modul\s+(\d+(?:[–-]\d+)?)", source)
+    if m_unit:
+        return f"Minggu {m_unit.group(1).replace('-', '–')}"
     return TOPIC_DEFAULT_WEEK.get(code, "Minggu 1")
 
 
@@ -694,49 +694,8 @@ def _build_starter_code_en(program_name: str) -> str:
 
 
 def _translate_week_label_en(week_label: str) -> str:
-    return week_label.replace("Minggu ", "Week ").replace("Modul ", "Module ")
+    return week_label.replace("Minggu ", "Week ")
 
-
-def _translate_source_en(source: str) -> str:
-    replacements = [
-        (
-            "(contoh pertama sumber tidak konsisten dengan datanya, saya ganti)",
-            "(first source example was inconsistent with its data, replaced)",
-        ),
-        (
-            "(disesuaikan agar karakter dipisah spasi)",
-            "(adjusted so characters are space-separated)",
-        ),
-        ("(diubah jadi soal keluaran)", "(adapted as an output problem)"),
-        ("(di modul memakai switch-case)", "(uses switch-case in lab module)"),
-        ("(format keluaran disederhanakan)", "(simplified output format)"),
-        ("(contoh sendiri; tafsir dari teks soal)", "(custom example; interpreted from problem text)"),
-        ("(contoh sebagian sendiri)", "(partially custom example)"),
-        ("(contoh disesuaikan)", "(example adjusted)"),
-        ("(asesmen praktikum 1)", "(lab assessment 1)"),
-        ("(asesmen praktikum 2)", "(lab assessment 2)"),
-        ("(asesmen 1)", "(assessment 1)"),
-        ("(tabel Fibonacci)", "(Fibonacci table)"),
-        ("(bagian pertama)", "(part 1)"),
-        ("(bagian kedua)", "(part 2)"),
-        ("(contoh sendiri)", "(custom example)"),
-        ("contoh sendiri, memakai ", "custom example, using "),
-        ("contoh program ", "example program "),
-        ("bagian alias dan contoh tipe ", "type alias section and example type "),
-        ("bagian Integer (contoh ", "Integer section (examples "),
-        ("bagian String", "String section"),
-        ("bagian 16.4–16.5", "sections 16.4–16.5"),
-        ("Contoh #", "Example #"),
-        ("Latihan #", "Exercise #"),
-        ("Soal ", "Problem "),
-        ("Modul ", "Module "),
-        ("Tabel ", "Table "),
-        (" dan ", " and "),
-    ]
-    out = source
-    for old, new in replacements:
-        out = out.replace(old, new)
-    return out
 
 
 def _build_constraints_en(ast_info: dict[str, Any], test_cases: list[dict[str, Any]]) -> list[str]:
@@ -907,7 +866,7 @@ def build_english_problems(
             "number": p["number"],
             "title": tr["title"],
             "difficulty": p["difficulty"],
-            "source": _translate_source_en(p["source"]),
+            "source": "",
             "weekLabel": _translate_week_label_en(p["weekLabel"]),
             "dagNodeId": p["dagNodeId"],
             "tracks": list(p["tracks"]),
@@ -1028,13 +987,13 @@ def parse_curriculum_problems(soal_path: Path = SOAL_PATH) -> tuple[list[dict[st
         constraints = _build_constraints(ast_info, test_cases)
         starter_code = _build_starter_code(ast_prog.name)
 
-        tracks: list[str] = ["alpro-143"]
+        tracks: list[str] = ["semua-143"]
         if pid in INTI_15_IDS:
             tracks.append("inti-15")
         if pid in ESSENTIAL_50_IDS:
             tracks.append("essential-50")
-        if pid in UTS_UAS_IDS:
-            tracks.append("uts-uas")
+        if pid in EXAM_PREP_IDS:
+            tracks.append("latihan-ujian")
 
         item: dict[str, Any] = {
             "id": pid,
@@ -1042,7 +1001,7 @@ def parse_curriculum_problems(soal_path: Path = SOAL_PATH) -> tuple[list[dict[st
             "number": number,
             "title": title,
             "difficulty": difficulty,
-            "source": source,
+            "source": "",
             "weekLabel": week_label,
             "dagNodeId": dag_node_id,
             "tracks": tracks,
@@ -1240,10 +1199,10 @@ EXAMPLE_META_EN: dict[str, dict[str, str]] = {
         "title": "Exercise W3 #1 — Odd Check",
         "desc": "Evaluates whether an integer is odd using modulo and boolean logic.",
     },
-    "latihan_w3_2_cumlaude": {
+    "latihan_w3_2_medali": {
         "category": "Week 03 - Practice Exercises",
-        "title": "Exercise W3 #2 — Cumlaude Check",
-        "desc": "Determines cumlaude eligibility from GPA and study duration.",
+        "title": "Exercise W3 #2 — Gold Medal Check",
+        "desc": "Checks gold-medal eligibility from finish time and score.",
     },
     "latihan_w3_3_digit_terurut": {
         "category": "Week 03 - Practice Exercises",
@@ -1413,11 +1372,11 @@ def write_generated_files() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]
     total_solution_checks = sum(len(cases) for _, _, cases in all_runs)
     inti_count = sum(1 for p in problems if "inti-15" in p["tracks"])
     ess_count = sum(1 for p in problems if "essential-50" in p["tracks"])
-    uts_count = sum(1 for p in problems if "uts-uas" in p["tracks"])
+    exam_count = sum(1 for p in problems if "latihan-ujian" in p["tracks"])
 
     print(f"Generated {OUT_PROBLEMS.relative_to(PROJECT_ROOT)} & {OUT_PROBLEMS_EN.relative_to(PROJECT_ROOT)}: {len(problems)} problems, {total_io_cases} io cases ({total_solution_checks} checks across {len(all_runs)} solutions)")
     print(f"Generated {OUT_EXAMPLES.relative_to(PROJECT_ROOT)} & {OUT_EXAMPLES_EN.relative_to(PROJECT_ROOT)}: {len(examples)} sandbox examples")
-    print(f"Tracks: inti-15={inti_count}, essential-50={ess_count}, uts-uas={uts_count}, alpro-143={len(problems)}")
+    print(f"Tracks: inti-15={inti_count}, essential-50={ess_count}, latihan-ujian={exam_count}, semua-143={len(problems)}")
     print(f"DAG distribution ({sum(dag_counts.values())}): {dag_counts}")
     return problems, examples
 

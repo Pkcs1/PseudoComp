@@ -1,0 +1,9 @@
+program Medali
+kamus
+    menit, skor : integer
+    dapat_medali : boolean
+algoritma
+    input(menit, skor)
+    dapat_medali = (menit <= 8) and (skor >= 500)
+    output(dapat_medali)
+endprogram

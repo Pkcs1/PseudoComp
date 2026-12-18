@@ -131,10 +131,10 @@ export interface I18nDictionary {
       inti15Desc: string;
       essential50Label: string;
       essential50Desc: string;
-      alpro143Label: string;
-      alpro143Desc: string;
-      utsUasLabel: string;
-      utsUasDesc: string;
+      all143Label: string;
+      all143Desc: string;
+      examPrepLabel: string;
+      examPrepDesc: string;
     };
     filters: {
       searchPlaceholder: string;
@@ -516,8 +516,8 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
       primaryCta: "Buka Peta Roadmap",
       secondaryCta: "Latihan 143 Soal",
       stats: {
-        weeksTitle: "15 Minggu Kuliah",
-        weeksSubtitle: "Silabus CAK1BAB3 lengkap",
+        weeksTitle: "15 Minggu Belajar",
+        weeksSubtitle: "Silabus lengkap",
         problemsTitle: "143 Soal & 399 Uji",
         problemsSubtitle: "Judge token & toleransi",
         traceTitle: "Tabel Trace Visual",
@@ -538,7 +538,7 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
         practiceBadgeSuffix: "SELESAI",
         practiceTitle: "Daftar Latihan 143 Soal Accordion",
         practiceDesc:
-          "Kumpulan soal bergaya NeetCode yang dikelompokkan per pola topik Alpro 1 lengkap dengan filter Mudah/Sedang/Sulit, bookmark bintang, dan mode acak soal.",
+          "Kumpulan soal bergaya NeetCode yang dikelompokkan per pola topik PseudoComp lengkap dengan filter Mudah/Sedang/Sulit, bookmark bintang, dan mode acak soal.",
         practiceCta: "Buka Daftar Latihan",
         sandboxBadge: "PYTHON + TS + GO",
         sandboxTitle: "Dual-Engine Judge, Tabel Trace & Go Parity",
@@ -587,18 +587,18 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
       },
     },
     practice: {
-      title: "Bank Soal Latihan Alpro 1",
+      title: "Bank Soal Latihan PseudoComp",
       subtitle:
-        "Latih penguasaan pseudocode terstruktur berdasarkan jalur belajar, topik kuliah, dan tingkat kesulitan.",
+        "Latih penguasaan pseudocode terstruktur berdasarkan jalur belajar, topik, dan tingkat kesulitan.",
       tracks: {
         inti15Label: "Inti 15",
         inti15Desc: "15 soal pondasi wajib dikuasai pertama kali",
         essential50Label: "Esensial 50",
         essential50Desc: "50 pola algoritma inti mencakup seluruh topik",
-        alpro143Label: "Alpro 143",
-        alpro143Desc: "Seluruh 143 soal resmi bank kurikulum CAK1BAB3",
-        utsUasLabel: "Persiapan UTS/UAS",
-        utsUasDesc: "Soal pilihan berpola ujian tengah & akhir semester",
+        all143Label: "PseudoComp43",
+        all143Desc: "Seluruh 143 soal di bank soal",
+        examPrepLabel: "Latihan Ujian",
+        examPrepDesc: "Soal pilihan bergaya ujian untuk mengulang materi",
       },
       filters: {
         searchPlaceholder: "Cari kode atau judul soal (mis. NUM-01, faktorial)...",
@@ -625,9 +625,9 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
       emptyStateDesc: "Coba ubah kata kunci pencarian atau reset filter yang aktif.",
     },
     courses: {
-      catalogTitle: "Kursus & Modul Alpro 1",
+      catalogTitle: "Kursus & Modul PseudoComp",
       catalogSubtitle:
-        "Pelajari teori pseudocode CAK1BAB3 langkah demi langkah lengkap dengan perbandingan visual, contoh runnable, dan kuis konsep.",
+        "Pelajari teori pseudocode langkah demi langkah lengkap dengan perbandingan visual, contoh runnable, dan kuis konsep.",
       levels: {
         beginner: "Pemula",
         intermediate: "Menengah",
@@ -821,9 +821,9 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
       emptyDesc: "Jalankan program atau kasus uji untuk memeriksa perubahan setiap variabel baris demi baris.",
     },
     docs: {
-      title: "Referensi & Cheatsheet Alpro 1",
+      title: "Referensi & Cheatsheet PseudoComp",
       subtitle:
-        "Panduan cepat sintaks resmi CAK1BAB3, prioritas operator, aturan Kamus, paritas Go, dan kuis kilat.",
+        "Panduan cepat sintaks, prioritas operator, aturan Kamus, paritas Go, dan kuis kilat.",
       searchPlaceholder: "Cari kata kunci, operator, atau aturan...",
       tabs: {
         cheatsheet: "Cheatsheet",
@@ -839,10 +839,10 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
         controlFlow: "Percabangan & Perulangan",
         ioRules: "Aturan Input & Output",
         structCopy: "Type Alias & Struct Deep-Copy",
-        commonMistakes: "Kesalahan Umum Mahasiswa",
+        commonMistakes: "Kesalahan Umum Pemula",
       },
       flashQuiz: {
-        title: "Kuis Kilat Konsep Alpro 1",
+        title: "Kuis Kilat Konsep PseudoComp",
         subtitle: "Uji ketelitianmu membaca sintaks Kamus, operator div/mod, dan perilaku runtime.",
         start: "Mulai Kuis Kilat",
         questionProgress: "Pertanyaan",
@@ -897,7 +897,7 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
         indonesian: "Indonesia (ID)",
         english: "English (EN)",
         contentLanguageNote:
-          "Semua teks antarmuka, soal, kursus, dan referensi mengikuti bahasa pilihan. Kata kunci pseudocode (program, kamus, algoritma) tetap mengikuti standar Alpro 1.",
+          "Semua teks antarmuka, soal, kursus, dan referensi mengikuti bahasa pilihan. Kata kunci pseudocode (program, kamus, algoritma) tetap mengikuti standar PseudoComp.",
       },
       editor: {
         fontSize: "Ukuran Huruf Kode",
@@ -983,8 +983,8 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
       primaryCta: "Open Roadmap",
       secondaryCta: "Practice 143 Problems",
       stats: {
-        weeksTitle: "15 Course Weeks",
-        weeksSubtitle: "Complete CAK1BAB3 syllabus",
+        weeksTitle: "15 Learning Weeks",
+        weeksSubtitle: "Complete syllabus",
         problemsTitle: "143 Problems & 399 Cases",
         problemsSubtitle: "Token & tolerance judge",
         traceTitle: "Visual Trace Table",
@@ -1005,7 +1005,7 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
         practiceBadgeSuffix: "SOLVED",
         practiceTitle: "143-Problem Accordion Practice",
         practiceDesc:
-          "NeetCode-style problem bank grouped by Alpro 1 patterns with Easy/Medium/Hard filters, star bookmarks, and random problem picker.",
+          "NeetCode-style problem bank grouped by PseudoComp patterns with Easy/Medium/Hard filters, star bookmarks, and random problem picker.",
         practiceCta: "Open Practice List",
         sandboxBadge: "PYTHON + TS + GO",
         sandboxTitle: "Dual-Engine Judge, Trace Table & Go Parity",
@@ -1054,7 +1054,7 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
       },
     },
     practice: {
-      title: "Alpro 1 Practice Problem Bank",
+      title: "PseudoComp Practice Problem Bank",
       subtitle:
         "Sharpen structured pseudocode skills by curated study track, curriculum topic, and difficulty level.",
       tracks: {
@@ -1062,10 +1062,10 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
         inti15Desc: "15 foundational problems to master first",
         essential50Label: "Essential 50",
         essential50Desc: "50 high-yield algorithmic patterns across all topics",
-        alpro143Label: "Alpro 143",
-        alpro143Desc: "All 143 runnable problems from the CAK1BAB3 bank",
-        utsUasLabel: "Midterm & Final Prep",
-        utsUasDesc: "Exam-focused problems for UTS and UAS review",
+        all143Label: "PseudoComp43",
+        all143Desc: "All 143 runnable problems from the bank",
+        examPrepLabel: "Midterm & Final Prep",
+        examPrepDesc: "Exam-style problems for review",
       },
       filters: {
         searchPlaceholder: "Search problem code or title (e.g. NUM-01, factorial)...",
@@ -1092,9 +1092,9 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
       emptyStateDesc: "Try adjusting your search query or clearing active filters.",
     },
     courses: {
-      catalogTitle: "Alpro 1 Courses & Modules",
+      catalogTitle: "PseudoComp Courses & Modules",
       catalogSubtitle:
-        "Learn CAK1BAB3 pseudocode theory step by step with visual comparisons, runnable examples, and concept quizzes.",
+        "Learn pseudocode theory step by step with visual comparisons, runnable examples, and concept quizzes.",
       levels: {
         beginner: "Beginner",
         intermediate: "Intermediate",
@@ -1288,9 +1288,9 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
       emptyDesc: "Run a program or test case to inspect variable state transitions line by line.",
     },
     docs: {
-      title: "Alpro 1 Reference & Cheatsheet",
+      title: "PseudoComp Reference & Cheatsheet",
       subtitle:
-        "Quick reference for official CAK1BAB3 syntax, operator precedence, Kamus rules, Go parity, and flash quiz.",
+        "Quick reference for official syntax, operator precedence, Kamus rules, Go parity, and flash quiz.",
       searchPlaceholder: "Search keywords, operators, or rules...",
       tabs: {
         cheatsheet: "Cheatsheet",
@@ -1309,7 +1309,7 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
         commonMistakes: "Common Pitfalls",
       },
       flashQuiz: {
-        title: "Alpro 1 Concept Flash Quiz",
+        title: "PseudoComp Concept Flash Quiz",
         subtitle: "Test your sharpness on Kamus declarations, div/mod operators, and runtime rules.",
         start: "Start Flash Quiz",
         questionProgress: "Question",
@@ -1364,7 +1364,7 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
         indonesian: "Indonesia (ID)",
         english: "English (EN)",
         contentLanguageNote:
-          "All UI text, problems, courses, and docs switch to your selected language. Pseudocode keywords (program, kamus, algoritma) follow the Alpro 1 syntax standard.",
+          "All UI text, problems, courses, and docs switch to your selected language. Pseudocode keywords (program, kamus, algoritma) follow the PseudoComp syntax standard.",
       },
       editor: {
         fontSize: "Code Font Size",

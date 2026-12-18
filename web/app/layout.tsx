@@ -16,9 +16,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PseudoComp | Alpro 1 Pseudocode Roadmap, Judge & Sandbox",
+  title: "PseudoComp Roadmap, Judge & Sandbox",
   description:
-    "Platform belajar interaktif, bank soal auto-judge, tabel trace, transpilasi Go, dan sandbox IDE untuk Algoritma dan Pemrograman 1 (CAK1BAB3) Telkom University.",
+    "Platform belajar interaktif, bank soal auto-judge, tabel trace, transpilasi Go, dan sandbox IDE untuk belajar algoritma dan pemrograman dasar.",
 };
 
 const THEME_BOOT_SCRIPT = `(function(){document.documentElement.classList.add("nc-js");try{var t=localStorage.getItem("pseudo-theme");var d=t==="light"?false:t==="system"?window.matchMedia("(prefers-color-scheme: dark)").matches:true;document.documentElement.classList.toggle("dark",d);var l=localStorage.getItem("pseudo-locale");if(l==="en"||l==="id"){document.documentElement.lang=l;}}catch(e){document.documentElement.classList.add("dark");}})()`;

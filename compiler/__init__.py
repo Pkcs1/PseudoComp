@@ -1,4 +1,4 @@
-"""Pseudocode Compiler (Alpro 1) reference Python package."""
+"""Pseudocode Compiler (PseudoComp) reference Python package."""
 
 from .cli import main, run_source
 

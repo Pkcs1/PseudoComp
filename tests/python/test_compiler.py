@@ -355,7 +355,7 @@ class TestMilestone2(unittest.TestCase):
         self.assertEqual(execute_program(code).strip(), "true false true")
 
     def test_bitwise_operators_and_precedence(self):
-        """Uji operator bitwise <<, >>, &, | sesuai contoh Slide Week 2 (71 dan 21)."""
+        """Uji operator bitwise <<, >>, &, | dengan contoh 71 dan 21."""
         code = """
         program UjiBitwise
         kamus
@@ -407,8 +407,8 @@ class TestMilestone3(unittest.TestCase):
         actual = execute_program(source, inp).strip()
         self.assertEqual(actual, expected)
 
-    def test_slide_tabung_properti(self):
-        """Uji contoh Slide Week 4: program TabungProperti dengan constant PI dan struct tabung."""
+    def test_example_tabung_properti(self):
+        """Uji contoh program TabungProperti dengan constant PI dan struct tabung."""
         ex_dir = ROOT_DIR / "examples"
         source = (ex_dir / "tabung_properti.pseudo").read_text(encoding="utf-8")
         inp = (ex_dir / "tabung_properti.in").read_text(encoding="utf-8")
@@ -539,8 +539,8 @@ class TestMilestone4(unittest.TestCase):
         actual = execute_program(source, inp).strip()
         self.assertEqual(actual, expected)
 
-    def test_slide_cetak_barisan(self):
-        """Uji contoh Slide Week 5&6: program Cetak_Barisan."""
+    def test_example_cetak_barisan(self):
+        """Uji contoh program Cetak_Barisan."""
         ex_dir = ROOT_DIR / "examples"
         source = (ex_dir / "cetak_barisan.pseudo").read_text(encoding="utf-8")
         inp = (ex_dir / "cetak_barisan.in").read_text(encoding="utf-8")
@@ -714,7 +714,7 @@ class TestMilestone5(unittest.TestCase):
         return execute_program(source, input_text).strip()
 
     def test_latihan_week2(self):
-        """Uji seluruh Latihan Soal dari Slide Minggu 2 (No. 1 s.d. 5)."""
+        """Uji seluruh Latihan Soal Minggu 2 (No. 1 s.d. 5)."""
         # 1. Persegi Panjang
         self.assertEqual(self.run_example_file("latihan_w2_1_persegi_panjang.pseudo", "2 2"), "8 4")
         self.assertEqual(self.run_example_file("latihan_w2_1_persegi_panjang.pseudo", "70 20"), "180 1400")
@@ -758,14 +758,14 @@ class TestMilestone5(unittest.TestCase):
         self.assertEqual(self.run_example_file("latihan_w2_5_toko.pseudo", "5 7 2"), "5.25 7.35 2.1")
 
     def test_latihan_week3(self):
-        """Uji seluruh Latihan Soal dari Slide Minggu 3 (No. 1 s.d. 4)."""
+        """Uji seluruh Latihan Soal Minggu 3 (No. 1 s.d. 4)."""
         # 1. Ganjil
         self.assertEqual(self.run_example_file("latihan_w3_1_ganjil.pseudo", "7"), "true")
         self.assertEqual(self.run_example_file("latihan_w3_1_ganjil.pseudo", "10"), "false")
 
-        # 2. Cumlaude
-        self.assertEqual(self.run_example_file("latihan_w3_2_cumlaude.pseudo", "7 520"), "true")
-        self.assertEqual(self.run_example_file("latihan_w3_2_cumlaude.pseudo", "10 573"), "false")
+        # 2. Medali emas
+        self.assertEqual(self.run_example_file("latihan_w3_2_medali.pseudo", "7 520"), "true")
+        self.assertEqual(self.run_example_file("latihan_w3_2_medali.pseudo", "10 573"), "false")
 
         # 3. Digit Terurut (Mengecil)
         self.assertEqual(self.run_example_file("latihan_w3_3_digit_terurut.pseudo", "530"), "true")
@@ -778,7 +778,7 @@ class TestMilestone5(unittest.TestCase):
         self.assertEqual(self.run_example_file("latihan_w3_4_terurut2.pseudo", "183"), "false")
 
     def test_latihan_week4(self):
-        """Uji seluruh Latihan Soal dari Slide Minggu 4 (No. 1 s.d. 5)."""
+        """Uji seluruh Latihan Soal Minggu 4 (No. 1 s.d. 5)."""
         # 1. Transaksi
         self.assertEqual(self.run_example_file("latihan_w4_1_transaksi.pseudo", "Pensil 20 2000"), "40000")
 
@@ -802,7 +802,7 @@ class TestMilestone5(unittest.TestCase):
         )
 
     def test_latihan_week5_and_6(self):
-        """Uji seluruh Latihan Soal dari Slide Minggu 5 & 6 (No. 1 s.d. 9)."""
+        """Uji seluruh Latihan Soal Minggu 5 & 6 (No. 1 s.d. 9)."""
         # 1. Cetak Teks
         self.assertEqual(
             self.run_example_file("latihan_w5_1_cetak_teks.pseudo", "3\nHEI").splitlines(),
@@ -854,9 +854,9 @@ class TestMilestone5(unittest.TestCase):
             ["1 true", "2 false", "3 false", "4 false", "5 true"],
         )
 
-    def test_flexible_use_cases_outside_slides(self):
+    def test_flexible_use_cases_outside_examples(self):
         """
-        Uji fleksibilitas bahasa di luar soal-soal slide:
+        Uji fleksibilitas bahasa di luar soal-soal latihan:
         1. 'x<-5' tanpa spasi di dalam ekspresi tetap terbaca sebagai 'x < -5'.
         2. Program tanpa variabel di kamus (kamus kosong).
         3. Struct yang memiliki beberapa field bertipe struct lain (nested geometri) & salinan independen.
@@ -883,10 +883,10 @@ class TestMilestone5(unittest.TestCase):
         program KamusKosong
         kamus
         algoritma
-            output("Halo" + " " + "Alpro", len("Telkom"), 2 ^ 10)
+            output("Halo" + " " + "Dunia", len("Pseudo"), 2 ^ 10)
         endprogram
         """
-        self.assertEqual(execute_program(code_empty_kamus).strip(), "Halo Alpro 6 1024")
+        self.assertEqual(execute_program(code_empty_kamus).strip(), "Halo Dunia 6 1024")
 
         # 3. Komposisi struct geometri (struct garis berisi 2 struct titik) + jarak kuadrat
         code_geometry = """
@@ -996,7 +996,7 @@ class TestMilestone6Weeks9To15(unittest.TestCase):
         self.assertEqual(execute_program(tak_code, "3.09").strip(), "Very Good")
         self.assertEqual(execute_program(tak_code, "3.9").strip(), "Excellent")
 
-        # Gaya nested if di dalam else pada baris baru (Slide 5 & Tracing Slide 7)
+        # Gaya nested if di dalam else pada baris baru
         code_nested = """
         program TracingNested
         kamus

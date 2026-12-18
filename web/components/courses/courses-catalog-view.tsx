@@ -151,8 +151,8 @@ export function CoursesCatalogView() {
       label: locale === "en" ? "All Tracks" : "Semua Jalur",
     },
     {
-      id: "dasar-alpro-1",
-      label: locale === "en" ? "Alpro 1 Basics" : "Dasar Alpro 1",
+      id: "dasar-pseudocode",
+      label: locale === "en" ? "Pseudocode Basics" : "Dasar Pseudocode",
     },
     {
       id: "percabangan-perulangan",
@@ -201,7 +201,7 @@ export function CoursesCatalogView() {
           ? "Evaluation order for parentheses, not, div/mod, arithmetic, relational, and and/or per docs/SPEC.md."
           : "Urutan evaluasi tanda kurung, not, div/mod, aritmetika, relasional, hingga and/or sesuai docs/SPEC.md.",
       readTime: locale === "en" ? "5 Min Read" : "5 Menit Baca",
-      href: "/courses/dasar-alpro-1/presedensi-operator-boolean",
+      href: "/courses/dasar-pseudocode/presedensi-operator-boolean",
       icon: (
         <Layers className="h-4 w-4 text-[var(--nc-brand)] dark:text-[#5eead4]" />
       ),
@@ -218,7 +218,7 @@ export function CoursesCatalogView() {
           ? "Why -7 div 2 yields -3 (int64 truncate toward zero) while 7 / 2 always evaluates to real 3.5."
           : "Kenapa -7 div 2 menghasilkan -3 (int64 truncate menuju nol) sedangkan 7 / 2 selalu real 3.5.",
       readTime: locale === "en" ? "7 Min + Quiz" : "7 Menit + Kuis",
-      href: "/courses/dasar-alpro-1/pembagian-div-mod-vs-real",
+      href: "/courses/dasar-pseudocode/pembagian-div-mod-vs-real",
       icon: <Code2 className="h-4 w-4 text-[var(--nc-emerald-bright)]" />,
       iconBg: "border-[var(--nc-emerald)]/25 bg-[var(--nc-emerald-tint)]",
     },
@@ -260,7 +260,7 @@ export function CoursesCatalogView() {
                 text={
                   locale === "en"
                     ? "Course Catalog & Study Tracks"
-                    : "Katalog Kursus & Jalur Kuliah"
+                    : "Katalog Kursus & Jalur Belajar"
                 }
               />
             </h1>

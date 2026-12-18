@@ -1,5 +1,5 @@
 /**
- * English content for the /docs page (Pseudocode Alpro 1 language reference),
+ * English content for the /docs page (PseudoComp language reference),
  * written for complete beginners.
  *
  * Inline text supports `code`, **bold** and *italic*.
@@ -25,7 +25,7 @@ export const DOC_SECTIONS_EN: DocSection[] = [
       },
       {
         kind: "p",
-        text: "**Pseudocode** is a way of writing an algorithm in a form that looks like a programming language, yet stays simpler and easier to read. The pseudocode here follows the rules of the *Algorithms and Programming 1 (Alpro 1)* course. Unlike writing on paper, this compiler can **check** your code and **run** it like a real program.",
+        text: "**Pseudocode** is a way of writing an algorithm in a form that looks like a programming language, yet stays simpler and easier to read. Unlike writing on paper, this compiler can **check** your code and **run** it like a real program.",
       },
       {
         kind: "table",
@@ -192,7 +192,7 @@ endprogram`,
         kind: "list",
         items: [
           "`//` starts a comment that lasts until the end of the line.",
-          "`{ ... }` creates a single-line or multi-line block comment (the style used in lecture slides).",
+          "`{ ... }` creates a single-line or multi-line block comment.",
         ],
       },
       {
@@ -233,7 +233,7 @@ endprogram`,
         head: ["Type", "Used for", "Example values", "Common uses"],
         rows: [
           ["`integer`", "Whole numbers (no decimal point)", "`42`, `-5`, `0`", "age, item count, sequence number"],
-          ["`real`", "Decimal numbers", "`3.14`, `-0.5`, `2.0`", "height, GPA, temperature"],
+          ["`real`", "Decimal numbers", "`3.14`, `-0.5`, `2.0`", "height, price, temperature"],
           ["`string`", "Text (sequence of characters)", '`"Informatika"`, `"A-12"`', "name, address, message"],
           ["`char`", "Exactly one character", "`'A'`, `'k'`, `'7'`", "letter grade, initial"],
           ["`boolean`", "True or false", "`true`, `false`", "passed/failed, even/odd"],
