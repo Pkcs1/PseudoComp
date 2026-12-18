@@ -50,6 +50,9 @@ const newTestCase = (input = "", expected = ""): TestCase => ({
   expected,
 });
 
+/** Shared empty map, so hiding stale results doesn't hand the panel a new object each render. */
+const NO_TEST_RESULTS: Record<string, TestResult | undefined> = {};
+
 const TABS_STORAGE_KEY = "pseudo-editor-tabs";
 const SANDBOX_HANDOFF_KEY = "pseudo-sandbox-handoff";
 const TRACE_HANDOFF_KEY = "pseudo-trace-handoff";
@@ -217,6 +220,10 @@ export function Workspace() {
     newTestCase(DEFAULT_SAMPLE?.defaultInput ?? "", DEFAULT_SAMPLE?.expectedOutput ?? ""),
   ]);
   const [testResults, setTestResults] = useState<Record<string, TestResult | undefined>>({});
+  // The program text the current results were produced from. Once the code changes,
+  // the old outputs and statuses no longer describe it, so they are hidden.
+  const [testResultsSource, setTestResultsSource] = useState<string | null>(null);
+  const visibleTestResults = testResultsSource === code ? testResults : NO_TEST_RESULTS;
   const [runningTests, setRunningTests] = useState<Set<string>>(() => new Set());
 
   // Split sizes (percent) & window mode
@@ -569,8 +576,11 @@ export function Workspace() {
     setMobilePane("tests");
     const source = code;
     const byId = new Map(testCases.map((tc) => [tc.id, tc]));
+    // Results from an older version of the code are dropped, not mixed with new ones.
+    const sameSource = testResultsSource === source;
+    setTestResultsSource(source);
     setTestResults((prev) => {
-      const next = { ...prev };
+      const next = sameSource ? { ...prev } : {};
       for (const id of ids) delete next[id];
       return next;
     });
@@ -1021,7 +1031,7 @@ export function Workspace() {
                   >
                     <TestCasesPanel
                       cases={testCases}
-                      results={testResults}
+                      results={visibleTestResults}
                       running={runningTests}
                       onChangeCase={updateTestCase}
                       onAddCase={addTestCase}

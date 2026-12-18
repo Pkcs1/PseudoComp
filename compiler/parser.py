@@ -630,6 +630,7 @@ class Parser:
             op_tok = self.advance()
             op_str = "!=" if str(op_tok.value) == "<>" else str(op_tok.value)
             right = self.parse_add_expr()
+            self._reject_chained_comparison()
             return BinaryExpr(
                 left=left,
                 op=op_str,
@@ -649,6 +650,7 @@ class Parser:
             )
             # Lanjutkan sisa perkalian/penjumlahan di sebelah kanan jika ada (misal x<-5 * 2 + 1)
             right = self._continue_mul_and_add(neg_first)
+            self._reject_chained_comparison()
             return BinaryExpr(
                 left=left,
                 op="<",
@@ -657,6 +659,20 @@ class Parser:
                 col=op_tok.col,
             )
         return left
+
+    def _reject_chained_comparison(self) -> None:
+        """Perbandingan tidak bisa dirangkai: '1 < 2 < 3' tanpa ini gagal dengan pesan
+        "diharapkan tanda ')'" yang tidak menjelaskan masalahnya."""
+        tok = self.current()
+        if tok.type not in ("LT", "LE", "GT", "GE", "EQ", "NEQ"):
+            return
+        raise syntax_error(
+            "operator perbandingan tidak bisa dirangkai (seperti 1 < x < 10); "
+            "gabungkan dengan 'and', misalnya (1 < x) and (x < 10).",
+            tok.line,
+            tok.col,
+            self._line_text(tok.line),
+        )
 
     def _continue_mul_and_add(self, first_unary: Expr) -> Expr:
         """Melanjutkan parsing level 4 dan level 5 setelah unary pertama pada kasus 'x<-5'."""

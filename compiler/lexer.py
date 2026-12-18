@@ -121,6 +121,35 @@ def normalize_smart_quotes(source: str) -> str:
     )
 
 
+def _reject_exponent(
+    source: str, pos: int, num_str: str, start_col: int, line: int, current_line_text
+) -> None:
+    """Tolak notasi ilmiah (1e308, 2.5E-3) yang tidak ada dalam bahasa ini.
+
+    Tanpa pemeriksaan ini, huruf sesudah angka menjadi identifier nyasar dan parser
+    melaporkan kesalahan yang tidak berhubungan (misalnya "diharapkan '=' atau '<-'").
+    """
+    if pos >= len(source) or source[pos] not in "eE":
+        return
+    nxt = source[pos + 1] if pos + 1 < len(source) else ""
+    after_sign = source[pos + 2] if pos + 2 < len(source) else ""
+    if not (nxt.isdigit() or (nxt in ("+", "-") and after_sign.isdigit())):
+        return
+    end = pos + 1
+    if source[end] in "+-":
+        end += 1
+    while end < len(source) and source[end].isdigit():
+        end += 1
+    literal = num_str + source[pos:end]
+    raise syntax_error(
+        f"notasi ilmiah seperti '{literal}' tidak didukung; tulis angkanya secara lengkap "
+        "atau gunakan pangkat, misalnya 2.5 * 10.0 ^ 3.",
+        line,
+        start_col,
+        current_line_text(line),
+    )
+
+
 def tokenize(source: str) -> list[Token]:
     """
     Fungsi utama Lexer: menerima seluruh teks program dan mengembalikan list[Token].
@@ -277,6 +306,7 @@ def tokenize(source: str) -> list[Token]:
                         pos += 1
                         col += 1
                     tokens.append(Token("REAL_LIT", float(num_str), line, start_col))
+                    _reject_exponent(source, pos, num_str, start_col, line, current_line_text)
                 else:
                     raise syntax_error(
                         f"angka desimal '{num_str}.' tidak valid (harus ada angka di belakang titik).",
@@ -286,6 +316,7 @@ def tokenize(source: str) -> list[Token]:
                     )
             else:
                 tokens.append(Token("INT_LIT", int(num_str), line, start_col))
+                _reject_exponent(source, pos, num_str, start_col, line, current_line_text)
             continue
 
         # 6. Kata Kunci (Keyword) atau Nama Variabel/Program (Identifier)

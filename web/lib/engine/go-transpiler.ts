@@ -52,8 +52,34 @@ const RESERVED = new Set([
   "new", "nil", "panic", "print", "println", "real", "recover", "rune", "string", "true",
   "uint", "uint8", "uint16", "uint32", "uint64", "uintptr",
   // used by the generated program
-  "main", "fmt", "math", "powInt", "powReal", "formatReal", "scanChar",
+  "main", "fmt", "math", "powInt", "powReal", "powPecahan", "bagiReal", "bagiBulat",
+  "sisaBagi", "formatReal", "scanChar",
 ]);
+
+/** Runtime error messages shared with the interpreter, so a failing Go program says the same thing. */
+const MSG_DIV_ZERO = "pembagian dengan nol (division by zero) tidak diperbolehkan.";
+const MSG_ZERO_NEG_POW = "pembagian dengan nol (0 dipangkatkan bilangan negatif) tidak diperbolehkan.";
+const MSG_NEG_FRAC_POW = "bilangan negatif dipangkatkan pecahan tidak menghasilkan bilangan riil (real).";
+const MSG_NEG_INT_POW = "pangkat negatif pada bilangan bulat (integer) tidak menghasilkan integer.";
+const MSG_STEP_ZERO = "nilai langkah (step) pada perulangan 'for' tidak boleh 0.";
+const MSG_DOWNTO_STEP =
+  "nilai langkah (step) pada perulangan 'for ... downto' harus positif (step menyatakan besar pengurangan setiap putaran).";
+
+/** The value of a numeric literal, or of `-literal`; null for anything else. */
+function literalNumber(expr: Expr): number | null {
+  if (expr._type === "LiteralExpr" && (typeof expr.value === "number" || typeof expr.value === "bigint")) {
+    return Number(expr.value);
+  }
+  if (expr._type === "UnaryExpr" && (expr.op === "-" || expr.op === "+")) {
+    const inner = literalNumber(expr.operand);
+    if (inner === null) return null;
+    return expr.op === "-" ? -inner : inner;
+  }
+  return null;
+}
+
+/** A Go string literal holding `text` (the messages above contain no quotes or backslashes). */
+const goString = (text: string) => JSON.stringify(text);
 
 const BASE_GO_TYPE: Record<string, string> = {
   integer: "int",
@@ -92,6 +118,10 @@ class GoTranspiler {
   private imports = new Set<string>();
   private needPowInt = false;
   private needPowReal = false;
+  private needPowPecahan = false;
+  private needBagiReal = false;
+  private needBagiBulat = false;
+  private needSisaBagi = false;
   private needFormatReal = false;
   private needScanChar = false;
   private tempSeq = 0;
@@ -265,8 +295,9 @@ class GoTranspiler {
         }
         // A fractional exponent (e.g. x ^ 0.5) has no fmt-only equivalent.
         this.imports.add("math");
+        this.needPowPecahan = true;
         const r = this.convert(right, "real");
-        return { code: `math.Pow(${l.code}, ${r.code})`, type: "real", prec: PREC_ATOM };
+        return { code: `powPecahan(${l.code}, ${r.code})`, type: "real", prec: PREC_ATOM };
       }
       this.needPowInt = true;
       const l = this.convert(left, "integer");
@@ -274,8 +305,28 @@ class GoTranspiler {
       return { code: `powInt(${l.code}, ${r.code})`, type: "integer", prec: PREC_ATOM };
     }
 
+    // The interpreter stops with a runtime error on division by zero, while Go would print
+    // +Inf for reals, and refuses to compile a constant zero divisor. Only a non-zero literal
+    // divisor can use the plain operator; anything else goes through a checked helper.
+    const divisor = literalNumber(rightNode);
+    const safeDivisor = divisor !== null && divisor !== 0;
+
     if (op === "/") {
-      return make("/", this.convert(left, "real"), this.convert(right, "real"), "real");
+      const l = this.convert(left, "real");
+      const r = this.convert(right, "real");
+      if (safeDivisor) return make("/", l, r, "real");
+      this.needBagiReal = true;
+      return { code: `bagiReal(${l.code}, ${r.code})`, type: "real", prec: PREC_ATOM };
+    }
+
+    // A variable integer divisor of 0 already panics in Go; a constant 0 doesn't compile.
+    if ((op === "div" || op === "mod") && right.untyped && !safeDivisor) {
+      const l = this.convert(left, "integer");
+      const r = this.convert(right, "integer");
+      if (op === "div") this.needBagiBulat = true;
+      else this.needSisaBagi = true;
+      const fn = op === "div" ? "bagiBulat" : "sisaBagi";
+      return { code: `${fn}(${l.code}, ${r.code})`, type: "integer", prec: PREC_ATOM };
     }
 
     if (["<", "<=", ">", ">=", "==", "!="].includes(op)) {
@@ -650,6 +701,19 @@ class GoTranspiler {
       step = { code: name, type: varType, prec: PREC_ATOM };
     }
 
+    // The interpreter stops on step 0 (and on a negative step with `downto`); Go would loop
+    // forever or skip the loop silently. Check it once, before the loop, unless the step is
+    // a literal that is already fine.
+    const guards: string[] = [];
+    if (step && stmt.stepExpr) {
+      const lit = literalNumber(stmt.stepExpr);
+      const s = this.paren(step, 4);
+      if (lit === null || lit === 0) guards.push(`if ${s} == 0 {`, `\tpanic(${goString(MSG_STEP_ZERO)})`, "}");
+      if (stmt.descending && (lit === null || lit < 0)) {
+        guards.push(`if ${s} < 0 {`, `\tpanic(${goString(MSG_DOWNTO_STEP)})`, "}");
+      }
+    }
+
     const lv = loopVar;
     let post: string;
     if (!step || step.code === "1") post = stmt.descending ? `${lv}--` : `${lv}++`;
@@ -672,6 +736,7 @@ class GoTranspiler {
       this.depth++;
       hoisted.forEach((h) => this.emit(h));
     }
+    guards.forEach((g) => this.emit(g));
     if (faithful) {
       this.emit(`${v} = ${start}`);
       this.emit(`for ${lv} := ${v}; ${cond}; ${post} {`);
@@ -828,6 +893,9 @@ class GoTranspiler {
         "",
         "// powInt menghitung a pangkat b untuk bilangan bulat (b >= 0).",
         "func powInt(a, b int) int {",
+        "\tif b < 0 {",
+        `\t\tpanic(${goString(MSG_NEG_INT_POW)})`,
+        "\t}",
         "\thasil := 1",
         "\tfor ; b > 0; b >>= 1 {",
         "\t\tif b&1 == 1 {",
@@ -844,6 +912,9 @@ class GoTranspiler {
         "",
         "// powReal menghitung a pangkat b untuk bilangan real dengan pangkat bulat.",
         "func powReal(a float64, b int) float64 {",
+        "\tif a == 0 && b < 0 {",
+        `\t\tpanic(${goString(MSG_ZERO_NEG_POW)})`,
+        "\t}",
         "\tif b < 0 {",
         "\t\treturn 1 / powReal(a, -b)",
         "\t}",
@@ -855,6 +926,58 @@ class GoTranspiler {
         "\t\ta *= a",
         "\t}",
         "\treturn hasil",
+        "}"
+      );
+    }
+    if (this.needPowPecahan) {
+      this.out.push(
+        "",
+        "// powPecahan menghitung a pangkat b untuk pangkat pecahan (misalnya x ^ 0.5).",
+        "func powPecahan(a, b float64) float64 {",
+        "\tif a == 0 && b < 0 {",
+        `\t\tpanic(${goString(MSG_ZERO_NEG_POW)})`,
+        "\t}",
+        "\tif a < 0 && b != math.Trunc(b) {",
+        `\t\tpanic(${goString(MSG_NEG_FRAC_POW)})`,
+        "\t}",
+        "\treturn math.Pow(a, b)",
+        "}"
+      );
+    }
+    if (this.needBagiReal) {
+      this.out.push(
+        "",
+        "// bagiReal membagi dua bilangan real dan berhenti jika pembaginya 0,",
+        "// sama seperti interpreter pseudocode (Go sendiri akan menghasilkan +Inf).",
+        "func bagiReal(a, b float64) float64 {",
+        "\tif b == 0 {",
+        `\t\tpanic(${goString(MSG_DIV_ZERO)})`,
+        "\t}",
+        "\treturn a / b",
+        "}"
+      );
+    }
+    if (this.needBagiBulat) {
+      this.out.push(
+        "",
+        "// bagiBulat menghitung a div b dan berhenti jika pembaginya 0.",
+        "func bagiBulat(a, b int) int {",
+        "\tif b == 0 {",
+        `\t\tpanic(${goString(MSG_DIV_ZERO)})`,
+        "\t}",
+        "\treturn a / b",
+        "}"
+      );
+    }
+    if (this.needSisaBagi) {
+      this.out.push(
+        "",
+        "// sisaBagi menghitung a mod b dan berhenti jika pembaginya 0.",
+        "func sisaBagi(a, b int) int {",
+        "\tif b == 0 {",
+        `\t\tpanic(${goString(MSG_DIV_ZERO)})`,
+        "\t}",
+        "\treturn a % b",
         "}"
       );
     }

@@ -308,6 +308,33 @@ export function tokenize(source: string, errors?: PseudoError[]): Token[] {
 
     // 5. Numbers (Integer / Real)
     if (isDigit(ch)) {
+      // Scientific notation (1e308, 2.5E-3) isn't part of the language. Without this check
+      // the letters after the number become a stray identifier and the parser reports
+      // something unrelated (for example "expected '=' or '<-'").
+      const reportExponent = (startCol: number) => {
+        const next = normalized[pos + 1] ?? "";
+        const afterSign = normalized[pos + 2] ?? "";
+        const isExponent =
+          (normalized[pos] === "e" || normalized[pos] === "E") &&
+          (isDigit(next) || ((next === "+" || next === "-") && isDigit(afterSign)));
+        if (!isExponent) return;
+        let end = pos + 1;
+        if (normalized[end] === "+" || normalized[end] === "-") end++;
+        while (end < length && isDigit(normalized[end])) end++;
+        const literal = normalized.slice(pos - (col - startCol), end);
+        report(
+          syntaxError(
+            `notasi ilmiah seperti '${literal}' tidak didukung; tulis angkanya secara lengkap atau gunakan pangkat, misalnya 2.5 * 10.0 ^ 3.`,
+            line,
+            startCol,
+            currentLineText(line)
+          )
+        );
+        // Skip the exponent so it doesn't cause a second, misleading error.
+        col += end - pos;
+        pos = end;
+      };
+
       const startCol = col;
       let numStr = "";
       while (pos < length && isDigit(normalized[pos])) {
@@ -332,6 +359,7 @@ export function tokenize(source: string, errors?: PseudoError[]): Token[] {
             line,
             col: startCol,
           });
+          reportExponent(startCol);
         } else {
           report(
             syntaxError(
@@ -357,6 +385,7 @@ export function tokenize(source: string, errors?: PseudoError[]): Token[] {
           line,
           col: startCol,
         });
+        reportExponent(startCol);
       }
       continue;
     }
