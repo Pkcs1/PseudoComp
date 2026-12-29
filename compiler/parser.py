@@ -42,7 +42,7 @@ from .ast_nodes import (
     WhileStmt,
 )
 from .errors import syntax_error
-from .lexer import Token
+from .lexer import KEYWORDS, Token
 
 
 BASE_TYPE_TOKENS = {
@@ -102,6 +102,24 @@ class Parser:
         if 1 <= line_no <= len(self.source_lines):
             return self.source_lines[line_no - 1]
         return ""
+
+    def check_keyword_case(self) -> None:
+        """
+        Kata kunci wajib huruf kecil. Tolak penulisan seperti 'Program', 'If', atau 'ENDIF'
+        sebelum parsing, supaya pesannya jelas dan menunjuk ke baris yang benar.
+        """
+        for tok in self.tokens:
+            if tok.type != "IDENTIFIER":
+                continue
+            word = str(tok.value)
+            lower = word.lower()
+            if lower != word and lower in KEYWORDS:
+                raise syntax_error(
+                    f"kata kunci harus ditulis dengan huruf kecil: gunakan '{lower}', bukan '{word}'.",
+                    tok.line,
+                    tok.col,
+                    self._line_text(tok.line),
+                )
 
     def parse_type_name(self, context_msg: str = "sesudah ':'") -> tuple[str, Token]:
         """Membaca nama tipe data (bisa tipe dasar seperti integer/real atau nama tipe bentukan)."""
@@ -810,4 +828,5 @@ class Parser:
 def parse(tokens: list[Token], source: str) -> Program:
     """Fungsi pembantu untuk menjalankan Parser."""
     parser = Parser(tokens, source.splitlines())
+    parser.check_keyword_case()
     return parser.parse_program()

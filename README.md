@@ -78,7 +78,7 @@ Optional: `pip install -e .` adds a `pseudo` command.
 
 ## 📖 Language guide
 
-Keywords are case-insensitive. Comments use `// ...` or `{ ... }`.
+Keywords must be lowercase. Comments use `// ...` or `{ ... }`.
 
 ### Program skeleton
 
