@@ -1256,6 +1256,37 @@ class TestClearerSyntaxErrors(unittest.TestCase):
         code = "program Tes\nkamus\nalgoritma\n    output((1 < 2) and (2 < 3))\nendprogram"
         self.assertEqual(execute_program(code), "true\n")
 
+    def test_miscased_keyword_is_named_on_its_line(self):
+        code = (
+            "program Tes\nkamus\n    x : integer\nalgoritma\n    x <- 1\n"
+            "    if x == 1 then\n        output(x)\n    endif\nendprogram"
+        )
+        cases = [
+            ("program", "Program", 1, 1),
+            ("if x", "If x", 6, 5),
+            ("output", "Output", 7, 9),
+            ("endif", "ENDIF", 8, 5),
+        ]
+        for old, new, line, col in cases:
+            word = new.split()[0]
+            with self.subTest(word=word):
+                source = code.replace(old, new, 1)
+                with self.assertRaises(PseudoError) as ctx:
+                    execute_program(source)
+                err = ctx.exception
+                self.assertEqual(err.category, KATEGORI_SINTAKS)
+                self.assertEqual(
+                    err.message,
+                    "kata kunci harus ditulis dengan huruf kecil: "
+                    f"gunakan '{word.lower()}', bukan '{word}'.",
+                )
+                self.assertEqual((err.line, err.col), (line, col))
+                self.assertEqual(err.source_line, source.splitlines()[line - 1])
+
+    def test_capitalised_names_still_work(self):
+        code = "program Tes\nkamus\n    Total : integer\nalgoritma\n    Total <- 5\n    output(Total)\nendprogram"
+        self.assertEqual(execute_program(code), "5\n")
+
 
 if __name__ == "__main__":
     unittest.main()
