@@ -34,6 +34,10 @@ export interface UserProgressState {
   quizAnswers: Record<string, QuizAnswerRecord>;
   flashQuizScore?: FlashQuizScoreRecord;
   activeDays: string[];
+  /** Math Syntax track. Kept apart from problem ids; missing in older saves. */
+  mathSolvedIds: string[];
+  mathStarredIds: string[];
+  mathDrafts: Record<string, string>;
 }
 
 export type SubmissionRecordInput = Omit<SubmissionRecord, "id" | "timestamp"> & {
@@ -66,6 +70,9 @@ export const EMPTY_PROGRESS: UserProgressState = Object.freeze({
   completedLessons: [],
   quizAnswers: {},
   activeDays: [],
+  mathSolvedIds: [],
+  mathStarredIds: [],
+  mathDrafts: {},
 });
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -114,17 +121,20 @@ function normalizeSubmissionRecord(raw: unknown): SubmissionRecord | null {
   };
 }
 
-function normalizeProgress(raw: unknown): UserProgressState {
-  if (!isRecord(raw)) return EMPTY_PROGRESS;
-
+function normalizeDrafts(input: unknown): Record<string, string> {
   const drafts: Record<string, string> = {};
-  if (isRecord(raw.drafts)) {
-    for (const [problemId, code] of Object.entries(raw.drafts)) {
-      if (problemId && typeof code === "string") {
-        drafts[problemId] = code;
+  if (isRecord(input)) {
+    for (const [id, text] of Object.entries(input)) {
+      if (id && typeof text === "string") {
+        drafts[id] = text;
       }
     }
   }
+  return drafts;
+}
+
+function normalizeProgress(raw: unknown): UserProgressState {
+  if (!isRecord(raw)) return EMPTY_PROGRESS;
 
   const submissions: Record<string, SubmissionRecord[]> = {};
   if (isRecord(raw.submissions)) {
@@ -179,12 +189,15 @@ function normalizeProgress(raw: unknown): UserProgressState {
     version: 2,
     solvedIds: uniqueStrings(raw.solvedIds),
     starredIds: uniqueStrings(raw.starredIds),
-    drafts,
+    drafts: normalizeDrafts(raw.drafts),
     submissions,
     completedLessons: uniqueStrings(raw.completedLessons),
     quizAnswers,
     ...(flashQuizScore ? { flashQuizScore } : {}),
     activeDays: normalizeActiveDays(raw.activeDays),
+    mathSolvedIds: uniqueStrings(raw.mathSolvedIds),
+    mathStarredIds: uniqueStrings(raw.mathStarredIds),
+    mathDrafts: normalizeDrafts(raw.mathDrafts),
   };
 }
 
@@ -387,6 +400,44 @@ export function clearDraft(problemId: string): void {
   });
 }
 
+/** Mark a Math Syntax exercise solved and record today's study activity. */
+export function markMathSolved(exerciseId: string): void {
+  if (!exerciseId) return;
+  updateProgress((prev) => ({
+    ...prev,
+    mathSolvedIds: prev.mathSolvedIds.includes(exerciseId)
+      ? prev.mathSolvedIds
+      : [...prev.mathSolvedIds, exerciseId],
+    activeDays: withActiveDay(prev.activeDays),
+  }));
+}
+
+/** Toggle star/bookmark state for a Math Syntax exercise. */
+export function toggleMathStarred(exerciseId: string): void {
+  if (!exerciseId) return;
+  updateProgress((prev) => ({
+    ...prev,
+    mathStarredIds: prev.mathStarredIds.includes(exerciseId)
+      ? prev.mathStarredIds.filter((id) => id !== exerciseId)
+      : [...prev.mathStarredIds, exerciseId],
+  }));
+}
+
+/** Persist a Math Syntax answer draft locally. */
+export function saveMathDraft(exerciseId: string, answer: string): void {
+  if (!exerciseId) return;
+  updateProgress((prev) => {
+    if (prev.mathDrafts[exerciseId] === answer) return prev;
+    return {
+      ...prev,
+      mathDrafts: {
+        ...prev.mathDrafts,
+        [exerciseId]: answer,
+      },
+    };
+  });
+}
+
 /** Mark a course lesson complete and record today's study activity. */
 export function markLessonComplete(lessonKey: string): void {
   if (!lessonKey) return;
@@ -487,14 +538,21 @@ export function importProgressJson(raw: string): ImportProgressResult {
     return { ok: false, error: "Versi skema progres tidak didukung (dibutuhkan version: 2)." };
   }
 
-  const arrayFields = ["solvedIds", "starredIds", "completedLessons", "activeDays"] as const;
+  const arrayFields = [
+    "solvedIds",
+    "starredIds",
+    "completedLessons",
+    "activeDays",
+    "mathSolvedIds",
+    "mathStarredIds",
+  ] as const;
   for (const field of arrayFields) {
     if (parsed[field] !== undefined && !Array.isArray(parsed[field])) {
       return { ok: false, error: `Field "${field}" harus berupa array.` };
     }
   }
 
-  const objectFields = ["drafts", "submissions", "quizAnswers"] as const;
+  const objectFields = ["drafts", "submissions", "quizAnswers", "mathDrafts"] as const;
   for (const field of objectFields) {
     if (parsed[field] !== undefined && !isRecord(parsed[field])) {
       return { ok: false, error: `Field "${field}" harus berupa objek.` };

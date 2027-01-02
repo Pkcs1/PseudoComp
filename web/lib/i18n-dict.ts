@@ -387,6 +387,72 @@ export interface I18nDictionary {
       explanationLabel: string;
     };
   };
+  mathSyntax: {
+    title: string;
+    algorithmTrack: string;
+    trackSwitchLabel: string;
+    subtitle: string;
+    openGuide: string;
+    minutes: string;
+    exercise: {
+      progressLabel: string;
+      exerciseLabel: string;
+      kinds: {
+        type: string;
+        fix: string;
+        solve: string;
+      };
+      star: string;
+      brokenLabel: string;
+      editBroken: string;
+      targetLabel: string;
+      questionLabel: string;
+      answerLabel: string;
+      placeholder: string;
+      previewLabel: string;
+      previewEmpty: string;
+      previewPending: string;
+      variablesLabel: string;
+      noVariables: string;
+      check: string;
+      hint: string;
+      showAnswer: string;
+      modelAnswer: string;
+      showAnswerNote: string;
+      nextSet: string;
+      backToSets: string;
+    };
+    timer: {
+      label: string;
+      remaining: string;
+      offer: string;
+      optional: string;
+      start: string;
+      stop: string;
+      restart: string;
+      timeUp: string;
+      stopped: string;
+      allSolved: string;
+      correct: string;
+      seeSummary: string;
+      summaryTitle: string;
+      timeUsed: string;
+      keepGoing: string;
+      itemSolved: string;
+      itemOpen: string;
+    };
+    docs: {
+      tab: string;
+      title: string;
+      subtitle: string;
+      practiceCta: string;
+      contents: string;
+      avoid: string;
+      officialIntro: string;
+      officialLink: string;
+      newTab: string;
+    };
+  };
   commandPalette: {
     placeholder: string;
     empty: string;
@@ -854,6 +920,75 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
         explanationLabel: "Penjelasan",
       },
     },
+    mathSyntax: {
+      title: "Sintaks Matematika",
+      algorithmTrack: "Algoritma",
+      trackSwitchLabel: "Pilih jalur latihan",
+      subtitle:
+        "Latihan mengetik jawaban matematika dalam sintaks STACK, dari perkalian sampai integral.",
+      openGuide: "Panduan sintaks",
+      minutes: "menit",
+      exercise: {
+        progressLabel: "Daftar soal dalam set ini",
+        exerciseLabel: "Soal",
+        kinds: {
+          type: "Ketik rumus",
+          fix: "Perbaiki jawaban",
+          solve: "Hitung",
+        },
+        star: "Tandai bintang",
+        brokenLabel: "Jawaban yang perlu diperbaiki",
+        editBroken: "Salin ke kolom jawaban",
+        targetLabel: "Rumus yang dimaksud",
+        questionLabel: "Soal",
+        answerLabel: "Jawabanmu",
+        placeholder: "Ketik dalam sintaks STACK",
+        previewLabel: "Jawabanmu terbaca sebagai",
+        previewEmpty: "Pratinjau muncul saat kamu mulai mengetik.",
+        previewPending: "Belum lengkap, lanjutkan mengetik.",
+        variablesLabel: "Variabel yang ditemukan:",
+        noVariables: "tidak ada",
+        check: "Periksa",
+        hint: "Petunjuk",
+        showAnswer: "Tampilkan jawaban",
+        modelAnswer: "Contoh jawaban",
+        showAnswerNote:
+          "Soal ini belum dihitung selesai. Ketik jawabannya sendiri untuk menyelesaikannya.",
+        nextSet: "Set berikutnya",
+        backToSets: "Kembali ke daftar set",
+      },
+      timer: {
+        label: "Pengatur waktu",
+        remaining: "Sisa waktu",
+        offer: "Mau berlatih dengan waktu",
+        optional: "Ini opsional.",
+        start: "Mulai waktu",
+        stop: "Selesai",
+        restart: "Ulangi waktu",
+        timeUp: "Waktu habis.",
+        stopped: "Waktu dihentikan.",
+        allSolved: "Semua soal selesai!",
+        correct: "benar",
+        seeSummary: "Lihat ringkasan",
+        summaryTitle: "Ringkasan latihan berwaktu",
+        timeUsed: "waktu terpakai",
+        keepGoing: "Kamu tetap bisa melanjutkan soal yang tersisa.",
+        itemSolved: "Benar",
+        itemOpen: "Belum",
+      },
+      docs: {
+        tab: "Sintaks Matematika",
+        title: "Panduan Sintaks Matematika",
+        subtitle:
+          "Cara mengetik jawaban matematika dalam sintaks STACK, lengkap dengan hasil bacaannya.",
+        practiceCta: "Mulai latihan",
+        contents: "Daftar isi",
+        avoid: "Hindari",
+        officialIntro: "Ingin membaca lebih lanjut?",
+        officialLink: "Panduan resmi STACK",
+        newTab: "dibuka di tab baru",
+      },
+    },
     commandPalette: {
       placeholder: "Ketik perintah, judul soal, topik, atau contoh...",
       empty: "Tidak ada hasil yang cocok.",
@@ -1319,6 +1454,72 @@ export const I18N_DICT: Record<Locale, I18nDictionary> = {
         finishQuiz: "See Final Score",
         retakeQuiz: "Retake Quiz",
         explanationLabel: "Explanation",
+      },
+    },
+    mathSyntax: {
+      title: "Math Syntax",
+      algorithmTrack: "Algorithm",
+      trackSwitchLabel: "Choose a practice track",
+      subtitle: "Practise typing maths answers in STACK syntax, from multiplication to integrals.",
+      openGuide: "Syntax guide",
+      minutes: "min",
+      exercise: {
+        progressLabel: "Exercises in this set",
+        exerciseLabel: "Exercise",
+        kinds: {
+          type: "Type the formula",
+          fix: "Fix the answer",
+          solve: "Solve",
+        },
+        star: "Star this exercise",
+        brokenLabel: "Answer to fix",
+        editBroken: "Copy into the answer box",
+        targetLabel: "Intended formula",
+        questionLabel: "Question",
+        answerLabel: "Your answer",
+        placeholder: "Type in STACK syntax",
+        previewLabel: "Your answer is read as",
+        previewEmpty: "The preview appears once you start typing.",
+        previewPending: "Not complete yet, keep typing.",
+        variablesLabel: "Variables found:",
+        noVariables: "none",
+        check: "Check",
+        hint: "Hint",
+        showAnswer: "Show answer",
+        modelAnswer: "Model answer",
+        showAnswerNote: "This does not count as solved. Type the answer yourself to solve it.",
+        nextSet: "Next set",
+        backToSets: "Back to all sets",
+      },
+      timer: {
+        label: "Timer",
+        remaining: "Time left",
+        offer: "Want to practise against the clock",
+        optional: "It is optional.",
+        start: "Start timer",
+        stop: "Finish",
+        restart: "Restart timer",
+        timeUp: "Time is up.",
+        stopped: "Timer stopped.",
+        allSolved: "Every exercise solved!",
+        correct: "correct",
+        seeSummary: "See the summary",
+        summaryTitle: "Timed practice summary",
+        timeUsed: "time used",
+        keepGoing: "You can still carry on with the rest.",
+        itemSolved: "Correct",
+        itemOpen: "Not yet",
+      },
+      docs: {
+        tab: "Math Syntax",
+        title: "Math Syntax Guide",
+        subtitle: "How to type maths answers in STACK syntax, and how each one is read.",
+        practiceCta: "Start practising",
+        contents: "Contents",
+        avoid: "Avoid",
+        officialIntro: "Want to read more?",
+        officialLink: "Official STACK guide",
+        newTab: "opens in a new tab",
       },
     },
     commandPalette: {
