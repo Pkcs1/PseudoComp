@@ -1,22 +1,24 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   Award,
   BookOpen,
-  Check,
   CheckCircle2,
   ChevronRight,
   CircleX,
-  Copy,
   Info,
   Lightbulb,
   RotateCcw,
   Search,
+  Sigma,
   TriangleAlert,
   Zap,
 } from "lucide-react";
+import { CopyButton } from "@/components/docs/copy-button";
+import { MathDocs } from "@/components/math-syntax/math-docs";
 import { AppShell } from "@/components/shell";
 import { MaskText } from "@/components/shell/mask-text";
 import { getLocalizedFlashQuiz } from "@/lib/curriculum";
@@ -26,7 +28,7 @@ import { saveFlashQuizScore, useProgress } from "@/lib/progress-store";
 import { TOKEN_STYLE, tokenizeLine } from "@/lib/syntax-highlighter";
 import { cn } from "@/lib/utils";
 
-type DocsMode = "cheatsheet" | "quiz";
+type DocsMode = "cheatsheet" | "quiz" | "math";
 
 interface SpecChapter {
   id: string;
@@ -266,39 +268,6 @@ function CodeLines({ code, compact = false }: { code: string; compact?: boolean 
   );
 }
 
-function CopyButton({ text, label }: { text: string; label?: string }) {
-  const t = useT();
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch {
-      // clipboard unavailable
-    }
-  };
-  return (
-    <button
-      type="button"
-      onClick={copy}
-      className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[var(--nc-border)] bg-[var(--nc-bg-interactive)] px-2 py-0.5 font-mono text-[11px] text-[var(--nc-fg-secondary)] transition-colors hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
-    >
-      {copied ? (
-        <>
-          <Check className="h-3 w-3 text-[var(--nc-emerald)]" />
-          <span className="text-[var(--nc-emerald-bright)]">{t.common.copied}</span>
-        </>
-      ) : (
-        <>
-          <Copy className="h-3 w-3" />
-          <span>{label ?? t.common.copy}</span>
-        </>
-      )}
-    </button>
-  );
-}
-
 function CodeExample({ example, isEn }: { example: DocExample; isEn: boolean }) {
   const hasOutput = example.output !== undefined;
   return (
@@ -520,13 +489,34 @@ function sectionText(section: DocSection): string {
   return parts.join(" ").toLowerCase();
 }
 
+/**
+ * Reports ?tab= to the page. It sits in its own Suspense boundary because reading
+ * the URL would otherwise take the whole page out of the static HTML.
+ */
+function DocsTabFromUrl({ onChange }: { onChange: (tab: string | null) => void }) {
+  const tab = useSearchParams().get("tab");
+  useEffect(() => {
+    onChange(tab);
+  }, [tab, onChange]);
+  return null;
+}
+
 export function DocsView() {
   const locale = useLocale();
   const isEn = locale === "en";
   const t = useT();
   const progress = useProgress();
 
-  const [mode, setMode] = useState<DocsMode>("cheatsheet");
+  const [localMode, setLocalMode] = useState<Exclude<DocsMode, "math">>("cheatsheet");
+  const [urlTab, setUrlTab] = useState<string | null>(null);
+  const mode: DocsMode = urlTab === "math" ? "math" : localMode;
+  const setMode = (next: DocsMode) => {
+    if (next !== "math") setLocalMode(next);
+    if ((next === "math") === (urlTab === "math")) return;
+    const tab = next === "math" ? "math" : null;
+    setUrlTab(tab);
+    window.history.pushState(null, "", tab ? `/docs?tab=${tab}` : "/docs");
+  };
   const [activeChapterId, setActiveChapterId] = useState<string>(SPEC_CHAPTERS[0].id);
   const [showAllChapters, setShowAllChapters] = useState(false);
   const [chapterQuery, setChapterQuery] = useState("");
@@ -631,6 +621,9 @@ export function DocsView() {
 
   return (
     <AppShell activeNav="docs" ctaSlot={ctaButton}>
+      <Suspense fallback={null}>
+        <DocsTabFromUrl onChange={setUrlTab} />
+      </Suspense>
       <div className="mx-auto flex w-full max-w-[1440px] flex-col lg:flex-row">
         {/* Left Reference Sidebar (Desktop lg+) */}
         <aside className="hidden w-[264px] shrink-0 border-r border-[var(--nc-border-subtle)] bg-[var(--nc-bg-panel)] lg:block">
@@ -683,6 +676,20 @@ export function DocsView() {
                     15 {locale === "en" ? "Qs" : "Soal"}
                   </span>
                 </button>
+
+                <button
+                  type="button"
+                  onClick={() => setMode("math")}
+                  className={cn(
+                    "nc-press flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors",
+                    mode === "math"
+                      ? "bg-[var(--nc-brand)] text-white shadow-xs"
+                      : "border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] text-[var(--nc-fg-secondary)] hover:border-[var(--nc-border-strong)] hover:text-[var(--nc-fg)]"
+                  )}
+                >
+                  <Sigma className="h-4 w-4 shrink-0" />
+                  <span>{t.mathSyntax.docs.tab}</span>
+                </button>
               </div>
 
               {/* BAB SPESIFIKASI (1-7) */}
@@ -724,7 +731,7 @@ export function DocsView() {
         <div className="min-w-0 flex-1 px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
           {/* Mobile Top Mode Switcher (< lg) */}
           <div className="mb-5 space-y-2.5 lg:hidden">
-            <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] p-1 text-xs font-semibold">
+            <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] p-1 text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => setMode("cheatsheet")}
@@ -748,6 +755,18 @@ export function DocsView() {
                 )}
               >
                 {t.docs.tabs.flashQuiz} (15)
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("math")}
+                className={cn(
+                  "cursor-pointer rounded-lg py-2 transition-colors",
+                  mode === "math"
+                    ? "bg-[var(--nc-brand)] text-white"
+                    : "text-[var(--nc-fg-muted)]"
+                )}
+              >
+                {t.mathSyntax.docs.tab}
               </button>
             </div>
           </div>
@@ -1525,6 +1544,8 @@ p2 = p1 // value copy Go`}
             </div>
           ) : null}
 
+          {/* MODE 3: SINTAKS MATEMATIKA */}
+          {mode === "math" ? <MathDocs /> : null}
           </div>
         </div>
       </div>

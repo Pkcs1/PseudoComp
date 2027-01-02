@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -16,10 +17,12 @@ import {
   RotateCcw,
   Search,
   Shuffle,
+  Sigma,
   Star,
   Table2,
   X,
 } from "lucide-react";
+import { MathSetList } from "@/components/math-syntax/math-set-list";
 import { AppShell } from "@/components/shell/app-shell";
 import {
   TOPIC_GROUPS,
@@ -29,12 +32,14 @@ import {
   type TopicCode,
 } from "@/lib/curriculum";
 import { useLocale, useT } from "@/lib/locale";
+import { MATH_SETS } from "@/lib/math-syntax/sets";
 import {
   toggleSolvedManual,
   toggleStarred,
   useProgress,
 } from "@/lib/progress-store";
 
+type PracticeTrack = "algorithm" | "math";
 type DifficultyFilter = "all" | Difficulty;
 type StatusFilter = "all" | "solved" | "unsolved";
 
@@ -83,12 +88,88 @@ function DifficultyBadge({
   );
 }
 
+/** Collapsible sidebar section for one practice track. */
+function TrackGroup({
+  id,
+  icon,
+  label,
+  active,
+  open,
+  onToggle,
+  children,
+}: {
+  id: string;
+  icon: ReactNode;
+  label: string;
+  active: boolean;
+  open: boolean;
+  onToggle: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <div>
+      <h2>
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={open}
+          aria-controls={id}
+          className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-2.5 py-2.5 text-left text-[13px] font-bold transition-colors hover:bg-[var(--nc-bg-interactive)] ${
+            active ? "text-[var(--nc-fg)]" : "text-[var(--nc-fg-muted)]"
+          }`}
+        >
+          <span className="flex items-center gap-2">
+            {icon}
+            <span>{label}</span>
+          </span>
+          <ChevronDown
+            className={`h-4 w-4 shrink-0 text-[var(--nc-fg-muted)] transition-transform duration-200 ${
+              open ? "rotate-180" : ""
+            }`}
+          />
+        </button>
+      </h2>
+      <div id={id} className="nc-accordion-grid" data-open={open} inert={!open}>
+        <div className="nc-accordion-inner">
+          <div className="px-0.5 pt-2 pb-1">{children}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function PracticeView() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const locale = useLocale();
   const t = useT();
   const progress = useProgress();
+
+  const track: PracticeTrack =
+    searchParams.get("track") === "math" ? "math" : "algorithm";
+  // Only the group of the current track can be open.
+  const [groupCollapsed, setGroupCollapsed] = useState(false);
+
+  const selectTrack = (next: PracticeTrack) => {
+    setGroupCollapsed(false);
+    if (next === track) return;
+    const params = new URLSearchParams(searchParams.toString());
+    if (next === "math") {
+      params.set("track", "math");
+    } else {
+      params.delete("track");
+    }
+    const query = params.toString();
+    window.history.pushState(null, "", query ? `/practice?${query}` : "/practice");
+  };
+
+  const toggleGroup = (group: PracticeTrack) => {
+    if (group === track && !groupCollapsed) {
+      setGroupCollapsed(true);
+    } else {
+      selectTrack(group);
+    }
+  };
 
   const initialTopic = parseTopicParam(searchParams.get("topic"));
 
@@ -269,6 +350,19 @@ export function PracticeView() {
     return t.common.hard;
   };
 
+  const trackTabs: Array<{ id: PracticeTrack; label: string; icon: ReactNode }> = [
+    {
+      id: "algorithm",
+      label: t.mathSyntax.algorithmTrack,
+      icon: <Code2 className="h-4 w-4 shrink-0" aria-hidden="true" />,
+    },
+    {
+      id: "math",
+      label: t.mathSyntax.title,
+      icon: <Sigma className="h-4 w-4 shrink-0" aria-hidden="true" />,
+    },
+  ];
+
   return (
     <AppShell activeNav="practice">
       <div className="flex min-h-[calc(100dvh-3.5rem)] w-full">
@@ -277,93 +371,159 @@ export function PracticeView() {
           aria-label={locale === "en" ? "Practice tracks" : "Jalur latihan"}
           className="hidden w-[272px] shrink-0 flex-col justify-between border-r border-[var(--nc-border-subtle)] bg-[var(--nc-bg-elevated-0)] p-4 lg:flex"
         >
-          <div className="space-y-6">
-            {/* FILTER CEPAT */}
-            <div>
-              <h2 className="mb-2.5 px-2 text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--nc-fg-muted)]">
-                {locale === "en" ? "Quick Filters" : "Filter Cepat"}
-              </h2>
-              <div className="space-y-1">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setStatusFilter((prev) =>
-                      prev === "unsolved" ? "all" : "unsolved"
-                    )
-                  }
-                  className={`nc-press flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
-                    statusFilter === "unsolved"
-                      ? "bg-[var(--nc-bg-interactive)] font-semibold text-[var(--nc-fg)] ring-1 ring-[var(--nc-border-strong)]"
-                      : "text-[var(--nc-fg-secondary)] hover:bg-[var(--nc-bg-interactive)]/70 hover:text-[var(--nc-fg)]"
-                  }`}
-                >
-                  <span className="flex items-center gap-2">
-                    <Circle className="h-3.5 w-3.5 text-[var(--nc-fg-muted)]" />
-                    <span>
-                      {locale === "en" ? "Unsolved" : "Belum Selesai"}
+          <div className="space-y-2">
+            <TrackGroup
+              id="practice-group-algorithm"
+              icon={trackTabs[0].icon}
+              label={trackTabs[0].label}
+              active={track === "algorithm"}
+              open={track === "algorithm" && !groupCollapsed}
+              onToggle={() => toggleGroup("algorithm")}
+            >
+              {/* FILTER CEPAT */}
+              <div>
+                <h3 className="mb-2.5 px-2 text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--nc-fg-muted)]">
+                  {locale === "en" ? "Quick Filters" : "Filter Cepat"}
+                </h3>
+                <div className="space-y-1">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setStatusFilter((prev) =>
+                        prev === "unsolved" ? "all" : "unsolved"
+                      )
+                    }
+                    className={`nc-press flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
+                      statusFilter === "unsolved"
+                        ? "bg-[var(--nc-bg-interactive)] font-semibold text-[var(--nc-fg)] ring-1 ring-[var(--nc-border-strong)]"
+                        : "text-[var(--nc-fg-secondary)] hover:bg-[var(--nc-bg-interactive)]/70 hover:text-[var(--nc-fg)]"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2">
+                      <Circle className="h-3.5 w-3.5 text-[var(--nc-fg-muted)]" />
+                      <span>
+                        {locale === "en" ? "Unsolved" : "Belum Selesai"}
+                      </span>
                     </span>
-                  </span>
-                  <span className="font-mono text-[11px] tabular-nums text-[var(--nc-fg-muted)]">
-                    {trackStats.unsolved}
-                  </span>
-                </button>
+                    <span className="font-mono text-[11px] tabular-nums text-[var(--nc-fg-muted)]">
+                      {trackStats.unsolved}
+                    </span>
+                  </button>
 
-                <button
-                  type="button"
-                  onClick={() => setStarredOnly((prev) => !prev)}
-                  className={`nc-press flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
-                    starredOnly
-                      ? "bg-[var(--nc-medium-bg)] font-semibold text-[var(--nc-medium)] ring-1 ring-[var(--nc-medium)]/40"
-                      : "text-[var(--nc-fg-secondary)] hover:bg-[var(--nc-bg-interactive)]/70 hover:text-[var(--nc-fg)]"
-                  }`}
-                >
-                  <span className="flex items-center gap-2">
-                    <Star
-                      className={`h-3.5 w-3.5 ${
-                        starredOnly
-                          ? "fill-current text-[var(--nc-medium)]"
-                          : "text-[var(--nc-medium)]"
-                      }`}
-                    />
-                    <span>
-                      {locale === "en" ? "Starred" : "Ditandai Bintang"}
+                  <button
+                    type="button"
+                    onClick={() => setStarredOnly((prev) => !prev)}
+                    className={`nc-press flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
+                      starredOnly
+                        ? "bg-[var(--nc-medium-bg)] font-semibold text-[var(--nc-medium)] ring-1 ring-[var(--nc-medium)]/40"
+                        : "text-[var(--nc-fg-secondary)] hover:bg-[var(--nc-bg-interactive)]/70 hover:text-[var(--nc-fg)]"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2">
+                      <Star
+                        className={`h-3.5 w-3.5 ${
+                          starredOnly
+                            ? "fill-current text-[var(--nc-medium)]"
+                            : "text-[var(--nc-medium)]"
+                        }`}
+                      />
+                      <span>
+                        {locale === "en" ? "Starred" : "Ditandai Bintang"}
+                      </span>
                     </span>
-                  </span>
-                  <span className="font-mono text-[11px] tabular-nums text-[var(--nc-fg-muted)]">
-                    {trackStats.starred}
-                  </span>
-                </button>
+                    <span className="font-mono text-[11px] tabular-nums text-[var(--nc-fg-muted)]">
+                      {trackStats.starred}
+                    </span>
+                  </button>
 
-                <button
-                  type="button"
-                  onClick={() => setGoReadyOnly((prev) => !prev)}
-                  className={`nc-press flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
-                    goReadyOnly
-                      ? "bg-sky-500/15 font-semibold text-sky-600 ring-1 ring-sky-500/35 dark:text-sky-400"
-                      : "text-[var(--nc-fg-secondary)] hover:bg-[var(--nc-bg-interactive)]/70 hover:text-[var(--nc-fg)]"
-                  }`}
-                >
-                  <span className="flex items-center gap-2">
-                    <Code2 className="h-3.5 w-3.5 text-sky-500 dark:text-sky-400" />
-                    <span>
-                      {locale === "en"
-                        ? "Go Transpile Ready"
-                        : "Siap Transpilasi Go"}
+                  <button
+                    type="button"
+                    onClick={() => setGoReadyOnly((prev) => !prev)}
+                    className={`nc-press flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
+                      goReadyOnly
+                        ? "bg-sky-500/15 font-semibold text-sky-600 ring-1 ring-sky-500/35 dark:text-sky-400"
+                        : "text-[var(--nc-fg-secondary)] hover:bg-[var(--nc-bg-interactive)]/70 hover:text-[var(--nc-fg)]"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2">
+                      <Code2 className="h-3.5 w-3.5 text-sky-500 dark:text-sky-400" />
+                      <span>
+                        {locale === "en"
+                          ? "Go Transpile Ready"
+                          : "Siap Transpilasi Go"}
+                      </span>
                     </span>
-                  </span>
-                  <span className="font-mono text-[11px] tabular-nums text-[var(--nc-fg-muted)]">
-                    {localizedProblems.length}
-                  </span>
-                </button>
+                    <span className="font-mono text-[11px] tabular-nums text-[var(--nc-fg-muted)]">
+                      {localizedProblems.length}
+                    </span>
+                  </button>
+                </div>
               </div>
-            </div>
-          </div>
+            </TrackGroup>
 
+            <TrackGroup
+              id="practice-group-math"
+              icon={trackTabs[1].icon}
+              label={trackTabs[1].label}
+              active={track === "math"}
+              open={track === "math" && !groupCollapsed}
+              onToggle={() => toggleGroup("math")}
+            >
+              <ul className="space-y-1">
+                {MATH_SETS.map((set) => (
+                  <li key={set.id}>
+                    <Link
+                      href={`/practice/math/${set.id}`}
+                      className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-[var(--nc-fg-secondary)] transition-colors hover:bg-[var(--nc-bg-interactive)]/70 hover:text-[var(--nc-fg)]"
+                    >
+                      <span>{set.title[locale]}</span>
+                      <span className="shrink-0 font-mono text-[11px] tabular-nums text-[var(--nc-fg-muted)]">
+                        {
+                          set.exercises.filter((ex) =>
+                            progress.mathSolvedIds.includes(ex.id)
+                          ).length
+                        }
+                        /{set.exercises.length}
+                        <span className="sr-only"> {t.common.solved}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </TrackGroup>
+          </div>
         </aside>
 
         {/* Main Practice Column */}
         <div className="min-w-0 flex-1 px-4 py-4 sm:px-6 sm:py-5 lg:px-7">
-          <div className="mx-auto max-w-5xl space-y-4">
+          {/* Track switch (the sidebar is hidden below lg) */}
+          <div
+            role="group"
+            aria-label={t.mathSyntax.trackSwitchLabel}
+            className="mx-auto mb-4 grid max-w-5xl grid-cols-2 gap-1.5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-panel)] p-1 text-xs font-semibold lg:hidden"
+          >
+            {trackTabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => selectTrack(tab.id)}
+                aria-pressed={track === tab.id}
+                className={`flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg px-2 transition-colors ${
+                  track === tab.id
+                    ? "bg-[var(--nc-brand)] text-white"
+                    : "text-[var(--nc-fg-muted)] hover:text-[var(--nc-fg)]"
+                }`}
+              >
+                {tab.icon}
+                <span>{tab.label}</span>
+              </button>
+            ))}
+          </div>
+
+          {track === "math" ? <MathSetList /> : null}
+
+          {/* Kept mounted so filters and open topics survive a track switch. */}
+          <div className="mx-auto max-w-5xl space-y-4" hidden={track === "math"}>
             {/* Track Progress Banner */}
             <section className="nc-page-enter nc-stagger-1 rounded-xl border border-[var(--nc-border-subtle)] bg-[var(--nc-bg-card)] px-4 py-3.5 sm:px-5">
               <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">

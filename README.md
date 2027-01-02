@@ -12,7 +12,7 @@ and a Go transpiler.
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 
-[Features](#-features) · [Quick start](#-quick-start) · [Language guide](#-language-guide) · [How it works](#-how-it-works) · [Testing](#-testing)
+[Features](#-features) · [Quick start](#-quick-start) · [Language guide](#-language-guide) · [Math Syntax](#-math-syntax) · [How it works](#-how-it-works) · [Testing](#-testing)
 
 </div>
 
@@ -25,6 +25,7 @@ and a Go transpiler.
 | **Sandbox IDE** | Multi-tab editor with syntax highlighting, indent guides, IntelliSense, inline error diagnostics, a live terminal, and a built-in test-case runner. |
 | **Trace table** | Step through a program and watch every variable change, line by line. |
 | **Practice & judge** | A bank of 140+ problems with automatic judging against test cases. |
+| **Math Syntax** | 64 exercises in 8 sets that teach typing formulas in STACK syntax, with a live formula preview, specific error messages and a timed exam mix. |
 | **Courses & roadmap** | Structured lessons with quizzes, plus an interactive topic roadmap that tracks your progress. |
 | **Go transpiler** | Convert any pseudocode program into runnable Go (`package main`). |
 | **Two engines, one behavior** | A pure-Python reference compiler and a TypeScript engine for the browser, kept in lockstep by shared fixtures. |
@@ -178,6 +179,25 @@ endprogram
 
 ---
 
+## 🧮 Math Syntax
+
+Online math quizzes built on STACK expect answers typed as plain text, such as `(x + 1)/(x - 2)`. The Math Syntax track, on the **Practice** page, teaches that notation. A matching reference is in the **Math Syntax** tab of the docs page.
+
+| Write | Instead of | Why |
+| :--- | :--- | :--- |
+| `2*x` | `2x` | Multiplication is never implied |
+| `x*(x + 1)` | `x(x + 1)` | Without `*`, it reads as a function call |
+| `x^(1/2)` | `x^1/2` | Brackets keep the whole fraction in the power |
+| `sin(x)^2` | `sin^2(x)` | The power goes after the function call |
+
+- **Sets:** multiplication and brackets, fractions and powers, roots and absolute value, constants and logs, trigonometry, antiderivatives, definite integrals, and a timed exam mix.
+- **Exercise types:** type a displayed formula, fix a broken answer, or solve a problem.
+- **Checking:** equivalent forms are accepted where the exercise allows it, and common mistakes such as a missing `+ C` get their own message.
+
+The checker runs in the browser and is separate from the pseudocode engine. It is a practice tool, not the STACK grader itself.
+
+---
+
 ## 🧠 How it works
 
 Source code flows through four stages. Each one exists twice: in Python (`compiler/`) and in TypeScript (`web/lib/engine/`).
@@ -227,7 +247,9 @@ Source code flows through four stages. Each one exists twice: in Python (`compil
 └── web/             Next.js 16 · React 19 · Tailwind CSS v4
     ├── app/         Pages and API routes
     ├── components/  Sandbox, trace, practice, courses, roadmap, shell
-    └── lib/engine/  TypeScript compiler, interpreter, linter, Go transpiler
+    └── lib/
+        ├── engine/       TypeScript compiler, interpreter, linter, Go transpiler
+        └── math-syntax/  Math parser, answer checker, formula preview, exercise sets
 ```
 
 The engine in `web/lib/engine/` has no React, Next.js or Node-only imports, so the same code runs in the browser and in API routes.
@@ -242,6 +264,9 @@ python -m unittest discover -s tests/python -p "test_*.py" -v
 
 # Web helpers
 node --test tests/web/test_download_filename.mjs
+
+# Math Syntax parser, checker and exercise content (needs Node.js 22.15+)
+node --test tests/web/test_math_syntax.mjs tests/web/test_math_content.mjs
 
 # Web type-check, lint, production build
 cd web
